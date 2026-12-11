@@ -61,7 +61,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git 68de249c698b822de85e0f8b474db86b03e4193b --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = 68de249c698b822de85e0f8b474db86b03e4193b
-          echo 'b451a2a892cf0caa1522fcb9dc28b0cc522ccfda48246fc2c31b93efbc62106e  ru-overlay.zip' | sha256sum -c -
+          echo '085d23b1e21a5401e59fbc7f5dde2dd108d3c33b79cb26b15972fad587c4e34b  ru-overlay.zip' | sha256sum -c -
           python3 apply_overlay.py ru-overlay.zip src
           printf 'flutter.sdk=%s\nsdk.dir=%s\n' "$RUNNER_TEMP/flutter" "$ANDROID_HOME" > src/app/android/local.properties
       - name: Android dependency preflight
@@ -125,3 +125,7 @@ jobs:
           if-no-files-found: error
           retention-days: 2
           compression-level: 0
+      - name: Test Android launcher naming and shortcut compatibility
+        working-directory: src/app
+        run: |
+          gradle -p android --no-daemon :app:testArm64DebugUnitTest -x :app:compileFlutterBuildArm64Debug --tests '*LauncherManifestTest' --tests '*PictureShortcutsTest'
