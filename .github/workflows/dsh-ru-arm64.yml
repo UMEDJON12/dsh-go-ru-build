@@ -71,13 +71,43 @@ jobs:
           flutter --version
           dart pub get --enforce-lockfile
           DSH_RU_BUILD=1 gradle -p android --no-daemon help
-      - name: Build verified ARM64 runtime and app
+      - name: Prepare exact verified upstream ARM64 runtime inputs
         working-directory: src
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y zstd xz-utils gpgv file
-          bash runtime/build-runtime.sh arm64-v8a
+          original="$RUNNER_TEMP/dsh-go-1.7.0-arm64.apk"
+          curl -fsSL --retry 2 https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.7.0/dsh-go-1.7.0-arm64.apk -o "$original"
+          printf '7c0c02a5ba14768b3ee7b99f267a30eb5621d9854c9ae72a545e5f1c618ef337  %s\n' "$original" | sha256sum -c -
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$original" | grep -F 'Signer #1 certificate SHA-256 digest: 1437149213cd8114b3f848dd2a0e66a8685877641ec327d7dd6cb700243452b3'
+          python3 - "$original" <<'PYCODE'
+          import hashlib, pathlib, shutil, sys, zipfile
+          base = pathlib.Path('runtime/out/arm64-v8a')
+          native = base / 'jniLibs/arm64-v8a'
+          tawc = pathlib.Path('runtime/out-tawcroot/jniLibs/arm64-v8a/libtawcroot.so')
+          assets = [
+              'assets/runtime/manifest.json',
+              'assets/runtime/rootfs-arm64-v8a.tar.xz',
+              'assets/runtime/licenses/libandroid-shmem-copyright.txt',
+              'assets/runtime/licenses/libtalloc-notice.txt',
+              'assets/runtime/licenses/proot-COPYING.txt',
+          ]
+          libraries = ['libproot.so', 'libproot-loader.so', 'libtalloc.so', 'libandroid-shmem.so']
+          entries = [(name, base / name) for name in assets]
+          entries += [('lib/arm64-v8a/' + l, native / l) for l in libraries]
+          entries += [('lib/arm64-v8a/libtawcroot.so', tawc)]
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              for name, dest in entries:
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(name) as i, dest.open('wb') as o:
+                      shutil.copyfileobj(i, o)
+          assert hashlib.sha256(tawc.read_bytes()).hexdigest() == '1e4386d32bbb0d25a8c66c21ccf092ebe279ded999e7b3f81ab26f7602656767'
+          PYCODE
+          python3 -I tooling/check_runtime_bundle.py arm64
+          rm "$original"
+      - name: Compile the fork ARM64 application for local signing
+        working-directory: src
+        run: |
+          set -euo pipefail
           bash tooling/build-apk.sh -f arm64 --ru --no-companion --no-star -- --no-pub
           mkdir -p ../result
           apk="app/build/app/outputs/flutter-apk/app-arm64-release.apk"
