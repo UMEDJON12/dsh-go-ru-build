@@ -38,7 +38,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
-          echo 'fd6d096d2de98b3366570cd5d0397b199ce33da4993335345987710ccd144e72  ru3-overlay-testing.zip' | sha256sum -c -
+          echo '2aedb6f7b654dce929bb3982869f9e3b1e059dada422623dc78d1e4f4cfe93db  ru3-overlay-testing.zip' | sha256sum -c -
           python3 -I apply_next_overlay.py ru3-overlay-testing.zip src
       - name: Install pinned Flutter and upstream test fonts
         run: |
@@ -81,6 +81,12 @@ jobs:
         run: |
           set -euo pipefail
           node --test test/web/support/russian_status_test.mjs 2>&1 | tee ../../diagnostics/webview-status.log
+      - name: Run release-defined Russian accessibility and privacy smoke tests
+        if: ${{ !cancelled() && matrix.shard == 0 }}
+        working-directory: src/app
+        run: |
+          set -euo pipefail
+          flutter test --no-pub --dart-define=DSH_UPDATE_CHANNEL=umedjonru --dart-define=DSH_APP_VERSION=1.8.2-ru.3+12112359 --reporter expanded --file-reporter json:../../diagnostics/ru-smoke.json test/l10n/russian_release_smoke_test.dart test/chat/reader_retained_viewport_test.dart test/chat/reader_reveal_test.dart test/common/ru3_ui_semantics_actions_test.dart test/state/local_session_log_consent_test.dart 2>&1 | tee ../../diagnostics/ru-smoke.log
       - name: Run all Flutter tests for this shard
         if: ${{ !cancelled() }}
         working-directory: src/app
