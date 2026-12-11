@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - .github/workflows/dsh-ru-next-arm64.yml
+      - ru-next-overlay.zip
+concurrency:
+  group: dsh-ru-next-arm64-release
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -71,7 +75,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
-          echo '81cf5c6216ccda5f74c361245ff1b8452df3a48ed8a24d6e10387dd4dfe20a42  ru-next-overlay.zip' | sha256sum -c -
+          echo '26b992be84c05737e97dc0c15cc6cd83af9a52d54baff3ddd2c4014708d956b7  ru-next-overlay.zip' | sha256sum -c -
           python3 apply_next_overlay.py ru-next-overlay.zip src
           printf 'flutter.sdk=%s\nsdk.dir=%s\n' "$RUNNER_TEMP/flutter" "$ANDROID_HOME" > src/app/android/local.properties
       - name: Android dependency preflight
