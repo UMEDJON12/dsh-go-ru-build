@@ -37,7 +37,22 @@ jobs:
           tar -xJf "$RUNNER_TEMP/flutter.tar.xz" -C "$RUNNER_TEMP"
           rm "$RUNNER_TEMP/flutter.tar.xz"
           echo "$RUNNER_TEMP/flutter/bin" >>"$GITHUB_PATH"
-          sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          export ANDROID_HOME="$RUNNER_TEMP/android-sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools" "$RUNNER_TEMP/sdkmanager"
+          curl -fsSL --retry 2 https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -o "$RUNNER_TEMP/android-cmdline.zip"
+          printf '5fdcc763663eefb86a5b8879697aa6088b041e70  %s\n' "$RUNNER_TEMP/android-cmdline.zip" | sha1sum -c -
+          unzip -q "$RUNNER_TEMP/android-cmdline.zip" -d "$RUNNER_TEMP/sdkmanager"
+          mv "$RUNNER_TEMP/sdkmanager/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          rm "$RUNNER_TEMP/android-cmdline.zip"
+          manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          (set +o pipefail; yes | "$manager" --sdk_root="$ANDROID_HOME" --licenses)
+          "$manager" --sdk_root="$ANDROID_HOME" --install 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\n' "$ANDROID_HOME" "$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          test -d "$ANDROID_HOME/ndk/28.2.13676358"
       - name: Fetch pinned upstream and apply reviewed overlay
         run: |
           set -euo pipefail
@@ -46,7 +61,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git 68de249c698b822de85e0f8b474db86b03e4193b --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = 68de249c698b822de85e0f8b474db86b03e4193b
-          echo '5c5d2f75dcc8af76d4607e7888ae0112be110f71b71fb300f34e1d1712cfbc9a  ru-overlay.zip' | sha256sum -c -
+          echo 'b451a2a892cf0caa1522fcb9dc28b0cc522ccfda48246fc2c31b93efbc62106e  ru-overlay.zip' | sha256sum -c -
           python3 apply_overlay.py ru-overlay.zip src
           printf 'flutter.sdk=%s\nsdk.dir=%s\n' "$RUNNER_TEMP/flutter" "$ANDROID_HOME" > src/app/android/local.properties
       - name: Android dependency preflight
