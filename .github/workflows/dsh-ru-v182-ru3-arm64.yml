@@ -80,7 +80,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
-          echo '346ec23f746d4bb92140536d328efc23323a28146f72a4259f025f195315f176  ru3-overlay.zip' | sha256sum -c -
+          echo 'fd6d096d2de98b3366570cd5d0397b199ce33da4993335345987710ccd144e72  ru3-overlay.zip' | sha256sum -c -
           python3 apply_next_overlay.py ru3-overlay.zip src
           printf 'flutter.sdk=%s\nsdk.dir=%s\n' "$RUNNER_TEMP/flutter" "$ANDROID_HOME" > src/app/android/local.properties
       - name: Android dependency preflight

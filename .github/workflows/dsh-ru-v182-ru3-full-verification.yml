@@ -38,7 +38,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
-          echo '346ec23f746d4bb92140536d328efc23323a28146f72a4259f025f195315f176  ru3-overlay-testing.zip' | sha256sum -c -
+          echo 'fd6d096d2de98b3366570cd5d0397b199ce33da4993335345987710ccd144e72  ru3-overlay-testing.zip' | sha256sum -c -
           python3 -I apply_next_overlay.py ru3-overlay-testing.zip src
       - name: Install pinned Flutter and upstream test fonts
         run: |
@@ -75,6 +75,12 @@ jobs:
         run: |
           set -euo pipefail
           flutter analyze --no-pub 2>&1 | tee ../../diagnostics/flutter-analyze.log
+      - name: Test Russian WebView status with its unchanged content fixtures
+        if: ${{ !cancelled() && matrix.shard == 0 }}
+        working-directory: src/app
+        run: |
+          set -euo pipefail
+          node --test test/web/support/russian_status_test.mjs 2>&1 | tee ../../diagnostics/webview-status.log
       - name: Run all Flutter tests for this shard
         if: ${{ !cancelled() }}
         working-directory: src/app
