@@ -66,7 +66,11 @@ jobs:
           echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           test -f "$ANDROID_HOME/platforms/android-36/android.jar"
           test -x "$ANDROID_HOME/build-tools/36.0.0/aapt2"
-          test -d "$ANDROID_HOME/ndk/28.2.13676358"
+          ndk="$ANDROID_HOME/ndk/28.2.13676358"
+          test -f "$ndk/source.properties"
+          grep -F 'Pkg.Revision = 28.2.13676358' "$ndk/source.properties"
+          test -x "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/clang"
+          printf 'ANDROID_NDK_HOME=%s\nANDROID_NDK_ROOT=%s\n' "$ndk" "$ndk" >> "$GITHUB_ENV"
       - name: Fetch pinned upstream and apply reviewed overlay
         run: |
           set -euo pipefail
