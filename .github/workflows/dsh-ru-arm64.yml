@@ -69,7 +69,13 @@ jobs:
         run: |
           set -euo pipefail
           flutter --version
-          dart pub get --enforce-lockfile
+          flutter pub get --enforce-lockfile
+          python3 - <<'PYCODE'
+          import json
+          plugins = json.load(open('.flutter-plugins-dependencies'))['plugins']['android']
+          assert any(p['name'] == 'webview_flutter_android' and p.get('native_build') is True for p in plugins), 'Missing native Flutter WebView plugin graph entry'
+          print('Verified native Android Flutter plugin registration')
+          PYCODE
           DSH_RU_BUILD=1 gradle -p android --no-daemon help
       - name: Prepare exact verified upstream ARM64 runtime inputs
         working-directory: src
