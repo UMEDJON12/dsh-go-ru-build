@@ -114,7 +114,13 @@ jobs:
         working-directory: src
         run: |
           set -euo pipefail
-          bash tooling/build-apk.sh -f arm64 --ru --no-companion --no-star -- --no-pub
+          mkdir -p ../diagnostics
+          export GRADLE_OPTS="-Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
+          printf 'Runner resources before compile:\n'
+          df -h . "$RUNNER_TEMP"
+          free -h
+          nproc
+          timeout --signal=TERM --kill-after=30s 15m bash tooling/build-apk.sh -f arm64 --ru --no-companion --no-star -- --no-pub --verbose 2>&1 | tee ../diagnostics/compile.log
           mkdir -p ../result
           apk="app/build/app/outputs/flutter-apk/app-arm64-release.apk"
           if ! test -s "$apk"; then
@@ -122,7 +128,8 @@ jobs:
           fi
           test -s "$apk"
           cp "$apk" ../result/ci-arm64-for-local-signing.apk
-          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging ../result/ci-arm64-for-local-signing.apk | grep -F "package: name='com.umedjon.dshgo.ru'"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging ../result/ci-arm64-for-local-signing.apk > ../diagnostics/badging.txt
+          grep -F "package: name='com.umedjon.dshgo.ru'" ../diagnostics/badging.txt
           sha256sum ../result/ci-arm64-for-local-signing.apk > ../result/CI-SHA256.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -131,6 +138,14 @@ jobs:
           if-no-files-found: error
           retention-days: 2
           compression-level: 0
+      - name: Save compile diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: arm64-compile-diagnostics
+          path: diagnostics/
+          if-no-files-found: ignore
+          retention-days: 2
       - name: Test Android launcher naming and shortcut compatibility
         working-directory: src/app
         run: |
