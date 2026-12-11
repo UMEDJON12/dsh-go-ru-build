@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/dsh-ru-v182-ru2-verification.yml
+      - ru2-overlay-testing.zip
 permissions:
   contents: read
 concurrency:
@@ -31,8 +32,8 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
-          echo '5170f93bb7267b857bfa1e77335f6331a3f5d0f20a3ba6f8c5b29eb8b9f84387  ru2-overlay.zip' | sha256sum -c -
-          python3 -I apply_next_overlay.py ru2-overlay.zip src
+          echo '877842c261283553a986b941ee34d95c1d4a520a9169234c29806b4ed91d5af9  ru2-overlay-testing.zip' | sha256sum -c -
+          python3 -I apply_next_overlay.py ru2-overlay-testing.zip src
       - name: Install pinned Flutter and upstream test fonts
         run: |
           set -euo pipefail
