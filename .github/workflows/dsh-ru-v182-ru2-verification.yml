@@ -34,6 +34,8 @@ jobs:
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
           echo '877842c261283553a986b941ee34d95c1d4a520a9169234c29806b4ed91d5af9  ru2-overlay-testing.zip' | sha256sum -c -
           python3 -I apply_next_overlay.py ru2-overlay-testing.zip src
+          echo 'e2db28b0b61b79a2414dc6506847be6b0335ad9b5b23c47d39930e4019248417  ci/reader_regression_round3.dart' | sha256sum -c -
+          cp ci/reader_regression_round3.dart src/app/test/chat/reader_regression_test.dart
       - name: Install pinned Flutter and upstream test fonts
         run: |
           set -euo pipefail
