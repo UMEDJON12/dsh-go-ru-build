@@ -1,0 +1,236 @@
+name: DSH RU.4 isolated API 36 native instrumentation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/dsh-ru-v182-ru4-avd.yml
+permissions:
+  contents: read
+concurrency:
+  group: dsh-ru4-isolated-avd
+  cancel-in-progress: false
+jobs:
+  native-tests:
+    if: github.repository == 'UMEDJON12/dsh-go-ru-build'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 52
+    env:
+      CI: "true"
+      FLUTTER_SUPPRESS_ANALYTICS: "true"
+      DSH_MAVEN_MIRRORS: "0"
+      DSH_BETA_TOKEN_FILE: ""
+      # If explicitly enabled, grant only the unprivileged runner's emulator
+      # process its pre-existing KVM device group. Never change mode or ACLs.
+      ALLOW_KVM_GROUP: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: 6f78515fb8ba9f4b59e4278c7df681467b4c3329
+      - name: Confirm a hosted runner and a usable hardware accelerator
+        run: |
+          set -euo pipefail
+          mkdir diagnostics
+          exec > >(tee diagnostics/preflight.log) 2>&1
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(git rev-parse HEAD)" = 6f78515fb8ba9f4b59e4278c7df681467b4c3329
+          echo 'b2f31d3e99a13a5f06b707030ee5f5679f004418b7d6cca3571d56e6051160c2  ru4-overlay.zip' | sha256sum -c -
+          df -h / "$RUNNER_TEMP"
+          if [[ ! -c /dev/kvm ]]; then
+            echo '::error::KVM absent. Native device tests NOT run.'; exit 1
+          fi
+          stat -c 'KVM mode %a group %G' /dev/kvm
+          if [[ -r /dev/kvm && -w /dev/kvm ]]; then
+            echo 'AVD_KVM=runner' >> "$GITHUB_ENV"
+          elif [[ "$ALLOW_KVM_GROUP" = true && "$(stat -c '%G' /dev/kvm)" = kvm && "$(id -u)" -ne 0 ]]; then
+            # GitHub documents KVM group access for ordinary Linux runners:
+            # https://github.blog/changelog/2024-04-02-github-actions-hardware-accelerated-android-virtualization-now-available/
+            # Do not install global udev rules or expose KVM to all accounts.
+            sudo -n -u "$(id -un)" -g kvm -- /usr/bin/test -w /dev/kvm
+            echo 'AVD_KVM=group' >> "$GITHUB_ENV"
+          else
+            echo '::error::KVM unavailable to this runner. Native device tests NOT run.'; exit 1
+          fi
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
+        with:
+          gradle-version: "9.3.1"
+          cache-disabled: true
+      - name: Prepare a fresh, account-free Android 16 image and pinned Flutter
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.7-stable.tar.xz -o "$RUNNER_TEMP/flutter.tar.xz"
+          printf 'af7455f540df951184c7953fbe3cf884766e7541dacf8571f9f582db03dd6230  %s\n' "$RUNNER_TEMP/flutter.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/flutter.tar.xz" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/flutter.tar.xz"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          sdk="$tools/sdkmanager"
+          test -x "$sdk"
+          "$sdk" --sdk_root="$ANDROID_HOME" --list > "$RUNNER_TEMP/sdk.txt"
+          image=''
+          for channel in default google_apis google_apis_ps16k; do
+            package="system-images;android-36;$channel;x86_64"
+            if awk '{print $1}' "$RUNNER_TEMP/sdk.txt" | grep -Fx "$package" >/dev/null; then image="$package"; break; fi
+          done
+          test -n "$image" || { echo '::error::No available API36 x86_64 SDK image. Device tests NOT run.'; exit 1; }
+          echo "$image" | tee diagnostics/image.txt
+          "$sdk" --sdk_root="$ANDROID_HOME" --install platform-tools emulator 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358' "$image"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/ru4-avd"
+          mkdir -m 700 "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo no | "$tools/avdmanager" create avd -n ru4_api36 -k "$image"
+          test -f "$ANDROID_AVD_HOME/ru4_api36.ini"
+          df -h / "$RUNNER_TEMP"
+      - name: Build x64 debug application and device tests only
+        run: |
+          set -euo pipefail
+          mkdir src
+          git -C src init
+          git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
+          git -C src checkout --detach FETCH_HEAD
+          test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
+          python3 apply_next_overlay.py ru4-overlay.zip src
+          test ! -e src/signing-private && test ! -e src/app/android/key.properties
+          test ! -e src/runtime/out && test ! -e src/runtime/out-tawcroot
+          printf 'flutter.sdk=%s\nsdk.dir=%s\n' "$RUNNER_TEMP/flutter" "$ANDROID_HOME" > src/app/android/local.properties
+          cd src/app
+          flutter --version
+          flutter pub get --enforce-lockfile
+          python3 tool/l10n_merge.py --locale ru
+          gradle -p android --no-daemon --max-workers=2 -Ptarget-platform=android-x64 :app:assembleX64Debug :app:assembleX64DebugAndroidTest 2>&1 | tee ../../diagnostics/debug-build.log
+          df -h / "$RUNNER_TEMP"
+      - name: Execute every native test, verifying each observed method against source
+        run: |
+          set -euo pipefail
+          adb="$ANDROID_HOME/platform-tools/adb"
+          emu="$ANDROID_HOME/emulator/emulator"
+          export ANDROID_SERIAL=emulator-5562
+          pkg=com.umedjon.dshgo.ru
+          run() { "$adb" -s "$ANDROID_SERIAL" "$@"; }
+          "$adb" start-server
+          test -z "$("$adb" devices | sed '1d;/^$/d')" || { echo '::error::Expected no existing devices'; exit 1; }
+          aapt="$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          mapfile -t apps < <(find src/app/build/app/outputs/apk/x64/debug -type f -name '*.apk')
+          mapfile -t tests < <(find src/app/build/app/outputs/apk/androidTest/x64/debug -type f -name '*.apk')
+          test "${#apps[@]}" -eq 1 && test "${#tests[@]}" -eq 1
+          "$aapt" dump badging "${apps[0]}" > "$RUNNER_TEMP/debug-badging"
+          "$aapt" dump badging "${tests[0]}" > "$RUNNER_TEMP/test-badging"
+          grep -F "package: name='$pkg'" "$RUNNER_TEMP/debug-badging"
+          grep -F 'application-debuggable' "$RUNNER_TEMP/debug-badging"
+          grep -F "native-code: 'x86_64'" "$RUNNER_TEMP/debug-badging"
+          grep -F "package: name='$pkg.test'" "$RUNNER_TEMP/test-badging"
+          prefix=()
+          if [[ "$AVD_KVM" = group ]]; then
+            prefix=(sudo -n -u "$(id -un)" -g kvm -- /usr/bin/env "HOME=$HOME" "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" "ANDROID_HOME=$ANDROID_HOME" "ANDROID_SDK_ROOT=$ANDROID_HOME")
+          fi
+          "${prefix[@]}" "$emu" -avd ru4_api36 -port 5562 -accel on -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -camera-front none -camera-back none -gpu swiftshader -cores 2 -memory 2048 >diagnostics/emulator.log 2>&1 &
+          emupid=$!
+          cleanup() {
+            if [[ -n "${disposable:-}" ]]; then
+              timeout 8 "$adb" -s "$ANDROID_SERIAL" shell appops set "$pkg" SYSTEM_ALERT_WINDOW default || true
+              timeout 8 "$adb" -s "$ANDROID_SERIAL" emu kill || true
+            fi
+            if [[ -z "${disposable:-}" ]] && kill -0 "$emupid" 2>/dev/null; then kill "$emupid" || true; fi
+            wait "$emupid" || true
+          }
+          trap cleanup EXIT
+          for attempt in {1..180}; do
+            if ! kill -0 "$emupid" 2>/dev/null; then tail -40 diagnostics/emulator.log; exit 1; fi
+            if [[ "$(timeout 5 "$adb" -s "$ANDROID_SERIAL" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" = 1 ]]; then break; fi
+            sleep 2
+          done
+          run emu avd name | tr -d '\r' | grep -Fx 'ru4_api36'
+          disposable=1
+          test "$(run shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+          test "$(run shell getprop ro.build.version.sdk | tr -d '\r')" = 36
+          test "$(run shell getprop ro.product.cpu.abi | tr -d '\r')" = x86_64
+          test "$(run shell getprop sys.boot_completed | tr -d '\r')" = 1
+          run shell cmd connectivity airplane-mode enable
+          run shell svc data disable
+          run shell svc wifi disable
+          run shell input keyevent KEYCODE_WAKEUP
+          run shell wm dismiss-keyguard
+          run install -t "${apps[0]}"
+          run install -t "${tests[0]}"
+          run shell pm list instrumentation | tee diagnostics/runner.txt
+          python3 - <<'PYCODE'
+          import json, os, pathlib, re, subprocess
+          from pathlib import Path
+          target = "com.umedjon.dshgo.ru"
+          serial = os.environ["ANDROID_SERIAL"]
+          runner = re.findall(r"^instrumentation:(com\.umedjon\.dshgo\.ru\.test/[\w.$]+) \(target=com\.umedjon\.dshgo\.ru\)", Path("diagnostics/runner.txt").read_text(), re.M)
+          assert len(runner)==1, runner
+          adb = os.environ["ANDROID_HOME"] + "/platform-tools/adb"
+          def shell(*args, timeout=90):
+              return subprocess.run([adb, "-s", serial, "shell", *args], stdin=subprocess.DEVNULL, text=True,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+          classes={}
+          for src in sorted(Path("src/app/android/app/src/androidTest").rglob("*Test.*")):
+              if src.suffix not in (".kt",".java"): continue
+              text = src.read_text()
+              package = re.search(r"^package ([\w.]+)", text, re.M)[1]
+              assert package.startswith("io.github.ccch1mneyyy.dsh_app.")
+              key = f"{package}.{src.stem}"
+              assert key not in classes
+              names = re.findall(r"^    (?:public (?:final )?void|fun) (test\w+)\(", text, re.M)
+              assert names and len(names)==len(set(names))
+              classes[key]=sorted(names)
+          assert len(classes)==13 and sum(map(len,classes.values()))==104
+          overlay={"CompanionBubbleReceiptTest", "CompanionReadingExpiryTest"}
+          def order(cls):
+              name=cls.split(".")[-1]
+              return (name in overlay, name != "Ru4AskAccessibilityTest", name)
+          data={}
+          failures=0
+          for cls in sorted(classes,key=order):
+              short=cls.split(".")[-1]
+              entry=data[cls]={"expected":classes[cls],"passed":[],"failed":[],"omitted":[],"unexpected":[]}
+              try:
+                  if short in overlay:
+                      checked=shell("appops","set",target,"SYSTEM_ALERT_WINDOW","allow")
+                      assert checked.returncode == 0, "Overlay gate setup failed"
+                  r=shell("am","instrument","-w","-r","-e","class",cls,runner[0],timeout=165)
+                  Path(f"diagnostics/{short}.log").write_text(r.stdout)
+                  status={}; current=None
+                  for line in r.stdout.splitlines():
+                      match=re.match(r"INSTRUMENTATION_STATUS: test=(\w+)",line)
+                      if match: current=match[1]
+                      end=re.match(r"INSTRUMENTATION_STATUS_CODE: (-?\d+)",line)
+                      if end:
+                          if int(end[1]) <= 0 and current:
+                              assert current not in status, current
+                              status[current]=int(end[1])
+                          current=None
+                  entry["passed"]=[t for t in classes[cls] if status.get(t)==0]
+                  entry["failed"]=[t for t in classes[cls] if t in status and status[t]!=0]
+                  entry["omitted"]=sorted(set(classes[cls])-set(status))
+                  entry["unexpected"]=sorted(set(status)-set(classes[cls]))
+                  entry["inherited_failures"]=[t for t in entry["unexpected"] if status[t]!=0]
+                  entry["runner_ok"]=r.returncode==0 and "INSTRUMENTATION_CODE: -1" in r.stdout and "INSTRUMENTATION_FAILED" not in r.stdout
+              except Exception as ex:
+                  entry["error"]=str(ex)
+                  entry["omitted"]=classes[cls]
+              finally:
+                  if short in overlay:
+                      assert shell("appops","set",target,"SYSTEM_ALERT_WINDOW","default").returncode==0
+              if entry["failed"] or entry["omitted"] or entry.get("inherited_failures") or not entry.get("runner_ok"): failures+=1
+              print(f"{short}: {len(entry['passed'])}/{len(entry['expected'])} passed; failed={entry['failed']}; not observed={entry['omitted']}; inherited={entry['unexpected']}",flush=True)
+              Path("diagnostics/native-results.json").write_text(json.dumps(data,indent=2))
+          total = lambda name: sum(len(d[name]) for d in data.values())
+          print(f"Explicit test methods: {total('passed')} passed, {total('failed')} failed, {total('omitted')} unobserved of {total('expected')}",flush=True)
+          assert not failures, f"{failures} classes with failures or missing evidence"
+          PYCODE
+      - name: Keep diagnostic text only, no APKs, credentials or emulator state
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dsh-ru4-native-api36-device-reports
+          path: diagnostics/
+          if-no-files-found: ignore
+          retention-days: 4
+
