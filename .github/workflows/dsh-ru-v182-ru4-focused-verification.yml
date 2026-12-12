@@ -33,7 +33,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
-          echo 'b2f31d3e99a13a5f06b707030ee5f5679f004418b7d6cca3571d56e6051160c2  ru4-focused-overlay.zip' | sha256sum -c -
+          echo '1264990553d302f7c340065dd149e9329701753dfd18c4907ab7850e645ce049  ru4-focused-overlay.zip' | sha256sum -c -
           python3 -I apply_next_overlay.py ru4-focused-overlay.zip src
       - name: Install pinned Flutter and upstream test fonts
         run: |
@@ -72,6 +72,13 @@ jobs:
           test "${#fresh[@]}" -ge 11
           printf '%s\n' "${fresh[@]}" > ../../diagnostics/targeted-files.txt
           flutter test --no-pub --dart-define=DSH_UPDATE_CHANNEL=umedjonru --dart-define=DSH_APP_VERSION=1.8.2-ru.4+12112360 --reporter expanded --file-reporter json:../../diagnostics/focused.json "${fresh[@]}" test/chat/reader_retained_viewport_test.dart test/chat/reader_reveal_test.dart test/chat/reader_regression_test.dart test/state/local_session_log_consent_test.dart 2>&1 | tee ../../diagnostics/focused.log
+      - name: Re-run the dependency boundary and narrow-screen snapshots
+        if: ${{ !cancelled() }}
+        working-directory: src/app
+        run: |
+          set -euo pipefail
+          trap 'find test/shell/failures -maxdepth 1 -name "*quick_panel*.png" -exec cp -- {} ../../diagnostics/ \; 2>/dev/null || true' EXIT
+          flutter test --no-pub --reporter expanded --file-reporter json:../../diagnostics/extra-guards.json test/arch/import_direction_test.dart test/shell/quick_panel_golden_test.dart 2>&1 | tee ../../diagnostics/extra-guards.log
       - name: Save verification logs and generated locale files
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
