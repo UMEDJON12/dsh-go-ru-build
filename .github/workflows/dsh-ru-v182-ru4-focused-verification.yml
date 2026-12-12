@@ -33,7 +33,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
-          echo '73a47619fab9bf458abdfb017b9c3b495e666b3c2818527e104b83d335c55a35  ru4-focused-overlay.zip' | sha256sum -c -
+          echo '669a33bd70a865e40c0aed49f3d2e59122ea0cb99a95b7b1346fd36f270f0892  ru4-focused-overlay.zip' | sha256sum -c -
           python3 -I apply_next_overlay.py ru4-focused-overlay.zip src
       - name: Install pinned Flutter and upstream test fonts
         run: |
