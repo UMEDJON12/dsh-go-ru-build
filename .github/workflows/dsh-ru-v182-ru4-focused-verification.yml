@@ -33,7 +33,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
-          echo '1264990553d302f7c340065dd149e9329701753dfd18c4907ab7850e645ce049  ru4-focused-overlay.zip' | sha256sum -c -
+          echo '4a4cf0e29af1349f0db7746d1beed952f0b746528742573291e6005606b9918c  ru4-focused-overlay.zip' | sha256sum -c -
           python3 -I apply_next_overlay.py ru4-focused-overlay.zip src
       - name: Install pinned Flutter and upstream test fonts
         run: |
@@ -78,7 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           trap 'find test/shell/failures -maxdepth 1 -name "*quick_panel*.png" -exec cp -- {} ../../diagnostics/ \; 2>/dev/null || true' EXIT
-          flutter test --no-pub --reporter expanded --file-reporter json:../../diagnostics/extra-guards.json test/arch/import_direction_test.dart test/shell/quick_panel_golden_test.dart 2>&1 | tee ../../diagnostics/extra-guards.log
+          flutter test --no-pub --reporter expanded --file-reporter json:../../diagnostics/extra-guards.json test/arch/import_direction_test.dart test/shell/quick_panel_golden_test.dart test/chat/chat_motion_chrome_test.dart test/companion/companion_log_test.dart test/settings/search/settings_search_test.dart test/state/android_features_test.dart 2>&1 | tee ../../diagnostics/extra-guards.log
       - name: Save verification logs and generated locale files
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
