@@ -38,7 +38,7 @@ jobs:
           git -C src fetch https://github.com/ccch1mneyyy/dsh-Go.git efaf41757af2e6e9323da8c7964a1a00fac1c31d --depth=1
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
-          echo 'aeacc7431bf74720755d2372b0d684794fdd203290a14ed9a3224fb424ec6ad9  ru5-overlay-testing.zip' | sha256sum -c -
+          echo '2deb310a206e3a17fd9b184c45cadf86828aca4f77424ee25126d0df7629fe72  ru5-overlay-testing.zip' | sha256sum -c -
           python3 -I apply_next_overlay.py ru5-overlay-testing.zip src
       - name: Verify build numbering, runtime, JNI and release asset checks
         if: matrix.shard == 0
