@@ -22,7 +22,7 @@ jobs:
       DSH_BETA_TOKEN_FILE: ""
       # If explicitly enabled, grant only the unprivileged runner's emulator
       # process its pre-existing KVM device group. Never change mode or ACLs.
-      ALLOW_KVM_GROUP: "false"
+      ALLOW_KVM_GROUP: "true"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
