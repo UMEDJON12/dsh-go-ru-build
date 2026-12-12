@@ -1,4 +1,4 @@
-name: DSH RU.4 isolated API 36 native instrumentation
+name: DSH RU.4 isolated API36 software-mode instrumentation
 on:
   workflow_dispatch:
   push:
@@ -14,21 +14,18 @@ jobs:
   native-tests:
     if: github.repository == 'UMEDJON12/dsh-go-ru-build'
     runs-on: ubuntu-24.04
-    timeout-minutes: 52
+    timeout-minutes: 37
     env:
       CI: "true"
       FLUTTER_SUPPRESS_ANALYTICS: "true"
       DSH_MAVEN_MIRRORS: "0"
       DSH_BETA_TOKEN_FILE: ""
-      # If explicitly enabled, grant only the unprivileged runner's emulator
-      # process its pre-existing KVM device group. Never change mode or ACLs.
-      ALLOW_KVM_GROUP: "true"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: 6f78515fb8ba9f4b59e4278c7df681467b4c3329
-      - name: Confirm a hosted runner and a usable hardware accelerator
+      - name: Verify pinned inputs on a disposable non-root hosted runner
         run: |
           set -euo pipefail
           mkdir diagnostics
@@ -37,21 +34,8 @@ jobs:
           test "$(git rev-parse HEAD)" = 6f78515fb8ba9f4b59e4278c7df681467b4c3329
           echo 'b2f31d3e99a13a5f06b707030ee5f5679f004418b7d6cca3571d56e6051160c2  ru4-overlay.zip' | sha256sum -c -
           df -h / "$RUNNER_TEMP"
-          if [[ ! -c /dev/kvm ]]; then
-            echo '::error::KVM absent. Native device tests NOT run.'; exit 1
-          fi
-          stat -c 'KVM mode %a group %G' /dev/kvm
-          if [[ -r /dev/kvm && -w /dev/kvm ]]; then
-            echo 'AVD_KVM=runner' >> "$GITHUB_ENV"
-          elif [[ "$ALLOW_KVM_GROUP" = true && "$(stat -c '%G' /dev/kvm)" = kvm && "$(id -u)" -ne 0 ]]; then
-            # GitHub documents KVM group access for ordinary Linux runners:
-            # https://github.blog/changelog/2024-04-02-github-actions-hardware-accelerated-android-virtualization-now-available/
-            # Do not install global udev rules or expose KVM to all accounts.
-            sudo -n -u "$(id -un)" -g kvm -- /usr/bin/test -w /dev/kvm
-            echo 'AVD_KVM=group' >> "$GITHUB_ENV"
-          else
-            echo '::error::KVM unavailable to this runner. Native device tests NOT run.'; exit 1
-          fi
+          test "$(id -u)" -ne 0
+          echo "Software CPU emulation only. No hardware acceleration or host configuration."
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
         with:
           distribution: temurin
@@ -95,40 +79,42 @@ jobs:
           git -C src checkout --detach FETCH_HEAD
           test "$(git -C src rev-parse HEAD)" = efaf41757af2e6e9323da8c7964a1a00fac1c31d
           python3 apply_next_overlay.py ru4-overlay.zip src
-          test ! -e src/signing-private && test ! -e src/app/android/key.properties
-          test ! -e src/runtime/out && test ! -e src/runtime/out-tawcroot
+          test ! -e src/signing-private
+          test ! -e src/app/android/key.properties
+          test ! -e src/runtime/out
+          test ! -e src/runtime/out-tawcroot
           printf 'flutter.sdk=%s\nsdk.dir=%s\n' "$RUNNER_TEMP/flutter" "$ANDROID_HOME" > src/app/android/local.properties
           cd src/app
           flutter --version
-          flutter pub get --enforce-lockfile
           python3 tool/l10n_merge.py --locale ru
+          flutter pub get --enforce-lockfile
           gradle -p android --no-daemon --max-workers=2 -Ptarget-platform=android-x64 :app:assembleX64Debug :app:assembleX64DebugAndroidTest 2>&1 | tee ../../diagnostics/debug-build.log
           df -h / "$RUNNER_TEMP"
       - name: Execute every native test, verifying each observed method against source
+        timeout-minutes: 24
         run: |
           set -euo pipefail
           adb="$ANDROID_HOME/platform-tools/adb"
           emu="$ANDROID_HOME/emulator/emulator"
           export ANDROID_SERIAL=emulator-5562
           pkg=com.umedjon.dshgo.ru
-          run() { "$adb" -s "$ANDROID_SERIAL" "$@"; }
+          run() { timeout -k 5 90 "$adb" -s "$ANDROID_SERIAL" "$@"; }
           "$adb" start-server
           test -z "$("$adb" devices | sed '1d;/^$/d')" || { echo '::error::Expected no existing devices'; exit 1; }
           aapt="$ANDROID_HOME/build-tools/36.0.0/aapt2"
           mapfile -t apps < <(find src/app/build/app/outputs/apk/x64/debug -type f -name '*.apk')
           mapfile -t tests < <(find src/app/build/app/outputs/apk/androidTest/x64/debug -type f -name '*.apk')
-          test "${#apps[@]}" -eq 1 && test "${#tests[@]}" -eq 1
+          test "${#apps[@]}" -eq 1
+          test "${#tests[@]}" -eq 1
           "$aapt" dump badging "${apps[0]}" > "$RUNNER_TEMP/debug-badging"
           "$aapt" dump badging "${tests[0]}" > "$RUNNER_TEMP/test-badging"
           grep -F "package: name='$pkg'" "$RUNNER_TEMP/debug-badging"
           grep -F 'application-debuggable' "$RUNNER_TEMP/debug-badging"
           grep -F "native-code: 'x86_64'" "$RUNNER_TEMP/debug-badging"
           grep -F "package: name='$pkg.test'" "$RUNNER_TEMP/test-badging"
-          prefix=()
-          if [[ "$AVD_KVM" = group ]]; then
-            prefix=(sudo -n -u "$(id -un)" -g kvm -- /usr/bin/env "HOME=$HOME" "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" "ANDROID_HOME=$ANDROID_HOME" "ANDROID_SDK_ROOT=$ANDROID_HOME")
-          fi
-          "${prefix[@]}" "$emu" -avd ru4_api36 -port 5562 -accel on -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -camera-front none -camera-back none -gpu swiftshader -cores 2 -memory 2048 >diagnostics/emulator.log 2>&1 &
+          # https://developer.android.com/studio/run/emulator-commandline
+          "$emu" -version > diagnostics/emulator-version.txt 2>&1
+          "$emu" -avd ru4_api36 -port 5562 -accel off -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -camera-front none -camera-back none -gpu swiftshader -cores 2 -memory 2048 -skin 480x800 >diagnostics/emulator.log 2>&1 &
           emupid=$!
           cleanup() {
             if [[ -n "${disposable:-}" ]]; then
@@ -136,14 +122,26 @@ jobs:
               timeout 8 "$adb" -s "$ANDROID_SERIAL" emu kill || true
             fi
             if [[ -z "${disposable:-}" ]] && kill -0 "$emupid" 2>/dev/null; then kill "$emupid" || true; fi
+            for i in {1..12}; do
+              kill -0 "$emupid" 2>/dev/null || break
+              sleep 1
+            done
+            if kill -0 "$emupid" 2>/dev/null; then kill -KILL "$emupid" || true; fi
             wait "$emupid" || true
           }
           trap cleanup EXIT
-          for attempt in {1..180}; do
+          ready=0
+          deadline=$((SECONDS+720))
+          while (( SECONDS < deadline )); do
             if ! kill -0 "$emupid" 2>/dev/null; then tail -40 diagnostics/emulator.log; exit 1; fi
-            if [[ "$(timeout 5 "$adb" -s "$ANDROID_SERIAL" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" = 1 ]]; then break; fi
-            sleep 2
+            if [[ "$(timeout -k 2 5 "$adb" -s "$ANDROID_SERIAL" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" = 1 ]]; then ready=1; break; fi
+            sleep 3
           done
+          if [[ "$ready" != 1 ]]; then
+            tail -40 diagnostics/emulator.log || true
+            echo "::error::Software API36 boot exceeded 12 minutes; native tests not run."
+            exit 1
+          fi
           run emu avd name | tr -d '\r' | grep -Fx 'ru4_api36'
           disposable=1
           test "$(run shell getprop ro.kernel.qemu | tr -d '\r')" = 1
@@ -158,7 +156,7 @@ jobs:
           run install -t "${apps[0]}"
           run install -t "${tests[0]}"
           run shell pm list instrumentation | tee diagnostics/runner.txt
-          python3 - <<'PYCODE'
+          timeout -k 10 540 python3 - <<'PYCODE'
           import json, os, pathlib, re, subprocess
           from pathlib import Path
           target = "com.umedjon.dshgo.ru"
@@ -194,7 +192,7 @@ jobs:
                   if short in overlay:
                       checked=shell("appops","set",target,"SYSTEM_ALERT_WINDOW","allow")
                       assert checked.returncode == 0, "Overlay gate setup failed"
-                  r=shell("am","instrument","-w","-r","-e","class",cls,runner[0],timeout=165)
+                  r=shell("am","instrument","-w","-r","-e","class",cls,runner[0],timeout=110)
                   Path(f"diagnostics/{short}.log").write_text(r.stdout)
                   status={}; current=None
                   for line in r.stdout.splitlines():
@@ -229,7 +227,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: dsh-ru4-native-api36-device-reports
+          name: dsh-ru4-native-api36-soft-reports
           path: diagnostics/
           if-no-files-found: ignore
           retention-days: 4
