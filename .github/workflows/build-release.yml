@@ -86,15 +86,22 @@ jobs:
           echo "$DSH_RELEASE_PASSWORD_B64" | base64 -d > signing-private/release-password.txt
 
       - name: Get Flutter packages and build release APK
-        working-directory: app
         run: |
+          set -euo pipefail
           export GRADLE_OPTS="-Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
-          flutter pub get
-          flutter build apk --release --target-platform android-arm64 --android-skip-build-dependency-validation
+          (cd app && flutter pub get)
+          chmod +x app/android/gradlew 2>/dev/null || true
+          (cd app/android && ./gradlew --no-daemon assembleRelease -Ptarget-platform=android-arm64)
 
       - name: Verify APK (apksigner, aapt2)
         run: |
-          APK_PATH=$(ls -1 app/build/app/outputs/flutter-apk/*.apk | head -n 1)
+          set -euo pipefail
+          APK_PATH="app/build/app/outputs/flutter-apk/app-arm64-release.apk"
+          if ! test -s "$APK_PATH"; then
+            APK_PATH=$(find app/build/app/outputs -type f -iname "*release*.apk" -print -quit)
+          fi
+          test -s "$APK_PATH"
+          echo "Found APK: $APK_PATH"
           echo "APK_PATH=$APK_PATH" >> "$GITHUB_ENV"
           "$BT/apksigner" verify --print-certs "$APK_PATH"
           "$BT/aapt2" dump badging "$APK_PATH" | grep -E "^(package:|application-label:)"
