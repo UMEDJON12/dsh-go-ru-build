@@ -1,0 +1,1447 @@
+{
+  "companionPhoneConnectionReplaced": "Другое подключение с телефона перехватило эту сессию. Вернитесь к текущей сессии Киты и повторите попытку.",
+  "@companionPhoneConnectionReplaced": {
+    "description": "A newer callback owner replaced this pending phone connection."
+  },
+  "companionPhoneSessionUnavailable": "Хост не находит эту сессию Киты или её пресет изменился. Откройте комнату Киты снова.",
+  "@companionPhoneSessionUnavailable": {
+    "description": "The current session no longer resolves to the selected companion."
+  },
+  "companionPhoneToolsConflict": "Хост не смог подключить инструменты телефона для этого хода. Откройте текущую сессию Киты снова и повторите попытку.",
+  "@companionPhoneToolsConflict": {
+    "description": "An older host rejected the companion phone connection without a specific reason code."
+  },
+  "companionHostSelectionChanged": "Выбор модели в сессии на хосте изменился. Проверьте текущую сессию перед повторной отправкой.",
+  "@companionHostSelectionChanged": {
+    "description": "Companion session status displayed in the room."
+  },
+  "companionLocalDisconnected": "Движок на устройстве не подключён. Проверьте, что он запущен.",
+  "@companionLocalDisconnected": {
+    "description": "Companion session status displayed in the room."
+  },
+  "companionLocalUnavailable": "Движок на устройстве не может открыть сессию Киты. Проверьте движок и его пресет Киты.",
+  "@companionLocalUnavailable": {
+    "description": "Companion session status displayed in the room."
+  },
+  "companionLocalModelUnavailable": "Движок на устройстве не может использовать ранее выбранную модель Киты. Проверьте настройки модели.",
+  "@companionLocalModelUnavailable": {
+    "description": "Companion session status displayed in the room."
+  },
+  "companionContinuedOnPhone": "Хост не получил это сообщение. Этот ход пройдёт в лёгком режиме.",
+  "@companionContinuedOnPhone": {
+    "description": "One-turn phone fallback after confirming the host prompt was never dispatched."
+  },
+  "companionLogOnDevice": "История на устройстве",
+  "@companionLogOnDevice": {
+    "description": "Open this companion's local SQLite and earlier phone conversations."
+  },
+  "companionSessionUsingTool": "Используется {tool}",
+  "@companionSessionUsingTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "companionTitle": "Комната Киты",
+  "companionEntrySubtitle": "Проведите с ней время",
+  "companionDefaultName": "Кита",
+  "companionInputHint": "{name} ждёт ваших слов",
+  "companionMenu": "Ещё",
+  "companionVoice": "Голос",
+  "companionSystemAssistant": "Системный цифровой ассистент",
+  "companionAssistantChoose": "Выберите ассистента по умолчанию",
+  "companionAssistantChooseHint": "Выберите «DSH Go Кита» в настройках Android, чтобы вызывать Киту в любой момент.",
+  "companionAssistantSelected": "Она — ассистент по умолчанию. Нажмите, чтобы вернуть всё как было.",
+  "companionAssistantSettingsMissing": "Выбор ассистента недоступен. Найдите «цифровой ассистент по умолчанию» в настройках Android.",
+  "companionAssistantSharePage": "Передавать текст страницы при вызове",
+  "companionAssistantSharePageHint": "Передавать модели Киты текст, который Android разрешает приложению, вместе с этим ходом. Его можно убрать перед отправкой.",
+  "companionAssistantPageAttached": "Текст страницы прикреплён",
+  "companionAssistantCalendarAccess": "Разрешить доступ к календарю",
+  "companionAssistantCalendarHint": "Разрешить Ките и инструментам телефона читать видимые события. Результаты отправятся активной модели.",
+  "companionAssistantCalendarAllowed": "Доступ к календарю включён. Нажмите, чтобы изменить его в разрешениях приложения Android.",
+  "companionAssistantAppPermissions": "Открыть разрешения приложения в Android",
+  "companionStop": "Попросить её остановиться",
+  "companionSend": "Отправить",
+  "companionNotConnected": "Сейчас не могу достучаться до движка. Скажете ещё раз чуть позже?",
+  "companionSendFailed": "Не отправилось. Скажете ещё раз?",
+  "companionAgentRetryClosed": "Возможно, я уже взялась за это, и делать дважды не хочется. Загляните в «Задачи» и скажите, продолжать ли.",
+  "companionPhoneRunStopped": "Работа на телефоне прервалась на полпути, и я остановилась, чтобы не повторить шаг. Посмотрите, что сейчас на телефоне, и скажите, продолжать ли.",
+  "companionLogTitle": "Журнал",
+  "companionContextUnsupported": "Этот хост пока не принимает её контекст: имя, персона, недавние события и память с вашего телефона до неё не дойдут — только ваши слова. Обновите хост или переключитесь на лёгкий режим.",
+  "companionLogEmpty": "Пока ничего не сказано.",
+  "companionLogYou": "Вы",
+  "companionLogOpenChat": "Открыть в чате",
+  "companionLogOlder": "Загрузить более ранние сообщения",
+  "companionLogSteps": "{count, plural, one{{count} шаг} few{{count} шага} many{{count} шагов} other{{count} шага}}",
+  "@companionLogSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionLogFilterAll": "Все",
+  "companionLogFilterMedia": "Изображения и файлы",
+  "companionLogFilterScreen": "О вашем экране",
+  "companionLogSearch": "Поиск сообщений",
+  "companionLogNoMatch": "Ничего не найдено.",
+  "companionLogScreenTag": "На экране",
+  "companionLogExpand": "Развернуть журнал",
+  "companionLogCollapse": "Вернуться в комнату",
+  "companionLogHalf": "Журнал на пол-экрана",
+  "companionOrbFrameHint": "Перетащите спутницу, чтобы переместить её. Сведите или разведите два пальца, чтобы изменить размер.",
+  "companionOrbFrameReset": "Сбросить",
+  "companionOrbFrameDone": "Готово",
+  "companionMenuHistory": "Открыть историю чата",
+  "companionMenuRestart": "Начать заново",
+  "companionMenuRestartHint": "Начать новый разговор",
+  "companionMenuRestartConfirm": "Она забудет этот разговор. Старая запись останется на хосте и не удалится.",
+  "companionMenuRemovePack": "Удалить материалы",
+  "companionMenuRemoveConfirm": "Материалы персонажа на этом телефоне будут удалены. Чаты не пострадают. В следующий раз их нужно будет импортировать заново.",
+  "companionCreditAuthor": "Автор: {name}",
+  "companionSetupTitle": "Приведите её домой",
+  "companionSetupBody": "Материалы персонажа не входят в приложение и попадают на телефон только когда вы сами этого захотите. Импортируйте пакет материалов (zip), чтобы познакомиться с ней.",
+  "companionSetupImport": "Импортировать пакет материалов",
+  "companionFailedTitle": "Она не смогла выйти",
+  "companionFailedBody": "Загрузка на этом телефоне не удалась ({reason}). Импортируйте пакет материалов заново и повторите попытку.",
+  "companionFailedBodyPlain": "Кита только что не загрузилась. Сначала повторите попытку; если не поможет, импортируйте пакет материалов заново.",
+  "companionPackBroken": "Не удаётся открыть этот файл. Возможно, это не пакет материалов или он повреждён.",
+  "companionPackRuntimeMismatch": "Среда выполнения в этом пакете не подходит к этой версии приложения.",
+  "companionPackNoRuntime": "В этом пакете только персонаж, а среды выполнения на телефоне ещё нет. Сначала импортируйте полный пакет материалов.",
+  "companionPackNoModel": "В пакете нет модели Live2D (.model3.json). Упакуйте всю папку модели в zip и повторите попытку.",
+  "companionPackUnsafe": "В пакете есть недопустимые файлы или пути, поэтому он не импортирован.",
+  "companionPackTooLarge": "Пакет материалов слишком большой.",
+  "companionPackStorage": "Не удалось записать файлы. Проверьте свободное место на телефоне.",
+  "companionGreetFirst": "Привет, я {name}. Теперь я живу здесь, приятно познакомиться.",
+  "companionGreetMorning": "Доброе утро! Сегодня не пропускайте завтрак.",
+  "companionGreetNoon": "Уже полдень. Вы поели?",
+  "companionGreetAfternoon": "Добрый день. Я тут замечталась.",
+  "companionGreetEvening": "Добрый вечер. Как прошёл ваш день?",
+  "companionGreetLate": "Ещё не спите в такое время?",
+  "companionGreetLong": "Сколько времени прошло! Я думала, вы меня забыли.",
+  "companionGreetBack": "Хм? Вы вернулись.",
+  "companionGreetEasterEgg": "Я слышала десять стуков на странице «О приложении». Ты нашёл спрятанный билет?",
+  "companionGreetStargazer": "Ого, ты поставил звезду DSH Go! С твоим огоньком даже на морской глубине не темно.",
+  "companionGreetWorkshopLikes": "Хорошая новость! У твоих работ в Мастерской уже столько отметок «Нравится»: {total}. Они и правда нравятся людям.",
+  "@companionGreetWorkshopLikes": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionGreetWorkshopLikesWork": "Хорошая новость! У работы «{title}» уже столько отметок «Нравится»: {total}. Она и правда нравится людям.",
+  "@companionGreetWorkshopLikesWork": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionGreetWorkshopDownloads": "Ого, твои работы в Мастерской уже установили {total} раз!",
+  "@companionGreetWorkshopDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionGreetWorkshopDownloadsWork": "Ого, работу «{title}» уже установили {total} раз!",
+  "@companionGreetWorkshopDownloadsWork": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionWake": "Мм... Я не спала, просто глаза отдыхали.",
+  "companionPat1": "Хе-хе... Можете продолжать ещё немного.",
+  "companionPat2": "Ммм, как приятно.",
+  "companionPat3": "Вы мне портите причёску.",
+  "companionTapHead1": "Что такое?",
+  "companionTapHead2": "Хм?",
+  "companionTapFace1": "Не тыкайте мне в лицо.",
+  "companionTapFace2": "Ого, у вас холодные руки.",
+  "companionTapFace3": "У меня что-то на лице?",
+  "companionTapBody1": "Ой! Вы меня напугали.",
+  "companionTapBody2": "Ну что?",
+  "companionTapBody3": "Я только что выстирала этот фартук!",
+  "companionTapTail1": "Хвост трогать нельзя!",
+  "companionTapTail2": "Ой, щекотно.",
+  "companionTapTail3": "Это очень важный хвост.",
+  "companionTapLegs1": "На полу что-то есть?",
+  "companionTapLegs2": "Куда вы смотрите?",
+  "companionTease1": "Перестаньте, голова кружится.",
+  "companionTease2": "Ещё раз ткнёте — и перестану с вами разговаривать!",
+  "companionTease3": "Вам нечем больше заняться?",
+  "companionShake1": "Ой, не трясите!",
+  "companionShake2": "Голова кружится… вода так и плещется.",
+  "companionShake3": "Ещё потрясёте — и я начну пускать пузыри!",
+  "companionShakeDizzy": "Голова кружится…",
+  "companionStatusIdle": "Задумалась",
+  "companionStatusListening": "Слушает",
+  "companionStatusThinking": "Думает",
+  "companionStatusSpeaking": "Говорит",
+  "companionStatusSleeping": "Спит",
+  "companionStatusAway": "Отошла",
+  "companionListening": "Слушаю…",
+  "companionTouchHint": "Погладьте её по голове",
+  "companionArriving": "Она плывёт к вам…",
+  "companionPrivacyLine": "Материалы остаются на этом телефоне. Чаты идут через текущий хост.",
+  "companionMemoryTitle": "Что она помнит",
+  "companionMemoryCard": "Карточка",
+  "companionMemoryPerson": "Человек",
+  "companionMemoryDiary": "Дневник",
+  "companionMemoryImpression": "Её впечатление о вас",
+  "companionMemorySearchTitle": "Поиск по памяти",
+  "companionMemorySearchDescription": "Скачайте модель примерно на 24 МБ, чтобы искать похожие воспоминания на телефоне.",
+  "companionMemorySearchDownload": "Скачать модель",
+  "companionMemorySearchReady": "Локальная модель готова",
+  "companionMemorySearchDownloading": "Скачивание…",
+  "companionMemorySearchFailed": "Не удалось подготовить локальную модель. Попробуйте скачать её ещё раз.",
+  "companionMemorySearchUnavailable": "На этом устройстве локальный поиск по памяти недоступен.",
+  "companionMemoryScope": "Хранится на {host} и доступно в обоих режимах. В любой момент можно изменить или забыть.",
+  "companionMemoryAdd": "Добавить",
+  "companionMemoryEdit": "Обновить сведения",
+  "companionMemorySave": "Сохранить",
+  "companionMemoryHint": "Например: люблю чай без сахара, кофе не пью",
+  "companionMemoryForget": "Забыть",
+  "companionMemoryForgetTitle": "Пусть она это забудет?",
+  "companionMemoryEmpty": "Пока ничего не сохранено",
+  "companionMemoryEmptyHint": "О чём вы говорили, она запоминает сама. Если хотите, чтобы она что-то запомнила, допишите здесь.",
+  "companionMemoryUnsupported": "Этот хост пока не может хранить её воспоминания",
+  "companionMemoryUnsupportedHint": "Недоступно при подключении через ретранслятор DSH Remote, или мост dsh-go на этом хосте устарел.",
+  "companionMemoryLoadFailed": "Не удалось загрузить",
+  "companionMemoryRetry": "Повторить",
+  "companionMemoryConflict": "Только что изменили в другом месте, поэтому обновлено",
+  "companionMemoryFull": "Список заполнен. Сначала удалите что-нибудь",
+  "companionMemorySaveFailed": "Не удалось сохранить. Попробовать ещё раз?",
+  "companionStatusSnacking": "Перекусывает",
+  "companionStatusPlaying": "Играет с пузырём",
+  "companionStatusResting": "Отдыхает на подушке",
+  "companionSnack1": "Ням! Как вкусно!",
+  "companionSnack2": "Со вкусом водорослей. Спасибо.",
+  "companionSnack3": "Мм… можно ещё?",
+  "companionPlay1": "Эй, поймала!",
+  "companionPlay2": "Пузырь такой мягкий. Здорово!",
+  "companionPlay3": "Он снова уплыл обратно.",
+  "companionRest1": "Тогда я тут немного отдохну.",
+  "companionRest2": "Говорите, я слушаю.",
+  "companionTouchHintHome": "Нажмите на ракушку, пузырь и подушку, а лакомство можно перетащить ей ко рту",
+  "companionMenuMode": "Как она говорит",
+  "companionModeLight": "Лёгкий",
+  "companionModeLightHint": "Только чат. Телефон сам обращается к модели, движок не нужен",
+  "companionModeFull": "Полный",
+  "companionModeFullHint": "DSH на хосте, с инструментами и управлением телефоном",
+  "companionModelTitle": "Её модель",
+  "companionModelFullHint": "Эта модель также комментирует происходящее на экране и ведёт память",
+  "companionModelFlash": "DeepSeek Flash",
+  "companionModelFlashHint": "Быстро и дёшево",
+  "companionModelPro": "DeepSeek V4 Pro",
+  "companionModelProHint": "Умнее, немного медленнее и дороже",
+  "companionLightNoKey": "У меня пока нет модели. Добавьте ключ DeepSeek API в настройках или выберите другую модель в разделе «Модель помощницы».",
+  "companionLightBadKey": "Ключ API, похоже, неверный или уже не действует.",
+  "companionLightBusy": "Там сейчас занято. Повторите чуть позже?",
+  "companionNotConnectedTryLight": "Сейчас не получается связаться с вашим компьютером. Проверьте подключение или переключитесь на «Лёгкий» в разделе «Как она говорит».",
+  "companionHostModelUnavailable": "На вашем компьютере ещё не выбрана модель. Выберите её, чтобы мы могли поговорить, или переключитесь на «Лёгкий» в разделе «Как она говорит».",
+  "companionHostUnavailable": "Пока не получается начать этот чат через ваш компьютер. Проверьте подключение и обновления или переключитесь на «Лёгкий» в разделе «Как она говорит».",
+  "companionMenuRestartLightHint": "Начать новый разговор, сохранив прежние записи",
+  "companionMenuRestartLightConfirm": "Начать новый разговор. Воспоминания и прежние записи чата сохранятся.",
+  "companionInviteRest": "Отдохнёте со мной на подушке?",
+  "companionInviteAccept": "Конечно",
+  "companionInviteDecline": "Не сейчас",
+  "companionInviteYes1": "Хи-хи, только ненадолго.",
+  "companionInviteYes2": "Устроюсь поудобнее. И вы отдохните.",
+  "companionMenuPace": "Как часто она заговаривает",
+  "companionPaceHint": "Она заговаривает, только когда вы тихо сидите с ней: позовёт отдохнуть вместе или упомянет другой разговор. Ночью — никогда, и не больше одного приглашения за визит.",
+  "companionPaceQuiet": "Тихо",
+  "companionPaceQuietHint": "Не заговаривает сама, отвечает, только когда к ней обращаются",
+  "companionPaceRare": "Иногда",
+  "companionPaceRareHint": "До 2 раз в день, с перерывом не меньше 6 часов",
+  "companionPaceOften": "Часто",
+  "companionPaceOftenHint": "До 6 раз в день, с перерывом не меньше 2 часов",
+  "companionPaceChatty": "Разговорчивая",
+  "companionPaceChattyHint": "До 12 раз в день, с перерывом не меньше получаса",
+  "companionSetupBundled": "Забрать её домой",
+  "companionSetupBodyBundled": "Она входит в приложение: одно нажатие — и она здесь, распаковывается только на этом телефоне. Можно импортировать другой пакет ресурсов или заархивировать папку модели Live2D и импортировать её.",
+  "companionSetupImportOther": "Импортировать другой пакет",
+  "companionMenuRemoveConfirmBundled": "Распакованные на этом телефоне ресурсы персонажа будут удалены. Переписки не пострадают. Вернуть её можно в любой момент.",
+  "companionHug1": "Мм… обнимашки.",
+  "companionHug2": "Мне так спокойно.",
+  "companionHug3": "Ещё чуть-чуть, совсем немного.",
+  "companionBondTitle": "Вы двое",
+  "companionBond0": "Только познакомились",
+  "companionBond1": "Знакомы",
+  "companionBond2": "Друзья",
+  "companionBond3": "Близки",
+  "companionBond4": "Очень близки",
+  "companionBond5": "Неразлучны",
+  "companionCloser1": "Кажется… я больше не так волнуюсь.",
+  "companionCloser2": "С вами мне всё легче и легче.",
+  "companionCloser3": "Заходите почаще, хорошо? Я буду скучать.",
+  "companionCloser4": "Когда вы рядом, даже просто сидеть молча приятно.",
+  "companionCloser5": "Незаметно ваше присутствие стало частью моего дня.",
+  "companionPatClose": "Обожаю, когда вы гладите меня по голове.",
+  "companionHugClose": "Можете обнять покрепче, ничего страшного.",
+  "companionTaskDoneUntitled": "Там у вас задача завершилась.",
+  "companionTaskFailedUntitled": "Кажется, там у вас задача упала с ошибкой. Посмотрите?",
+  "companionTaskOpen": "Посмотреть",
+  "companionMenuSignals": "О чём она говорит",
+  "companionAlwaysOn": "Оставаться рядом",
+  "companionAlwaysOnHint": "Она остаётся, когда вы уходите из комнаты, в уведомлении, на которое можно ответить",
+  "companionAlwaysOnRunning": "Она с вами в уведомлениях",
+  "companionAlwaysOnNoNotify": "Уведомления выключены; включите их, чтобы отвечать ей там",
+  "companionAlwaysOnFailed": "На этот раз она не смогла остаться; попробуйте включить ещё раз",
+  "companionSignalsHint": "Это слышите только вы, здесь, в её комнате; в модель ничего не отправляется. Частота как у «Как часто она говорит», общая с приглашениями, и никогда ночью. На «Тихо» она молчит.",
+  "companionSignalState": "Следить за другими диалогами",
+  "companionSignalStateHint": "Она замечает, когда другой диалог на этом хосте завершается или падает с ошибкой",
+  "companionSignalSpeech": "Упомянуть",
+  "companionSignalSpeechHint": "Она говорит короткую фразу, когда вы молчите",
+  "companionSignalVoice": "Произнести вслух",
+  "companionSignalVoiceHint": "Читает фразу вслух, когда её голос включён",
+  "companionSignalNight": "Ночное напоминание отдохнуть",
+  "companionSignalNightHint": "Если поздно ночью вы долго в её комнате, она мягко напомнит один раз",
+  "companionSignalLateUse": "Уже так поздно, а вы всё ещё здесь со мной… может, отдохнёте немного?",
+  "companionRecallTitle": "Вспоминать в полном режиме",
+  "companionRecallHint": "Включение начинает новый диалог; изменение того, что она помнит, выключает это",
+  "companionRecallConfirm": "После включения её подтверждённые воспоминания (до 12) отправляются в модель вместе с каждым её ответом в полном режиме. Начнётся новый диалог; текущий останется в основном списке диалогов. Изменение её воспоминаний выключит это, и вы сможете включить снова.",
+  "companionRecallTurnOn": "Включить",
+  "companionRecallOn": "Хорошо, начиная с этого нового диалога я буду помнить то, о чём вы просили.",
+  "companionRecallBusy": "Другой диалог уже использует автоматическое вспоминание. Сначала выключите его там.",
+  "companionRecallUnsupported": "Этот хост сейчас не может включить автоматическое вспоминание",
+  "companionRecallFailed": "Автоматическое вспоминание не включилось. Попробуйте ещё раз.",
+  "companionRecallOff": "Автоматическое вспоминание выключено. Ваше следующее сообщение начнёт новый диалог.",
+  "companionRecallOffFailed": "Автоматическое вспоминание не выключилось. Попробуйте ещё раз.",
+  "companionRecallStopped": "Автоматическое вспоминание остановилось (её воспоминания изменились), поэтому начался новый диалог. Включить снова можно в меню.",
+  "companionMenuVoice": "Её голос",
+  "companionMenuVoiceHint": "Читает её слова вслух голосом телефона",
+  "companionVoiceHello": "Привет, это мой голос. Оставьте, если нравится.",
+  "companionVoiceUnavailable": "На этом телефоне нет китайского голоса. Его можно добавить в системных настройках в разделе «Синтез речи».",
+  "companionWidgetWaiting": "Ждёт вас в комнате",
+  "companionVoiceOn": "Пусть говорит",
+  "companionVoiceOffHint": "При включении она сначала поздоровается выбранным голосом.",
+  "companionVoiceOff": "Выкл.",
+  "companionVoiceSource": "Источник голоса",
+  "companionVoiceSystem": "Голос телефона",
+  "companionVoiceSystemHint": "Системный синтез речи, работает без интернета",
+  "companionVoiceOpenai": "OpenAI-совместимый API",
+  "companionVoiceOpenaiHint": "OpenAI, SiliconFlow и большинство собственных серверов GPT-SoVITS, CosyVoice или edge-tts",
+  "companionVoiceCustom": "Свой HTTP",
+  "companionVoiceCustomHint": "Всё остальное: опишите запрос и ответ",
+  "companionVoiceApi": "API",
+  "companionVoiceBase": "Адрес",
+  "companionVoiceBaseHelper": "До /v1; приложение добавит /audio/speech",
+  "companionVoiceKeyHelper": "Хранится в защищённом хранилище телефона",
+  "companionVoiceModel": "Модель",
+  "companionVoiceVoice": "Голос",
+  "companionVoiceVoiceHelper": "Название голоса в сервисе, например alloy, или спикер на вашем сервере",
+  "companionVoiceRequest": "Запрос",
+  "companionVoiceUrl": "URL запроса",
+  "companionVoiceUrlHelper": "{text} можно и в URL",
+  "companionVoiceMethod": "Метод",
+  "companionVoiceHeaders": "Заголовки",
+  "companionVoiceHeadersHelper": "По одному в строке; хранятся в защищённом хранилище",
+  "companionVoiceBody": "Тело",
+  "companionVoiceBodyHelper": "{text} заменяется на её слова",
+  "companionVoiceField": "Поле аудио",
+  "companionVoiceFieldHelper": "Если ответ — JSON: где аудио (base64 или ссылка), например data.audio. Оставьте пустым, если возвращается аудио",
+  "companionVoicePrivacy": "То, что она говорит, отправляется в указанный вами сервис.",
+  "companionVoicePreview": "Прослушать",
+  "companionVoicePreviewing": "Запрашиваем…",
+  "companionVoicePreviewOk": "Работает. Слышали её?",
+  "companionVoicePreviewFailed": "Не вышло: {reason}",
+  "companionVoiceNotSetUp": "Сначала заполните адрес выше.",
+  "companionVoiceFallback": "Не удалось связаться с сервисом её голоса, поэтому использован голос телефона",
+  "companionGreetFirstNameless": "Привет, теперь я живу здесь. Приятно познакомиться.",
+  "companionRenamed": "«{name}»… хорошо, теперь меня зовут так.",
+  "companionVoicePreset": "Популярные сервисы",
+  "companionVoicePresetHint": "Xiaomi MiMo, OpenAI, SiliconFlow, Alibaba Model Studio: просто добавьте ключ",
+  "companionVoiceService": "Сервис",
+  "companionVoiceKeyWhere": "Получите ключ на {site}; хранится в защищённом хранилище телефона",
+  "companionVoiceVoiceCustomHelper": "Выберите или введите ID голоса из сервиса",
+  "companionVoiceStyle": "Манера речи",
+  "companionVoiceStyleHelper": "Опишите её тон, и сервис прочтёт в нём; пусто — мягкий девичий голос по умолчанию",
+  "companionVoiceFemale": "женский",
+  "companionVoiceMale": "мужской",
+  "companionClonePreset": "Пресеты голосов",
+  "companionCloneMine": "Клонировать голос",
+  "companionVoicePresetVoice": "Пресет голоса",
+  "companionCloneRecording": "Запись",
+  "companionCloneHelper": "5–30 секунд речи одного человека без фонового шума, mp3 или wav, до 7 МБ. Используйте только свой голос или голос человека, который дал согласие. Каждая её реплика отправляет эту запись в Xiaomi.",
+  "companionCloneNone": "Записи пока нет",
+  "companionCloneReady": "Загружено · {detail}",
+  "companionCloneSeconds": "{n} с",
+  "companionClonePick": "Выберите запись",
+  "companionCloneReplace": "Заменить",
+  "companionCloneTooLarge": "Запись слишком большая (максимум 7 МБ). Обрежьте её и повторите.",
+  "companionCloneNotAudio": "Подходят только записи mp3 или wav.",
+  "companionCloneFailed": "Не удалось прочитать эту запись.",
+  "companionMenuPersona": "О ней",
+  "companionPersonaName": "Имя",
+  "companionPersonaNameHelper": "Оставьте пусто — будет имя из набора",
+  "companionPersonaCallMe": "Как она вас называет",
+  "companionPersonaCallMeHint": "Например, Сэм",
+  "companionPersonaCallMeHelper": "Оставьте пусто — без особого обращения",
+  "companionPersonaText": "Персона",
+  "companionPersonaTextLabel": "Кто она и как говорит",
+  "companionPersonaTextHelper": "Её характер, кто она, как говорит, о чём не станет говорить — всё это пишите и удаляйте сами. Приложение добавляет только формат её меток выражений.",
+  "companionPersonaReset": "Сбросить",
+  "companionPersonaFooter": "В лёгком режиме применится уже в следующем ответе; в полном — она узнает из вашего следующего сообщения.",
+  "companionMenuMoves": "Движения и мимика",
+  "companionMovesHint": "Они идут вместе с моделью. Включённые передаются ИИ (до 24 выражений и 24 движений, в порядке списка), и она использует их в ответах; нажмите на имя, чтобы дать понятное название, ▶ — чтобы опробовать на ней.",
+  "companionMovesNone": "У этой модели нет своих выражений и движений; она использует встроенные.",
+  "companionMovesRename": "Переименовать",
+  "companionMovesTry": "Попробовать",
+  "companionPackLegacyModel": "Это старая модель Cubism 2 (.moc и model.json); среда выполнения на телефоне читает только .moc3 из Cubism 3 и новее. Откройте её в Cubism Editor, экспортируйте в moc3 и импортируйте этот файл.",
+  "companionFailedMocVersion": "Модель экспортирована более новым Cubism (версия moc {version}); среда выполнения на телефоне читает до {latest}. Экспортируйте её в Cubism Editor для более старой версии и импортируйте.",
+  "companionMenuAdapt": "Адаптировать модель",
+  "companionAdaptHint": "Ваша модель (ваш ключ, оплата за запрос) изучает этого персонажа и сопоставляет её голову, глаза, выражения и зоны, где её можно трогать. Отправляется: имя модели, список параметров, имена её выражений, движений и частей, то, что вы напишете ниже, и текущая адаптация. Файлы модели и текстуры — никогда.",
+  "companionAdaptOffer": "Этой модели нужна адаптация: ваша модель прочитает список её параметров и имена выражений и движений (файлы модели — никогда), потратив один вызов вашего ключа. Новые модели после этого будут адаптироваться сами; это можно отключить в меню.",
+  "companionAdaptOfferYes": "Адаптировать",
+  "companionAdaptOfferNo": "Не сейчас",
+  "companionAdaptNote": "Что не так? (необязательно)",
+  "companionAdaptNoteHint": "Например: не реагирует на поглаживание по голове, при радости лицо тёмное",
+  "companionAdaptRun": "Пусть ИИ адаптирует",
+  "companionAdaptUndo": "Отменить адаптацию",
+  "companionAdaptAuto": "Адаптировать новые модели при импорте",
+  "companionAdaptStart": "Надо привыкнуть к этому новому телу…",
+  "companionAdaptDone": "Вот, теперь я освоилась с этим телом.",
+  "companionAdaptDoneNote": "Вот, теперь я освоилась с этим телом. {note}",
+  "companionAdaptUndone": "Ладно, вернулась к прежнему виду.",
+  "companionAdaptNoKey": "Чтобы адаптировать меня вашей моделью, сначала добавьте API-ключ в настройках.",
+  "companionAdaptFailed": "Не получилось ({reason}). Можно попробовать снова в меню «Адаптировать модель».",
+  "companionAdaptUnreadable": "ответ модели непонятен",
+  "companionAdaptEmpty": "модель не нашла соответствий",
+  "companionAdaptNetwork": "нет соединения",
+  "companionMemoryMigrationPending": "Часть старой памяти ещё не перенесена. Оригиналы сохранены. Можно попробовать позже.",
+  "companionMemoryWaiting": "Извлечение памяти ждёт. Ваши исходные слова сохранены на этом телефоне.",
+  "companionMemoryWidgetPending": "Старая строка на виджете скоро исчезнет.",
+  "companionMemoryConfiguration": "Этот канал пока не умеет сохранять новую память автоматически. Ваши слова сохранены; память можно править вручную.",
+  "companionMemoryWording": "Правится только текст",
+  "companionMemoryPin": "Закрепить",
+  "companionMemoryUnpin": "Открепить",
+  "companionMemoryConfirmReality": "Это правда из моей реальной жизни",
+  "companionMemorySources": "Мои исходные слова",
+  "companionMemoryEditSource": "Изменить эти слова",
+  "companionMemoryDeleteSource": "Удалить копию с телефона",
+  "companionMemoryDeleteSourceHint": "Удалить эти слова с телефона и воспоминания, которые держатся только на них. Старые разговоры на хосте и отдельные копии останутся.",
+  "companionMemoryNoSource": "Записано вручную или исходный источник больше недоступен.",
+  "companionMemoryCleanupUnknown": "Не удаётся подтвердить все исходные сообщения, которые нужно удалить. Ничего не удалено.",
+  "companionMemoryTooLong": "Слишком длинно для автоизвлечения в этой версии",
+  "companionMemoryNotExtracted": "Эта порция не сохранена в память",
+  "companionMemoryPending": "Ещё не обработано",
+  "companionMemorySourceKept": "Исходные слова сохранены",
+  "companionMemoryDisplayOnly": "Старая запись, только для просмотра",
+  "companionMemoryCancelled": "План отменён",
+  "companionMemoryLess": "Упоминать реже",
+  "companionMemoryNever": "Не упоминать",
+  "companionMemoryNormal": "Можно упоминать снова",
+  "companionMemoryCancelPlan": "Отменить план",
+  "companionMemoryActions": "Действия с этим воспоминанием",
+  "companionMemoryWhich": "О чём именно речь?",
+  "companionMemoryForgotten": "Хорошо, забыто.",
+  "companionMemoryNeverDone": "Хорошо, не буду об этом упоминать.",
+  "companionMemoryLessDone": "Хорошо, буду упоминать реже.",
+  "companionMemoryNormalDone": "Конечно, поговорим об этом, когда захотите.",
+  "companionMemoryCancelledDone": "Хорошо, не буду держать этот вопрос на потом.",
+  "companionMemoryCorrected": "Ой, это я перепутала.",
+  "companionMemoryHostSourceRemaining": "Копия на телефоне удалена. Старый диалог на хосте остался; при желании его можно удалить в списке чатов.",
+  "companionMemoryHostRestarted": "Хост перезапустился. Ваше сообщение сохранено; нажмите «Отправить» ещё раз, чтобы продолжить.",
+  "companionMemoryUsage": "Расход модели",
+  "companionMemoryUsageHint": "Записи последних запросов. «Неизвестно» не значит «бесплатно»; стоимость рассчитана по проверенным тарифам, а не по счетам провайдера. Записи хоста охватывают только зафиксированные запросы чата с Китой.",
+  "companionMemoryUsageUnknown": "Неизвестно",
+  "companionMemoryUsageExtract": "Запись в память",
+  "companionMemoryUsageOrganize": "Упорядочивание памяти",
+  "companionMemoryUsageChat": "Чат",
+  "companionMemoryUsageWaiting": "Ожидание записей о расходе",
+  "companionMemoryUsageIncomplete": "Данные о расходе неполные; известные записи сохранены",
+  "companionMemoryUsageInput": "Некэшированный ввод",
+  "companionMemoryUsageCacheRead": "Чтение кэша",
+  "companionMemoryUsageCacheWrite": "Запись кэша",
+  "companionMemoryUsageOutput": "Вывод",
+  "companionMemoryUsageCost": "Оценка стоимости",
+  "companionMemoryUsageNotSent": "Локально не отправлено",
+  "companionMemoryUsageEmpty": "Записей о расходе пока нет",
+  "companionMemoryHostUnsupported": "Этот хост немного устарел, поэтому здесь она не может вспомнить, о чём вы говорили. Обновление хоста это исправит.",
+  "companionMemoryPostponedDone": "Хорошо, вернёмся к этому, когда у вас будет новое время.",
+  "companionTasksTitle": "Поручения",
+  "companionTasksEmpty": "Вы пока ничего мне не поручали.",
+  "companionTasksEarlier": "Прежние поручения",
+  "companionTaskMissing": "Больше не могу найти это поручение.",
+  "companionTaskChanged": "Потом это менялось, беру последнюю версию.",
+  "companionReminderEdit": "Изменить напоминание",
+  "companionReminderCancel": "Не напоминать",
+  "companionReminderText": "О чём напомнить",
+  "companionReminderWhen": "Дата и время",
+  "companionReminderWhenHint": "Например, 2026-11-21 08:00",
+  "companionReminderZone": "Часовой пояс",
+  "companionReminderZoneHint": "Например, Asia/Shanghai или +08:00",
+  "companionReminderQueued": "Хорошо, запрос на напоминание сохранён, но подтвердить, что оно установлено, я не могу.",
+  "companionReminderDone": "Готово. Напомню вовремя.",
+  "companionReminderUnknown": "Не уверена, что оно установилось. Посмотрите системные будильники?",
+  "companionReminderFailed": "Извините, это напоминание не удалось установить.",
+  "companionReminderCancelled": "Хорошо, об этом напоминать не буду.",
+  "companionReminderTextMissing": "О чём напомнить?",
+  "companionReminderDateMissing": "В какой день напомнить?",
+  "companionReminderTimeMissing": "Во сколько в этот день?",
+  "companionReminderZoneMissing": "По какому часовому поясу?",
+  "companionReminderGap": "В этот день такого времени не будет (перевод часов). Выбрать другое время?",
+  "companionReminderOverlap": "В этот день это время бывает дважды. Какое выбрать?",
+  "companionReminderFirst": "Первое",
+  "companionReminderSecond": "Второе",
+  "companionReminderNotificationsMissing": "Установлено, но уведомления выключены, и вовремя я до вас не достучусь. Включите их в системных настройках.",
+  "companionReminderChannelMissing": "Установлено, но уведомления о напоминаниях отключены, и вовремя я до вас не достучусь. Включите их в системных настройках.",
+  "companionReminderGroupMissing": "Установлено, но группа уведомлений для напоминаний отключена, и вовремя я до вас не достучусь. Включите её в системных настройках.",
+  "companionReminderTimePassed": "Это время уже прошло, поэтому я не стала напоминать с опозданием.",
+  "companionReminderInvalidTime": "Не совсем поняла это время. Назовите ещё раз дату, время и часовой пояс?",
+  "companionReminderCancelUnknown": "Запрос на отмену сохранён, но подтвердить, что напоминание снято, я не могу.",
+  "companionReminderWhich": "Какое именно? Нажмите на него в списке поручений.",
+  "companionReminderSyntax": "Скажите день и время, например: «Напомните завтра в 08:00 взять документы».",
+  "companionReminderSaveFailed": "Не сохранилось. Написанное осталось на месте. Попробуете ещё раз?",
+  "companionReminderSettings": "Открыть системные настройки",
+  "companionReminderCheck": "Обновить",
+  "companionReminderUnknownNotification": "Возможно, это напоминание уже сработало. Не уверена.",
+  "companionReminderUnhandled": "С этой частью я пока не могу помочь: {text}",
+  "companionReminderCancelSource": "Отменить напоминание: {text}",
+  "@companionReminderUnhandled": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "@companionReminderCancelSource": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReminderNotHere": "Это напоминание ставили не на этом телефоне, поэтому здесь я не могу его изменить или отменить.",
+  "companionReminderPlatformUnavailable": "Сейчас я не вижу напоминаний на телефоне. Загляните чуть позже?",
+  "companionReminderPastRegistration": "Раньше оно уже ставилось.",
+  "companionLookupAccepted": "Хорошо, проверю и оставлю найденное в списке поручений.",
+  "companionLookupSyntax": "Какой музей или библиотека и какой день? Назовите полное название и дату.",
+  "companionLookupDateMissing": "На какой день проверить? Назовите конкретную дату.",
+  "companionLookupZoneMissing": "В каком оно часовом поясе? Назовите дату и часовой пояс вместе.",
+  "companionLookupWhich": "Какую проверку отменить? Нажмите на неё в списке поручений.",
+  "companionLookupQueued": "Проверяю. Минутку.",
+  "companionLookupDone": "Нашла, источник ниже.",
+  "companionLookupPartial": "Кое-что нашла, но про этот день сказать точно пока не могу.",
+  "companionLookupFailed": "На этот раз ничего надёжного не нашла, так что сказать не могу.",
+  "companionLookupUnknown": "На этот раз чёткого ответа не получила. Пока не буду проверять снова.",
+  "companionLookupCancelled": "Хорошо, не буду проверять.",
+  "companionLookupCancelUnknown": "Запрос на остановку сохранён, но подтвердить, что проверка остановлена, я не могу.",
+  "companionLookupUnavailable": "Сейчас не получается подключиться к источникам, поэтому ответа пока нет.",
+  "companionLookupDeadline": "Оговорённое время прошло, на этом я остановилась.",
+  "companionLookupInputLimit": "Слишком много, чтобы прочесть за раз, поэтому вот где я смотрела.",
+  "companionLookupQueryLong": "Название длинновато. Есть вариант короче, чтобы я не перепутала?",
+  "companionLookupAnswerIncomplete": "Страницы нашла, но пока не сложила всё воедино. Вот где я смотрела.",
+  "companionLookupNotHere": "Это искали не на этом телефоне, поэтому могу показать только то, что нашла.",
+  "companionLookupSources": "Где я искала",
+  "companionLookupSearchOnly": "Только фрагмент из поиска, страницу не открывала",
+  "companionLookupNoTitle": "Без названия",
+  "companionLookupCancel": "Не искать",
+  "companionLookupSaveFailed": "Не получилось. Попробуем ещё раз чуть позже?",
+  "companionLookupCancelSource": "Отменить поиск: {name}",
+  "@companionLookupCancelSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionLookupObservedAt": "Прочитано: {time}",
+  "@companionLookupObservedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionLookupViewSources": "Где я искала · {name}",
+  "@companionLookupViewSources": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesTitle": "Превратить заметки в список дел",
+  "companionNotesView": "Посмотреть",
+  "companionNotesSyntax": "За какую дату навести порядок в заметках и продолжать ли компьютеру после того, как вы уйдёте? Потом выберете папку.",
+  "companionNotesDateMissing": "Дата, часовой пояс или срок пока непонятны. Уточните ещё раз?",
+  "companionNotesConnect": "Сначала подключите компьютер с заметками, потом выберите папку.",
+  "companionNotesOriginalHost": "Это на том компьютере, где вы работали раньше. Подключитесь к нему, и я продолжу.",
+  "companionNotesUnavailable": "Этот компьютер сейчас не может взяться за это.",
+  "companionNotesNoDirectory": "Папка ещё не выбрана, поэтому я не начинала.",
+  "companionNotesChooseDirectory": "Выберите папку заметок",
+  "companionNotesChooseOutput": "Выберите, куда сохранить",
+  "companionNotesKeepDirectory": "Та же папка заметок",
+  "companionNotesKeepOutput": "Та же папка для сохранения",
+  "companionNotesWhich": "Какое убрать? Нажмите на нужное в разделе «Поручения».",
+  "companionNotesQueued": "Понятно. Жду, когда компьютер возьмётся.",
+  "companionNotesRunning": "Компьютер взял задачу. Результата пока нет.",
+  "companionNotesDone": "Готово. Список дел сохранён в новый файл. Нажмите, чтобы открыть.",
+  "companionNotesPartial": "Остановилось на полпути. Можно посмотреть, что уже есть.",
+  "companionNotesFailed": "В этот раз не получилось.",
+  "companionNotesWaiting": "Пока продолжить нельзя. Запрос сохранён.",
+  "companionNotesUnknown": "Не знаю точно, что сейчас происходит на компьютере.",
+  "companionNotesCancelUnknown": "Запрос на остановку сохранён, но подтверждения, что компьютер остановился, пока нет. Уже записанные файлы останутся.",
+  "companionNotesCancelled": "Хорошо, останавливаюсь. Уже записанные файлы на месте.",
+  "companionNotesPauseUnavailable": "Вы просили останавливаться при уходе, но сейчас я не могу понять, ушли ли вы, поэтому не начинала. Может, пусть работает и после вашего ухода?",
+  "companionNotesOpportunityLost": "Я не успела передать это компьютеру, а вы просили не ждать, пока он выйдет в сеть. Скажите, если это ещё нужно.",
+  "companionNotesDeadline": "Срок, о котором договорились, прошёл — продолжать не буду.",
+  "companionNotesOriginalPending": "Компьютер получил изменения. Дайте ему немного времени.",
+  "companionNotesSaveFailed": "Не получилось. Всё на месте. Попробуем ещё раз чуть позже?",
+  "companionNotesModifiedDay": "Я соберу заметки из этой папки, изменённые в тот день (Markdown и обычный текст), в список дел. Ваши файлы останутся как есть.",
+  "companionNotesNoInputs": "В тот день в этой папке не было изменённых заметок, поэтому списка дел нет.",
+  "companionNotesOutputExists": "Файл с таким именем уже есть, я его не трогала. Задайте новое имя.",
+  "companionNotesFileCountLimit": "Подходит больше 20 заметок — многовато. Возьмите папку поменьше или разбейте на части?",
+  "companionNotesFileSizeLimit": "Одна заметка больше 64 KiB — слишком длинная. Сузьте выбор, читать половину не хочется.",
+  "companionNotesTotalSizeLimit": "Эти заметки вместе больше 256 KiB. Сузьте выбор или разбейте на части?",
+  "companionNotesModelLimit": "Столько я за раз не прочту. Сузьте выбор, читать половину не хочется.",
+  "companionNotesPause": "Останавливать при уходе",
+  "companionNotesForegroundStart": "Продолжить здесь",
+  "companionNotesForegroundReady": "Пока вы здесь, я попрошу компьютер продолжать. Когда уйдёте — попрошу остановиться, а вернётесь — проверим, как дела.",
+  "companionNotesForegroundUnknown": "Прогресс компьютера пока не подтверждён. Обновите, чтобы проверить.",
+  "companionNotesContinue": "Продолжать после моего ухода",
+  "companionNotesAllowQueue": "Если компьютер офлайн, дождаться его",
+  "companionNotesNoQueue": "Если компьютер офлайн, не ждать",
+  "companionNotesApproval": "Компьютеру нужно ваше разрешение, чтобы продолжить.",
+  "companionNotesOpenFile": "Открыть список дел",
+  "companionNotesFileMissing": "Не нахожу этот файл и заново его не создавала.",
+  "companionNotesFileChanged": "Файл потом изменили — это уже не то, что я писала.",
+  "companionNotesFileUnknown": "Сейчас не могу открыть этот файл.",
+  "companionNotesCancel": "Не надо",
+  "companionNotesEdit": "Изменить",
+  "companionNotesDate": "Заметки за какой день",
+  "companionNotesFilename": "Новое имя файла (.md или .txt)",
+  "companionNotesDeadlineField": "Новый срок (оставьте пустым, чтобы не менять)",
+  "companionNotesClearDeadline": "Без срока",
+  "companionNotesKeepDeadline": "Срок без изменений",
+  "companionNotesSourceDirectory": "Заметки в: {path}",
+  "@companionNotesSourceDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesOutputDirectory": "Сохранено в: {path}",
+  "@companionNotesOutputDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesDue": "Готово к {time}",
+  "@companionNotesDue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesCancelSource": "Отменить задачу с заметками «{name}»",
+  "@companionNotesCancelSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesAmendSource": "Изменить задачу с заметками: заметки за {date}, сохранить как «{name}», срок: {deadline}; {afterExit}; {queue}; {source}; {output}.",
+  "@companionNotesAmendSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesRetry": "Пусть компьютер продолжит",
+  "companionNotesSubmitSaved": "Передать компьютеру сейчас",
+  "companionNotesResendOriginal": "Передать компьютеру ещё раз",
+  "companionNotesResendCancel": "Ещё раз сказать компьютеру остановиться",
+  "companionNotesResendAmend": "Ещё раз отправить изменение компьютеру",
+  "companionMapChoose": "Какое приложение карт открыть?",
+  "companionMapSystemChoice": "Выбрать в системе",
+  "companionMapDone": "Адрес передан в приложение карт.",
+  "companionMapUnknown": "Пока не знаю, открылись ли карты. Автоматически снова открывать не буду.",
+  "companionMapCancelled": "Открытие отменено. Если карты уже открыты, они останутся открытыми.",
+  "companionMapUnavailable": "Карты сейчас недоступны. Адрес можно скопировать.",
+  "companionMapNotHere": "Запись осталась с прошлого раза. Можно скопировать адрес или открыть его снова, если он нужен сейчас.",
+  "companionMapFailed": "Карта не открылась. Адрес можно скопировать здесь.",
+  "companionMapChoiceWaiting": "Открылся экран выбора приложения. Пока не знаю, какая карта получила адрес.",
+  "companionMapWaiting": "В этот раз карта не открылась. Адрес сохранён.",
+  "companionMapQueued": "Адрес сохранён. Карта пока не открыта.",
+  "companionMapSyntax": "Укажите один полный адрес, например: «Открой на карте улицу Вэньхуа, 18, восточные ворота». Если адресов несколько, выберите один.",
+  "companionMapWhich": "Какой адрес изменить или открыть снова? Выберите его в задачах.",
+  "companionMapNoTarget": "Карта не выбрана, поэтому ничего не открылось.",
+  "companionMapSaveFailed": "Не удалось подтвердить, открылась ли карта. Автоматически повторять не буду.",
+  "companionMapTarget": "Выбранная карта: {label}",
+  "@companionMapTarget": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMapCopy": "Скопировать исходный адрес",
+  "companionMapView": "Посмотреть адрес",
+  "companionMapReopen": "Открыть снова",
+  "companionMapCancel": "Отменить это открытие",
+  "companionMapReopenSource": "Снова открыть этот адрес на карте",
+  "companionMapCancelSource": "Отменить открытие этого адреса на карте",
+  "companionFindTitle": "Найти черновики",
+  "companionFindSyntax": "Скажите, в какой папке искать на этом уровне, за какой день изменены черновики и продолжать ли после вашего ухода. Если есть срок, укажите его.",
+  "companionFindWhich": "Какой поиск остановить? Выберите его в задачах.",
+  "companionFindConnect": "На этом компьютере ещё не выбрана папка. Сначала подключитесь к нему и выберите папку.",
+  "companionFindSavedDirectory": "Выберите папку, которую уже использовали",
+  "companionFindSeven": "Вы имели в виду семь утра или семь вечера?",
+  "companionFindMorningSeven": "07:00 утра",
+  "companionFindEveningSeven": "19:00 вечера",
+  "companionFindDeadlineMissing": "Срок ещё не согласован, поэтому поиск не начат.",
+  "companionFindChooseDirectory": "Выбрать папку «{name}»",
+  "@companionFindChooseDirectory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindChooseAgain": "Выбрать другую папку",
+  "companionFindKeepDirectory": "Оставить ту же папку",
+  "companionFindUnavailable": "Этот компьютер пока не может искать и открывать ваши черновики.",
+  "companionFindNoDirectory": "Папка не выбрана, поэтому поиск не начат.",
+  "companionFindDone": "Поиск завершён. Результаты ниже.",
+  "companionFindPartial": "Не удалось завершить весь поиск. Найденные черновики и непроверенные места — ниже.",
+  "companionFindFailed": "Поиск не завершился. Прежняя запись сохранена.",
+  "companionFindWaiting": "Пока нельзя продолжить поиск. Проверьте позже.",
+  "companionFindCancelled": "Поиск остановлен. Прежние результаты сохранены.",
+  "companionFindCancelUnknown": "Запрос на остановку сохранён, но подтверждения, что компьютер остановился, пока нет. Прежние результаты на месте.",
+  "companionFindCancel": "Остановить поиск",
+  "companionFindCancelSource": "Отменить этот поиск черновиков",
+  "companionFindAmendSource": "Изменить поиск: только файлы {formats}, изменённые {date} на этом уровне. Срок: {deadline}; {afterExit}; {queue}; {source}.",
+  "@companionFindAmendSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "formats": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindDate": "Дата изменения черновика",
+  "companionFindScope": "Только файлы {formats}, изменённые в этот день на этом уровне. Оригиналы не меняются.",
+  "@companionFindScope": {
+    "placeholders": {
+      "formats": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindSourceDirectory": "Папка поиска: {path}",
+  "@companionFindSourceDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindReport": "Черновики, найденные в этот раз",
+  "companionFindPreviousReport": "Результаты прошлого поиска",
+  "companionFindCoverage": "Проверено {entries} элементов, из них {supported} в выбранных форматах; найдено {matches} черновиков за эту дату.",
+  "@companionFindCoverage": {
+    "placeholders": {
+      "entries": {
+        "type": "String"
+      },
+      "supported": {
+        "type": "String"
+      },
+      "matches": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindEnumerationComplete": "Имена файлов на этом уровне проверены. Какие файлы можно открыть — см. ниже. Файлы, добавленные во время поиска, могут не попасть в результаты.",
+  "companionFindEnumerationPartial": "Некоторые места проверены не полностью.",
+  "companionFindEntryLimit": "Поиск проверяет до 200 элементов. Остальные элементы не проверены.",
+  "companionFindCandidateLimit": "По дате подходит больше 20 черновиков. Здесь показаны первые 20.",
+  "companionFindEmpty": "В проверенной области не найдено черновиков выбранных форматов за эту дату.",
+  "companionFindGap": "Этот элемент ещё нужно проверить: {name}",
+  "@companionFindGap": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindModified": "Изменён: {time}",
+  "@companionFindModified": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindWasOpenable": "Тогда черновик открывался. Открытие сейчас покажет, изменился ли он.",
+  "companionFindWasUnreadable": "Тогда этот черновик не удалось прочитать.",
+  "companionFindOpenSource": "Открыть оригинал",
+  "companionFindSourceOffline": "Список сохранён. Чтобы открыть черновик, подключитесь к исходному компьютеру.",
+  "companionFindSourceMissing": "Этот черновик больше не найден. Прежний список поиска сохранён.",
+  "companionFindSourceChanged": "Черновик заменён или изменён. Не могу подтвердить, что это тот же черновик.",
+  "companionFindSourceUnreadable": "Черновик не удалось открыть полностью. Другим файлом он не заменён.",
+  "companionFindSourceUnknown": "Сейчас черновик открыть нельзя. Подключитесь к исходному компьютеру и повторите попытку.",
+  "companionFindDeadline": "Согласованный срок прошёл. Новый поиск не начнётся. Существующие результаты останутся здесь.",
+  "companionFindOriginalPending": "Компьютер получил изменения, но ещё должен подтвердить первоначальный поиск.",
+  "companionFindUnknown": "Не подтверждено, получил ли компьютер этот поиск и как далеко продвинулся.",
+  "companionCompareTitle": "Сравнить два черновика",
+  "companionCompareA": "A · старый черновик",
+  "companionCompareB": "B · новый черновик",
+  "companionCompareSyntax": "Выберите A как старый черновик и B как новый, укажите, ждать ли компьютер и продолжать ли после вашего ухода. Если есть срок, назовите его.",
+  "companionCompareWhich": "Какое сравнение остановить? Откройте эту задачу и нажмите „Остановить“.",
+  "companionCompareDeadlineMissing": "Срок ещё не определён. Укажите дату, время и часовой пояс.",
+  "companionCompareUnavailable": "Этот компьютер пока не может сравнивать два черновика.",
+  "companionCompareConnect": "Сначала подключите исходный компьютер и выберите A и B. Ранее выбранных черновиков офлайн пока нет.",
+  "companionCompareAmbiguousFile": "Несколько выбранных черновиков носят это имя. Подключитесь к исходному компьютеру, чтобы выбрать заново.",
+  "companionCompareNoInputs": "Выбраны не оба исходных черновика, поэтому сравнение не началось.",
+  "companionCompareOriginalHost": "Договорённость и имеющийся результат сохранятся. Подключитесь к исходному компьютеру, чтобы проверить снова.",
+  "companionCompareSaveFailed": "Сравнение пока не подтверждено. Проверьте эту задачу позже.",
+  "companionCompareSaved": "Выберите ранее выбранный {side}",
+  "@companionCompareSaved": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareChooseDirectory": "Выберите папку, где лежит {side}",
+  "@companionCompareChooseDirectory": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareFilename": "Введите имя файла для {side}",
+  "@companionCompareFilename": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareFileLimit": "Введите точное имя в выбранной папке. Поддерживаются файлы Markdown и txt, до 64 KiB каждый. Исходные файлы не изменятся.",
+  "companionCompareFilenameMissing": "Введите имя файла.",
+  "companionCompareQueued": "Оба черновика сохранены, ждём компьютер.",
+  "companionCompareRunning": "Компьютер принял задачу. Сравнение ещё не готово.",
+  "companionCompareDone": "Сравнение двух черновиков готово.",
+  "companionComparePartial": "Сравнение выполнено лишь частично. Проверенные изменения и оставшиеся пробелы показаны ниже.",
+  "companionCompareCancelled": "Дальнейшее сравнение остановлено. Прежнее сравнение сохранено.",
+  "companionCompareCancelUnknown": "Запрос на остановку сохранён, но компьютер пока его не подтвердил. Имеющиеся результаты сохранятся.",
+  "companionCompareWaiting": "Сравнение пока не может продолжаться. Исходный выбор и договорённость сохранятся.",
+  "companionCompareUnknown": "Ход работы компьютера пока неясен. Сравнение не перезапустится автоматически.",
+  "companionCompareFailed": "Не удалось завершить сравнение. Эта задача не изменила исходные файлы.",
+  "companionCompareDeadline": "Исходный срок прошёл. Сравнение не будет перенесено на более позднее время.",
+  "companionCompareOriginalPending": "Изменение сохранено, но исходную договорённость о сравнении ещё нужно доставить.",
+  "companionCompareReport": "Это сравнение",
+  "companionCompareUnfinishedReport": "Незавершённое сравнение",
+  "companionComparePreviousReport": "Предыдущее сравнение",
+  "companionCompareUnread": "Этот черновик прочитан не полностью.",
+  "companionCompareChanged": "Этот черновик был прочитан, но при подготовке результата не удалось подтвердить, что это та же исходная версия.",
+  "companionCompareIncomplete": "Часть работы ещё не завершена. Проверенные изменения текста сохранены.",
+  "companionCompareIdentical": "В двух черновиках, прочитанных для этого сравнения, нет изменений текста.",
+  "companionCompareCoverage": "Сравнение нашло {total} групп изменений текста и показывает {shown} из них.",
+  "@companionCompareCoverage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareSourceOrder": "Проверенные изменения ниже идут в порядке текста. Приоритеты для репетиции пока не расставлены.",
+  "companionCompareDifference": "Изменение текста {number}",
+  "@companionCompareDifference": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareNoExcerpt": "Здесь нет короткого фрагмента исходного текста для показа.",
+  "companionCompareSuggestions": "Советы по репетиции",
+  "companionComparePractice": "Изменение {number}: {practice}",
+  "@companionComparePractice": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "practice": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareSuggestionsUnknown": "Советы по репетиции пока не подтверждены. Проверенные изменения текста сохранены.",
+  "companionCompareSuggestionsMissing": "Советы по репетиции не готовы. Проверенные изменения текста сохранены.",
+  "companionCompareParagraph": "Абзац {range}",
+  "@companionCompareParagraph": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareBetween": "Между абзацами {before} и {after}",
+  "@companionCompareBetween": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareAfter": "После абзаца {number}",
+  "@companionCompareAfter": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareBefore": "Перед абзацем {number}",
+  "@companionCompareBefore": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareLines": "Рядом со строкой {range}",
+  "@companionCompareLines": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareCancel": "Остановить сравнение",
+  "companionCompareCancelSource": "Отменить это сравнение и сохранить уже полученный результат.",
+  "companionCompareAmendSource": "Изменить это сравнение: {deadline}; {exit}; {queue}; {inputs}. Не менять оба исходных файла.",
+  "@companionCompareAmendSource": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      },
+      "exit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "inputs": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareChooseAgain": "Выбрать A и B заново",
+  "companionCompareKeepInputs": "Оставить изначально выбранные A и B",
+  "companionCompareNewDeadline": "Новый срок задаётся в местном часовом поясе этого изменения. Оставьте пустым, чтобы сохранить исходный срок.",
+  "companionReceiptTitle": "Таблица чеков",
+  "companionReceiptSyntax": "Укажите четыре чека, имя новой книги и нужно ли продолжать после того, как вы уйдёте. Я создам новый файл, а не перезапишу старый.",
+  "companionReceiptUnavailable": "Этот компьютер пока не может подготовить эту таблицу чеков.",
+  "companionReceiptConnect": "Подключите исходный компьютер, чтобы выбрать все четыре чека и папку для результата. Я не могу угадать файлы, которые ни разу не выбирали.",
+  "companionReceiptWhich": "Какую таблицу остановить? Откройте эту задачу и отмените её там.",
+  "companionReceiptSaveFailed": "Запрос не удалось передать. Ваши слова сохранены для повторной попытки.",
+  "companionReceiptOriginalHost": "Подключитесь снова к исходному компьютеру, чтобы продолжить или проверить результат.",
+  "companionReceiptNoInputs": "Выбраны не все четыре чека и папка для результата. Пока ничего не будет передано.",
+  "companionReceiptInput": "Чек {index}",
+  "@companionReceiptInput": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptSavedInput": "Выберите ранее выбранный чек для позиции {index}",
+  "@companionReceiptSavedInput": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptChooseDirectory": "В какой папке лежит чек {index}?",
+  "@companionReceiptChooseDirectory": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFilename": "Имя файла чека {index}",
+  "@companionReceiptFilename": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFormats": "Этот компьютер читает {formats}, до 4 MiB каждый. Введите имя файла в выбранной папке.",
+  "@companionReceiptFormats": {
+    "placeholders": {
+      "formats": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptSavedOutput": "В какую из ранее выбранных папок положить новую книгу?",
+  "companionReceiptQueued": "Сохранено на телефоне; компьютеру ещё не передано.",
+  "companionReceiptRunning": "Компьютер принял запрос; готовой таблицы ещё нет.",
+  "companionReceiptDone": "Новая таблица готова, нужные поля проверены.",
+  "companionReceiptPartial": "Новая таблица готова, непроверенные поля в ней отмечены.",
+  "companionReceiptCancelled": "Дальше работа не продолжится. Уже созданная таблица остаётся.",
+  "companionReceiptFailed": "Новую таблицу передать не удалось. Найденные данные сохранены ниже.",
+  "companionReceiptWaiting": "Задача ждёт нужных условий; таблица ещё не готова.",
+  "companionReceiptUnknown": "Пока не ясно, создана ли таблица. Проверьте исходную задачу, прежде чем делать новую.",
+  "companionReceiptCancelUnknown": "Запрос на остановку сохранён. Исходный компьютер ещё должен подтвердить, была ли таблица уже создана.",
+  "companionReceiptNoFields": "У этих четырёх чеков пока нет проверенных полей для таблицы, поэтому пустая таблица не создавалась.",
+  "companionReceiptOutputExists": "Файл с таким именем уже есть. Он не перезаписан; можно выбрать другое имя.",
+  "companionReceiptDeadline": "Согласованный срок прошёл. Новая работа не начнётся, прежние результаты ещё можно проверить.",
+  "companionReceiptOriginalPending": "Компьютер получил исходный запрос не полностью и пока не начнёт таблицу.",
+  "companionReceiptReport": "Найденные поля чеков",
+  "companionReceiptPreviousReport": "Ранее найденные поля чеков",
+  "companionReceiptCoverage": "В этом результате проверенные поля есть у {count} из четырёх чеков.",
+  "@companionReceiptCoverage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptImageScope": "Прочитан только текстовый слой PDF. Даты и другие поля на изображениях не проверены.",
+  "companionReceiptUnread": "Этот оригинал прочитан не полностью.",
+  "companionReceiptParseFailed": "Не удалось полностью извлечь текст из этого оригинала.",
+  "companionReceiptChanged": "Перед публикацией не удалось подтвердить, что оригинал тот же. Эту строку нельзя считать проверенной.",
+  "companionReceiptDate": "Дата",
+  "companionReceiptItem": "Позиция",
+  "companionReceiptAmount": "Сумма",
+  "companionReceiptUnverified": "Не проверено: {reason}",
+  "@companionReceiptUnverified": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFieldUnknown": "в исходном тексте это поле не подтверждено",
+  "companionReceiptSourcePosition": "Строки {from}–{to}",
+  "@companionReceiptSourcePosition": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptPdfPosition": "Страница {page}, строки извлечённого текста {from}–{to}",
+  "@companionReceiptPdfPosition": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptOpenWorkbook": "Открыть {name}",
+  "@companionReceiptOpenWorkbook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptOpenFailed": "Сейчас исходную таблицу открыть нельзя. Запись о её прежнем завершении сохранена; автоматически она не будет создана заново.",
+  "companionReceiptChooseAgain": "Выбрать четыре чека заново",
+  "companionReceiptKeepInputs": "Оставить те же четыре чека",
+  "companionReceiptOutputName": "Имя нового файла таблицы (.xlsx)",
+  "companionReceiptCancelSource": "Отменить эту задачу с чеками; незавершённую работу остановить, готовую таблицу сохранить.",
+  "companionReceiptAmendSource": "Изменить эту задачу с чеками: создать {name}; срок: {deadline}; после ухода: {afterExit}; ждать компьютер: {queue}; оригиналы: {inputs}; папка вывода: {output}.",
+  "@companionReceiptAmendSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "inputs": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptNoText": "Пригодный текстовый слой не прочитан. Поля на изображениях не проверены.",
+  "companionReceiptPassword": "Оригинал защищён паролем, прочитать его не удалось.",
+  "companionReceiptPdfUnavailable": "Этот компьютер пока не умеет извлекать текст из PDF.",
+  "companionReceiptLimit": "Файл превышает ограничения задачи по размеру, страницам или тексту.",
+  "companionReceiptDateUnknown": "Полную дату проверить не удалось или дата неоднозначна.",
+  "companionReceiptItemUnknown": "Понятное описание позиции проверить не удалось.",
+  "companionReceiptAmountUnknown": "Сумму или валюту подтвердить не удалось.",
+  "companionReceiptKeepOutput": "Оставить исходную папку вывода",
+  "companionReceiptPriorResult": "Таблица по прежней договорённости найдена; новая договорённость ещё не выполнена.",
+  "companionLegacyConversation": "Прежний диалог (персонаж не записан)",
+  "companionScreen": "Смотреть экран вместе со мной",
+  "companionScreenHint": "Она смотрит экран вместе с вами и говорит, если что-то привлечёт её внимание. Снимки и текст экрана не сохраняются.",
+  "companionScreenSwitch": "Позволить ей смотреть вместе с вами",
+  "companionScreenNeedsAccess": "Сначала включите службу доступности для управления телефоном или разрешите ей запись экрана",
+  "companionScreenAllowProjection": "Разрешить запись экрана",
+  "companionScreenOpenAccessibility": "Включить спецвозможности (рекомендуется)",
+  "companionScreenOpenAccessibilityHint": "Лучше читает экран и видит изображения",
+  "companionScreenMuted": "Тишина до {time}",
+  "@companionScreenMuted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionScreenUnmute": "Возобновить сейчас",
+  "companionScreenStatusOff": "Выкл.",
+  "companionScreenStatusWatching": "Наблюдает · {frequency}",
+  "@companionScreenStatusWatching": {
+    "placeholders": {
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "companionScreenStatusBlind": "Не видит экран — нажмите, чтобы разрешить",
+  "companionScreenStatusAway": "Сначала включите «Оставаться со мной»",
+  "companionScreenVision": "Смотреть и изображения",
+  "companionScreenVisionHint": "Отправляет изображение, а не только текст, модели, которая видит картинки, вместе с последними сообщениями, чтобы она понимала контекст. Сначала проверяется на приватное содержимое на телефоне; не сохраняется.",
+  "companionScreenVisionTextOnly": "Этот способ захвата читает только текст; для снимков нужен захват через службу доступности и включённое распознавание текста на устройстве",
+  "companionScreenVisionModel": "Модель для снимков экрана",
+  "companionScreenMemory": "Запоминать, что вы смотрите вместе",
+  "companionScreenMemoryHint": "Увиденное вместе, её слова и ваши ответы становятся общими воспоминаниями и её дневником",
+  "companionScreenMemoryNotSaved": "Этот выбор не сохранён и может сброситься после перезапуска",
+  "companionScreenVisionChoose": "Выберите модель, которая принимает изображения",
+  "companionScreenVisionAvailable": "Выбранная модель умеет работать с изображениями; они отправляются только при включённом распознавании текста на устройстве и не сохраняются",
+  "companionScreenVisionChecking": "Проверяем выбранную модель; пока только текст",
+  "companionScreenVisionUnavailable": "Это соединение или модель не принимает изображения, поэтому наблюдение за экраном идёт по тексту",
+  "companionScreenFrequency": "Как часто она говорит",
+  "companionScreenQuiet": "Спокойно",
+  "companionScreenQuietHint": "Редко, только по важному поводу",
+  "companionScreenNormal": "Обычно",
+  "companionScreenNormalHint": "Скажет слово, если что-то привлечёт внимание",
+  "companionScreenChatty": "Разговорчиво",
+  "companionScreenChattyHint": "Чаще с вами разговаривает",
+  "companionScreenLive": "Вживую",
+  "@companionScreenLive": {
+    "description": "Highest screen-watching frequency: she keeps watching and may speak several times a minute."
+  },
+  "companionScreenLiveHint": "Смотрит постоянно и может говорить несколько раз в минуту; расход самый большой",
+  "@companionScreenLiveHint": {
+    "description": "Subtitle of the Live frequency option."
+  },
+  "companionScreenPerHour": "Максимум реплик в час",
+  "@companionScreenPerHour": {
+    "description": "Caption above the choices for how many times an hour she may speak while watching the screen; quips count too."
+  },
+  "companionScreenPerHourNone": "Без ограничений",
+  "@companionScreenPerHourNone": {
+    "description": "Default choice: no hourly limit on what she says while watching the screen."
+  },
+  "companionScreenPerHourCount": "{count}",
+  "@companionScreenPerHourCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionScreenUsageAccess": "Разрешить ей видеть, каким приложением вы пользуетесь",
+  "companionScreenUsageAccessHint": "Запись экрана использует это, чтобы понимать, в каком вы приложении",
+  "companionScreenCost": "Сегодня примерно ¥{amount}",
+  "@companionScreenCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "companionScreenCostAtLeast": "Сегодня не меньше ¥{amount}",
+  "@companionScreenCostAtLeast": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotices": "Она следит за вашими уведомлениями",
+  "companionNoticesHint": "Когда приходит уведомление от выбранного приложения, она смотрит и говорит, только если это важно",
+  "companionNoticesNeedsAccess": "Ещё один шаг: разрешите DSH Go читать уведомления",
+  "companionNoticesAllow": "Разрешить",
+  "companionNoticesApps": "Приложения, которые она смотрит",
+  "companionNoticesAppsEmpty": "После включения здесь появятся приложения, которые присылают вам уведомления",
+  "companionNoticesAppCount": "{count, plural, one{{count} за последние 7 дней} few{{count} за последние 7 дней} many{{count} за последние 7 дней} other{{count} за последние 7 дней}}",
+  "@companionNoticesAppCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionNoticesQuiet": "В последнее время уведомлений не было",
+  "companionNoticesToday": "Сегодня пришло: {received} · она говорила {said, plural, one{{said} раз} few{{said} раза} many{{said} раз} other{{said} раза}}",
+  "@companionNoticesToday": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "said": {
+        "type": "int"
+      }
+    }
+  },
+  "companionNoticesFooter": "Уведомления только из выбранных приложений отправляются модели помощницы. Исходный текст не сохраняется. На устройстве остаются только краткие заметки (их можно удалить в разделе «Воспоминания»), счётчики, данные об использовании и отметки для отсечения повторов. При заблокированном экране обработка приостанавливается.",
+  "companionNoticesFailed": "Не получилось, попробуйте ещё раз",
+  "companionNoticeLevelOff": "Не читает",
+  "companionNoticeLevelOffHint": "Уведомления этого приложения она не читает",
+  "companionNoticeLevelGlance": "Взглянет",
+  "companionNoticeLevelGlanceHint": "Только чтобы решить, говорить ли вам; сразу забывает",
+  "companionNoticeLevelRemember": "Запоминает",
+  "companionNoticeLevelRememberHint": "То, что стоит помнить, она записывает",
+  "companionMemoryAll": "Все",
+  "companionMemoryFromNotices": "Из уведомлений",
+  "companionMemoryNoticesClear": "Удалить все",
+  "companionMemoryNoticesClearTitle": "Забыть то, что она видела в уведомлениях?",
+  "companionMemoryNoticesClearBody": "Все её заметки из уведомлений удалятся, и это же больше не будет записываться.",
+  "companionPanelCompany": "Общение",
+  "companionPanelHer": "Она",
+  "companionPanelTalk": "Разговор",
+  "companionPanelMore": "Ещё",
+  "companionDrawerHere": "Всегда рядом",
+  "companionDrawerRoom": "Комната Киты",
+  "companionTabRoom": "Комната",
+  "companionTabMemory": "Память",
+  "companionTabTasks": "Поручения",
+  "companionTabHer": "Она",
+  "companionDrawerReminderToday": "Напоминание в {time}",
+  "@companionDrawerReminderToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDrawerReminderTomorrow": "Завтра в {time}",
+  "@companionDrawerReminderTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDrawerReminderLater": "Напоминание {date}",
+  "@companionDrawerReminderLater": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRawEraseAsk": "Удалить и сами слова — «{quote}»? Отменить это будет нельзя.",
+  "@companionRawEraseAsk": {
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRawEraseAskMany": "Удалить и сами слова — «{quote}» и всего {count} строк? Отменить это будет нельзя.",
+  "@companionRawEraseAskMany": {
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionRawEraseYes": "Удалить",
+  "companionRawEraseNo": "Оставить",
+  "companionRawErased": "Готово, сами слова тоже удалены.",
+  "companionRawKept": "Хорошо, сами слова остаются.",
+  "companionRawEraseGone": "В этот раз не успели — сами слова ещё на месте.",
+  "@companionShakeDizzy": {
+    "description": "What she says when the phone is shaken, for any character."
+  },
+  "companionSetupWorkshop": "Найти в Мастерской",
+  "@companionSetupWorkshop": {
+    "description": "On the companion setup screen: open the Workshop on its companions to download one."
+  },
+  "companionRosterTitle": "Киты",
+  "companionRosterHere": "В комнате",
+  "companionRosterAdd": "Добавить Киту",
+  "companionRosterBring": "Пригласить её в комнату",
+  "companionRosterRemove": "Удалить с телефона",
+  "companionRosterRemoveConfirm": "Удалить «{name}» с телефона? Её файлы удалятся, память и напоминания останутся.",
+  "@companionRosterTitle": {
+    "description": "Her page's group listing every companion installed on the phone."
+  },
+  "@companionRosterHere": {
+    "description": "Under the companion who is in the room now."
+  },
+  "@companionRosterAdd": {
+    "description": "Row that adds another companion (from a file or the Workshop)."
+  },
+  "@companionRosterBring": {
+    "description": "Switch to this companion: she moves into the room, the current one is kept."
+  },
+  "@companionRosterRemove": {
+    "description": "Delete a kept (not active) companion from the phone."
+  },
+  "@companionRosterRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMemoryPaused": "Сейчас она не может сама сохранять новые воспоминания",
+  "companionMemoryPausedKey": "Для лёгкого режима сначала нужен ключ модели на этом телефоне",
+  "companionMemoryPausedModel": "У её разговора пока нет модели",
+  "companionMemoryPausedTools": "Эта модель не умеет работать с памятью — попробуйте другую",
+  "companionMemoryPausedHost": "Не удаётся связаться с хостом; когда он вернётся, она догонит при следующем разговоре",
+  "companionFloatSetup": "Откройте её комнату, чтобы завершить настройку.",
+  "companionFloatNotReady": "Она ещё не готова — откройте её комнату.",
+  "companionFloatCheckTurn": "Не прошло — откройте её комнату, чтобы увидеть этот ход.",
+  "companionFloatFailed": "Этот ход не завершился. Откройте её комнату, чтобы увидеть, где он остановился.",
+  "companionScreenVisionFailed": "Изображения несколько раз не прошли: неудачный взгляд откатывается к тексту, а в следующий раз изображения снова попробуют",
+  "companionAppearanceTitle": "Вид комнаты",
+  "companionAppearanceSubtitle": "Акцент, яркость и фон",
+  "companionAppearanceTheme": "Акцентный цвет",
+  "companionAppearanceFollowApp": "Как в приложении",
+  "companionAppearanceBrightness": "Яркость",
+  "companionAppearanceBackdrop": "Фон комнаты",
+  "companionBackdropTheme": "Мягкое свечение",
+  "companionBackdropWater": "Морской пейзаж",
+  "companionBackdropScene": "Готовые сцены",
+  "companionBackdropImage": "Своё изображение",
+  "companionSceneAurora": "Северное сияние",
+  "companionSceneSunset": "Тёплые сумерки",
+  "companionSceneForest": "Туманные сосны",
+  "companionSceneSakura": "Сакура и луна",
+  "companionBackdropPickImage": "Выбрать изображение",
+  "companionBackdropChangeImage": "Сменить изображение",
+  "companionBackdropClearImage": "Удалить изображение",
+  "companionBackdropBlur": "Размытие фона",
+  "companionBackdropDim": "Затемнение фона",
+  "companionBackdropImageFailed": "Не удалось загрузить изображение. Попробуйте другой файл.",
+  "companionAppearanceReset": "Сбросить настройки",
+  "companionSpeechPullHint": "Потяните вниз, чтобы открыть историю",
+  "companionBindSessionTitle": "Привязать существующий чат",
+  "companionBindSessionHint": "Вернуться к прежнему чату со спутницей на этом узле",
+  "companionBindSessionSheetHint": "Здесь прежние чаты со спутницей на этом узле, включая архивные.",
+  "companionBindSessionDisconnected": "Нет подключения к узлу. Подключитесь, чтобы выбрать чат.",
+  "companionBindSessionLoading": "Ищем чаты со спутницей…",
+  "companionBindSessionEmpty": "На этом узле нет других чатов со спутницей, которые можно привязать.",
+  "companionBindSessionLoadFailed": "Не удалось загрузить чаты на узле. Повторите попытку позже.",
+  "companionBindSessionCurrent": "Привязан сейчас",
+  "companionBindSessionArchived": "В архиве",
+  "companionBindSessionConfirmTitle": "Привязать этот чат?",
+  "companionBindSessionConfirmBody": "В домике откроется чат «{title}», а текущий чат сохранится в архиве на узле. Если вы просили спутницу что-то забыть, ранее написанные в старом чате сообщения останутся на месте.",
+  "@companionBindSessionConfirmBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "companionBindSessionConfirmAction": "Привязать",
+  "companionBindSessionDone": "Открыт прежний чат.",
+  "companionBindSessionUnsupported": "Движок этого узла слишком старый. Обновите его, чтобы привязать существующий чат.",
+  "companionBindSessionInUse": "Этот чат уже привязан к другой спутнице.",
+  "companionBindSessionFailed": "Не удалось привязать чат. Повторите попытку позже.",
+  "companionTaskAfterExitField": "Что делать после закрытия приложения",
+  "companionTaskFileFormatsField": "Форматы файлов",
+  "companionMindOther": "Другая модель",
+  "companionMindOtherHint": "Укажите адрес сервиса и ключ доступа",
+  "companionMindImages": "Распознаёт изображения",
+  "companionMindImagesHint": "Помощница может посмотреть фотографии из вашего альбома по вашей просьбе",
+  "companionMindWorks": "Подключение работает",
+  "companionMindFailed": "Проверка не удалась: {detail}",
+  "@companionMindFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMindUse": "Использовать",
+  "companionLightNoModel": "Сервис не нашёл эту модель. Проверьте её название и адрес сервиса.",
+  "companionLightNoCredit": "На счёте закончились средства. Пополните его и попробуйте снова.",
+  "companionLightUnreachable": "Не удаётся связаться с моделью. Проверьте подключение к интернету и адрес сервиса."
+}

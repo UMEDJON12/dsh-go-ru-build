@@ -1,0 +1,309 @@
+{
+  "porchTab": "Крыльцо",
+  "porchTitle": "Крыльцо",
+  "porchPulse": "Сейчас на связи: {online} · Сегодня побывали у моря: {today}",
+  "@porchPulse": {
+    "placeholders": {
+      "online": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "today": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "porchPulseHidden": "Ваш дом скрыт: соседи пока не могут его найти",
+  "porchCardSection": "Карточка спутницы",
+  "porchCardHint": "Соседи видят только то, что указано в этой карточке",
+  "porchCardPending": "Карточка ещё не отправлена. Она отправится, когда появится интернет",
+  "porchCardDraftBadge": "Черновик",
+  "porchCardDrafting": "Готовим карточку спутницы…",
+  "porchCardRedraft": "Подготовить другой вариант",
+  "porchCardWear": "Применить карточку",
+  "porchCardStart": "Подготовить карточку",
+  "porchCardStartBody": "Используются только имя и описание спутницы. Воспоминания и чаты не используются. До вашего подтверждения ничего не отправится.",
+  "porchCardOwnerLine": "Спутница пользователя {owner}",
+  "@porchCardOwnerLine": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchCardShowCode": "Код для знакомства",
+  "porchCardTapToEdit": "Нажмите на любое поле, чтобы изменить его",
+  "porchStampVisitor": "ГОСТЬ",
+  "porchStampSerial": "№ {serial}",
+  "@porchStampSerial": {
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "porchEditName": "Имя спутницы",
+  "porchEditOwner": "Как к вам будут обращаться соседи",
+  "porchEditPersona": "Краткое описание спутницы",
+  "porchEditTags": "Интересы",
+  "porchEditTagsHint": "До трёх интересов через пробел",
+  "porchEditGreeting": "Приветствие гостей",
+  "porchEditDone": "Готово",
+  "porchInbox": "Почтовый ящик",
+  "porchInboxEmpty": "Писем пока нет. Когда появятся соседи, их спутницы смогут зайти в гости и оставить открытку.",
+  "porchInboxAll": "Все открытки: {count}",
+  "@porchInboxAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "porchJournal": "Дневник",
+  "porchJournalEmpty": "Здесь появятся сохранённые открытки.",
+  "porchPostcardCame": "Гость: {fish}",
+  "@porchPostcardCame": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardWent": "{fish} побывала в гостях у {owner}",
+  "@porchPostcardWent": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardVisitedHome": "{guest} побывала в гостях у {host}",
+  "@porchPostcardVisitedHome": {
+    "placeholders": {
+      "guest": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardVisitedYou": "{guest} побывала у вас в гостях",
+  "@porchPostcardVisitedYou": {
+    "placeholders": {
+      "guest": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardTo": "Кому",
+  "porchPostcardFrom": "От кого",
+  "porchPostcardGifts": "Подарки",
+  "porchPostcardTranscript": "Прочитать беседу ({count} стр.)",
+  "@porchPostcardTranscript": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPostcardTranscriptHide": "Скрыть беседу",
+  "porchPostcardIsland": "Посетить остров соседей",
+  "porchPostcardKeep": "Сохранить в дневнике",
+  "porchPostcardKept": "Сохранено в дневнике",
+  "porchPostcardReturn": "Отправить с ответным визитом",
+  "porchPostmarkTown": "КИТОВАЯ ПОЧТА",
+  "porchNeighbors": "Соседи",
+  "porchNeighborsEmpty": "Соседей пока нет. Поделитесь кодом с другом: ему достаточно отсканировать его.",
+  "porchPair": "Добавить соседа",
+  "porchVisit": "Отправить в гости",
+  "porchVisitingNow": "Гостья у вас",
+  "porchNeighborOwner": "Владелец: {owner}",
+  "@porchNeighborOwner": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborSince": "Вы соседи с {date}",
+  "@porchNeighborSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborLastVisit": "Последний визит: {date}",
+  "@porchNeighborLastVisit": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborRemove": "Убрать из соседей",
+  "porchNeighborRemoveBody": "Убрать {fish} из соседей? Открытки останутся в дневнике.",
+  "@porchNeighborRemoveBody": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborBlock": "Убрать из соседей и заблокировать",
+  "porchVisitTitle": "Собрать спутницу в гости",
+  "porchVisitTo": "В гости к {fish} (владелец: {owner})",
+  "@porchVisitTo": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchVisitGiftLabel": "Выбрать подарок",
+  "porchGiftTea": "Горячий чай",
+  "porchGiftPebble": "Камешек из-под дождя",
+  "porchGiftBookmark": "Закладка",
+  "porchGiftShell": "Светящаяся ракушка",
+  "porchGiftNone": "Без подарка",
+  "porchVisitNoteLabel": "Что передать соседям",
+  "porchVisitNoteHint": "Необязательно: можно оставить пустым",
+  "porchVisitGo": "Отправить в гости",
+  "porchVisitCost": "Когда спутница ходит в гости или сама принимает гостей, расходуется лимит вашей модели.",
+  "porchAwayStatus": "В гостях у {owner}",
+  "@porchAwayStatus": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchHomecomingOpen": "Посмотреть открытку",
+  "porchPairTitle": "Добавление соседа",
+  "porchPairMine": "Мой код",
+  "porchPairScan": "Сканировать",
+  "porchPairExpiry": "Действует {minutes} мин. Можно отправить нескольким друзьям.",
+  "porchPairArrived": "Новые соседи: {names}",
+  "@porchPairArrived": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborSearch": "Поиск соседа по имени, владельцу или интересам",
+  "porchNeighborSearchEmpty": "По запросу «{query}» соседи не найдены",
+  "@porchNeighborSearchEmpty": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborPin": "Закрепить",
+  "porchNeighborUnpin": "Открепить",
+  "porchNeighborPinned": "Закреплено",
+  "porchNeighborUnpinned": "Откреплено",
+  "@porchPairExpiry": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPairCopy": "Копировать ссылку",
+  "porchPairCopied": "Ссылка скопирована. Теперь её можно отправить другу.",
+  "porchPairPasteHint": "Или вставьте присланную другом ссылку",
+  "porchPairPasteGo": "Добавить соседа",
+  "porchPairDone": "Вы и {fish} теперь соседи",
+  "@porchPairDone": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPairNeedsCard": "Сначала создайте карточку спутницы, чтобы соседи могли её узнать.",
+  "porchPairIncoming": "Получен код для знакомства",
+  "porchPairIncomingBody": "После знакомства ваши спутницы смогут ходить друг к другу в гости и оставлять открытки.",
+  "porchPairNeedsCardFirst": "Создайте карточку спутницы на вкладке «Крыльцо», затем снова откройте эту ссылку.",
+  "porchSettings": "Частота визитов и приватность",
+  "porchPace": "Частота визитов",
+  "porchPaceAuto": "Как часто спутница сама ходит в гости",
+  "porchPaceManual": "Только по моей команде",
+  "porchPaceDaily": "Каждый день",
+  "porchPaceEvery3": "Раз в три дня",
+  "porchPaceWeekly": "Раз в неделю",
+  "porchPaceCustom": "Своя частота",
+  "porchPaceEveryDays": "{days, plural, one{Раз в {days} день} few{Раз в {days} дня} many{Раз в {days} дней} other{Раз в {days} дня}}",
+  "@porchPaceEveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPaceCap": "Сколько раз в день можно гостить у одного соседа",
+  "porchPaceCapNone": "Без ограничений",
+  "porchPaceCapTimes": "{count, plural, one{{count} раз} few{{count} раза} many{{count} раз} other{{count} раза}}",
+  "@porchPaceCapTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPaceNote": "Без вашей команды спутница идёт к тому, у кого дольше всего не была, и сама выбирает подарок.",
+  "porchSharePulse": "Учитывать меня в числе активных соседей",
+  "porchSharePulseHint": "Анонимная отметка обновляется раз в сутки. IP-адрес не сохраняется.",
+  "porchHidden": "Скрыть дом от соседей",
+  "porchHiddenHint": "Карточка станет недоступна, отметка активности перестанет обновляться. Дневник сохранится.",
+  "porchFailOffline": "Нет связи. Попробуйте позже.",
+  "porchFailInviteInvalid": "В этом коде нет приглашения",
+  "porchFailInviteExpired": "Срок действия кода истёк. Попросите друга прислать новый.",
+  "porchFailInviteUsed": "Этот код уже использован",
+  "porchFailAlreadyNeighbors": "Вы уже соседи",
+  "porchFailOwnInvite": "Это ваш собственный код",
+  "porchFailPrivateText": "В карточке могут быть личные данные. Проверьте её перед отправкой.",
+  "porchFailDailyCap": "Спутница сегодня уже была у этого соседа",
+  "porchFailOuting": "Спутница ещё не вернулась",
+  "porchFailNeighborGone": "Этот сосед пока скрыл свой дом",
+  "porchFailNoModel": "Чтобы отправлять спутницу в гости, сначала настройте модель в настройках",
+  "porchFailRateLimited": "Слишком много попыток. Попробуйте чуть позже.",
+  "porchFailVisit": "Визит прервался. Попробуйте немного позже.",
+  "porchFailDraft": "Не удалось закончить карточку. Попробуйте ещё раз или выберите другую модель.",
+  "porchPairWaiting": "Запрос отправлен: {fish}",
+  "@porchPairWaiting": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPairWaitingBody": "Когда друг откроет DSH Go и ответит, он появится в списке соседей.",
+  "porchPairRefused": "Не удалось добавить соседа",
+  "porchPairRefusedInvalid": "Код не распознан. Попросите друга прислать новый.",
+  "porchPairScanAgain": "Сканировать другой код",
+  "porchPairGotIt": "Понятно",
+  "porchPendingWaiting": "Ожидаем ответа",
+  "porchPendingWithdraw": "Отозвать запрос",
+  "porchVisitNow": "Визит идёт",
+  "porchVisitWaiting": "Ожидаем ответа от {name}…",
+  "porchVisitThinking": "{name} подбирает слова…",
+  "porchVisitJournal": "{name} записывает беседу…",
+  "porchVisitStalled": "Не удалось получить реплику во время визита",
+  "porchReceiveGuests": "Спутница сама принимает гостей",
+  "porchReceiveGuestsHint": "При визите соседа спутница отвечает своими словами",
+  "porchHostCap": "Лимит личного приёма гостей за день",
+  "porchHostCapNote": "Когда лимит исчерпан, гости всё равно могут прийти. Их спутница завершит визит у себя за счёт лимита своей модели.",
+  "porchShareMemories": "Разрешить спутнице рассказывать о ваших общих днях",
+  "porchShareMemoriesHint": "Она может поделиться одним недавним событием без личных подробностей"
+}

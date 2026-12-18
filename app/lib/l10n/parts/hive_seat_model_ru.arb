@@ -1,0 +1,15 @@
+{
+  "hiveSeatModelDefault": "По умолчанию",
+  "hiveSeatModelCaption": "Модель",
+  "hiveSeatModelReasoning": "Глубина рассуждений",
+  "hiveSeatModelLoading": "Загрузка доступных настроек…",
+  "hiveSeatModelUnsupported": "Для этого участника недоступен выбор модели или глубины рассуждений.",
+  "hiveSeatModelBusy": "Настройки нельзя изменить, пока участник работает.",
+  "hiveSeatModelError": "Не удалось загрузить доступные настройки. Повторите попытку.",
+  "hiveSeatModelRetry": "Повторить загрузку настроек",
+  "hiveSeatModelDisplay": "{caption}: {value}",
+  "hiveSeatModelValue": "{agent}, {caption}: {value}",
+  "hiveSeatModelSaving": "Сохранение настроек модели…",
+  "hiveSeatModelNextValue": "{current}. Для следующих ходов: {next}",
+  "hiveSeatModelNoReasoning": "Для этой модели нельзя выбрать глубину рассуждений."
+}

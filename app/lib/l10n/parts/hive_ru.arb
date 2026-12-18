@@ -1,0 +1,743 @@
+{
+  "hiveTitle": "Улей",
+  "hiveSubtitle": "Смотрите, где находятся агенты и чем они заняты. Объединяйте их для совместной работы.",
+  "hiveYou": "Вы",
+  "hiveOnline": "В сети",
+  "hiveBusy": "Работает",
+  "hiveIdle": "Свободен",
+  "hiveWaitsForYou": "Ждёт вашего решения",
+  "hiveCounts": "Устройства: {devices} · Агенты: {agents} · В работе: {busy}",
+  "@hiveCounts": {
+    "placeholders": {
+      "devices": {
+        "type": "int"
+      },
+      "agents": {
+        "type": "int"
+      },
+      "busy": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveCountsQuiet": "Устройства: {devices} · Агенты: {agents}",
+  "@hiveCountsQuiet": {
+    "placeholders": {
+      "devices": {
+        "type": "int"
+      },
+      "agents": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveLastHour": "Последний час",
+  "hiveBackToNow": "{time} · Вернуться к текущему моменту",
+  "@hiveBackToNow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveJustNow": "Только что",
+  "hiveSecondsAgo": "{count, plural, one{{count} секунду назад} few{{count} секунды назад} many{{count} секунд назад} other{{count} секунды назад}}",
+  "@hiveSecondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveMinutesAgo": "{count, plural, one{{count} минуту назад} few{{count} минуты назад} many{{count} минут назад} other{{count} минуты назад}}",
+  "@hiveMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveHoursAgo": "{count, plural, one{{count} час назад} few{{count} часа назад} many{{count} часов назад} other{{count} часа назад}}",
+  "@hiveHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveDaysAgo": "{count, plural, one{{count} день назад} few{{count} дня назад} many{{count} дней назад} other{{count} дня назад}}",
+  "@hiveDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveClaimed": "взял задачу «{task}»",
+  "@hiveClaimed": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveFinished": "завершил задачу «{task}»",
+  "@hiveFinished": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveGaveBack": "вернул задачу «{task}»",
+  "@hiveGaveBack": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveAsksYou": "спрашивает вас: {question}",
+  "@hiveAsksYou": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveWaitsOn": "Ждёт вашего решения: {task}",
+  "@hiveWaitsOn": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveDoing": "{agent}: {task}",
+  "@hiveDoing": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveAllDone": "Всё готово",
+  "hiveNobodyYet": "Задача свободна",
+  "hiveStopped": "Работа остановлена",
+  "hiveNoTasks": "{agent} делит работу на задачи",
+  "@hiveNoTasks": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveNewRoom": "Новая группа",
+  "hiveNewRoomHint": "Какого результата вы хотите?",
+  "hiveNewRoomWho": "Участники",
+  "hiveNewRoomWhere": "Рабочая папка",
+  "hiveNewRoomHome": "Домашняя папка",
+  "hiveNewRoomStart": "Начать",
+  "hiveEmptyTitle": "Совместной работы пока нет",
+  "hiveEmptyText": "Соберите агентов в группу и опишите желаемый результат. Они сами разделят работу.",
+  "hiveNoAgents": "Здесь пока нет агентов",
+  "hiveNoAgentsText": "Подключите компьютер или установите агента в настройках.",
+  "hiveSayTo": "Сообщение для {name}…",
+  "@hiveSayTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveEverybody": "все участники",
+  "hiveOpenChat": "Открыть чат",
+  "hiveNewChatWith": "Новый чат",
+  "hiveFilesAdd": "Добавить изображения или файлы",
+  "hiveFilesPictures": "Изображения",
+  "hiveFilesFiles": "Файлы",
+  "hiveFilesTooMany": "За один раз можно добавить не больше {count}",
+  "@hiveFilesTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveFilesTooBig": "Файлы больше {size} не добавлены",
+  "@hiveFilesTooBig": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveFilesFailed": "Не удалось прочитать файл",
+  "hiveFilesRemove": "Удалить «{name}»",
+  "@hiveFilesRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveFilesElsewhere": "На другом устройстве",
+  "hiveFilesOnly": "См. вложения",
+  "hiveRecipientKey": "Кому: {name}",
+  "@hiveRecipientKey": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomMembersTitle": "Участники",
+  "roomMemberAway": "Нет связи",
+  "hiveOpenChatOf": "Открыть чат агента {name}",
+  "@hiveOpenChatOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveAsksTitle": "Ждут вашего решения",
+  "hiveAsksMore": "Ещё: {count}",
+  "@hiveAsksMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveAsksApproveAllOnce": "Разрешить все действия один раз ({count})",
+  "@hiveAsksApproveAllOnce": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveAskWantsLeave": "просит разрешения",
+  "hiveAskAsksYou": "спрашивает вас",
+  "hiveAskAllow": "Разрешить",
+  "hiveAskAlways": "Разрешать всегда",
+  "hiveAskDeny": "Отклонить",
+  "hiveAskAllowForRoom": "Разрешать действия агента {name} в этой группе",
+  "@hiveAskAllowForRoom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveAskRejectWithReason": "Отклонить с объяснением",
+  "hiveAskRejectReasonHint": "Причина отказа…",
+  "hiveAskOwnWords": "Ответить своими словами…",
+  "hiveAskFailed": "Не удалось отправить. Попробуйте ещё раз",
+  "hiveModeAsk": "Спрашивать каждый раз",
+  "hiveModeAuto": "Автоматическое редактирование",
+  "hiveModePlan": "Планирование",
+  "hiveModeReadOnly": "Только чтение",
+  "hiveModeBypass": "Разрешать всё без подтверждений",
+  "hiveModeSemantics": "Права агента {name}: {mode}",
+  "@hiveModeSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveSeatModeTitle": "Права агента {name}",
+  "@hiveSeatModeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveNewRoomPermissions": "Права доступа",
+  "hiveKeyTooltip": "Улей",
+  "hiveKeyRoom": "Вернуться в группу «{room}»",
+  "@hiveKeyRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveSend": "Отправить",
+  "hiveClose": "Закрыть",
+  "hiveExchanged": "{count, plural, one{{count} сообщение} few{{count} сообщения} many{{count} сообщений} other{{count} сообщения}}",
+  "@hiveExchanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveThisDevice": "Это устройство",
+  "hiveConnected": "Подключено",
+  "roomMembers": "{agents, plural, one{Вы и {agents} агент} few{Вы и {agents} агента} many{Вы и {agents} агентов} other{Вы и {agents} агента}}",
+  "@roomMembers": {
+    "placeholders": {
+      "agents": {
+        "type": "int"
+      }
+    }
+  },
+  "roomBoard": "Задачи",
+  "roomProgress": "Выполнено {done} из {total}",
+  "@roomProgress": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "roomNobody": "Пока никто не взял задачу",
+  "roomYourCall": "Решение за вами",
+  "roomTook": "{agent} потратил {minutes} мин",
+  "@roomTook": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "roomGiveTo": "Назначить агенту",
+  "roomAddTo": "Сообщение для агента {agent}…",
+  "@roomAddTo": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "roomAbout": "«{task}»: {text}",
+  "@roomAbout": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "roomWhole": "Читать полностью. Символов: {count}",
+  "@roomWhole": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomLess": "Свернуть",
+  "roomWorking": "{agent}: {task}",
+  "@roomWorking": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "roomPaused": "Все остановились. Отправьте сообщение, чтобы продолжить",
+  "roomAddTask": "Добавить задачу",
+  "roomStopAll": "Остановить всех",
+  "roomOther": "Другой вариант…",
+  "roomFailed": "Не удалось отправить: {reason}",
+  "@roomFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "roomWaitsFor": "После задачи «{task}»",
+  "@roomWaitsFor": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveTrouble": "не может продолжить: {reason}",
+  "@hiveTrouble": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveAfresh": "не удалось восстановить чат; работа продолжится в новом",
+  "roomNewTask": "Что нужно сделать?",
+  "roomHeldUp": "Агент {agent} ждёт вашего разрешения",
+  "@roomHeldUp": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveStuck": "Работа застопорилась на задаче «{task}»",
+  "@hiveStuck": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "roomStuck": "Работа застопорилась на задаче «{task}». Отправьте сообщение, чтобы продолжить",
+  "@roomStuck": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveStill": "Нет активности: {minutes} мин",
+  "@hiveStill": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveStillWho": "{agent}: нет активности {minutes} мин",
+  "@hiveStillWho": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveHow": "Режим работы",
+  "hiveHowSplit": "Разделить работу",
+  "hiveHowSplitAbout": "Агенты распределяют задачи",
+  "hiveHowEach": "По отдельности",
+  "hiveHowEachAbout": "Несколько ответов, один общий вывод",
+  "hiveNewRoomSplit": "Агент {agent} делит работу на задачи, а остальные берут их в работу. Права каждого агента можно настроить сейчас или позже в группе.",
+  "@hiveNewRoomSplit": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveNewRoomFirst": "Кто начнёт",
+  "hiveNewRoomSplitWith": "Агент {agent} делит работу на задачи, а {others} пока изучают цель. Остальные агенты берут оставшиеся задачи. Права каждого агента можно настроить сейчас или позже в группе.",
+  "@hiveNewRoomSplitWith": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "others": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveNewRoomEach": "Агенты не видят ответы друг друга. По завершении агент {agent} объединит их в один вывод. Права можно настроить отдельно для каждого агента.",
+  "@hiveNewRoomEach": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveNewRoomElsewhere": "На другом устройстве используется одноимённая папка, а если её нет — домашняя",
+  "hiveAcross": "Связь между устройствами",
+  "hiveAcrossAbout": "Через этот телефон агенты могут общаться и работать в общих группах",
+  "roomAway": "Нет связи: {agents}. Работа продолжится после подключения",
+  "@roomAway": {
+    "placeholders": {
+      "agents": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveLook": "Попросить другого агента проверить",
+  "hiveLookHint": "Агент проверит работу независимо. Результат появится здесь",
+  "hiveLookFocus": "Что проверить? Можно оставить пустым",
+  "hiveLookGo": "Попросить",
+  "hiveLookAsk": "Попроси следующих агентов независимо проверить твою работу: {agents}. Сообщи, что они обнаружили, с чем ты согласен и что изменил.",
+  "@hiveLookAsk": {
+    "placeholders": {
+      "agents": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveLookAskFocus": "Попроси следующих агентов независимо проверить твою работу: {agents}. Особое внимание: {focus}. Сообщи, что они обнаружили, с чем ты согласен и что изменил.",
+  "@hiveLookAskFocus": {
+    "placeholders": {
+      "agents": {
+        "type": "String"
+      },
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveViewOf": "Мнение агента {agent}",
+  "@hiveViewOf": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveThinking": "Ещё размышляют: {agents}",
+  "@hiveThinking": {
+    "placeholders": {
+      "agents": {
+        "type": "String"
+      }
+    }
+  },
+  "roomSee": "Посмотреть",
+  "roomSideOpen": "Сведения о группе",
+  "roomSideStarted": "Начало работы: {ago}",
+  "@roomSideStarted": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "roomSideTasks": "Задачи",
+  "roomSideSaid": "Сообщения",
+  "roomSideTime": "Время",
+  "roomSpanMinutes": "{minutes} мин",
+  "@roomSpanMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "roomSpanHours": "{hours} ч {minutes} мин",
+  "@roomSpanHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "roomSideSayTo": "Написать агенту {agent}",
+  "@roomSideSayTo": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "roomSideFiles": "Изображения и файлы",
+  "roomSideFolder": "Рабочая папка",
+  "roomSideCopyFolder": "Скопировать путь к рабочей папке",
+  "roomLiveThinking": "Размышляет…",
+  "roomLiveBefore": "Ранее: {what}",
+  "@roomLiveBefore": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "roomMade": "Результаты",
+  "roomMadeGone": "Файл недоступен или слишком велик для просмотра здесь",
+  "roomMadeNoPreview": "Предпросмотр файлов этого типа недоступен",
+  "hiveNowTitle": "Сейчас",
+  "hiveLastHourCount": "{count, plural, one{{count} событие} few{{count} события} many{{count} событий} other{{count} события}}",
+  "@hiveLastHourCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomDigestProgress": "Ход работы",
+  "roomDigestStuck": "Что мешает работе",
+  "roomDigestYours": "Требуется ваше решение",
+  "roomDigestNothing": "Пока ничего не выполнено",
+  "roomDigestSilent": "От агента {agent} нет новостей по задаче «{task}» уже {minutes} мин",
+  "@roomDigestSilent": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "roomDigestWaits": "Задача «{task}» ждёт завершения задачи «{other}»",
+  "@roomDigestWaits": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "roomChronicleTitle": "Хронология",
+  "roomChronicleGap": "Без активности: {span}",
+  "@roomChronicleGap": {
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "roomChronicleSteps": "Шагов по задаче: {count}",
+  "@roomChronicleSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomChronicleSaid": "{count, plural, one{{count} сообщение} few{{count} сообщения} many{{count} сообщений} other{{count} сообщения}}",
+  "@roomChronicleSaid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomChronicleMore": "Ещё {count} ранее",
+  "@roomChronicleMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveMsgInRoomToYou": "вам в группе «{room}»",
+  "@hiveMsgInRoomToYou": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveMsgInRoomToAll": "в группе «{room}»",
+  "@hiveMsgInRoomToAll": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveMsgOpenedRoom": "создал группу «{room}»",
+  "@hiveMsgOpenedRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveMsgEachAlone": "независимая работа в группе «{room}»",
+  "@hiveMsgEachAlone": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveMsgAssignedInRoom": "назначил задачу в группе «{room}»",
+  "@hiveMsgAssignedInRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveMsgAnsweredInRoom": "ответил в группе «{room}»",
+  "@hiveMsgAnsweredInRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveMsgTookOver": "перенял задачу",
+  "hiveMsgCompletedTask": "выполнил задачу",
+  "hiveMsgTaskOffer": "свободная задача",
+  "hiveMsgTaskAssigned": "задача назначена",
+  "hiveMsgTaskReminder": "напоминание",
+  "hiveMsgTaskRefusedNote": "Предыдущее действие не было разрешено. Попробуй другой способ или спроси.",
+  "hiveMsgSynthesize": "объединить ответы",
+  "hiveMsgFinalReview": "задачи выполнены · итоговая проверка",
+  "hiveMsgFinalReviewBody": "Все задачи выполнены. Проверь, как их результаты сочетаются друг с другом, и подведи итог.",
+  "hiveMsgNotice": "Сообщение Улья",
+  "hiveMsgEmptyReply": "Работа завершена без ответа",
+  "hiveMsgContextTasks": "{count, plural, one{{count} задача} few{{count} задачи} many{{count} задач} other{{count} задачи}}",
+  "@hiveMsgContextTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveMsgContextNews": "{count, plural, one{{count} обновление} few{{count} обновления} many{{count} обновлений} other{{count} обновления}}",
+  "@hiveMsgContextNews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiveMsgContextRoom": "«{room}»",
+  "@hiveMsgContextRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveMsgTaskYours": "твоя задача",
+  "hiveMsgTaskDoneBy": "выполнил агент {who}",
+  "@hiveMsgTaskDoneBy": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveMsgTaskDoingBy": "выполняет агент {who}",
+  "@hiveMsgTaskDoingBy": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveMsgSessionReset": "Для этой группы начат новый сеанс"
+}

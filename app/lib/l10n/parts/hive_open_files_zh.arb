@@ -1,0 +1,17 @@
+{
+  "hiveOpenFilesConfirm": "向群组发送附件？",
+  "hiveOpenFilesDisclosure": "首项任务和这些附件：{files}。接收方：{members}。",
+  "hiveOpenFilesUnsupported": "此设备不支持在首项任务中发送附件。",
+  "@hiveOpenFilesDisclosure": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveOpenFilesAdd": "附加照片或文件",
+  "hiveOpenFilesDeviceScope": "文件保存在群组创建的设备上。其他设备的成员收到文件名，不会收到副本。"
+}

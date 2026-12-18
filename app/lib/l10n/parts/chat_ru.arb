@@ -1,0 +1,635 @@
+{
+  "chatBackgroundTaskNotice": "Уведомление о фоновой задаче",
+  "chatBackgroundTaskMessage": "Сообщение фоновой задачи",
+  "chatHeaderJobs": "{count, plural, one{{count} фоновая задача} few{{count} фоновые задачи} many{{count} фоновых задач} other{{count} фоновой задачи}}",
+  "chatDeclineQuestion": "Пропустить",
+  "chatChats": "Чаты",
+  "chatViewChatDetails": "Показать детали чата",
+  "chatUnsent": "Не отправлено",
+  "chatFailedSubmission": "Не доставлено · Ввод сохранён",
+  "chatEditFailedSubmission": "Изменить и отправить",
+  "chatErrReasoningEffortUnsupported": "Эта модель не поддерживает выбранный уровень размышлений. Измените уровень или модель.",
+  "chatSteerNextStep": "Вмешаться · Со следующего шага",
+  "chatQueuedAfterTurn": "В очереди · Со следующего хода",
+  "chatSteering": "Вмешательство",
+  "chatQueued": "В очереди",
+  "chatStoppingTurn": "Остановка генерации",
+  "chatSending": "Отправка",
+  "chatSendNow": "Отправить сейчас",
+  "chatSwitchToSteer": "Вмешаться",
+  "chatWithdraw": "Отменить",
+  "chatContinuedInNewChat": "Продолжено в новом чате",
+  "chatReadOriginalImageFailed": "Не удалось прочитать оригинал изображения. Повторите попытку.",
+  "chatRegenerateFailed": "Не удалось сгенерировать заново",
+  "chatRegeneratedInNewChat": "Ответ создаётся заново",
+  "chatRegenerateQueueUnknown": "Не удалось проверить, перенеслись ли сообщения из очереди в новый чат. Запрос снова в поле ввода. Отправьте его, когда будете готовы",
+  "chatOpenedInNewChatReattach": "Отправка сохранит новую версию. Вложения добавьте заново.",
+  "chatOpenedInNewChat": "Редактирование. Отправьте, чтобы сохранить новую версию.",
+  "chatForkQueuedLeft": "{left, plural, one{{message} ({left} сообщение из очереди осталось в исходном чате)} few{{message} ({left} сообщения из очереди остались в исходном чате)} many{{message} ({left} сообщений из очереди осталось в исходном чате)} other{{message} ({left} сообщения из очереди осталось в исходном чате)}}",
+  "chatReturnToOriginal": "Вернуться в исходный чат",
+  "chatWaitingCount": "{count, plural, one{{count} пункт ждёт подтверждения} few{{count} пункта ждут подтверждения} many{{count} пунктов ждут подтверждения} other{{count} пункта ждут подтверждения}}",
+  "chatWaitingBackToBottom": "{count, plural, one{{count} пункт ждёт подтверждения, вернуться вниз} few{{count} пункта ждут подтверждения, вернуться вниз} many{{count} пунктов ждут подтверждения, вернуться вниз} other{{count} пункта ждут подтверждения, вернуться вниз}}",
+  "chatBackToBottom": "Вернуться вниз",
+  "chatCreateFailed": "Не удалось создать чат",
+  "chatPresetFallback": "Набор настроек «{missing}» не загружен, поэтому чат начнётся с набором «{used}»",
+  "@chatPresetFallback": {
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPresetFallbackNoDefault": "Набор настроек по умолчанию не задан, поэтому чат начнётся с набором «{used}»",
+  "@chatPresetFallbackNoDefault": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSendMode": "Способ отправки",
+  "chatSteer": "Вмешаться",
+  "chatSteerHint": "ИИ увидит это на следующем шаге, без прерывания",
+  "chatInterruptAndSend": "Прервать и отправить",
+  "chatInterruptHint": "Остановить текущую задачу и сначала заняться этим",
+  "chatQueue": "В очередь",
+  "chatQueueHint": "Отправить после этого хода",
+  "chatDictateMore": "Продолжить диктовку",
+  "chatDictateMoreHint": "Распознанный текст добавляется в черновик",
+  "chatKeyContextSemantics": "Контекст занят на {percent}",
+  "@chatKeyContextSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWithdrawnEditable": "Отменено. Измените и отправьте снова.",
+  "chatWithdrawn": "Отменено",
+  "chatAttachmentLimit": "{count, plural, one{До {count} вложения на сообщение} few{До {count} вложений на сообщение} many{До {count} вложений на сообщение} other{До {count} вложения на сообщение}}",
+  "chatAttachmentPermission": "Нет разрешения. Включите в системных настройках.",
+  "chatOpenAttachmentFailed": "Не удалось открыть вложение",
+  "chatReadFailed": "Не удалось прочитать",
+  "chatReadImageFailed": "Не удалось прочитать изображение",
+  "chatOpenChatFirst": "Сначала откройте чат",
+  "chatTurnCompleted": "Этот ход завершён",
+  "chatTurnError": "В этом ходе произошла ошибка",
+  "chatAnswerHint": "Введите ответ…",
+  "chatAnswerMode": "Отправить текст как ответ",
+  "chatMessageMode": "Отправить новое сообщение",
+  "chatQuestionAnswered": "Отвечено",
+  "chatStarting": "Запуск",
+  "chatConnecting": "Подключение",
+  "chatDisconnected": "Отключено",
+  "chatReconnecting": "Переподключение",
+  "chatGenerating": "Генерация",
+  "chatGoToSettings": "Открыть настройки",
+  "chatListeningEllipsis": "Слушаю…",
+  "chatTranscribingEllipsis": "Распознаю…",
+  "chatConnectToSend": "Подключитесь к движку, чтобы отправить",
+  "chatGeneratingSteerHint": "Идёт генерация. Введите уточнение",
+  "chatComposerHint": "Напишите DSH…",
+  "chatStopGenerating": "Остановить генерацию",
+  "chatVoiceInput": "Голосовой ввод",
+  "chatStopVoiceInput": "Остановить голосовой ввод",
+  "chatGoal": "Цель",
+  "chatGoalActions": "Действия с целью",
+  "chatGoalBlocked": "Заблокирована",
+  "chatGoalRoundLimit": "Раунд {rounds}/{max}",
+  "chatGoalRound": "Раунд {rounds}",
+  "chatEditGoal": "Изменить цель",
+  "chatPauseGoal": "Приостановить",
+  "chatPauseGoalHint": "Приостановить автоматическое продвижение",
+  "chatResumeGoal": "Возобновить",
+  "chatResumeGoalHint": "Возобновить автоматическое продвижение",
+  "chatClearGoal": "Очистить цель",
+  "chatGoalHint": "Чего хотите достичь?",
+  "chatClearGoalTitle": "Очистить цель?",
+  "chatTodoCurrent": "В работе: {content}",
+  "chatTodoNext": "Далее: {content}",
+  "chatTodoAllDone": "Всё готово",
+  "chatTodoSemantics": "Задача {count}, {label}",
+  "chatCollapseTodos": "Свернуть список",
+  "chatExpandTodos": "Развернуть список",
+  "chatDockFolded": "{count, plural, one{Свёрнута {count} строка состояния} few{Свёрнуто {count} строки состояния} many{Свёрнуто {count} строк состояния} other{Свёрнуто {count} строки состояния}}",
+  "@chatDockFolded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatDockSpread": "Развернуть",
+  "chatDockFold": "Свернуть строки состояния",
+  "chatDockNext": "Следующая карточка",
+  "chatDockPrevious": "Предыдущая карточка",
+  "chatTodoNotStarted": "Не начата",
+  "chatFile": "Файл",
+  "chatFolder": "Папка",
+  "chatChat": "Чат",
+  "chatSubagent": "Субагент",
+  "chatRecent": "Недавние",
+  "chatMentionSearching": "Поиск…",
+  "chatMentionNoFiles": "Нет подходящих файлов",
+  "chatMentionNoMatches": "Нет подходящих файлов или чатов",
+  "chatQuote": "Цитата",
+  "chatOpenFolder": "Открыть папку",
+  "chatJustNow": "Только что",
+  "chatMentionAgeMinutes": "{count, plural, one{{count} мин} few{{count} мин} many{{count} мин} other{{count} мин}}",
+  "chatMentionAgeHours": "{count, plural, one{{count} ч} few{{count} ч} many{{count} ч} other{{count} ч}}",
+  "chatMentionAgeDays": "{count, plural, one{{count} дн.} few{{count} дн.} many{{count} дн.} other{{count} дн.}}",
+  "chatMentionAgeMonths": "{count, plural, one{{count} мес.} few{{count} мес.} many{{count} мес.} other{{count} мес.}}",
+  "chatMentionAgeYears": "{count, plural, one{{count} г.} few{{count} г.} many{{count} г.} other{{count} г.}}",
+  "chatMermaidChart": "Диаграмма Mermaid",
+  "chatPreview": "Предпросмотр",
+  "chatUnwrapLines": "Не переносить строки",
+  "chatWrapLines": "Переносить строки",
+  "chatAlertNote": "Примечание",
+  "chatAlertTip": "Совет",
+  "chatAlertImportant": "Важно",
+  "chatAlertWarning": "Предупреждение",
+  "chatAlertCaution": "Осторожно",
+  "chatImage": "Изображение",
+  "chatImageNotFound": "Изображение не найдено",
+  "chatImageOffline": "Нет подключения к DSH",
+  "chatImageTooLarge": "Изображение слишком большое",
+  "chatImageReadFailed": "Не удалось прочитать файл",
+  "chatImageDisplayFailed": "Не удалось показать",
+  "chatImageTapToView": "Нажмите, чтобы открыть",
+  "chatImageTapToRetry": "Нажмите, чтобы повторить",
+  "chatImageUnsupportedAddress": "Неподдерживаемый адрес",
+  "chatMermaidNeedsNetwork": "Нужен интернет",
+  "chatMermaidSyntaxError": "Ошибка в синтаксисе диаграммы",
+  "chatChartPreview": "Предпросмотр диаграммы",
+  "chatCopyCode": "Копировать код",
+  "chatChartClosed": "Диаграмма закрыта",
+  "chatVoiceMicrophoneFailed": "Не удалось открыть микрофон",
+  "chatVoicePermissionOff": "Доступ к микрофону выключен",
+  "chatVoicePermissionNeeded": "Для голосового ввода нужен доступ к микрофону",
+  "chatVoiceUnavailable": "На этом телефоне нет распознавания речи",
+  "chatVoiceNotHeard": "Не расслышали. Повторите.",
+  "chatVoiceTranscriptionFailed": "Не удалось распознать эту запись",
+  "chatVoiceNetworkFailed": "Не удалось распознать. Проверьте подключение.",
+  "chatVoiceLanguageUnsupported": "Этот язык пока не поддерживается",
+  "chatVoiceMicrophoneBusy": "Микрофон занят",
+  "chatVoiceBusy": "Распознавание речи занято. Повторите позже.",
+  "chatVoiceRecognitionFailed": "Сбой распознавания речи",
+  "chatListening": "Слушаю",
+  "chatTranscribing": "Распознаю",
+  "chatCancelVoiceInput": "Отменить голосовой ввод",
+  "chatViewTurnTrace": "Показать ход выполнения",
+  "chatTokensPerSecond": "{count, plural, one{Примерно {count} токен в секунду} few{Примерно {count} токена в секунду} many{Примерно {count} токенов в секунду} other{Примерно {count} токена в секунду}}",
+  "chatNoTokensStreaming": "Текст не поступает",
+  "chatCurrentStep": "Текущий шаг {step}",
+  "chatTodoProgress": "Прогресс задач {done}/{total}",
+  "chatProgress": "Прогресс {done}/{total}",
+  "chatApproveCommand": "Разрешить эту команду?",
+  "chatApproveWrite": "Разрешить запись в этот файл?",
+  "chatApproveEdit": "Разрешить изменение этого файла?",
+  "chatApproveWebpage": "Разрешить открыть эту страницу?",
+  "chatApproveSearch": "Разрешить поиск в интернете?",
+  "chatApproveTool": "Разрешить «{name}»?",
+  "chatDecline": "Отклонить",
+  "chatAllowOnce": "Разрешить один раз",
+  "chatAllowForChat": "Разрешить в чате",
+  "chatSaveToDownloads": "Сохранить в «Загрузки»",
+  "chatCopyPath": "Копировать путь",
+  "chatOpenInDefaultApp": "Открыть в приложении по умолчанию",
+  "chatDownloadsFolderHint": "Папка «Загрузки/DSH-Go»",
+  "chatSavedToDownloadsPath": "Сохранено в «Загрузки/{path}»",
+  "chatSavedToPath": "Сохранено в {path}",
+  "chatDeliveredFiles": "{count, plural, one{Доставлен {count} файл} few{Доставлено {count} файла} many{Доставлено {count} файлов} other{Доставлено {count} файла}}",
+  "chatGeneratedFiles": "{count, plural, one{Создан {count} файл} few{Создано {count} файла} many{Создано {count} файлов} other{Создано {count} файла}}",
+  "chatAllFiles": "{count, plural, one{Всего {count} файл} few{Всего {count} файла} many{Всего {count} файлов} other{Всего {count} файла}}",
+  "chatCollapseFileList": "Свернуть список файлов",
+  "chatExpandAllFiles": "{count, plural, one{Развернуть {count} файл} few{Развернуть {count} файла} many{Развернуть {count} файлов} other{Развернуть {count} файла}}",
+  "chatDownloading": "Скачивание…",
+  "chatDownloadingPercent": "Скачивание… {percent}%",
+  "chatOpening": "Открытие…",
+  "chatSavingToDownloads": "Сохранение в «Загрузки»…",
+  "chatOpenInPhoneApp": "Открыть в приложении на телефоне",
+  "chatMoreActions": "Другие действия",
+  "chatAlreadyInDownloads": "Уже в «Загрузках» на телефоне",
+  "chatArtifactCopyPathOnly": "Это подключение не читает файлы. Можно скопировать путь.",
+  "chatReplying": "Отвечает",
+  "chatInterrupted": "Прервано",
+  "chatGallery": "Фото",
+  "chatTakePhoto": "Сделать фото",
+  "chatAddAttachment": "Добавить изображение или файл",
+  "chatRemoveAttachment": "Убрать «{name}»",
+  "chatAutoApproveCommands": "Разрешать команды автоматически",
+  "chatAutoApproving": "Автоподтверждение",
+  "chatViewMoreChanges": "{count, plural, one{Показать изменения, ещё {count} файл} few{Показать изменения, ещё {count} файла} many{Показать изменения, ещё {count} файлов} other{Показать изменения, ещё {count} файла}}",
+  "chatViewChanges": "Показать изменения",
+  "chatChangedFiles": "{count, plural, one{Изменён {count} файл} few{Изменено {count} файла} many{Изменено {count} файлов} other{Изменено {count} файла}}",
+  "chatMoreFiles": "{count, plural, one{ещё {count} файл} few{ещё {count} файла} many{ещё {count} файлов} other{ещё {count} файла}}",
+  "chatFileChangeSemantics": "{path}, {added, plural, one{добавлена {added} строка} few{добавлено {added} строки} many{добавлено {added} строк} other{добавлено {added} строки}}, {removed, plural, one{удалена {removed} строка} few{удалено {removed} строки} many{удалено {removed} строк} other{удалено {removed} строки}}",
+  "chatNewFileSuffix": "  Новый",
+  "chatPathCopied": "Путь скопирован",
+  "chatCommandCompacted": "{count, plural, one{Сжата {count} запись истории} few{Сжато {count} записи истории} many{Сжато {count} записей истории} other{Сжато {count} записи истории}}. Токенов: около {tokens}",
+  "chatCommandPermissionChanged": "Переключено на {name}",
+  "chatCommandCurrentPermission": "Текущие разрешения: {name}",
+  "chatCommandUnknownPermission": "Такого набора разрешений нет",
+  "chatCommandFeedbackRequired": "Напишите отзыв перед отправкой",
+  "chatCommandFeedbackSubmitted": "Отзыв отправлен",
+  "chatCommandNothingToCompact": "Пока нечего сжимать",
+  "chatCommandCompactionCancelled": "Сжатие отменено",
+  "chatCommandCompactionRunning": "Сжатие контекста…",
+  "chatCommandCompactionCancelling": "Отмена сжатия. Ждём ответа хоста…",
+  "chatCommandCompactionUnconfirmed": "Сейчас не удаётся проверить состояние сжатия.",
+  "chatCommandCompactionPrevious": "Результат предыдущего сжатия неизвестен. Сначала проверьте чат.",
+  "chatCommandCompactionCheck": "Проверить состояние",
+  "chatCommandCompactionResume": "Продолжить",
+  "chatCommandCompactionStorage": "Не удалось сохранить запрос на сжатие. Ничего не отправлено.",
+  "chatCommandCompactionBusy": "Другая операция ещё выполняется. Попробуйте сжать историю позже.",
+  "chatCommandCompactedSaveFailed": "История сжата, но сохранить её не удалось",
+  "chatCommandCompactUsage": "/compact не принимает аргументов",
+  "chatCommandHistoryChanged": "Диалог изменился. Попробуйте снова.",
+  "chatCommandCompactionFailed": "Не удалось сжать историю. Попробуйте ещё раз.",
+  "chatCommandCompactionIncomplete": "Сжатие не завершено. Проверьте диалог.",
+  "chatCommandPlanEnabled": "Режим планирования включён",
+  "chatCommandPlanEnabling": "Режим планирования включится со следующего шага",
+  "chatCommandPlanDisabled": "Режим планирования выключен",
+  "chatCommandPlanDisabling": "Режим планирования отключится со следующего шага",
+  "chatCommandPlanCancelled": "Вход в режим планирования отменён",
+  "chatCommandPlanInactive": "Режим планирования сейчас выключен",
+  "chatCommandPlanNoAttachments": "Нельзя прикреплять файлы при выходе из режима планирования",
+  "chatCommandNoGoal": "Цели пока нет",
+  "chatCommandGoalRequired": "Укажите новую цель перед отправкой",
+  "chatCommandGoalAttachments": "Файлы отправляются вместе с целью",
+  "chatCommandGoalCleared": "Цель очищена",
+  "chatCommandGoalInvalid": "Сейчас нельзя. Проверьте цель.",
+  "chatCommandGoalExists": "Цель уже есть. Сначала измените или очистите её.",
+  "chatCommandGoalCreated": "Цель задана",
+  "chatCommandGoalUpdated": "Цель обновлена",
+  "chatCommandGoalPaused": "Цель приостановлена",
+  "chatCommandGoalResumed": "Цель возобновлена",
+  "chatCommandCurrentGoal": "Текущая цель",
+  "chatCommandGoalBlocked": "Требует внимания",
+  "chatCommandGoalSummary": "{title}\n{objective}\n{status} · Раунд {rounds}/{max}",
+  "chatCommandFailed": "Команда не выполнена",
+  "chatImageStorageDenied": "Не удалось сохранить. Нет доступа к хранилищу.",
+  "chatImageCannotSave": "Это изображение нельзя сохранить",
+  "chatImageDownloadFailed": "Не удалось скачать изображение. Попробуйте снова.",
+  "chatImageSaveFailed": "Не удалось сохранить. Попробуйте снова.",
+  "chatImageSavedToPhotos": "Сохранено в галерею",
+  "chatShareFailed": "Не удалось открыть «Поделиться»",
+  "chatSubmit": "Отправить",
+  "chatSelectText": "Выделить текст",
+  "chatRegenerate": "Сгенерировать заново",
+  "chatPreviousReplyVersion": "Предыдущая версия ответа",
+  "chatNextReplyVersion": "Следующая версия ответа",
+  "chatBranchFromHere": "Ответвить отсюда",
+  "chatEditAndResend": "Изменить и отправить",
+  "chatRegenerateHint": "Сохраните исходный ответ и переключайте версии в этом чате.",
+  "chatBranchHint": "Продолжить в новом диалоге. Исходный не изменится.",
+  "chatEditResendHint": "Измените в поле ввода и отправьте, чтобы добавить версию. Вложения прикрепите заново.",
+  "chatSaveToPhotos": "Сохранить в галерею",
+  "chatCopyAll": "Копировать всё",
+  "chatRequestRetrying": "Запрос не удался, повторяем",
+  "chatRequestRetryAttempt": "Запрос не выполнен. Повторная попытка: {count}",
+  "chatRequestRetryLimit": "Запрос не удался, повторяем ({count}/{max})",
+  "chatSubscriptionExpired": "Вход в {name} истёк",
+  "chatProviderKeyMissing": "Для этого провайдера ещё нет ключа API",
+  "chatDeepSeekKeyMissing": "Ключа DeepSeek API пока нет",
+  "chatOutputLimitReached": "Достигнут предел вывода",
+  "chatTurnBlocked": "Этот ход был заблокирован",
+  "chatTurnEngineRestarted": "Движок перезапустился и прервал этот ход",
+  "chatSignInAgain": "Войти снова",
+  "chatQuestionsTitle": "{count, plural, one{{count} вопрос к вам} few{{count} вопроса к вам} many{{count} вопросов к вам} other{{count} вопроса к вам}}",
+  "chatOneQuestion": "Вопрос к вам",
+  "chatMultipleChoices": "Можно несколько",
+  "chatCustomAnswer": "Свой ответ",
+  "chatCustomAnswerHint": "Введите ответ",
+  "chatQuoteSemantics": "Цитата: {text}",
+  "chatRemoveQuote": "Убрать цитату",
+  "chatReadOnlySubagent": "Одноразовый субагент · Только просмотр",
+  "chatThinkingActive": "Думает",
+  "chatThinking": "Размышления",
+  "chatTranslate": "Перевести",
+  "chatTranslationUnavailable": "Перевод недоступен",
+  "chatViewOriginal": "Показать оригинал",
+  "chatViewTranslation": "Показать перевод",
+  "chatTranslating": "Переводим",
+  "chatToolFailures": "{count, plural, one{{label}: {count} ошибка} few{{label}: {count} ошибки} many{{label}: {count} ошибок} other{{label}: {count} ошибки}}",
+  "chatToolNeedsApproval": "Подтвердите запуск инструмента",
+  "chatCommand": "Команда",
+  "chatToolLineRange": " · Строки {first}⁠–⁠{last}",
+  "chatParameters": "Параметры",
+  "chatOutput": "Вывод",
+  "chatResult": "Результат",
+  "chatError": "Ошибка",
+  "chatChanges": "Изменения",
+  "chatContent": "Содержимое",
+  "chatNoOutput": "Нет вывода",
+  "chatSearchIncomplete": "Не удалось прочитать некоторые папки. Результаты могут быть неполными",
+  "chatToolDeclined": "Этот вызов инструмента отклонён",
+  "chatToolRunning": "Выполняется…",
+  "chatNoDetails": "Подробностей пока нет",
+  "chatOutputHiddenLines": "{count, plural, one{Скрыта {shown} строка} few{Скрыто {shown} строки} many{Скрыто {shown} строк} other{Скрыто {shown} строки}}",
+  "chatOutputHiddenChars": "Скрыто символов: {count}",
+  "chatOutputSummary": "{count, plural, one{{lines} строка} few{{lines} строки} many{{lines} строк} other{{lines} строки}} · символов: {chars}",
+  "chatOutputViewAll": "Показать все",
+  "chatOutputCopyAll": "Копировать все",
+  "chatOutputCopied": "Весь текст скопирован",
+  "chatOutputToEnd": "К концу",
+  "chatOutputToStart": "Наверх",
+  "chatErrApiKey": "API-ключ недействителен или истёк",
+  "chatErrForbidden": "Учётные данные недоступны или нет разрешения",
+  "chatErrBalance": "Недостаточно средств",
+  "chatErrAccountQuota": "Квота аккаунта исчерпана",
+  "chatErrRateLimit": "Слишком много запросов. Повторите позже.",
+  "chatErrContextLength": "Чат слишком длинный. Если /compact не сработает, создайте новый чат или смените модель.",
+  "chatErrModelUnavailable": "Сервис модели временно недоступен",
+  "chatErrModelTimeout": "Модель не ответила вовремя",
+  "chatErrModelConnection": "Не удалось связаться с сервисом модели",
+  "chatErrModelEmpty": "Модель вернула пустой ответ",
+  "chatErrEngineOutdated": "Для этой модели нужен новый движок",
+  "chatErrModelUnsupported": "Эта модель недоступна",
+  "chatSwitchModel": "Сменить модель",
+  "chatErrTurn": "В этом ходе что-то пошло не так",
+  "chatTurnSteps": "{count, plural, one{{count} шаг} few{{count} шага} many{{count} шагов} other{{count} шага}}",
+  "chatTurnFootnoteSemantics": "{summary}. Открыть ход выполнения",
+  "chatTurnToolCalls": "{count, plural, one{{count} вызов инструмента} few{{count} вызова инструмента} many{{count} вызовов инструмента} other{{count} вызова инструмента}}",
+  "chatTurnMessages": "{count, plural, one{{count} сообщение} few{{count} сообщения} many{{count} сообщений} other{{count} сообщения}}",
+  "chatTurnThoughts": "{count, plural, one{{count} блок размышлений} few{{count} блока размышлений} many{{count} блоков размышлений} other{{count} блока размышлений}}",
+  "chatMe": "Я",
+  "chatGoalSemantics": "Цель, {objective}",
+  "chatGoalStateSemantics": "Цель, {objective}, {state}",
+  "chatTodoItemSemantics": "{content}, {state}",
+  "chatMentionSemantics": "{kind}: {label}",
+  "chatArtifactSemantics": "{name}, {description}",
+  "chatTimeline": "Лента задач",
+  "chatTimelineSemantics": "Лента задач: {title}. Выполнено: {percent}",
+  "@chatTimelineSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTimelineTasks": "Задачи",
+  "chatTimelineReports": "Отчёты",
+  "chatTimelineEmpty": "Пока нет дерева задач",
+  "chatTimelineBlockedBy": "Работа приостановлена: {reason}",
+  "@chatTimelineBlockedBy": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTimelineUncertain": "Пока неясно",
+  "chatTimelineForYou": "Что нужно сделать вам",
+  "chatTimelineDone": "Готово",
+  "chatTimelineActive": "В работе",
+  "chatTimelinePending": "Не начато",
+  "chatTimelineBlocked": "Заблокировано",
+  "chatTimelineReportMinutes": "{minutes} мин",
+  "@chatTimelineReportMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTimelineReportHours": "{hours, plural, one{{hours} час} few{{hours} часа} many{{hours} часов} other{{hours} часа}}",
+  "@chatTimelineReportHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTimelineNow": "Сейчас",
+  "chatTimelineUpdated": "обновлено {when}",
+  "@chatTimelineUpdated": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTimelineShare": "{percent} от своей группы",
+  "@chatTimelineShare": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTimelineTaskCount": "{count, plural, one{{count} задача} few{{count} задачи} many{{count} задач} other{{count} задачи}}",
+  "@chatTimelineTaskCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTimelineAsk": "Для вас",
+  "chatTimelinePaused": "На паузе",
+  "chatTimelinePause": "Приостановить",
+  "chatTimelineResume": "Продолжить",
+  "chatTimelinePausePlan": "Приостановить весь план",
+  "chatTimelineResumePlan": "Продолжить весь план",
+  "chatTimelinePauseHint": "DSH остановится в безопасный момент и сохранит результаты",
+  "chatTimelineResumeHint": "DSH продолжит с того места, где остановился",
+  "chatTimelineDiscuss": "Добавить заметку",
+  "chatTimelineDiscussHint": "Заметка останется в ленте. DSH прочитает её и ответит, когда сможет безопасно прерваться",
+  "chatTimelinePriority": "Приоритет",
+  "chatTimelinePriorityNone": "Не задан",
+  "chatTimelineActions": "Другие действия",
+  "chatTimelineAbout": "О задаче «{title}»",
+  "chatTimelineNoteHint": "Что нужно знать DSH?",
+  "chatTimelineNoteSend": "Отправить",
+  "chatTimelineYou": "Вы",
+  "chatTimelineAsked": "DSH выполнит запрос, когда сможет безопасно прерваться",
+  "chatTimelineNoted": "Заметка отправлена в DSH",
+  "chatTimelineSavedOnly": "Заметка сохранена в ленте, но не отправлена в DSH. Отправьте её ещё раз позже",
+  "chatTimelineUnavailable": "Этот хост не позволяет менять ленту задач с телефона",
+  "chatTimelineEditFailed": "Не удалось применить изменения. Повторите попытку",
+  "chatTimelineReceiptWaiting": "Ждём ответа DSH",
+  "chatTimelineReceiptSending": "Отправка",
+  "chatTimelineReceiptUnknown": "Доставка не подтверждена",
+  "chatTimelineOutcomeApplied": "Выполнено",
+  "chatTimelineOutcomeCompleted": "Завершено",
+  "chatTimelineOutcomeAnswered": "Получен ответ",
+  "chatTimelineOutcomeUnavailable": "Не удалось выполнить",
+  "chatTimelineOutcomeSuperseded": "Заменено более новым запросом",
+  "chatTimelineMsgControls": "Управление работой",
+  "chatTimelineMsgNotes": "Обсуждение",
+  "chatTimelineMsgTask": "Задача",
+  "chatTimelineMsgPlan": "План",
+  "chatTimelineMsgLatest": "Последнее изменение",
+  "chatTimelineMsgDetails": "Подробности",
+  "chatTimelineMsgReference": "Идентификатор для ответа",
+  "chatTimelineMsgPause": "Когда можно будет безопасно прерваться, приостанови выполняемые и ожидающие задачи в выбранной части плана и запиши причину. Сохрани достигнутый прогресс и сведения о препятствиях. Если есть другая запрошенная работа, продолжи её, иначе заверши ход.",
+  "chatTimelineMsgResume": "Продолжи выбранную работу с сохранением прогресса. Проверь зависимости, которые мешают выполнению, и перед началом активируй доступную конечную задачу.",
+  "chatTimelineMsgControlReply": "Запиши все изменения состояния задач. Передай итог или причину остановки через timeline_reply, указав идентификатор для ответа.",
+  "chatTimelineMsgNoteRequest": "Когда можно будет безопасно прерваться, обработай сообщение пользователя. Запиши результат через timeline_reply, указав идентификатор для ответа, а затем продолжи текущую работу.",
+  "chatTimelineMsgUserNote": "Сообщение пользователя",
+  "chatTimelineChronicle": "Хроника",
+  "chatTimelineChronicleAll": "Все",
+  "chatTimelineChronicleReports": "Отчёты",
+  "chatTimelineChronicleMilestones": "Изменения задач",
+  "chatTimelineChronicleDiscussions": "Обсуждения",
+  "chatTimelineChronicleEmpty": "Здесь пока ничего нет",
+  "chatTimelineCalls": "{count, plural, one{{count} вызов} few{{count} вызова} many{{count} вызовов} other{{count} вызова}}",
+  "@chatTimelineCalls": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTimelineMoved": "{count, plural, one{Изменилась {count} задача} few{Изменились {count} задачи} many{Изменилось {count} задач} other{Изменилось {count} задачи}}",
+  "@chatTimelineMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTimelineHiatus": "Перерыв: {span}",
+  "@chatTimelineHiatus": {
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTimelineShowMore": "Показать ещё: {count}",
+  "@chatTimelineShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTimelineShowLess": "Свернуть",
+  "chatTimelineReadMore": "Прочитать целиком",
+  "chatTimelineChildReports": "Вложенные отчёты",
+  "chatTimelineInspectRollup": "Вложенные отчёты ({levels})",
+  "@chatTimelineInspectRollup": {
+    "placeholders": {
+      "levels": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTimelineAwaitingReply": "Ждём ответа DSH",
+  "chatTimelineOpenDetails": "Подробнее",
+  "chatTimelineHistory": "История",
+  "chatTimelineRelatedReports": "Связанные отчёты",
+  "chatTimelineSubtasks": "Подзадачи",
+  "chatTimelineDescription": "Описание",
+  "chatTimelineDetailsText": "Подробности",
+  "chatTimelineLatestNote": "Последняя заметка",
+  "chatTimelineUnits": "Выполнено",
+  "chatTimelineWeight": "Вес",
+  "chatTimelineMode": "Порядок выполнения",
+  "chatTimelineSerial": "По очереди",
+  "chatTimelineParallel": "Параллельно",
+  "chatTimelineCreated": "Создано",
+  "chatTimelineLastUpdate": "Обновлено",
+  "chatTimelineActiveWindow": "Период активности",
+  "chatTimelineCoverage": "Охват",
+  "chatTimelineWorked": "Время работы",
+  "chatTimelineWorkedFor": "время работы: {span}",
+  "@chatTimelineWorkedFor": {
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTimelineToolCalls": "Вызовы инструментов",
+  "chatTimelineCadence": "Периодичность",
+  "chatTimelineProgressLines": "Ход работы",
+  "chatTimelineWindowTasks": "Задачи, изменившиеся за этот период",
+  "chatTimelineAllNotes": "Все обсуждения: {count}",
+  "@chatTimelineAllNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTimelineReportError": "Ошибка в последнем отчёте: {error}",
+  "@chatTimelineReportError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTimelineGone": "Этого элемента больше нет в ленте задач",
+  "chatTimelineRenamed": "Прежнее название: «{title}»",
+  "@chatTimelineRenamed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTimelineMsgReport": "Отчёт",
+  "chatTimelineMsgProgress": "Ход работы",
+  "chatTimelineMsgUncertain": "Открытые вопросы",
+  "chatTimelineMsgUserActions": "Что вы можете сделать",
+  "chatTimelineSpanDays": "{days} дн. {hours} ч",
+  "@chatTimelineSpanDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTimelineSpanDaysOnly": "{days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
+  "@chatTimelineSpanDaysOnly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@chatTimelineAbout": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRetrying": "Повторная попытка…",
+  "chatContinuing": "Продолжение…",
+  "chatHtmlPage": "Веб-страница",
+  "chatHtmlFixMessage": "На странице «{title}» обнаружены ошибки:\n{errors}\nИсправьте их и снова предоставьте полный HTML-код.",
+  "@chatHtmlFixMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "chatAllowSimilar": "Разрешать похожие действия",
+  "chatAllowSimilarRule": "Разрешать похожие действия: {rule}",
+  "@chatAllowSimilarRule": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "chatAllowSessionBypass": "Разрешать все действия в этом чате"
+}

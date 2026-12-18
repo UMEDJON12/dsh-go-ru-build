@@ -1,0 +1,67 @@
+{
+  "linuxTitle": "Среда Linux",
+  "linuxSubtitle": "Запускайте gh, Python, git и другие инструменты командной строки на этом телефоне",
+  "linuxSwitch": "Включить Linux",
+  "linuxStatus": "Статус",
+  "linuxFirstHint": "При первом включении скачивается и устанавливается базовая система на 3,5 МБ — это занимает минуту-две. Дальше запуск занимает секунды.",
+  "linuxMemoryNote": "Пока Linux включён, приложение занимает примерно на 100 МБ больше памяти. После выключения она освобождается, но чтобы включить Linux снова, нужно заново открыть приложение.",
+  "linuxStateOn": "Включён",
+  "linuxStateOff": "Выключен",
+  "linuxStateInstalling": "Подготовка",
+  "linuxStateStopping": "Выключение",
+  "linuxStateFailed": "Ошибка",
+  "linuxStateUnavailable": "Недоступно",
+  "linuxStageDownload": "Скачивание базовой системы",
+  "linuxStageDisk": "Подготовка дисков",
+  "linuxStageBoot": "Запуск",
+  "linuxStageTools": "Установка инструментов",
+  "linuxEngineOffline": "Движок на устройстве не запущен. Запустите его, затем включите Linux.",
+  "linuxRequestFailed": "Не удалось связаться с движком. Повторите попытку позже.",
+  "linuxRestartRequired": "Linux остановлен. Чтобы включить его снова, откройте приложение заново.",
+  "linuxReopenApp": "Открыть приложение заново",
+  "linuxReopenFailed": "Не удалось открыть приложение заново. Закройте его и откройте снова.",
+  "linuxErrorWithCode": "Не удалось включить: {code}",
+  "@linuxErrorWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linuxReinstall": "Переустановить Linux",
+  "linuxReinstallHint": "Удаляет всё внутри Linux; при следующем включении установка пройдёт заново",
+  "linuxReinstallAfterRestart": "Linux уже запускался в этом сеансе приложения. Закройте и откройте приложение заново для переустановки",
+  "linuxReinstallTitle": "Переустановить Linux?",
+  "linuxReinstallBody": "Это удалит всё внутри Linux: установленные программы и пакеты Python, файлы, которые существуют только внутри Linux, и аккаунты, в которые вы там вошли (например, gh). Файлы в рабочих областях чата не затрагиваются.\n\nПереключатель останется выключенным; следующее включение снова скачает и установит Linux.",
+  "linuxRetainedRefused": "Прежние данные Linux больше нельзя использовать (обычно после обновления приложения), и приложение не станет перезаписывать их само. Нажмите «Переустановить Linux», чтобы удалить их, затем включите Linux для чистой установки. ({code})",
+  "@linuxRetainedRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linuxReinstallRestart": "Linux уже запускался в этом сеансе приложения, поэтому его данные могут всё ещё использоваться. Закройте и откройте приложение заново, затем нажмите «Переустановить Linux».",
+  "linuxReinstallFailed": "Не удалось переустановить: {code}",
+  "@linuxReinstallFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linuxProxyTitle": "Сетевой прокси",
+  "linuxProxyFooter": "Действует только на команды внутри Linux. Gitee, Huawei Cloud и другие китайские зеркала всегда подключаются напрямую.",
+  "linuxProxyMode": "Режим",
+  "linuxProxyInherit": "Как в приложении",
+  "linuxProxyDirect": "Без прокси",
+  "linuxProxyManual": "Вручную",
+  "linuxProxyHttp": "Прокси HTTP",
+  "linuxProxyHttps": "Прокси HTTPS",
+  "linuxProxyNoProxy": "Обход прокси",
+  "linuxProxyUnset": "Не задано",
+  "linuxProxySameAsHttp": "Как HTTP",
+  "linuxProxyLoopbackNote": "127.0.0.1 — это этот телефон, а не ваш компьютер.",
+  "linuxProxyUrlInvalid": "Укажите адрес, начинающийся с http:// или https://, например http://127.0.0.1:7890",
+  "searchKwLinux": "Linux,терминал,командная строка,виртуальная машина,gh,GitHub CLI,python,pip,прокси"
+}

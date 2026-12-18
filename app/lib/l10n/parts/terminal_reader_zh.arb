@@ -1,0 +1,7 @@
+{
+  "terminalReaderTitle": "无障碍终端",
+  "terminalReaderCommand": "终端命令",
+  "terminalReaderSend": "发送命令",
+  "terminalReaderCopy": "复制最近的终端输出",
+  "terminalReaderClose": "返回可视终端"
+}

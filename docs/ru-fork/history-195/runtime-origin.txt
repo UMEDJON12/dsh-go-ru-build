@@ -1,0 +1,18 @@
+DSH Go RU 1.9.0-ru.1, Android ARM64, versionCode 12140038
+
+Official release: https://github.com/ccch1mneyyy/dsh-go/releases/tag/v1.9.0
+Tag commit: 94dec6671cd570ea8c168a8f4aa0dd8b01dadfe1
+Source tar.gz SHA-256 at retrieval: 2705a0950868e26824fcc3b7169bf4c2289a08f905126ca4a58e36a9f32244f0
+Official arm64 APK SHA-256: 2edf499846cd9cc30e8c6ef0159edb9bc60b7b307f57f9440b15204231aa3151 (285200275 bytes)
+Previous RU.5 source SHA-256: a56f28267a86811a6049698b0f489993edda35afca1a37f43c2138f0a8b97518
+Previous RU.5 APK SHA-256: a0ed6a0707d14eb8d89a39a341ae49154763055c3c9ea327935074e046d39353
+Previous official source base: efaf41757af2e6e9323da8c7964a1a00fac1c31d
+
+The runtime files and the tawcroot launcher were copied from the verified official ARM64 release, not reconstructed by executing the guest or starting a user session. Application code is built from the adapted open-source project. The manifest, all runtime assets, 4 JNI libraries and the additional tawcroot launcher correspond to the 10 hashes in ru190-payload.json and match both the source bundle and the signed APK. See runtime/out/arm64-v8a/assets/runtime/licenses and the repository's third-party notices. Runtime source, pinned scripts and profiles are in runtime/. No private credentials are required for auditing those bytes.
+
+Runtime: r16-dsh0.3.0-rc.1-node24.22.3-ubuntu24.04.5-48b320360490
+Base identity: 4e5b05dadfef6bb2a6dbd00872ec8309320b1fc9c12b922d7a50157d6737fc38
+rootfs-arm64-v8a.tar.xz SHA-256: 6b8ad83d5393e2cca9bc35a7ae5f3b5445c88b36dedb28522cc51fba518dfd60
+libtawcroot.so SHA-256: 1e4386d32bbb0d25a8c66c21ccf092ebe279ded999e7b3f81ab26f7602656767
+
+The Russian fork uses its own application ID, local artwork, ML Kit translation support and explicit privacy defaults. HTML, native and Flutter sources are included. Licenses also apply to code, branding, assets and third-party SDK components separately.

@@ -1,0 +1,150 @@
+{
+  "desktopChats": "Чаты",
+  "desktopDevices": "Устройства",
+  "desktopAgents": "Агенты",
+  "desktopFoldSidebar": "Скрыть боковую панель",
+  "desktopUnfoldSidebar": "Показать боковую панель",
+  "desktopResizeSidebar": "Перетащите, чтобы изменить ширину боковой панели",
+  "desktopMinimize": "Свернуть",
+  "desktopMaximize": "Развернуть",
+  "desktopRestore": "Восстановить размер окна",
+  "desktopClose": "Закрыть",
+  "desktopRecent": "Недавние",
+  "desktopThisComputer": "Этот компьютер",
+  "desktopStarting": "Запускается",
+  "desktopFailed": "Не запущен",
+  "desktopFailedText": "Не удалось запустить хост на этом компьютере",
+  "desktopDevicesOnline": "{count, plural, one{В сети {count} устройство} few{В сети {count} устройства} many{В сети {count} устройств} other{В сети {count} устройства}}",
+  "@desktopDevicesOnline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "desktopNoDeviceOnline": "Нет устройств в сети",
+  "desktopShortcuts": "Сочетания клавиш",
+  "desktopKeySearch": "Поиск чатов",
+  "desktopKeyNewChat": "Новый чат",
+  "desktopKeySections": "Чаты, Улей, Устройства, Агенты",
+  "desktopKeySidebar": "Скрыть или показать боковую панель",
+  "desktopKeySettings": "Настройки",
+  "desktopKeyBack": "Назад",
+  "desktopKeySend": "Отправить",
+  "desktopKeyNewLine": "Новая строка",
+  "desktopKeyHelp": "Сочетания клавиш",
+  "desktopRenameComputer": "Переименовать этот компьютер",
+  "desktopComputerName": "Имя компьютера",
+  "desktopPairTitle": "Подключить телефон",
+  "desktopPairHint": "Отсканируйте код в DSH Go на телефоне",
+  "desktopPairExpires": "Код действителен ещё {time}",
+  "@desktopPairExpires": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopPairExpired": "Срок действия истёк",
+  "desktopPairRenew": "Новый код",
+  "desktopPairCopy": "Скопировать ссылку",
+  "desktopPaired": "Подключено",
+  "desktopPairAnother": "Подключить ещё одно устройство",
+  "desktopDevicesKnown": "Связанные устройства",
+  "desktopDevicesKnownHint": "У них есть доступ к агентам на этом компьютере",
+  "desktopDevicesNone": "Устройств пока нет",
+  "desktopDevicesNoneHint": "Отсканируйте код, чтобы подключить телефон",
+  "desktopOnline": "В сети",
+  "desktopAway": "Нет связи",
+  "desktopAwaySince": "Нет связи · {ago}",
+  "@desktopAwaySince": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopPathLan": "Локальная сеть",
+  "desktopPathP2p": "Прямое соединение",
+  "desktopPathRelay": "Через ретранслятор",
+  "desktopRemove": "Удалить",
+  "desktopRemoveAsk": "Удалить «{name}»?",
+  "@desktopRemoveAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopRemoveText": "Устройство будет сразу отключено. Чтобы подключить его снова, отсканируйте код.",
+  "desktopJoin": "Подключить другой компьютер",
+  "desktopJoinHint": "Вставьте ссылку для подключения с другого компьютера",
+  "desktopJoinAction": "Подключить",
+  "desktopJoinFailed": "Не удалось подключиться. Возможно, ссылка устарела",
+  "desktopHiveRooms": "Группы",
+  "desktopHiveActivity": "Активность",
+  "desktopDshRunning": "Работает",
+  "desktopDshFound": "Найден",
+  "desktopNeedsPart": "Нужен ещё один компонент",
+  "desktopWelcome": "Добро пожаловать в DSH Go",
+  "desktopWelcomeText": "Сначала проверим этот компьютер, затем подключим телефон",
+  "desktopStepComputer": "Этот компьютер",
+  "desktopStepPhone": "Телефон",
+  "desktopStepStart": "Начало работы",
+  "desktopScanTitle": "Агенты на этом компьютере",
+  "desktopScanText": "Найденные агенты доступны как здесь, так и на телефоне",
+  "desktopScanLooking": "Поиск…",
+  "desktopCanInstall": "Можно установить",
+  "desktopSignIn": "Войти",
+  "desktopNext": "Далее",
+  "desktopSkip": "Пропустить",
+  "desktopStart": "Начать",
+  "desktopPhoneTitle": "Подключите телефон",
+  "desktopReadyTitle": "Всё готово",
+  "desktopReadyText": "Телефон можно подключить позже в разделе «Устройства»",
+  "desktopReadyAgents": "{count, plural, one{Готов {count} агент} few{Готовы {count} агента} many{Готовы {count} агентов} other{Готовы {count} агента}}",
+  "@desktopReadyAgents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "desktopReadyPhone": "Подключено: {name}",
+  "@desktopReadyPhone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopTipSteer": "Пока агент работает, нажмите «Отправить» правой кнопкой мыши, чтобы уточнить задачу, поставить сообщение в очередь или прервать работу",
+  "desktopTipReplyMenu": "Нажмите ответ правой кнопкой мыши, чтобы скопировать, процитировать или сгенерировать его заново",
+  "desktopTipEditResend": "Нажмите своё сообщение правой кнопкой мыши, чтобы изменить и отправить его снова. Исходное сообщение сохранится",
+  "desktopTipDrawerMenu": "Нажмите чат на боковой панели правой кнопкой мыши, чтобы закрепить, переименовать или архивировать его",
+  "desktopTipCopyPath": "Нажмите файл в карточке изменений правой кнопкой мыши, чтобы скопировать его путь",
+  "desktopTipShortcuts": "Enter отправляет сообщение, Shift+Enter добавляет строку. Все сочетания клавиш: Ctrl+/",
+  "desktopTipSearch": "Нажмите Ctrl+K для поиска чатов. Стрелками выберите чат, а клавишей Enter откройте его",
+  "desktopAgentRunningHintBusy": "Агент работает. Чтобы остановить, нажмите «Отправить» правой кнопкой мыши",
+  "desktopActivityTipSpeed": "Нажмите индикатор правой кнопкой мыши, чтобы увидеть скорость",
+  "desktopActivityTipSendModes": "Нажмите «Отправить» правой кнопкой мыши, чтобы добавить в очередь или остановить",
+  "desktopActivityTipFork": "Нажмите ответ правой кнопкой мыши, чтобы создать ветку или повторить запрос",
+  "desktopActivityTipEditResend": "Нажмите сообщение правой кнопкой мыши, чтобы изменить его",
+  "desktopActivityTipSearch": "Нажмите Ctrl+K для поиска чатов",
+  "desktopActivityTipShortcuts": "Все сочетания клавиш: Ctrl+/",
+  "desktopFirewallMissingTitle": "Разрешить доступ к локальной сети",
+  "desktopFirewallMissingBody": "Чтобы телефоны в той же сети Wi-Fi могли найти этот компьютер, разрешите хосту DSH Go работать в частных сетях Windows. Подтверждение требуется один раз.",
+  "desktopFirewallMissingAction": "Разрешить в брандмауэре",
+  "desktopFirewallBlockedTitle": "Доступ заблокирован брандмауэром Windows",
+  "desktopFirewallBlockedBody": "Блокирующее правило брандмауэра Windows не даёт телефонам в той же сети Wi-Fi найти этот компьютер. Подтвердите, чтобы заменить его правилом, разрешающим доступ в частных сетях.",
+  "desktopFirewallBlockedAction": "Исправить правило брандмауэра",
+  "desktopFirewallAllowing": "Ожидание подтверждения…",
+  "desktopFirewallCancelled": "Подтверждение отменено. Приложение на этом компьютере продолжит работу, но подключение телефонов по Wi-Fi пока недоступно. Можно повторить попытку позже.",
+  "desktopFirewallFailed": "Не удалось добавить правило брандмауэра. Попробуйте ещё раз.",
+  "desktopCloseToTray": "Сворачивать в область уведомлений при закрытии",
+  "desktopCloseToTrayHint": "Оставлять хост запущенным после закрытия окна. Если выключить, закрытие окна завершит работу приложения",
+  "desktopFeelSoundsHint": "Короткие сигналы при отправке, завершении и остановке ответа, запросах разрешения, вопросах, ошибках и переключениях",
+  "desktopEnterSends": "Отправлять клавишей Enter",
+  "desktopEnterSendsHint": "Если включено, Enter отправляет сообщение, а Shift+Enter вставляет новую строку. Если выключено, для отправки используются Ctrl+Enter или ⌘+Enter.",
+  "desktopSoundsSection": "Звуки"
+}

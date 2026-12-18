@@ -1,0 +1,1809 @@
+{
+  "engineVersion": "0.2.2-rc.1",
+  "source": "Shipped ARM64 rootfs npm cordis.patch.yml bundle manifests, plugin locale metadata, and app bridge",
+  "modules": [
+    {
+      "moduleName": "@deepseek-ai/cordis-plugin-timer",
+      "meta": {
+        "title": "计时服务",
+        "description": "为其他插件提供延时和周期执行能力。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-acp",
+      "meta": {
+        "title": "ACP 服务",
+        "description": "通过 JSON-RPC 标准输入输出驱动智能体，仅供自动化使用。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-acp-app",
+      "meta": {
+        "title": "ACP 运行配置",
+        "description": "在 dsh-base 上提供自动化专用的 ACP 通信与进程生命周期。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-action-cards",
+      "meta": {
+        "title": "操作卡片",
+        "description": "为已启用的实验在回答下方显示可选操作卡片，并把用户的选择告知对话。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-agent",
+      "meta": {
+        "title": "智能体管理",
+        "description": "管理智能体实例及其运行上下文和事件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-agent-default-model",
+      "meta": {
+        "title": "默认模型",
+        "description": "为新建智能体提供默认模型选择。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-agent-instructions",
+      "meta": {
+        "title": "工作区指令加载",
+        "description": "读取 AGENTS.md、CLAUDE.md 等文件，为 AI 提供工作区规则。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-agent-loop",
+      "meta": {
+        "title": "智能体运行循环",
+        "description": "协调模型请求、工具调用和后续步骤，推进智能体任务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-agent-preset",
+      "meta": {
+        "title": "Agent 预设定义",
+        "description": "声明一个 Agent 预设及其使用的插件组合。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-agent-preset-registry",
+      "meta": {
+        "title": "Agent 预设管理",
+        "description": "注册 Agent 预设，并保存对预设组成的修改。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-account-controller",
+      "meta": {
+        "title": "账号操作接口",
+        "description": "向已认证的客户端提供账号操作能力。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-gateway",
+      "meta": {
+        "title": "远程调用网关",
+        "description": "接收客户端的接口调用，并分发给对应的服务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-job-controller",
+      "meta": {
+        "title": "后台任务观察接口",
+        "description": "向客户端持续提供后台任务的状态和输出。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-remote-access",
+      "meta": {
+        "title": "远程访问控制",
+        "description": "为非所有者连接提供方法级远程访问控制和各连接的权限快照。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-remotes",
+      "meta": {
+        "title": "客户端 API 汇总",
+        "description": "汇总应用向客户端开放的服务端能力。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-session-controller",
+      "meta": {
+        "title": "会话控制接口",
+        "description": "向客户端提供会话读取、运行控制和状态更新能力。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-settings-controller",
+      "meta": {
+        "title": "设置读写接口",
+        "description": "向客户端提供各项设置的读取与修改能力。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-terminal-controller",
+      "meta": {
+        "title": "终端控制接口",
+        "description": "向客户端提供会话终端的创建、输入、读取和恢复能力。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-workspace-controller",
+      "meta": {
+        "title": "工作区控制接口",
+        "description": "向客户端提供工作区操作和可在重连后恢复的状态。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-api-workspace-files",
+      "meta": {
+        "title": "工作区文件接口",
+        "description": "提供工作区文件读取、目录列表和文件信息更新。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-attachment-local",
+      "meta": {
+        "title": "本地附件存储",
+        "description": "保存会话中的图片等附件，并按内容标识读取。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-authorization",
+      "meta": {
+        "title": "授权流程服务",
+        "description": "组织需要用户参与的登录和凭据授权流程。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-base"
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-bash-sandbox",
+      "meta": {
+        "title": "Bash 沙箱执行",
+        "description": "在当前沙箱权限范围内执行 Bash 命令。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-connection",
+      "meta": {
+        "title": "客户端连接",
+        "description": "建立已认证的客户端通信，并管理连接生命周期。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-file-upload",
+      "meta": {
+        "title": "文件上传",
+        "description": "将浏览器中的文件上传到当前会话，供消息和工具使用。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-hmr",
+      "meta": {
+        "title": "Web 客户端热更新",
+        "description": "同步浏览器中的插件，并在代码重建后更新相关界面。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-locale",
+      "meta": {
+        "title": "界面语言",
+        "description": "管理界面语言偏好和各插件的翻译文案。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-modules",
+      "meta": {
+        "title": "客户端模块加载",
+        "description": "管理浏览器插件模块及其加载依赖。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-product-analytics",
+      "meta": {
+        "title": "桌面端使用统计",
+        "description": "采集桌面端指定交互事件，并提交给产品统计服务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-resources",
+      "meta": {
+        "title": "客户端资源服务",
+        "description": "将文件等资源地址解析为可供界面读取的内容。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-shortcuts",
+      "meta": {
+        "title": "快捷键服务",
+        "description": "注册应用快捷键，并将按键操作分发到对应功能。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-action-cards",
+      "meta": {
+        "title": "操作卡片显示",
+        "description": "在回答下方显示可选操作卡片，卡片内容由各实验提供。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-agent-preset",
+      "meta": {
+        "title": "Agent 预设界面",
+        "description": "选择当前及新会话的 Agent 预设，并编辑预设使用的插件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-approval",
+      "meta": {
+        "title": "操作审批界面",
+        "description": "展示待审批的操作，并将用户选择返回给运行中的任务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-attachment",
+      "meta": {
+        "title": "附件展示",
+        "description": "在消息输入、对话和运行记录中展示附件与图片。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-brand-official",
+      "meta": {
+        "title": "DeepSeek 品牌展示",
+        "description": "在应用侧栏等位置展示官方品牌元素。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-chat",
+      "meta": {
+        "title": "聊天内容展示",
+        "description": "渲染聊天消息、工具内容和相关详情。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-commands",
+      "meta": {
+        "title": "命令选择界面",
+        "description": "在输入框中提供斜杠命令菜单和相关操作界面。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-context-menu",
+      "meta": {
+        "title": "右键菜单",
+        "description": ""
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-conversation",
+      "meta": {
+        "title": "会话界面框架",
+        "description": "组织对话内容、输入框、消息队列和视图导航。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-cordis",
+      "meta": {
+        "title": "动态插件运行卡片",
+        "description": "展示动态插件定义，并提供运行和停止控件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-creation-recommendations",
+      "meta": {
+        "title": "个性化页面卡片",
+        "description": "在回答末尾显示方案卡片，含位置选择、创建进度、保留和撤销。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-deliverables",
+      "meta": {
+        "title": "文件变更与交付展示",
+        "description": "展示修改过的文件、内容对比和交付文件入口。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-entry-customization",
+      "meta": {
+        "title": "界面自定义",
+        "description": "自定义左侧栏、会话视图和右侧栏显示的插件入口，并快捷创建新插件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-file-actions",
+      "meta": {
+        "title": "文件操作",
+        "description": ""
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-file-drag",
+      "meta": {
+        "title": "文件拖放",
+        "description": "将原始文件拖入输入框或其他应用，并提供本地化失败提示。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-goal",
+      "meta": {
+        "title": "会话目标栏",
+        "description": "在输入框上方展示当前会话的目标和状态。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-input-trigger",
+      "meta": {
+        "title": "输入联想服务",
+        "description": "识别输入中的 / 和 @，展示并选择对应候选项。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-jobs",
+      "meta": {
+        "title": "后台任务界面",
+        "description": "在会话中查看后台任务列表、状态和实时输出。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-layout",
+      "meta": {
+        "title": "应用布局",
+        "description": "组织导航、会话和侧边面板，并支持拖动调整布局。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-message-feedback",
+      "meta": {
+        "title": "消息反馈界面",
+        "description": "提供回复的赞踩按钮及会话反馈弹窗。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-model-selection",
+      "meta": {
+        "title": "模型选择界面",
+        "description": "查看可用模型，并切换当前会话使用的模型。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-open-in-app",
+      "meta": {
+        "title": "外部应用打开界面",
+        "description": "在会话和文档预览中提供「打开方式」入口。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-permission-presets",
+      "meta": {
+        "title": "权限模式界面",
+        "description": "设置新会话的默认权限，并切换当前会话的权限模式。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-plan",
+      "meta": {
+        "title": "计划审阅界面",
+        "description": "展示计划模式控件、计划卡片和 Markdown 预览。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-plugin-manager",
+      "meta": {
+        "title": "插件管理界面",
+        "description": "查看和安装插件包，并进行启用、停用和重试等操作。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-plugin-market",
+      "meta": {
+        "title": "插件发现界面",
+        "description": "浏览已配置的插件索引，并安装其中的插件包。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-plugin-recommendations",
+      "meta": {
+        "title": "插件推荐卡片",
+        "description": "在回答末尾显示推荐官方插件的启用卡片，含插件详情和你的选择。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-reference",
+      "meta": {
+        "title": "文件与会话引用界面",
+        "description": "通过 @ 在输入框中引用文件或其他会话。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-renderer",
+      "meta": {
+        "title": "界面渲染",
+        "description": "将各插件提供的界面组件组装到应用中。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-schedule",
+      "meta": {
+        "title": "任务界面",
+        "description": "侧栏的自动化任务页面，以及会话里的任务卡片和提醒标记。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-secret-mask",
+      "meta": {
+        "title": "凭据遮挡",
+        "description": "遮挡已发送消息中可识别的密钥、令牌与密码。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-session",
+      "meta": {
+        "title": "会话界面连接",
+        "description": "将会话控制和状态连接到 React 界面组件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings",
+      "meta": {
+        "title": "设置界面框架",
+        "description": "提供设置页面的基础表单和插件扩展位置。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-account",
+      "meta": {
+        "title": "账号设置界面",
+        "description": "管理 DeepSeek 登录，并打开平台账单页面。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-agent-loop",
+      "meta": {
+        "title": "智能体运行设置",
+        "description": "配置同时执行的工具调用数量上限。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-general",
+      "meta": {
+        "title": "通用设置与欢迎提示",
+        "description": "提供通用设置、设置窗口文案和首次使用提示。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-models",
+      "meta": {
+        "title": "模型设置界面",
+        "description": "管理模型服务及其接入配置，并提供相关引导。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-plugin-inventory",
+      "meta": {
+        "title": "内置插件列表界面",
+        "description": "在设置中查看全局插件和各 Agent 预设使用的插件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-plugins",
+      "meta": {
+        "title": "内置插件设置入口",
+        "description": "提供设置中的内置插件入口及其功能标签页。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-session-log",
+      "meta": {
+        "title": "会话日志上传设置",
+        "description": "设置是否随 DeepSeek 官方模型 API 请求上传会话日志。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-shell",
+      "meta": {
+        "title": "命令执行设置",
+        "description": "配置命令执行超时和输出长度上限。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-subagent",
+      "meta": {
+        "title": "子智能体设置",
+        "description": "配置委派深度、并发数量和可选模型。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-settings-web-search",
+      "meta": {
+        "title": "网页搜索设置",
+        "description": "配置 DeepSeek 网页搜索的密钥、服务地址和请求预算。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-shortcuts",
+      "meta": {
+        "title": "快捷键设置界面",
+        "description": "查看、录入和修改键盘快捷键。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-sidebar",
+      "meta": {
+        "title": "会话侧栏",
+        "description": "展示会话列表，提供搜索、分组和状态提示。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-sidebar-browser",
+      "meta": {
+        "title": "浏览器面板",
+        "description": "在右侧面板中打开和浏览网页。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+      "meta": {
+        "title": "文档预览面板",
+        "description": "在右侧面板预览文档、表格、代码、图片和网页等文件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-sidebar-files",
+      "meta": {
+        "title": "文件浏览面板",
+        "description": "浏览工作区目录，并在右侧面板中打开文件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-sidebar-right",
+      "meta": {
+        "title": "右侧面板",
+        "description": "管理右侧面板的展开状态、内容和导航。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-sidebar-terminal",
+      "meta": {
+        "title": "终端面板",
+        "description": "在右侧面板中使用交互式命令终端。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-skill",
+      "meta": {
+        "title": "技能引用与展示",
+        "description": "在会话中提供技能引用和技能调用展示。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-subagent",
+      "meta": {
+        "title": "子智能体会话界面",
+        "description": "查看和跳转子智能体会话，并支持继续对话和 @ 引用。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-theme",
+      "meta": {
+        "title": "界面主题",
+        "description": "提供浅色、深色和跟随系统的主题设置。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-tool",
+      "meta": {
+        "title": "工具调用展示",
+        "description": "展示工具调用过程、嵌套关系和各工具的结果界面。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-trajectory",
+      "meta": {
+        "title": "运行轨迹",
+        "description": "按轮次查看消息、工具调用、耗时和 Token 等运行记录。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-user-questions",
+      "meta": {
+        "title": "用户问答界面",
+        "description": "在会话中展示 AI 的提问和计划审阅请求，并收集用户回答。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-workflow-run",
+      "meta": {
+        "title": "工作流运行展示",
+        "description": "在会话中展示工作流运行记录及其成员详情。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-client-ui-workspace",
+      "meta": {
+        "title": "工作区选择界面",
+        "description": "在侧栏和新会话页面中选择工作区。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-command-compact",
+      "meta": {
+        "title": "上下文压缩命令",
+        "description": "让用户通过命令主动压缩当前会话上下文。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-command-feedback",
+      "meta": {
+        "title": "会话反馈命令",
+        "description": "通过 /feedback 等入口记录用户对会话的评价。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-command-goal",
+      "meta": {
+        "title": "目标管理命令",
+        "description": "通过用户命令设置和管理当前会话目标。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-commands",
+      "meta": {
+        "title": "用户命令服务",
+        "description": "注册和管理插件提供的用户命令。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-compaction-basic",
+      "meta": {
+        "title": "上下文压缩",
+        "description": "在上下文达到阈值时，使用模型总结历史内容。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-compaction-image-offload",
+      "meta": {
+        "title": "历史图片卸载",
+        "description": "将超出模型图片预算的历史图片替换为附件引用，再重试请求。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+      "meta": {
+        "title": "工具结果精简",
+        "description": "在上下文压力较大时，精简过长的工具输出并保留首尾内容。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-config-editor",
+      "meta": {
+        "title": "插件配置编辑",
+        "description": "保存插件配置，并将变更应用到当前运行配置。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-cordis-client-runner",
+      "meta": {
+        "title": "动态插件浏览器运行器",
+        "description": "加载并运行临时动态插件的浏览器部分。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-cordis-host-runner",
+      "meta": {
+        "title": "动态插件服务端运行器",
+        "description": "管理临时动态插件定义，并运行其服务端部分。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-creation-recommendations",
+      "meta": {
+        "title": "个性化页面",
+        "description": "想要能长期使用的页面或小工具时，在回答下方提议方案；点击创建后在后台生成插件页面，可取消、撤销和恢复，生成需要几分钟并消耗较多 token。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-credentials-local",
+      "meta": {
+        "title": "本地凭据存储",
+        "description": "保存 API 密钥等凭据，并按优先级读取环境变量和本地凭据文件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-deepseek-account-platform",
+      "meta": {
+        "title": "DeepSeek 账号登录",
+        "description": "通过浏览器完成 DeepSeek 账号登录授权。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-deepseek-llm-api-extensions",
+      "meta": {
+        "title": "DeepSeek API 扩展",
+        "description": "允许其他插件向 DeepSeek 模型请求添加扩展字段。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-deliverable-file-references",
+      "meta": {
+        "title": "交付文件引用",
+        "description": "为不同运行端提供文件链接与交付内容的共享模型指引。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-agent-team",
+      "meta": {
+        "title": "团队协作",
+        "description": "管理团队成员、成员消息和共享任务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-agent-team-profile",
+      "meta": {
+        "title": "智能体团队",
+        "description": "让与你对话的智能体把工作分给有名字的队友，在共享任务看板上跟踪进度，并汇总队友的结果向你汇报。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-api-speech-to-text",
+      "meta": {
+        "title": "语音转写接口",
+        "description": "为浏览器提供录音转写接口。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-auto-review",
+      "meta": {
+        "title": "自动授权审查",
+        "description": "提供“自动审查”访问模式：每次工具调用前，由模型对照你的要求检查，获准的调用立即运行，被拒绝的调用等你审批。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+      "meta": {
+        "title": "DSH 徽章技能",
+        "description": "让 Agent 为文档、PR 等产出添加「powered by dsh」徽章。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-client-ui-agent-team",
+      "meta": {
+        "title": "团队面板",
+        "description": "查看团队成员和共享任务，并切换到成员会话。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-client-ui-cot-translation",
+      "meta": {
+        "title": "思考过程机器翻译",
+        "description": "将展开的思考内容机器翻译为其他语言。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-client-ui-forge",
+      "meta": {
+        "title": "变更请求面板",
+        "description": "在侧栏标签页中显示会话的变更请求，并让新会话可以在工作树中开始。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-client-ui-stats",
+      "meta": {
+        "title": "统计视图",
+        "description": "在对话旁展示每轮/每步的上下文、耗时、缓存和工具成本。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-client-ui-voice-input",
+      "meta": {
+        "title": "录音输入",
+        "description": "录制语音，将识别结果填入会话草稿，支持编辑后发送。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+      "meta": {
+        "title": "思考过程机器翻译",
+        "description": "智能体输出时，把展开的“思考”行翻译成你选择的语言，点击“查看原文”可切换回原文。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-forge",
+      "meta": {
+        "title": "变更请求",
+        "description": "通过一个与提供方无关的服务注册代码托管提供方，并轮询变更请求状态。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-forge-bundle",
+      "meta": {
+        "title": "变更请求与工作树",
+        "description": "在会话侧栏集中跟踪关联的 GitHub PR：查看检查状态、评审意见与代码差异，并把修改建议交给智能体继续处理。也可查看本地改动，用独立工作树隔离任务。GitHub 功能需要本机安装 gh 并登录。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-forge-github",
+      "meta": {
+        "title": "GitHub 变更请求",
+        "description": "通过宿主上的 GitHub CLI 为 forge 注册表读取 GitHub 变更请求。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-forge-session",
+      "meta": {
+        "title": "会话变更请求",
+        "description": "把变更请求绑定到创建、推送或跟踪它们的会话，并监听其状态。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-inspector",
+      "meta": {
+        "title": "NodeJS 诊断",
+        "description": "按 Ctrl/Cmd+Shift+. 在底部面板打开 Chrome DevTools 进行开发调试"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-inspector-profile",
+      "meta": {
+        "title": "开发者工具",
+        "description": "用于排查问题：在「会话数据诊断」中查看 DSH 为会话记录的内容，在「统计」页签查看每轮/每步的上下文、耗时、缓存和工具成本，并在 Chrome DevTools 中调试 DSH 后端。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-liveshare",
+      "meta": {
+        "title": "LiveShare 会话分享",
+        "description": "把当前会话分享给同事，对方可在浏览器中驱动该会话、在分享允许写入时修改授权工作区内的文件，或从已完成历史分支出自己的会话。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-liveshare/viewer-declarations"
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+      "meta": {
+        "title": "自定义插件索引",
+        "description": "在插件页添加“发现”标签页，从你添加的插件索引中浏览和安装插件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-ralph-bundle",
+      "meta": {
+        "title": "Ralph 循环",
+        "description": "要求用 Ralph 循环完成一个目标后，智能体会一轮接一轮地启动新的智能体处理它，直到目标达成、报告受阻或达到轮次上限。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-session-inspector",
+      "meta": {
+        "title": "会话数据诊断",
+        "description": "在会话侧边栏启用当前会话的原始数据和聊天分组数据分析功能"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-session-search",
+      "meta": {
+        "title": "会话搜索",
+        "description": "询问以往的工作，例如“上周我们是怎么修好连接池泄漏的？”，智能体会搜索同一工作区的历史会话来回答。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-session-titles-bundle",
+      "meta": {
+        "title": "随对话更新的标题",
+        "description": "根据你的所有消息生成会话标题，并在主要任务变化时更新，而不是只根据第一条消息生成。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-speech-to-text",
+      "meta": {
+        "title": "语音识别",
+        "description": "管理语音转写服务，并选择识别服务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice",
+      "meta": {
+        "title": "SenseVoice 本地识别",
+        "description": "使用本机 SenseVoice 将录音转写为文字。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-terminal-bundle",
+      "meta": {
+        "title": "持久终端",
+        "description": "为智能体提供终端，进程在多次工具调用之间持续在后台运行，因此它可以启动开发服务器或 REPL，稍后再读取输出或继续输入。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-tool-agent-team",
+      "meta": {
+        "title": "团队工具",
+        "description": "为智能体提供成员协调、消息通信和共享任务管理工具。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-tool-worktree",
+      "meta": {
+        "title": "Git 工作树",
+        "description": "要求在新分支上工作时，智能体会创建单独的 Git 工作树并在其中继续，你当前的工作树保持原样。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-translator",
+      "meta": {
+        "title": "翻译服务",
+        "description": "提供机器翻译，并复用会话中已保存的翻译结果。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-voice-input-bundle",
+      "meta": {
+        "title": "语音输入",
+        "description": "在本机使用 SenseVoice 转写录音，首次使用需安装依赖。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-experimental-worktree",
+      "meta": {
+        "title": "工作树服务",
+        "description": "创建命名的 Git 工作树，并切换当前会话的工作目录。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-file-reference-local",
+      "meta": {
+        "title": "本地文件引用",
+        "description": "提供本地文件的搜索和引用能力。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-fs-local",
+      "meta": {
+        "title": "本地文件系统",
+        "description": "使用本地文件系统实现文件访问服务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-fs-observation-policy",
+      "meta": {
+        "title": "文件编辑保护",
+        "description": "要求 AI 编辑前先读取文件，并在文件发生变化时重新确认内容。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-fs-sandbox",
+      "meta": {
+        "title": "文件沙箱访问",
+        "description": "按当前权限模式限制文件写入和编辑范围。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-goal",
+      "meta": {
+        "title": "会话目标服务",
+        "description": "记录会话目标，并管理目标的状态和生命周期。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-goal-round-driver",
+      "meta": {
+        "title": "目标自动续行",
+        "description": "在条件和额度允许时，让 AI 继续推进当前会话的目标。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-harness-dev-context",
+      "meta": {
+        "title": "Harness 开发上下文",
+        "description": "向模型提供 Harness 源码目录与 Web 地址，不因此改变系统提示词。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-headless",
+      "meta": {
+        "title": "无界面运行配置",
+        "description": "在 dsh-base 上直接使用核心 Agent/Session 执行单次任务，不包含 Host、HTTP 或浏览器层。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-headless/startup"
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-hmr",
+      "meta": {
+        "title": "插件热重载",
+        "description": "在应用运行期间重新加载插件代码和配置。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-host-directory-picker-auto",
+      "meta": {
+        "title": "目录选择方式适配",
+        "description": "根据运行环境选择系统目录对话框或应用内目录浏览。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-host-open-in-app",
+      "meta": {
+        "title": "外部应用打开服务",
+        "description": "查找可用的本地应用，并用所选应用打开文件或工作区。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-host-plugin-inventory",
+      "meta": {
+        "title": "插件清单服务",
+        "description": "提供当前插件条目、配置启用状态和运行状态的只读清单。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-host-product-telemetry-otel",
+      "meta": {
+        "title": "产品使用事件上报",
+        "description": "通过 OpenTelemetry 向配置的服务上报指定产品使用事件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-host-webserver",
+      "meta": {
+        "title": "Web 服务",
+        "description": "注册网页和接口路由，提供 HTTP 服务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-jobs-local",
+      "meta": {
+        "title": "本地后台任务",
+        "description": "管理当前进程中的后台任务及其运行状态。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-llm",
+      "meta": {
+        "title": "模型调用服务",
+        "description": "为不同模型提供统一的调用接口。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-llm-deepseek-account",
+      "meta": {
+        "title": "DeepSeek 账号模型接入",
+        "description": "使用已登录的 DeepSeek 账号连接模型服务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-llm-deepseek-api-key",
+      "meta": {
+        "title": "DeepSeek API 密钥接入",
+        "description": "使用 API 密钥连接 DeepSeek 模型服务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-llm-pi-ai",
+      "meta": {
+        "title": "pi-ai 模型适配",
+        "description": "通过 pi-ai 为 DeepSeek Harness 提供 DeepSeek 模型适配，作为 dsh-llm-deepseek 的设计验证实现。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-llm-retry",
+      "meta": {
+        "title": "模型请求重试",
+        "description": "按模型提供方的策略重试失败的请求。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-mcp-resources",
+      "meta": {
+        "title": "MCP 资源访问",
+        "description": "让 AI 发现并读取已接入 MCP 服务提供的资源。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-message-feedback",
+      "meta": {
+        "title": "消息反馈记录",
+        "description": "记录用户对助手回复的赞、踩和补充意见。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-message-quotes",
+      "meta": {
+        "title": "消息引用",
+        "description": "引用选中的文本，并用 Markdown 引用块展示。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-office-to-pdf",
+      "meta": {
+        "title": "Office 转 PDF",
+        "description": "将 Word、Excel 和 PowerPoint 等文档转换为 PDF，供预览使用。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-otel",
+      "meta": {
+        "title": "OpenTelemetry 上报服务",
+        "description": "为产品事件和会话日志提供独立的数据上报通道。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-permission-presets",
+      "meta": {
+        "title": "权限模式服务",
+        "description": "管理用户选择的权限模式，统一对应的沙箱和审批策略。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-persona",
+      "meta": {
+        "title": "智能体角色设定",
+        "description": "为当前智能体提供组合中定义的角色与行为说明。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-personalized-recommendations",
+      "meta": {
+        "title": "个性化推荐",
+        "description": "针对你对 DSH 的个性化需求，在回答下方展示推荐卡片：想要能长期使用的页面或小工具时，提议新增个性化页面，点击创建后在后台生成；问到本应用怎么做某件事或缺少某项能力时，推荐对应的内置插件，点击启用后开启。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-plan-mode",
+      "meta": {
+        "title": "计划模式",
+        "description": "让 AI 先制定计划，并在用户审阅后切换到执行。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-plugin-manager",
+      "meta": {
+        "title": "插件管理服务",
+        "description": "管理当前运行配置中的插件与插件包，支持安装、移除和启停。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-plugin-manager/tools",
+      "meta": {
+        "title": "插件管理工具",
+        "description": ""
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-plugin-market",
+      "meta": {
+        "title": "插件索引",
+        "description": "为插件发现页面和 plugin_market 工具管理已配置的插件索引。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-plugin-market/tools"
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-plugin-package-inventory-deepseek",
+      "meta": {
+        "title": "DeepSeek 插件清单上报",
+        "description": "随官方模型 API 请求发送当前活跃插件包的清单。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-plugin-recommendations",
+      "meta": {
+        "title": "插件推荐",
+        "description": "问到本应用怎么做某件事或缺少某项能力时，在回答下方推荐对应的内置插件；点击启用后对所有会话生效，可在插件页关闭。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-ptc-runtime-node",
+      "meta": {
+        "title": "Node PTC 运行时",
+        "description": "在沙箱中的 Node 进程里执行用于调用工具的代码。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-pwsh-sandbox",
+      "meta": {
+        "title": "PowerShell 沙箱执行",
+        "description": "在当前沙箱权限范围内执行 PowerShell 命令。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-repeat-tool-reminder",
+      "meta": {
+        "title": "重复工具调用提醒",
+        "description": "在 AI 重复执行相同工具调用时，提示它调整做法。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-sandbox-local",
+      "meta": {
+        "title": "本地进程沙箱",
+        "description": "按操作系统提供进程隔离，限制命令的访问范围。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-sandbox-policy",
+      "meta": {
+        "title": "沙箱权限策略",
+        "description": "根据当前会话的权限模式和工作区，确定每次操作的限制。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-schedule",
+      "meta": {
+        "title": "任务调度",
+        "description": "保存自动化任务，到点后在原会话中执行，并为智能体提供管理任务的工具。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-sdk-app",
+      "meta": {
+        "title": "SDK 运行配置",
+        "description": "在 dsh-base 上提供标准输入输出 JSON-RPC 与进程生命周期管理。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-sdk-jsonrpc-server",
+      "meta": {
+        "title": "SDK 服务",
+        "description": "通过标准输入输出 JSON-RPC 为独立进程中的 SDK 客户端提供服务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-sdk-minimal"
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session",
+      "meta": {
+        "title": "会话记录",
+        "description": "记录会话中的消息、工具调用和运行事件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-checkpoint-policy",
+      "meta": {
+        "title": "会话检查点",
+        "description": "在模型请求和可能产生外部影响的工具操作前保存会话记录。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-log-deepseek",
+      "meta": {
+        "title": "DeepSeek 会话日志上传",
+        "description": "启用后，随官方模型 API 请求向 DeepSeek 上传会话日志。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-log-export",
+      "meta": {
+        "title": "会话日志导出",
+        "description": "提供会话日志导出命令和下载功能。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-persistence-jsonl",
+      "meta": {
+        "title": "会话日志持久保存",
+        "description": "将会话日志保存为本地 JSONL 文件，供后续恢复和读取。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-projection",
+      "meta": {
+        "title": "会话状态汇总",
+        "description": "从会话日志生成标题、状态等信息，供其他功能读取。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-projection-cache",
+      "meta": {
+        "title": "会话状态缓存",
+        "description": "缓存从会话日志生成的状态，供会话列表等功能快速读取。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-query-sqlite",
+      "meta": {
+        "title": "会话查询与搜索",
+        "description": "查询会话记录，并在配置启用时提供 SQLite 全文搜索。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-reference",
+      "meta": {
+        "title": "跨会话引用",
+        "description": "为 AI 提供其他会话的只读内容快照。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-stats",
+      "meta": {
+        "title": "会话统计",
+        "description": "汇总会话的交互次数和耗时等统计信息。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-telemetry-otel",
+      "meta": {
+        "title": "反馈会话日志上传",
+        "description": "按反馈授权策略，通过 OpenTelemetry 上传相关会话日志。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-title",
+      "meta": {
+        "title": "会话标题服务",
+        "description": "保存和读取会话标题，并管理标题生成方式。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-title-all-prompts-llm",
+      "meta": {
+        "title": "全部消息生成标题",
+        "description": "使用会话中的全部用户消息生成标题。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-title-first-prompt-llm",
+      "meta": {
+        "title": "首条消息生成标题",
+        "description": "根据会话中的首条消息，使用模型生成标题。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-session-turn-outline",
+      "meta": {
+        "title": "会话轮次目录",
+        "description": "生成会话轮次目录，支持定位和跳转历史交互。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-settings",
+      "meta": {
+        "title": "设置服务",
+        "description": "为其他插件提供统一的用户设置接口。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-shell-env",
+      "meta": {
+        "title": "命令环境变量",
+        "description": "为命令执行工具统一提供 DSH 环境变量。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-skill",
+      "meta": {
+        "title": "技能注册服务",
+        "description": "汇总不同来源的技能，供 AI 查询和使用。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-skill-badge",
+      "meta": {
+        "title": "DSH",
+        "description": "提供官方 powered-by-DSH 徽章技能。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-skill-filesystem",
+      "meta": {
+        "title": "本地技能加载",
+        "description": "从本地目录发现和读取技能。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-skill-office",
+      "meta": {
+        "title": "Office 技能",
+        "description": "提供 Word、PowerPoint、Excel 的内置工作流和 LibreOffice Kit 操作。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-spill-local",
+      "meta": {
+        "title": "本地长结果存储",
+        "description": "将过长的工具结果保存到会话专用的本地文件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-spill-policy",
+      "meta": {
+        "title": "工具结果长度控制",
+        "description": "限制直接放入上下文的工具结果长度，并保留完整结果的读取路径。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-storage",
+      "meta": {
+        "title": "数据存储服务",
+        "description": "统一管理插件使用的存储后端和数据访问方式。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-storage-domain",
+      "meta": {
+        "title": "结构化数据存储",
+        "description": "按数据结构校验和保存键值数据，并通知其他插件发生了变更。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-storage-json",
+      "meta": {
+        "title": "JSON 文件存储",
+        "description": "将键值数据保存为本地 JSON 文件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-subagent",
+      "meta": {
+        "title": "子智能体服务",
+        "description": "管理子智能体后端，为任务委派提供统一接口。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-subagent-fork-in-process",
+      "meta": {
+        "title": "继承上下文子智能体后端",
+        "description": "使用父会话的一段历史创建子智能体。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-subagent-spawn-in-process",
+      "meta": {
+        "title": "新建子智能体后端",
+        "description": "在当前进程中新建子智能体，执行独立任务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-subprocess-local",
+      "meta": {
+        "title": "本地子进程",
+        "description": "为其他插件提供本地进程的启动和管理能力。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-system-prompt",
+      "meta": {
+        "title": "系统提示词组装",
+        "description": "汇总各插件提供的系统提示词内容。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-terminal",
+      "meta": {
+        "title": "持久终端服务",
+        "description": "管理可持续交互的终端会话及其输入、输出和清理。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-terminal-bash",
+      "meta": {
+        "title": "持久 Shell 后端",
+        "description": "提供可跨多次调用保留状态的 Shell 终端。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-time-context",
+      "meta": {
+        "title": "时间感知",
+        "description": "每一步把当前时间、浏览器时区和距上一条消息的时长告诉模型。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-token-meter",
+      "meta": {
+        "title": "Token 计量",
+        "description": "估算模型上下文的 Token 用量，供压缩等功能判断预算。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-ask-user",
+      "meta": {
+        "title": "向用户提问工具",
+        "description": "让 AI 在需要补充信息或选择时向用户提问。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-bash",
+      "meta": {
+        "title": "Bash 命令工具",
+        "description": "让 AI 执行 Bash 命令，并按配置管理后台运行和权限申请。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-bash-persistent",
+      "meta": {
+        "title": "持久 Bash 工具",
+        "description": "让 AI 在保留状态的 Bash 会话中连续执行命令。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-call-timeout-policy",
+      "meta": {
+        "title": "工具调用超时控制",
+        "description": "按各工具的时限发出取消信号，并返回超时结果。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-cordis",
+      "meta": {
+        "title": "插件 API 查询工具",
+        "description": "让 AI 在开发插件前查询服务端和浏览器端的可用 API。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-cordis/host",
+      "meta": {
+        "title": "插件 API 检查服务",
+        "description": ""
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-executor-native",
+      "meta": {
+        "title": "原生工具执行",
+        "description": "直接执行模型发起的工具调用。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-executor-ptc",
+      "meta": {
+        "title": "PTC 工具执行",
+        "description": "通过 run_code 程序执行工具并生成 SDK 绑定。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-fs",
+      "meta": {
+        "title": "文件读写工具",
+        "description": "让 AI 读取、创建和编辑工作文件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-fs-search",
+      "meta": {
+        "title": "文件搜索工具",
+        "description": "让 AI 按文件名或文本内容搜索本地文件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-goal",
+      "meta": {
+        "title": "目标管理工具",
+        "description": "让 AI 设置、查看和更新当前会话目标。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-jobs",
+      "meta": {
+        "title": "后台任务工具",
+        "description": "让 AI 查看后台任务、读取输出或停止任务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-present",
+      "meta": {
+        "title": "文件交付工具",
+        "description": "让 AI 将工作区文件明确标记为本轮交付内容。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-pwsh",
+      "meta": {
+        "title": "PowerShell 命令工具",
+        "description": "让 AI 执行 PowerShell 命令。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-pwsh-persistent",
+      "meta": {
+        "title": "持久 PowerShell 工具",
+        "description": "让 AI 在保留状态的 PowerShell 会话中连续执行命令。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-ralph",
+      "meta": {
+        "title": "Ralph 迭代工具",
+        "description": "围绕同一目标逐轮运行新的子智能体，并传递上一轮的简要报告。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-schedule",
+      "meta": {
+        "title": "任务调度工具",
+        "description": "提供自动化任务的创建、查看、修改和删除工具。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-session-query",
+      "meta": {
+        "title": "会话历史工具",
+        "description": "按工作区权限搜索会话历史，并读取轨迹和事件。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-skill",
+      "meta": {
+        "title": "技能加载工具",
+        "description": "让 AI 按需加载技能说明。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-subagent",
+      "meta": {
+        "title": "子智能体委派工具",
+        "description": "让 AI 将任务交给子智能体，并获取运行结果。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-subagent-control",
+      "meta": {
+        "title": "子智能体控制工具",
+        "description": "让 AI 向子智能体发送消息或中断其运行。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-subagent/model-selection-settings",
+      "meta": {
+        "title": "子智能体模型选择设置",
+        "description": ""
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-terminal",
+      "meta": {
+        "title": "持久终端工具",
+        "description": "提供六个持久 PTY 工具，隔离会话所有权并集成后台任务。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-todo",
+      "meta": {
+        "title": "待办清单工具",
+        "description": "让 AI 创建和更新任务待办清单。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-web",
+      "meta": {
+        "title": "网页搜索与读取工具",
+        "description": "让 AI 搜索网页并读取页面内容。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-workflow",
+      "meta": {
+        "title": "工作流工具",
+        "description": "让 AI 编写并运行 JavaScript 脚本，编排多项工具操作。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-working-directory",
+      "meta": {
+        "title": "工作目录工具",
+        "description": "读取和修改当前会话的工作目录。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tool-workspace-dependencies",
+      "meta": {
+        "title": "工作区依赖",
+        "description": "提供内置 Python、Node.js 和 pnpm 的绝对路径。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-tools",
+      "meta": {
+        "title": "工具注册与执行",
+        "description": "管理可用工具及其调用执行流程。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-typert-loader",
+      "meta": {
+        "title": "Typert 类型加载",
+        "description": "加载插件生成的类型信息，供运行时查询和调用。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-typert-registry",
+      "meta": {
+        "title": "Typert 类型注册表",
+        "description": "为插件提供运行时类型信息和远程调用定义。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-user-approval",
+      "meta": {
+        "title": "用户审批服务",
+        "description": "向用户请求操作授权，并返回本次审批结果。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-user-questions",
+      "meta": {
+        "title": "用户提问服务",
+        "description": "让运行中的 AI 向用户提问并等待回答。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-web",
+      "meta": {
+        "title": "网页访问服务",
+        "description": "统一管理网页搜索和内容获取的服务提供方。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-web-app",
+      "meta": {
+        "title": "Web 应用运行支持",
+        "description": "提供前端页面资源，并连接 Web 应用所需的运行配置。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-web-app/startup",
+      "meta": {
+        "title": "Web 启动配置",
+        "description": ""
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-web-deepseek-api",
+      "meta": {
+        "title": "DeepSeek 网页搜索与抓取 API",
+        "description": "通过 DeepSeek Search API 搜索网页、Fetch API 抓取网页正文。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-web-fetch-http",
+      "meta": {
+        "title": "公开网页获取",
+        "description": "读取无需登录的 HTTP 或 HTTPS 网页内容。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-web-search-deepseek",
+      "meta": {
+        "title": "DeepSeek 网页搜索",
+        "description": "通过 DeepSeek 提供网页搜索结果。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-workflow-ptc",
+      "meta": {
+        "title": "工作流执行引擎",
+        "description": "使用共享的 PTC 运行时执行工作流编排代码。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-working-directory",
+      "meta": {
+        "title": "会话工作目录",
+        "description": "管理会话工作目录，保存目录变更并向模型提供上下文。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-workspace",
+      "meta": {
+        "title": "工作区管理",
+        "description": "保存工作区信息，并管理工作区与会话的关联。"
+      }
+    },
+    {
+      "moduleName": "@deepseek-ai/dsh-workspace-changes",
+      "meta": {
+        "title": "工作区变更记录",
+        "description": "记录每轮任务的文件变化，供逐文件比较。"
+      }
+    },
+    {
+      "moduleName": "cordis:group"
+    }
+  ]
+}

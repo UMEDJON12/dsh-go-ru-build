@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="antigravity_quota_replace_title">替换 Gemini 用量查询快捷方式？</string>
+    <string name="antigravity_quota_replace_message">原文件会在同一文件夹中备份为 main.lua.bak。新的快捷方式会打开 DSH Go RU，你可以在那里查询用量。</string>
+    <string name="antigravity_quota_replace_confirm">备份并替换</string>
+    <string name="antigravity_quota_replace_cancel">取消</string>
+</resources>

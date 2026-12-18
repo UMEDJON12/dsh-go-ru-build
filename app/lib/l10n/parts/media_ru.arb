@@ -1,0 +1,244 @@
+{
+  "mediaGenerateTile": "Создать",
+  "mediaAiGenerated": "Сгенерировано ИИ",
+  "mediaCostEstimate": "Около {amount}",
+  "@mediaCostEstimate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSavedCount": "Сохранено {count} в «Фото»",
+  "@mediaSavedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaRegenerate": "Перегенерировать",
+  "mediaCopyPrompt": "Копировать промпт",
+  "mediaFileGone": "Файл пропал",
+  "mediaKindImage": "Изображение",
+  "mediaKindVideo": "Видео",
+  "mediaTitleImage": "Новое изображение",
+  "mediaTitleVideo": "Новое видео",
+  "mediaOpenElsewhere": "Открыть в другом приложении",
+  "mediaShowInFiles": "Показать в файлах",
+  "mediaGenerating": "Генерация",
+  "mediaGeneratingProgress": "Генерация · {progress}",
+  "@mediaGeneratingProgress": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaCancelled": "Отменено",
+  "mediaNotGenerated": "Не создано",
+  "mediaPartial": "{done} из {total}",
+  "@mediaPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaCount": "{count, plural, one{{count} изображение} few{{count} изображения} many{{count} изображений} other{{count} изображения}}",
+  "@mediaCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaSeconds": "{seconds} с",
+  "@mediaSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaImageOf": "Изображение {index} из {count}",
+  "@mediaImageOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaPageOf": "{index} из {count}",
+  "@mediaPageOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaErrorPolicyInput": "Описание не прошло модерацию",
+  "mediaErrorPolicyOutput": "Результат не прошёл модерацию",
+  "mediaErrorAuth": "Сервис не авторизован",
+  "mediaErrorBalance": "Недостаточно средств",
+  "mediaErrorQuota": "Лимит на сегодня исчерпан",
+  "mediaErrorUnavailable": "Сервис пока недоступен",
+  "mediaErrorExpired": "Результат истёк",
+  "mediaErrorGeneric": "Не удалось создать",
+  "mediaVary": "Вариант",
+  "mediaEdit": "Изменить",
+  "mediaRevise": "Доработать",
+  "mediaUpscale": "Увеличить",
+  "mediaMakeVideo": "Сделать видео",
+  "mediaDetailModel": "Модель",
+  "mediaDetailSize": "Размер",
+  "mediaDetailCost": "Стоимость",
+  "mediaDetailProvenance": "Происхождение",
+  "mediaDetailFile": "Файл",
+  "mediaOriginalPrompt": "Оригинал: {text}",
+  "@mediaOriginalPrompt": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaProvenanceC2pa": "C2PA",
+  "mediaProvenanceImplicit": "Встроено",
+  "mediaProvenanceVisible": "Видимая метка",
+  "mediaModeExit": "Выйти из режима создания",
+  "mediaModeLabel": "Параметры создания: {summary}",
+  "@mediaModeLabel": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaParamModel": "Модель",
+  "mediaParamAspect": "Пропорции",
+  "mediaParamCount": "Количество",
+  "mediaParamQuality": "Качество",
+  "mediaParamDuration": "Длительность",
+  "mediaQualityAuto": "Авто",
+  "mediaQualityStandard": "Стандарт",
+  "mediaQualityHigh": "HD",
+  "mediaQuality4k": "4K",
+  "mediaQualityLevelLow": "Низкое",
+  "mediaQualityLevelMedium": "Среднее",
+  "mediaQualityLevelHigh": "Высокое",
+  "mediaModelPick": "Выбрать",
+  "mediaPickModelFirst": "Сначала выберите модель",
+  "mediaPricePerImage": "{price} / изображение",
+  "@mediaPricePerImage": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaPricePerSecond": "{price} / с",
+  "@mediaPricePerSecond": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaManageModels": "Управление",
+  "mediaHintImage": "Опишите картинку…",
+  "mediaHintVideo": "Опишите сцену и кадр…",
+  "mediaHintEdit": "Как изменить…",
+  "mediaFirstFrame": "Первый",
+  "mediaLastFrame": "Последний",
+  "mediaNoLastFrame": "Эта модель не поддерживает последний кадр",
+  "mediaNoRefs": "Эта модель не поддерживает опорные изображения",
+  "mediaRefLimit": "До {count} опорных изображений",
+  "@mediaRefLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaNoDescription": "Сначала опишите",
+  "mediaDescriptionTooLong": "Слишком длинно для генерации. Сократите описание",
+  "mediaInstallTitle": "Изображения и видео",
+  "mediaInstallBody": "На этом хосте ещё нет плагина изображений и видео",
+  "mediaInstallAction": "Установить на этот хост",
+  "mediaUnavailableTitle": "Режим генерации недоступен",
+  "mediaUnavailableBody": "Плагин изображений и видео на этом хосте несовместим. Нужную картинку можно описать прямо в чате.",
+  "mediaUnavailableAction": "Управление плагинами",
+  "mediaSettingsTitle": "Изображения и видео",
+  "searchKwMediaGeneration": "генерация изображений,текст в изображение,генерация видео,ии-арт,создание изображений,создание видео",
+  "mediaSettingsDefaults": "По умолчанию",
+  "mediaSettingsLegacyDefault": "Старое общее значение по умолчанию",
+  "mediaSettingsLegacyDefaultHint": "Настройка из 0.2.x; применяется, когда у типа нет своего по умолчанию",
+  "mediaSettingsLegacyDefaultStale": "Его сервис недоступен; очистите, чтобы генерация не сбоила",
+  "mediaSettingsLegacyDefaultClear": "Очистить старое общее значение по умолчанию",
+  "mediaSettingsDefaultModel": "Модель по умолчанию",
+  "mediaSettingsDefaultFooterLegacy": "У старого плагина одна модель по умолчанию; обновите его, чтобы задавать изображения и видео отдельно.",
+  "mediaSettingsDefaultsFooter": "Выберите модель по умолчанию для изображений и видео; оставьте «Авто», чтобы брать первую доступную.",
+  "mediaSettingsNoVideoModels": "В каталоге этого хоста ещё нет видеомоделей",
+  "mediaSettingsServices": "Сервисы",
+  "mediaSettingsAddService": "Добавить сервис",
+  "mediaSettingsAddServiceHint": "Начните с пресета провайдера — адрес, протокол и модели заполнятся сами",
+  "mediaSettingsServiceLimit": "Не более {count} сервисов",
+  "mediaSettingsNoServices": "Сервисов пока нет. Добавьте провайдера, чтобы начать создавать изображения и видео.",
+  "mediaSettingsNoModels": "Модели не выбраны",
+  "mediaSettingsKeyMissing": "Нет API-ключа",
+  "mediaSettingsCatalogMissing": "Плагин на этом хосте не предоставляет каталог моделей. Существующие сервисы можно редактировать, но добавить новые пока нельзя, и модель по умолчанию тоже не выбрать.",
+  "mediaSettingsCatalogBroken": "Каталог моделей не читается (возможно, версия несовместима). Существующие сервисы можно редактировать, но добавить новые пока нельзя, и модель по умолчанию тоже не выбрать.",
+  "mediaSettingsCatalogEmpty": "В каталоге моделей пока нет моделей. Существующие сервисы можно редактировать, но добавить новые пока нельзя, и модель по умолчанию тоже не выбрать.",
+  "mediaSettingsNoPresets": "В этом каталоге пока нет сервисов для добавления.",
+  "mediaSettingsLimits": "Лимиты запросов",
+  "mediaSettingsLimitsHint": "Ограничивает число изображений и байты на запрос; по умолчанию — жёсткие лимиты плагина",
+  "mediaSettingsMaxImages": "Изображений на запрос",
+  "mediaSettingsMaxImageBytes": "Макс. байт на оригинал",
+  "mediaSettingsMaxResponseBytes": "Макс. байт ответа провайдера",
+  "mediaSettingsMaxTotalImageBytes": "Макс. байт изображений на запрос",
+  "mediaSettingsMaxVideoBytes": "Макс. байт видео",
+  "mediaSettingsBudget": "Защита от расходов",
+  "mediaSettingsDailyBudget": "Дневной бюджет (CNY)",
+  "mediaSettingsDailyBudgetHint": "Сбрасывается по шанхайской дате; когда сумма израсходована, генерация приостанавливается",
+  "mediaSettingsUnknownPriceHold": "Резерв на запрос при неизвестной цене (CNY)",
+  "mediaSettingsUnknownPriceHoldHint": "Резервируется на каждый запрос; это не потолок тарифа провайдера",
+  "mediaSettingsApiKey": "API-ключ",
+  "mediaSettingsReuseKey": "Переиспользовать ключ",
+  "mediaSettingsReuseKeyHint": "Изображения и видео от одного провайдера могут использовать один API-ключ — вводить его ещё раз не нужно.",
+  "mediaSettingsReuseKeyNone": "Других сервисов этого провайдера пока нет.",
+  "mediaSettingsReuseKeyShared": "Общий",
+  "mediaSettingsModels": "Модели",
+  "mediaSettingsModelsEmpty": "В каталоге нет моделей для этого протокола",
+  "mediaSettingsModelKeepOne": "Оставьте хотя бы одну модель",
+  "mediaSettingsModelMissing": "Нет в каталоге",
+  "mediaSettingsAdvanced": "Дополнительно",
+  "mediaSettingsBaseUrl": "Базовый URL API",
+  "mediaSettingsBaseUrlInvalid": "Адрес должен начинаться с https://",
+  "mediaSettingsProvider": "ID провайдера",
+  "mediaSettingsKeyRef": "Имя учётных данных",
+  "mediaSettingsKeyRefInvalid": "Только буквы, цифры и подчёркивания",
+  "mediaSettingsResponseFormat": "Формат ответа",
+  "mediaSettingsResponseFormatAuto": "По протоколу",
+  "mediaSettingsServiceId": "ID сервиса",
+  "mediaSettingsServiceGone": "Сервиса больше нет",
+  "mediaSettingsServiceGoneBody": "Возможно, его удалили в другом месте. Вернитесь назад, чтобы добавить его заново.",
+  "mediaSettingsDelete": "Удалить сервис",
+  "mediaSettingsDeleteTitle": "Удалить «{name}»?",
+  "mediaSettingsDeleteBody": "Удаляется только запись сервиса на этом хосте; API-ключ сохраняется. Модели по умолчанию, указывающие на него, тоже очищаются.",
+  "mediaSettingsNoImageModels": "В каталоге пока нет моделей изображений",
+  "mediaSettingsNoAvailableService": "Готовых сервисов пока нет (добавьте сервис и укажите ключ)",
+  "mediaSettingsNoImageService": "Готовых сервисов изображений пока нет (добавьте сервис и укажите ключ)",
+  "mediaSettingsNoVideoService": "Готовых сервисов видео пока нет (добавьте сервис и укажите ключ)",
+  "mediaSettingsKeyExternal": "Управляется другой настройкой; здесь только ссылка на неё",
+  "mediaSettingsEnabledHint": "Отключает этот сервис для генерации"
+}

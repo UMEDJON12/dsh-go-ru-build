@@ -1,0 +1,32 @@
+{
+  "hiveAccessImageFailed": "无法加载图片",
+  "hiveAccessChooseRecipient": "选择收件人",
+  "hiveAccessImageLoading": "正在加载图片",
+  "hiveAccessPermission": "权限请求",
+  "hiveAccessReviewConfirm": "请其他智能体复核？",
+  "hiveAccessReviewDisclosure": "当前智能体可能会把本次对话中相关的内容或结果发送给所连接主机上的 {agents}。",
+  "@hiveAccessReviewDisclosure": {
+    "placeholders": {
+      "agents": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveAccessCopyMessage": "复制消息",
+  "hiveAccessAcrossConfirm": "创建跨设备的群聊？",
+  "hiveAccessAcrossDisclosure": "任务以及相关的共享消息或文件可能会发送给以下成员及其设备：{members}。",
+  "@hiveAccessAcrossDisclosure": {
+    "placeholders": {
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveAccessNotFound": "该项目已不可用",
+  "hiveAccessAttachmentLimit": "附件大小或数量超出限制",
+  "hiveAccessUnsupported": "此主机不支持该操作",
+  "hiveAccessDisconnected": "连接已断开。请重新连接后再试。",
+  "hiveAccessBusy": "智能体正忙，或主机已达到会话上限",
+  "hiveAccessInvalidInput": "请检查请求后再试",
+  "hiveAccessActionFailed": "主机未能完成请求"
+}

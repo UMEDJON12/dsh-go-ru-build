@@ -1,0 +1,487 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dsh_app/l10n/l10n.dart';
+import 'package:dsh_app/state/agent_backend_state.dart';
+import 'package:dsh_app/state/agent_settings_state.dart';
+import 'package:dsh_app/state/agent_transcript_cache.dart';
+import 'package:dsh_app/state/connection_state.dart';
+import 'package:dsh_app/state/hosts_state.dart';
+import 'package:dsh_app/ui/chat/agent/agent_model_sheet.dart';
+import 'package:dsh_client/dsh_client.dart';
+import 'package:dsh_client/src/hive/node.dart'; // Real feed, with an isolated synthetic Host.
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../chat/reader_regression_test.dart' show activate, nodes;
+import '../chat/support/harness.dart' show testTheme, usePhoneView;
+
+const _model = 'gemini-4-hydrogen';
+const _levels = ['low', 'medium', 'high', 'xhigh'];
+
+class _MemoryCache extends AgentTranscriptCache {
+  final Map<(String, String), List<AgentEvent>> rows = {};
+  @override
+  void write(String host, String key, List<AgentEvent> events) => rows[(host, key)] = List.of(events);
+  @override
+  List<AgentEvent>? peek(String host, String key) => rows[(host, key)];
+  @override
+  Future<List<AgentEvent>?> read(String host, String key) async => peek(host, key);
+  @override
+  Future<void> flush() async {}
+}
+
+class _NoHttp extends Fake implements HttpClient {}
+
+class _Connection extends DshConnection {
+  _Connection(this.socket) : super(Uri.parse('http://127.0.0.1:9'), httpClient: _NoHttp());
+  final _HostSocket socket;
+
+  @override
+  Future<WebSocket> connectWebSocket(String path, {Duration? timeout}) async => socket;
+}
+
+/// Only the wire peer is a fixture. The UI, Riverpod state, route lifetime,
+/// preferences, AgentChannel, request ids, decoding and session rules are real.
+class _TestHost extends ActiveHostController {
+  _TestHost(this.host);
+  final HostRef host;
+  @override
+  HostRef build() => host;
+}
+
+class _HostSocket extends Fake implements WebSocket {
+  _HostSocket({required this.backend, this.live = false, this.linked = false});
+
+  // Production remembers the last chat per host through notifier rebuilds.
+  // Use a unique host per test, rather than leaking between its fixtures.
+  static var _next = 0;
+  final hostRef = HostRef.ssh('effort-fixture-${_next++}');
+  String get hostScope => 'ssh.${hostRef.id}';
+  final String backend;
+  final bool linked;
+  final _node = HiveNode('effort-test-host');
+  HiveLink? _feedLink;
+  bool _seeded = false;
+  bool live;
+  bool reject = false;
+  bool closeOnce = false;
+  Completer<void>? delaySet;
+  Completer<void>? delayModel;
+  List<String> levels = _levels;
+  String? recordedEffort = 'medium';
+  final calls = <Map<String, Object?>>[];
+  final protocolErrors = <String>[];
+  final _replies = StreamController<dynamic>();
+  String get key => '$backend/saved';
+
+  List<Map<String, Object?>> of(String op) => [
+    for (final row in calls)
+      if (row['op'] == op) row,
+  ];
+
+  @override
+  StreamSubscription<dynamic> listen(
+    void Function(dynamic)? onData, {
+    Function? onError,
+    void Function()? onDone,
+    bool? cancelOnError,
+  }) => _replies.stream.listen(onData, onError: onError, onDone: onDone, cancelOnError: cancelOnError);
+
+  @override
+  Future<dynamic> close([int? code, String? reason]) {
+    _feedLink?.down();
+    return _replies.close();
+  }
+
+  @override
+  void add(dynamic data) {
+    final decoded = jsonDecode(data as String);
+    if (decoded is List<Object?>) {
+      if (_feedLink case final link?) {
+        link.receive(decoded);
+      } else {
+        protocolErrors.add('feed frame without a negotiated link');
+      }
+      return;
+    }
+    final request = (decoded as Map).cast<String, Object?>();
+    calls.add(request);
+    unawaited(_replyTo(request));
+  }
+
+  List<AgentEvent> get history => [
+    {'type': 'session.ready', 'sessionId': 'saved', 'cwd': '/workspace', 'model': _model},
+    {'type': 'session.title', 'title': 'Старый тестовый чат'},
+    {'type': 'effort.changed', 'effort': recordedEffort},
+  ];
+
+  Map<String, Object?> get attachment => {
+    'key': key,
+    'sessionId': 'saved',
+    'backendId': backend,
+    'cwd': '/workspace',
+    'capabilities': {
+      'models': {
+        'current': _model,
+        'options': [
+          {'id': _model, 'label': 'Gemini 4 Hydrogen'},
+          if (delayModel != null) {'id': 'fixture-alternative', 'label': 'Вторая тестовая модель'},
+        ],
+      },
+      'effort': {
+        'current': recordedEffort,
+        'levels': [
+          for (final level in levels) {'id': level, 'label': level},
+        ],
+      },
+    },
+    'events': history,
+  };
+
+  Future<void> _replyTo(Map<String, Object?> request) async {
+    void frame(Map<String, Object?> json) => _replies.add(jsonEncode(json));
+    void ok([Object? data]) => frame({'id': request['id'], 'ok': true, 'result': data});
+    void fail(String code, String message) => frame({
+      'id': request['id'],
+      'ok': false,
+      'error': {'code': code, 'message': message},
+    });
+
+    Map<String, Object?> attached() {
+      if (request['feed'] != true) return attachment;
+      if (_feedLink == null) protocolErrors.add('attachment requested a feed without a link');
+      final feed = _node.feed('s/$key');
+      if (!_seeded) {
+        for (final event in history) {
+          feed.append(event);
+        }
+        _seeded = true;
+      }
+      return (Map<String, Object?>.of(attachment)..remove('events'))..['feed'] = '${_node.id}/s/$key';
+    }
+
+    switch (request['op']) {
+      case 'link':
+        final client = request['node'];
+        if (client is! String || client.isEmpty) {
+          protocolErrors.add('invalid link node');
+          fail('invalid', 'invalid link node');
+          return;
+        }
+        if (!linked) {
+          fail('unknown-op', 'Older Host has no Hive feed');
+          return;
+        }
+        ok({'v': 1, 'node': _node.id});
+        _feedLink = _node.link(client, (payload) => _replies.add(jsonEncode(payload)));
+      case 'attach':
+        if (request['key'] != key) {
+          protocolErrors.add('wrong conversation key');
+          fail('invalid', 'wrong conversation key');
+          return;
+        }
+        live ? ok(attached()) : fail('not-live', 'fixture: stopped');
+      case 'open':
+        final target = request['target'] as Map;
+        if (target['kind'] != 'resume' ||
+            target['sessionId'] != 'saved' ||
+            target['cwd'] != '/workspace' ||
+            request['backend'] != backend) {
+          protocolErrors.add('scope mismatch or unexpected new chat');
+          fail('invalid', 'scope mismatch or unexpected new chat');
+          return;
+        }
+        live = true;
+        ok(attached());
+      case 'effort':
+        if (request['key'] != key) {
+          protocolErrors.add('wrong conversation key');
+          fail('invalid', 'wrong conversation key');
+          return;
+        }
+        if (delaySet case final delay?) await delay.future;
+        if (closeOnce) {
+          closeOnce = false;
+          live = false;
+          fail('not-live', 'fixture: reaped between attachment and choice');
+          return;
+        }
+        if (!live) {
+          protocolErrors.add('effort written without a live session');
+          fail('not-live', 'session is stopped');
+          return;
+        }
+        if (reject) {
+          fail('invalid', 'PRIVATE_FIXTURE_DETAIL');
+        } else {
+          recordedEffort = request['effort'] as String?;
+          final event = {'type': 'effort.changed', 'effort': recordedEffort};
+          if (_feedLink != null) {
+            _node.feed('s/$key').append(event);
+          } else {
+            frame({
+              'op': 'events',
+              'key': key,
+              'events': [event],
+            });
+          }
+          ok({});
+        }
+      case 'model':
+        if (request['key'] != key || request['model'] != 'fixture-alternative' || delayModel == null) {
+          protocolErrors.add('wrong model destination');
+          fail('invalid', 'wrong model destination');
+          return;
+        }
+        await delayModel!.future;
+        ok({'kind': 'switched'});
+      case 'detach':
+        ok({});
+      default:
+        fail('unexpected', 'unexpected synthetic operation');
+        protocolErrors.add('unexpected operation ${request['op']}');
+    }
+  }
+}
+
+Future<ProviderContainer> _mount(
+  WidgetTester tester,
+  _HostSocket host, {
+  bool saved = true,
+  bool composer = false,
+}) async {
+  final backend = host.backend;
+  SharedPreferences.setMockInitialValues({
+    'agent_defaults.${host.hostScope}.$backend': jsonEncode({
+      'model': _model,
+      'effort': 'high',
+      'learned': true,
+      'models': [
+        {'id': _model, 'label': 'Gemini 4 Hydrogen'},
+      ],
+      'efforts': [
+        for (final level in _levels) {'id': level, 'label': level},
+      ],
+    }),
+    if (saved)
+      'agent_session.${host.hostScope}.$backend': jsonEncode({
+        'sessionId': 'saved',
+        'cwd': '/workspace',
+        'title': 'Старый тестовый чат',
+      }),
+  });
+  final cache = _MemoryCache();
+  if (saved) {
+    cache.write(host.hostScope, host.key, host.history);
+    await cache.flush();
+  }
+  final connection = _Connection(host);
+  final container = ProviderContainer(
+    overrides: [
+      activeAgentBackendProvider.overrideWithValue(backend),
+      activeHostProvider.overrideWith(() => _TestHost(host.hostRef)),
+      activeConnectionProvider.overrideWithValue(
+        AsyncData(HostConnection(client: DshClient(connection), isLocal: true)),
+      ),
+      agentTranscriptCacheProvider.overrideWithValue(cache),
+      agentBackendsProvider.overrideWith(
+        (_) async => AgentBackendsSnapshot.fromJson({
+          'backends': [
+            {'id': backend, 'label': 'Antigravity', 'installed': true},
+          ],
+        }),
+      ),
+    ],
+  );
+  addTearDown(() async {
+    container.dispose();
+    await cache.flush();
+    connection.close();
+    expect(host.protocolErrors, isEmpty);
+  });
+  usePhoneView(tester);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: MaterialApp(
+        theme: testTheme(Brightness.light),
+        locale: AppLocale.ru,
+        localizationsDelegates: [L10n.delegate, ...GlobalMaterialLocalizations.delegates],
+        supportedLocales: const [AppLocale.ru],
+        home: Scaffold(body: Center(child: composer ? const AgentComposerModelPill() : const AgentModelChip())),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return container;
+}
+
+Future<void> _show(WidgetTester tester) async {
+  final model = nodes(tester).firstWhere((n) => n.label.contains('Gemini 4 Hydrogen'));
+  activate(model);
+  await tester.pumpAndSettle();
+  expect(find.text(appL10n.viewModelSelect), findsOneWidget);
+}
+
+Future<void> _pick(WidgetTester tester, String russianLevel) async {
+  final label = appL10n.viewModelEffortLabel(russianLevel);
+  expect(nodes(tester).where((n) => n.label == label), hasLength(1));
+  activate(nodes(tester).singleWhere((n) => n.label == label));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _defaultStill(_HostSocket host, String value) async =>
+    expect((await readAgentChatDefaults(host.hostRef, host.backend)).effort, value);
+
+void main() {
+  setUp(() => AppLocale.use(AppLocale.ru));
+  tearDown(() => AppLocale.use(AppLocale.zhCN));
+
+  testWidgets('suspended Antigravity: chooser wakes the same saved chat and really saves the selected level', (
+    tester,
+  ) async {
+    final host = _HostSocket(backend: 'acp:agy');
+    final c = await _mount(tester, host);
+    expect(c.read(agentChatProvider).asleep, isTrue);
+    expect(c.read(agentChatControlsProvider).view.effort, 'medium');
+    expect(host.of('open'), isEmpty, reason: 'Reading history must not wake a session');
+    await _show(tester);
+    expect(find.text(appL10n.commonDefault), findsNothing);
+    await _pick(tester, 'Низкий');
+    expect(host.of('open'), hasLength(1));
+    expect(host.of('effort').single['effort'], 'low');
+    expect(host.recordedEffort, 'low');
+    expect(c.read(agentChatProvider).sessionId, 'saved');
+    expect(c.read(agentChatProvider).effort, 'low');
+    expect(nodes(tester).any((n) => n.label.contains('Низкий')), isTrue);
+    expect(find.text(appL10n.viewModelSelect), findsNothing);
+    await _defaultStill(host, 'high');
+    // Reopen that session: its decision belongs to it, not to the new tab.
+    await c.read(agentChatProvider.notifier).newChat();
+    await c
+        .read(agentChatProvider.notifier)
+        .resume(AgentSessionSummary(id: 'saved', cwd: '/workspace', title: 'Старый тестовый чат'));
+    await tester.pumpAndSettle();
+    expect(c.read(agentChatProvider).effort, 'low');
+    expect(host.of('open'), hasLength(1));
+  });
+
+  testWidgets('the same saved-chat level UI also works with the actual 2.1 Hive feed protocol', (tester) async {
+    final host = _HostSocket(backend: 'acp:agy', linked: true);
+    final c = await _mount(tester, host);
+    expect(c.read(agentChatProvider).asleep, isTrue);
+    expect(host.of('open'), isEmpty);
+    await _show(tester);
+    await _pick(tester, 'Низкий');
+    expect(host.of('link'), hasLength(1));
+    expect(host.of('open').single['feed'], isTrue);
+    expect(host.of('effort').single['key'], host.key);
+    expect(c.read(agentChatProvider).effort, 'low');
+    expect(host.recordedEffort, 'low');
+    await _defaultStill(host, 'high');
+  });
+
+  testWidgets('new Antigravity chat: composer choice writes only the default, with no start or request', (
+    tester,
+  ) async {
+    final host = _HostSocket(backend: 'acp:agy');
+    final c = await _mount(tester, host, saved: false, composer: true);
+    await _show(tester);
+    expect(find.text(appL10n.commonDefault), findsOneWidget);
+    await _pick(tester, 'Низкий');
+    expect(host.of('open'), isEmpty);
+    expect(host.of('effort'), isEmpty);
+    expect(c.read(agentChatProvider).sessionId, isNull);
+    await _defaultStill(host, 'low');
+  });
+
+  testWidgets('active Antigravity: no re-open, rejects safely and lets the same chooser retry', (tester) async {
+    final host = _HostSocket(backend: 'acp:agy', live: true)..reject = true;
+    final c = await _mount(tester, host);
+    await _show(tester);
+    await _pick(tester, 'Низкий');
+    expect(host.of('open'), isEmpty);
+    expect(c.read(agentChatProvider).effort, 'medium');
+    expect(find.text(appL10n.agentEffortNotSaved), findsOneWidget);
+    expect(find.textContaining('PRIVATE_FIXTURE_DETAIL'), findsNothing);
+    host.reject = false;
+    await _pick(tester, 'Высокий');
+    expect(host.of('effort').map((r) => r['effort']), ['low', 'high']);
+    expect(host.recordedEffort, 'high');
+    expect(c.read(agentChatProvider).effort, 'high');
+    await _defaultStill(host, 'high');
+  });
+
+  testWidgets('the reawakened agent can refuse an old cached level without a wire write or an invented selection', (
+    tester,
+  ) async {
+    final host = _HostSocket(backend: 'acp:agy')..levels = ['medium'];
+    final c = await _mount(tester, host);
+    await _show(tester);
+    await _pick(tester, 'Низкий');
+    expect(find.text(appL10n.agentEffortUnavailable), findsOneWidget);
+    expect(host.of('open'), hasLength(1));
+    expect(host.of('effort'), isEmpty);
+    expect(c.read(agentChatProvider).effort, 'medium');
+    await _defaultStill(host, 'high');
+  });
+
+  testWidgets('idle process reaped just before write: reattach or resume exactly once for the same key', (
+    tester,
+  ) async {
+    final host = _HostSocket(backend: 'acp:agy', live: true)..closeOnce = true;
+    final c = await _mount(tester, host);
+    await _show(tester);
+    await _pick(tester, 'Сверхвысокий');
+    expect(host.of('open'), hasLength(1));
+    expect(host.of('effort').map((m) => (m['key'], m['effort'])), [(host.key, 'xhigh'), (host.key, 'xhigh')]);
+    expect(c.read(agentChatProvider).sessionId, 'saved');
+    expect(c.read(agentChatProvider).effort, 'xhigh');
+  });
+
+  testWidgets('a late result never changes the next chat or closes its route', (tester) async {
+    final host = _HostSocket(backend: 'acp:agy', live: true)..delaySet = Completer<void>();
+    final c = await _mount(tester, host);
+    await _show(tester);
+    await _pick(tester, 'Низкий');
+    expect(host.of('effort'), hasLength(1));
+    await c.read(agentChatProvider.notifier).newChat();
+    host.delaySet!.complete();
+    await tester.pumpAndSettle();
+    expect(c.read(agentChatProvider).sessionId, isNull);
+    expect(c.read(agentChatControlsProvider).view.effort, 'high');
+    expect(find.text(appL10n.agentEffortReopenSheet), findsOneWidget);
+    expect(find.text(appL10n.viewModelSelect), findsOneWidget);
+  });
+
+  testWidgets('a late model acknowledgement cannot change another conversation', (tester) async {
+    final host = _HostSocket(backend: 'acp:agy', live: true)..delayModel = Completer<void>();
+    final c = await _mount(tester, host);
+    await _show(tester);
+    activate(nodes(tester).singleWhere((n) => n.label.contains('Вторая тестовая модель')));
+    await tester.pumpAndSettle();
+    expect(host.of('model').single['key'], host.key);
+    await c.read(agentChatProvider.notifier).newChat();
+    host.delayModel!.complete();
+    await tester.pumpAndSettle();
+    expect(host.protocolErrors, isEmpty);
+    expect(c.read(agentChatProvider).sessionId, isNull);
+    expect(c.read(agentChatProvider).model, isNull);
+    expect(c.read(agentChatControlsProvider).view.model, isNot('fixture-alternative'));
+  });
+
+  testWidgets('a native external agent keeps the backend-default reset', (tester) async {
+    final host = _HostSocket(backend: 'codex', live: true);
+    final c = await _mount(tester, host);
+    await _show(tester);
+    await _pick(tester, appL10n.commonDefault);
+    expect(host.of('effort').single['effort'], isNull);
+    expect(c.read(agentChatProvider).effort, isNull);
+    expect(host.of('open'), isEmpty);
+  });
+}

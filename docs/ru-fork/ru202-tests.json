@@ -1,0 +1,5059 @@
+{
+ "version": "2.0.0-ru.2+12140044",
+ "target": "Android arm64-v8a",
+ "flutter": {
+  "description": "Functional run; original CI bundling, followed by independent reruns of all affected libraries. The latest isolated file result replaces the earlier result, not accumulated. Non-Android platform cases may also be present. Silent hidden test harness events are excluded.",
+  "results": {
+   "success": 17715,
+   "skipped": 304
+  },
+  "files": 1592,
+  "rawBundleRun": {
+   "suites": 197,
+   "seconds": 1157.418,
+   "rawTestResults": {
+    "success": 17022,
+    "skipped": 302,
+    "error": 42,
+    "failure": 1
+   }
+  },
+  "separateRuns": [
+   {
+    "run": "patchtest",
+    "suites": 29,
+    "tests": {
+     "success": 228,
+     "error": 15,
+     "failure": 1
+    },
+    "duration": 78.209
+   },
+   {
+    "run": "patchtest2",
+    "suites": 6,
+    "tests": {
+     "success": 49
+    },
+    "duration": 81.699
+   },
+   {
+    "run": "hosttest2",
+    "suites": 1,
+    "tests": {
+     "success": 3,
+     "skipped": 2
+    },
+    "duration": 19.884
+   },
+   {
+    "run": "iconcheck",
+    "suites": 5,
+    "tests": {
+     "success": 34
+    },
+    "duration": 73.318
+   },
+   {
+    "run": "mixed/report",
+    "suites": 60,
+    "tests": {
+     "success": 585,
+     "failure": 1,
+     "error": 4
+    },
+    "duration": 249.364
+   },
+   {
+    "run": "drift3",
+    "suites": 4,
+    "tests": {
+     "success": 40
+    },
+    "duration": 62.036
+   },
+   {
+    "run": "menu",
+    "suites": 1,
+    "tests": {
+     "success": 7
+    },
+    "duration": 16.006
+   }
+  ],
+  "featuresRequiringFollowUp": [],
+  "mixedOrVisualSourcesOutsideBroadJob": [
+   "test/access/access_golden_test.dart",
+   "test/access/phone_mode_golden_test.dart",
+   "test/account/account_golden_test.dart",
+   "test/agents/lineage_test.dart",
+   "test/bots/bots_duplicate_test.dart",
+   "test/bots/bots_golden_test.dart",
+   "test/bots/bots_usage_scanning_test.dart",
+   "test/bots/bots_working_folder_test.dart",
+   "test/bots/room_continue_test.dart",
+   "test/bots/room_full_text_test.dart",
+   "test/bots/room_relay_limit_test.dart",
+   "test/bots/room_text_completeness_test.dart",
+   "test/chat/activity_strip_golden_test.dart",
+   "test/chat/artifact_golden_test.dart",
+   "test/chat/chat_components_golden_test.dart",
+   "test/chat/chat_golden_test.dart",
+   "test/chat/chat_shell_test.dart",
+   "test/chat/composer_mention_picker_test.dart",
+   "test/chat/composer_mention_test.dart",
+   "test/chat/dock/dock_golden_test.dart",
+   "test/chat/dsh_ui/dsh_ui_app_golden_test.dart",
+   "test/chat/dsh_ui/dsh_ui_charts4_golden_test.dart",
+   "test/chat/dsh_ui/dsh_ui_charts_golden_test.dart",
+   "test/chat/dsh_ui/dsh_ui_dialect_golden_test.dart",
+   "test/chat/dsh_ui/dsh_ui_fullscreen_golden_test.dart",
+   "test/chat/dsh_ui/dsh_ui_golden_test.dart",
+   "test/chat/dsh_ui/dsh_ui_live_golden_test.dart",
+   "test/chat/dsh_ui/dsh_ui_stream_golden_test.dart",
+   "test/chat/dsh_ui/dsh_ui_tools_golden_test.dart",
+   "test/chat/empty_actions_test.dart",
+   "test/chat/fork_toast_test.dart",
+   "test/chat/header_schedule_golden_test.dart",
+   "test/chat/markdown_golden_test.dart",
+   "test/chat/message_flow_test.dart",
+   "test/chat/message_menu_test.dart",
+   "test/chat/model_sheet_test.dart",
+   "test/chat/plus_panel_test.dart",
+   "test/chat/quote_test.dart",
+   "test/chat/run_info_golden_test.dart",
+   "test/chat/secret_mask_golden_test.dart",
+   "test/chat/tool_images_test.dart",
+   "test/common/risk_notice_test.dart",
+   "test/common/sheet_dismissal_test.dart",
+   "test/community/community_page_test.dart",
+   "test/drawer/drawer_golden_test.dart",
+   "test/engine_settings/engine_settings_golden_test.dart",
+   "test/engine_settings/form_catalog_golden_test.dart",
+   "test/engine_settings/schema_structure_golden_test.dart",
+   "test/features/features_pages_test.dart",
+   "test/features/session_export_test.dart",
+   "test/features/skill_use_test.dart",
+   "test/files/files_golden_test.dart",
+   "test/forum/forum_golden_test.dart",
+   "test/icons/app_icons_test.dart",
+   "test/integration/wiring_test.dart",
+   "test/landscape/landscape_golden_test.dart",
+   "test/launch/launch_golden_test.dart",
+   "test/launch/launch_icon_test.dart",
+   "test/media/generate_mode_test.dart",
+   "test/media/media_golden_test.dart",
+   "test/notify/background_net_test.dart",
+   "test/notify/notify_golden_test.dart",
+   "test/onboarding/local_chat_golden_test.dart",
+   "test/onboarding/local_optional_golden_test.dart",
+   "test/onboarding/parallel_setup_golden_test.dart",
+   "test/performance/performance_golden_test.dart",
+   "test/pets/overlay/overlay_settings_tile_test.dart",
+   "test/pets/pet_golden_test.dart",
+   "test/phone/dnd_mode_golden_test.dart",
+   "test/phone/phone_floating_bar_test.dart",
+   "test/phone/phone_golden_test.dart",
+   "test/plugin_config/plugin_config_golden_test.dart",
+   "test/plugins/market_official_golden_test.dart",
+   "test/plugins/native/chat_plugins_sheet_test.dart",
+   "test/plugins/native/native_files_golden_test.dart",
+   "test/plugins/native/native_slots_golden_test.dart",
+   "test/plugins/plugin_load_status_widget_test.dart",
+   "test/plugins/plugin_reload_widget_test.dart",
+   "test/plugins/plugins_golden_test.dart",
+   "test/plugins/seats/plugin_web_places_test.dart",
+   "test/plugins/seats/seats_pages_test.dart",
+   "test/plugins/view/plugin_card_fold_test.dart",
+   "test/plugins/view/plugin_controls_golden_test.dart",
+   "test/plugins/view/plugin_view_app_accent_test.dart",
+   "test/plugins/view/plugin_view_figures_test.dart",
+   "test/plugins/view/plugin_view_golden_test.dart",
+   "test/plugins/view/plugin_view_styles_golden_test.dart",
+   "test/plugins/voice_scribe_settings_page_test.dart",
+   "test/providers/providers_golden_test.dart",
+   "test/remote/remote_golden_test.dart",
+   "test/search/session_search_golden_test.dart",
+   "test/settings/appearance_page_test.dart",
+   "test/settings/icon_shortcut_sheet_test.dart",
+   "test/settings/search/settings_search_golden_test.dart",
+   "test/settings/settings_ia_golden_test.dart",
+   "test/settings/settings_pages_golden_test.dart",
+   "test/settings/voice_model_card_test.dart",
+   "test/share/share_card_golden_test.dart",
+   "test/share/share_panel_test.dart",
+   "test/share/share_picker_test.dart",
+   "test/share_code/share_code_golden_test.dart",
+   "test/share_hosted/hosted_links_page_test.dart",
+   "test/shell/adaptive/adaptive_home_test.dart",
+   "test/shell/brand_mark_test.dart",
+   "test/shell/common_golden_test.dart",
+   "test/shell/quick_panel_golden_test.dart",
+   "test/shell/shell_golden_test.dart",
+   "test/star/star_prompt_test.dart",
+   "test/system_entry/launcher_icons_golden_test.dart",
+   "test/system_entry/share_landed_golden_test.dart",
+   "test/terminal/terminal_golden_test.dart",
+   "test/tiles/feature_tile_test.dart",
+   "test/tiles/tile_style_picker_test.dart",
+   "test/update/update_golden_test.dart",
+   "test/wallpaper/wallpaper_contrast_test.dart",
+   "test/wallpaper/wallpaper_editor_test.dart",
+   "test/wallpaper/wallpaper_screens_test.dart",
+   "test/web/web_mode_test.dart",
+   "test/whale_island/whale_island_golden_test.dart",
+   "test/workspace/workspace_golden_test.dart"
+  ],
+  "noFunctionalCases": [],
+  "filesOutsideBundledJob": [
+   "test/companion/companion_agent_visit_test.dart",
+   "test/companion/companion_page_test.dart",
+   "test/l10n/russian_release_smoke_test.dart",
+   "test/remote/agent_host_link_test.dart"
+  ],
+  "focusedRelease": {
+   "success": 508,
+   "failure": 0,
+   "skipped": 0,
+   "summary": "Overlapping independent Russian build run. Not summed with broad results.",
+   "recipe": "tooling/test-ru202-focus.sh",
+   "check": "05:07 +508: All tests passed!"
+  },
+  "analyze": {
+   "result": "No issues found! (ran in 17.1s)",
+   "target": "app"
+  },
+  "perFile": {
+   "test/access/access_apply_test.dart": {
+    "success": 8
+   },
+   "test/access/access_finish_retry_test.dart": {
+    "success": 2
+   },
+   "test/access/access_flow_test.dart": {
+    "success": 14
+   },
+   "test/access/access_geometry_test.dart": {
+    "success": 27
+   },
+   "test/access/access_harmony_test.dart": {
+    "success": 29
+   },
+   "test/access/access_pet_default_test.dart": {
+    "success": 7
+   },
+   "test/access/access_state_test.dart": {
+    "success": 13
+   },
+   "test/access/access_summary_copy_test.dart": {
+    "success": 2
+   },
+   "test/access/phone_mode_test.dart": {
+    "success": 11
+   },
+   "test/account/account_live_test.dart": {
+    "skipped": 1
+   },
+   "test/account/account_state_test.dart": {
+    "success": 43
+   },
+   "test/account/account_update_test.dart": {
+    "success": 14
+   },
+   "test/account/account_widget_test.dart": {
+    "success": 20
+   },
+   "test/agents/agent_gallery_dump_test.dart": {
+    "skipped": 106
+   },
+   "test/agents/agents_state_test.dart": {
+    "success": 11
+   },
+   "test/agents/cot_translation_test.dart": {
+    "success": 14
+   },
+   "test/agents/lineage_scale_test.dart": {
+    "success": 4,
+    "skipped": 1
+   },
+   "test/agents/team_messages_errors_test.dart": {
+    "success": 8
+   },
+   "test/agents/team_page_test.dart": {
+    "success": 20
+   },
+   "test/agents/thinking_translate_test.dart": {
+    "success": 9
+   },
+   "test/arch/import_direction_test.dart": {
+    "success": 3
+   },
+   "test/arch/social_boundary_test.dart": {
+    "success": 2
+   },
+   "test/bots/bot_avatar_decode_test.dart": {
+    "success": 10
+   },
+   "test/bots/bot_file_text_locale_test.dart": {
+    "success": 2
+   },
+   "test/bots/bot_text_count_test.dart": {
+    "success": 2
+   },
+   "test/bots/bot_time_test.dart": {
+    "success": 5
+   },
+   "test/bots/bot_view_choice_test.dart": {
+    "success": 13
+   },
+   "test/bots/bot_view_submit_test.dart": {
+    "success": 14
+   },
+   "test/bots/bot_view_visible_inputs_test.dart": {
+    "success": 35
+   },
+   "test/bots/bots_approval_test.dart": {
+    "success": 9
+   },
+   "test/bots/bots_chat_epoch_test.dart": {
+    "success": 4
+   },
+   "test/bots/bots_chat_live_race_test.dart": {
+    "success": 7
+   },
+   "test/bots/bots_creation_epoch_test.dart": {
+    "success": 11
+   },
+   "test/bots/bots_details_epoch_test.dart": {
+    "success": 16
+   },
+   "test/bots/bots_entry_generation_test.dart": {
+    "success": 21
+   },
+   "test/bots/bots_feed_boot_test.dart": {
+    "success": 3
+   },
+   "test/bots/bots_geometry_test.dart": {
+    "success": 12
+   },
+   "test/bots/bots_group_approval_identity_test.dart": {
+    "success": 14
+   },
+   "test/bots/bots_host_epoch_test.dart": {
+    "success": 1
+   },
+   "test/bots/bots_memory_epoch_test.dart": {
+    "success": 8
+   },
+   "test/bots/bots_mobile_capability_test.dart": {
+    "success": 5
+   },
+   "test/bots/bots_mobile_unavailable_test.dart": {
+    "success": 8
+   },
+   "test/bots/bots_model_epoch_test.dart": {
+    "success": 5
+   },
+   "test/bots/bots_notice_race_test.dart": {
+    "success": 6
+   },
+   "test/bots/bots_pages_test.dart": {
+    "success": 14
+   },
+   "test/bots/bots_pagination_race_test.dart": {
+    "success": 2
+   },
+   "test/bots/bots_photo_generation_test.dart": {
+    "success": 8
+   },
+   "test/bots/bots_quote_test.dart": {
+    "success": 6
+   },
+   "test/bots/bots_room_poll_recovery_test.dart": {
+    "success": 6
+   },
+   "test/bots/bots_send_dispatch_generation_test.dart": {
+    "success": 9
+   },
+   "test/bots/bots_send_draft_identity_test.dart": {
+    "success": 16
+   },
+   "test/bots/bots_state_test.dart": {
+    "success": 22
+   },
+   "test/bots/bots_stop_target_identity_test.dart": {
+    "success": 16
+   },
+   "test/bots/bots_unavailable_pages_test.dart": {
+    "success": 28
+   },
+   "test/bots/memory_refresh_disabled_style_test.dart": {
+    "success": 6
+   },
+   "test/bots/memory_refresh_retention_test.dart": {
+    "success": 16
+   },
+   "test/bots/pending_card_identity_test.dart": {
+    "success": 17
+   },
+   "test/bots/room_avatar_test.dart": {
+    "success": 4
+   },
+   "test/bots/room_continue_epoch_test.dart": {
+    "success": 1
+   },
+   "test/bots/room_continue_generation_test.dart": {
+    "success": 6
+   },
+   "test/chat/accessible_reply_test.dart": {
+    "success": 8
+   },
+   "test/chat/acp_accessibility_audit_test.dart": {
+    "success": 11
+   },
+   "test/chat/acp_thoughts_test.dart": {
+    "success": 1
+   },
+   "test/chat/activation_discovery_test.dart": {
+    "success": 4
+   },
+   "test/chat/activity_copy_test.dart": {
+    "success": 32
+   },
+   "test/chat/adj_copy_test.dart": {
+    "success": 11
+   },
+   "test/chat/agy_failure_test.dart": {
+    "success": 11
+   },
+   "test/chat/app_notes_test.dart": {
+    "success": 4
+   },
+   "test/chat/approval_completion_owner_test.dart": {
+    "success": 8
+   },
+   "test/chat/approval_reason_locale_test.dart": {
+    "success": 3
+   },
+   "test/chat/artifact_cache_name_test.dart": {
+    "success": 4
+   },
+   "test/chat/artifact_card_test.dart": {
+    "success": 22
+   },
+   "test/chat/artifact_download_race_test.dart": {
+    "success": 11
+   },
+   "test/chat/artifact_ohos_workspace_materialize_test.dart": {
+    "success": 1
+   },
+   "test/chat/artifact_path_whitespace_test.dart": {
+    "success": 4
+   },
+   "test/chat/artifact_preview_geometry_test.dart": {
+    "success": 4
+   },
+   "test/chat/artifact_save_overlap_test.dart": {
+    "success": 1
+   },
+   "test/chat/artifacts_test.dart": {
+    "success": 14
+   },
+   "test/chat/attachment_file_budget_test.dart": {
+    "success": 25
+   },
+   "test/chat/attachment_gallery_test.dart": {
+    "success": 8
+   },
+   "test/chat/attachment_owner_test.dart": {
+    "success": 20
+   },
+   "test/chat/attachment_viewer_focus_test.dart": {
+    "success": 5
+   },
+   "test/chat/attachments_test.dart": {
+    "success": 11
+   },
+   "test/chat/auto_approve_test.dart": {
+    "success": 6
+   },
+   "test/chat/background_notice_source_test.dart": {
+    "success": 20
+   },
+   "test/chat/background_notice_test.dart": {
+    "success": 15
+   },
+   "test/chat/background_notice_widget_test.dart": {
+    "success": 16
+   },
+   "test/chat/balance_top_up_test.dart": {
+    "success": 8
+   },
+   "test/chat/chat_code_selection_scroll_test.dart": {
+    "success": 7
+   },
+   "test/chat/chat_completion_anchor_test.dart": {
+    "success": 5
+   },
+   "test/chat/chat_error_text_test.dart": {
+    "success": 30
+   },
+   "test/chat/chat_features_test.dart": {
+    "success": 11
+   },
+   "test/chat/chat_header_geometry_test.dart": {
+    "success": 44
+   },
+   "test/chat/chat_header_measurement_test.dart": {
+    "success": 2
+   },
+   "test/chat/chat_host_approval_test.dart": {
+    "success": 23
+   },
+   "test/chat/chat_lifecycle_test.dart": {
+    "success": 10
+   },
+   "test/chat/chat_motion_chrome_test.dart": {
+    "success": 13
+   },
+   "test/chat/chat_prepend_anchor_test.dart": {
+    "success": 24
+   },
+   "test/chat/chat_rows_cache_test.dart": {
+    "success": 10
+   },
+   "test/chat/chat_rows_test.dart": {
+    "success": 9
+   },
+   "test/chat/chat_screen_test.dart": {
+    "success": 33
+   },
+   "test/chat/chat_scroll_notification_phase_test.dart": {
+    "success": 1
+   },
+   "test/chat/chat_semantics_test.dart": {
+    "success": 5
+   },
+   "test/chat/chat_stream_motion_test.dart": {
+    "success": 11
+   },
+   "test/chat/chat_top_boundary_test.dart": {
+    "success": 10
+   },
+   "test/chat/code_block_gesture_test.dart": {
+    "success": 2
+   },
+   "test/chat/code_chunk_test.dart": {
+    "success": 3
+   },
+   "test/chat/code_stream_highlight_test.dart": {
+    "success": 6
+   },
+   "test/chat/command_completion_owner_test.dart": {
+    "success": 11
+   },
+   "test/chat/command_history_test.dart": {
+    "success": 2
+   },
+   "test/chat/command_result_text_test.dart": {
+    "success": 30
+   },
+   "test/chat/compact_composer_test.dart": {
+    "success": 20
+   },
+   "test/chat/companion_initial_budget_test.dart": {
+    "success": 1
+   },
+   "test/chat/composer_geometry_test.dart": {
+    "success": 12
+   },
+   "test/chat/composer_insert_flow_test.dart": {
+    "success": 10
+   },
+   "test/chat/composer_keyboard_state_test.dart": {
+    "success": 10
+   },
+   "test/chat/composer_keyboard_test.dart": {
+    "success": 12
+   },
+   "test/chat/composer_rebuild_test.dart": {
+    "success": 6
+   },
+   "test/chat/composer_toast_test.dart": {
+    "success": 3
+   },
+   "test/chat/composer_unfocused_edit_test.dart": {
+    "success": 1
+   },
+   "test/chat/composer_voice_test.dart": {
+    "success": 26
+   },
+   "test/chat/context_ring_test.dart": {
+    "success": 2
+   },
+   "test/chat/conversation_continuation_state_test.dart": {
+    "success": 16
+   },
+   "test/chat/direct_send_diagnostics_test.dart": {
+    "success": 32
+   },
+   "test/chat/dock/dock_chat_screen_test.dart": {
+    "success": 3
+   },
+   "test/chat/dock/dock_geometry_test.dart": {
+    "success": 9
+   },
+   "test/chat/dock/dock_stack_test.dart": {
+    "success": 14
+   },
+   "test/chat/dock/dock_test.dart": {
+    "success": 19
+   },
+   "test/chat/dock/goal_dock_state_test.dart": {
+    "success": 15
+   },
+   "test/chat/dock/timeline_sheet_test.dart": {
+    "success": 8
+   },
+   "test/chat/dock/todo_dock_summary_test.dart": {
+    "success": 6
+   },
+   "test/chat/draft_restore_failure_test.dart": {
+    "success": 10
+   },
+   "test/chat/draft_store_test.dart": {
+    "success": 9
+   },
+   "test/chat/dsh_ui/dsh_ui_actions_test.dart": {
+    "success": 17
+   },
+   "test/chat/dsh_ui/dsh_ui_app_test.dart": {
+    "success": 38
+   },
+   "test/chat/dsh_ui/dsh_ui_bare_interaction_test.dart": {
+    "success": 9
+   },
+   "test/chat/dsh_ui/dsh_ui_block_test.dart": {
+    "success": 16
+   },
+   "test/chat/dsh_ui/dsh_ui_chart_math_test.dart": {
+    "success": 9
+   },
+   "test/chat/dsh_ui/dsh_ui_chart_readout_test.dart": {
+    "success": 16
+   },
+   "test/chat/dsh_ui/dsh_ui_charts4_test.dart": {
+    "success": 39
+   },
+   "test/chat/dsh_ui/dsh_ui_charts_test.dart": {
+    "success": 34
+   },
+   "test/chat/dsh_ui/dsh_ui_chat_test.dart": {
+    "success": 5
+   },
+   "test/chat/dsh_ui/dsh_ui_dialect_genui_test.dart": {
+    "success": 14
+   },
+   "test/chat/dsh_ui/dsh_ui_fullscreen_test.dart": {
+    "success": 20
+   },
+   "test/chat/dsh_ui/dsh_ui_live_test.dart": {
+    "success": 23
+   },
+   "test/chat/dsh_ui/dsh_ui_model_test.dart": {
+    "success": 31
+   },
+   "test/chat/dsh_ui/dsh_ui_reply_test.dart": {
+    "success": 18
+   },
+   "test/chat/dsh_ui/dsh_ui_skill_examples_test.dart": {
+    "success": 5
+   },
+   "test/chat/dsh_ui/dsh_ui_stream_test.dart": {
+    "success": 11
+   },
+   "test/chat/dsh_ui/dsh_ui_timer_notify_test.dart": {
+    "success": 20
+   },
+   "test/chat/dsh_ui/dsh_ui_tools_test.dart": {
+    "success": 8
+   },
+   "test/chat/edge_fade_test.dart": {
+    "success": 6
+   },
+   "test/chat/emoji_image_test.dart": {
+    "success": 26
+   },
+   "test/chat/engine_image_test.dart": {
+    "success": 8
+   },
+   "test/chat/engine_note_source_test.dart": {
+    "success": 42
+   },
+   "test/chat/error_banner_test.dart": {
+    "success": 3
+   },
+   "test/chat/final_answers_fold_test.dart": {
+    "success": 10
+   },
+   "test/chat/fork_guard_test.dart": {
+    "success": 1
+   },
+   "test/chat/fork_operation_owner_test.dart": {
+    "success": 13
+   },
+   "test/chat/header_schedule_format_test.dart": {
+    "success": 37
+   },
+   "test/chat/header_schedule_geometry_test.dart": {
+    "success": 13
+   },
+   "test/chat/header_schedule_test.dart": {
+    "success": 10
+   },
+   "test/chat/history_operation_owner_test.dart": {
+    "success": 8
+   },
+   "test/chat/image_cache_retry_test.dart": {
+    "success": 7
+   },
+   "test/chat/image_gallery_test.dart": {
+    "success": 6
+   },
+   "test/chat/image_snapshot_export_test.dart": {
+    "success": 9
+   },
+   "test/chat/image_snapshots_test.dart": {
+    "success": 23
+   },
+   "test/chat/image_viewer_theme_test.dart": {
+    "success": 2
+   },
+   "test/chat/inline_image_provider_test.dart": {
+    "success": 3
+   },
+   "test/chat/ios_activity_switcher_overlap_test.dart": {
+    "success": 1
+   },
+   "test/chat/ios_status_bar_top_test.dart": {
+    "success": 2
+   },
+   "test/chat/issue23_markdown_links_test.dart": {
+    "success": 9
+   },
+   "test/chat/issue35_artifact_links_test.dart": {
+    "success": 36
+   },
+   "test/chat/issue35_artifact_read_path_test.dart": {
+    "success": 1
+   },
+   "test/chat/issue35_preview_contract_test.dart": {
+    "success": 5
+   },
+   "test/chat/issue45_command_identity_test.dart": {
+    "success": 4
+   },
+   "test/chat/issue46_code_operators_test.dart": {
+    "success": 2
+   },
+   "test/chat/issue47_question_reject_test.dart": {
+    "success": 3
+   },
+   "test/chat/jump_hysteresis_test.dart": {
+    "success": 3
+   },
+   "test/chat/linked_paths_order_test.dart": {
+    "success": 3
+   },
+   "test/chat/live_clock_lifecycle_test.dart": {
+    "success": 4
+   },
+   "test/chat/long_output_test.dart": {
+    "success": 19
+   },
+   "test/chat/markdown_blocks_test.dart": {
+    "success": 10
+   },
+   "test/chat/markdown_render_test.dart": {
+    "success": 32
+   },
+   "test/chat/markdown_syntax_test.dart": {
+    "success": 29
+   },
+   "test/chat/markdown_task_list_test.dart": {
+    "success": 2
+   },
+   "test/chat/mention_result_owner_test.dart": {
+    "success": 3
+   },
+   "test/chat/mention_selection_generation_test.dart": {
+    "success": 14
+   },
+   "test/chat/message_actions_test.dart": {
+    "success": 10
+   },
+   "test/chat/message_selection_live_test.dart": {
+    "success": 8
+   },
+   "test/chat/message_selection_test.dart": {
+    "success": 4
+   },
+   "test/chat/model_invalidation_scope_test.dart": {
+    "success": 4
+   },
+   "test/chat/model_route_test.dart": {
+    "success": 3
+   },
+   "test/chat/model_selection_scope_test.dart": {
+    "success": 12
+   },
+   "test/chat/native_extended_semantics_test.dart": {
+    "success": 3
+   },
+   "test/chat/new_chat_options_test.dart": {
+    "success": 13
+   },
+   "test/chat/notice_action_test.dart": {
+    "success": 30
+   },
+   "test/chat/office_cache_publish_test.dart": {
+    "success": 1
+   },
+   "test/chat/pending_actions_layout_test.dart": {
+    "success": 7
+   },
+   "test/chat/perf_invariants_test.dart": {
+    "success": 6
+   },
+   "test/chat/phone_skill_composer_test.dart": {
+    "success": 3
+   },
+   "test/chat/phone_skill_delivery_test.dart": {
+    "success": 3
+   },
+   "test/chat/phone_tool_outcome_test.dart": {
+    "success": 16
+   },
+   "test/chat/plus_panel_semantics_action_test.dart": {
+    "success": 5
+   },
+   "test/chat/preview/page_server_test.dart": {
+    "success": 8
+   },
+   "test/chat/preview/zip_listing_test.dart": {
+    "success": 7
+   },
+   "test/chat/process_geometry_test.dart": {
+    "success": 8
+   },
+   "test/chat/question_card_draft_test.dart": {
+    "success": 4
+   },
+   "test/chat/question_keyboard_visibility_test.dart": {
+    "success": 12
+   },
+   "test/chat/question_reply_test.dart": {
+    "success": 17
+   },
+   "test/chat/reader_controls_access_test.dart": {
+    "success": 5
+   },
+   "test/chat/reader_regression_test.dart": {
+    "success": 6
+   },
+   "test/chat/reader_retained_viewport_test.dart": {
+    "success": 3
+   },
+   "test/chat/reader_reveal_test.dart": {
+    "success": 2
+   },
+   "test/chat/regenerate_image_owner_test.dart": {
+    "success": 6
+   },
+   "test/chat/regenerate_test.dart": {
+    "success": 8
+   },
+   "test/chat/remote_compaction_test.dart": {
+    "success": 9
+   },
+   "test/chat/render_work_budget_test.dart": {
+    "success": 5
+   },
+   "test/chat/reply_gallery_test.dart": {
+    "success": 8
+   },
+   "test/chat/reply_lookup_snapshot_test.dart": {
+    "success": 5
+   },
+   "test/chat/request_relisten_test.dart": {
+    "success": 7
+   },
+   "test/chat/row_alignment_test.dart": {
+    "success": 3
+   },
+   "test/chat/rows_fold_test.dart": {
+    "success": 15
+   },
+   "test/chat/rows_plugin_card_test.dart": {
+    "success": 8
+   },
+   "test/chat/ru190_accessibility_test.dart": {
+    "success": 9
+   },
+   "test/chat/ru190_thoughts_test.dart": {
+    "success": 13
+   },
+   "test/chat/ru4_composer_test.dart": {
+    "success": 2
+   },
+   "test/chat/ru4_dock_test.dart": {
+    "success": 5
+   },
+   "test/chat/ru4_scroll_test.dart": {
+    "success": 4
+   },
+   "test/chat/ru4_steps_test.dart": {
+    "success": 6
+   },
+   "test/chat/ru4_thinking_test.dart": {
+    "success": 2
+   },
+   "test/chat/ru4_urls_test.dart": {
+    "success": 4
+   },
+   "test/chat/ru4_usage_test.dart": {
+    "success": 3
+   },
+   "test/chat/ru5_translation_test.dart": {
+    "success": 9
+   },
+   "test/chat/run_info_test.dart": {
+    "success": 16
+   },
+   "test/chat/schedule_question_body_test.dart": {
+    "success": 8
+   },
+   "test/chat/scroll_settle_test.dart": {
+    "success": 3
+   },
+   "test/chat/secret_mask_test.dart": {
+    "success": 83
+   },
+   "test/chat/secret_terminal_span_test.dart": {
+    "success": 2
+   },
+   "test/chat/send_controller_test.dart": {
+    "success": 97
+   },
+   "test/chat/send_menu_owner_test.dart": {
+    "success": 7
+   },
+   "test/chat/send_modes_test.dart": {
+    "success": 9
+   },
+   "test/chat/session_creation_scope_test.dart": {
+    "success": 23
+   },
+   "test/chat/session_error_diagnostics_test.dart": {
+    "success": 5
+   },
+   "test/chat/session_quote_scope_test.dart": {
+    "success": 8
+   },
+   "test/chat/session_sync_draft_test.dart": {
+    "success": 11
+   },
+   "test/chat/session_sync_network_test.dart": {
+    "success": 34
+   },
+   "test/chat/session_sync_screen_test.dart": {
+    "success": 11
+   },
+   "test/chat/slash_hint_visibility_test.dart": {
+    "success": 9
+   },
+   "test/chat/slash_palette_dismiss_test.dart": {
+    "success": 11
+   },
+   "test/chat/slash_pick_intent_test.dart": {
+    "success": 6
+   },
+   "test/chat/stop_continuation_test.dart": {
+    "success": 15
+   },
+   "test/chat/stop_reconnect_test.dart": {
+    "success": 17
+   },
+   "test/chat/stop_screen_reconnect_test.dart": {
+    "success": 4
+   },
+   "test/chat/stream_geometry_test.dart": {
+    "success": 5
+   },
+   "test/chat/stream_link_target_test.dart": {
+    "success": 10
+   },
+   "test/chat/stream_motion_test.dart": {
+    "success": 14
+   },
+   "test/chat/stream_rebuild_guard_test.dart": {
+    "success": 13
+   },
+   "test/chat/stream_repair_incremental_test.dart": {
+    "success": 4
+   },
+   "test/chat/subscription_usage_sheet_test.dart": {
+    "success": 4
+   },
+   "test/chat/subscription_usage_state_test.dart": {
+    "success": 1
+   },
+   "test/chat/text_scale_test.dart": {
+    "success": 13
+   },
+   "test/chat/thinking_collapse_test.dart": {
+    "success": 7
+   },
+   "test/chat/thinking_label_test.dart": {
+    "success": 8
+   },
+   "test/chat/timeline_chronicle_test.dart": {
+    "success": 11
+   },
+   "test/chat/timeline_state_test.dart": {
+    "success": 6
+   },
+   "test/chat/tool_group_live_test.dart": {
+    "success": 2
+   },
+   "test/chat/tool_image_preview_test.dart": {
+    "success": 9
+   },
+   "test/chat/tool_view_test.dart": {
+    "success": 9
+   },
+   "test/chat/trajectory_header_geometry_test.dart": {
+    "success": 3
+   },
+   "test/chat/turn_artifact_paths_test.dart": {
+    "success": 3
+   },
+   "test/chat/turn_failure_text_test.dart": {
+    "success": 24
+   },
+   "test/chat/turn_fold_test.dart": {
+    "success": 9
+   },
+   "test/chat/turn_image_snapshot_test.dart": {
+    "success": 8
+   },
+   "test/chat/turn_landing_test.dart": {
+    "success": 5
+   },
+   "test/chat/turn_settle_test.dart": {
+    "success": 15
+   },
+   "test/chat/turn_summary_test.dart": {
+    "success": 16
+   },
+   "test/chat/ui_trace_test.dart": {
+    "success": 3
+   },
+   "test/chat/unknown_results_refresh_test.dart": {
+    "success": 1
+   },
+   "test/chat/usage_commands_test.dart": {
+    "success": 22
+   },
+   "test/chat/usage_context_display_test.dart": {
+    "success": 2
+   },
+   "test/chat/user_bubble_quote_test.dart": {
+    "success": 2
+   },
+   "test/chat/user_structured_accessibility_test.dart": {
+    "success": 4
+   },
+   "test/chat/voice_channel_session_test.dart": {
+    "success": 1
+   },
+   "test/chat/voice_continuation_test.dart": {
+    "success": 34
+   },
+   "test/chat/voice_fallback_test.dart": {
+    "success": 3
+   },
+   "test/chat/voice_host_build_test.dart": {
+    "success": 1
+   },
+   "test/chat/voice_model_ready_entry_test.dart": {
+    "success": 9
+   },
+   "test/chat/voice_model_route_test.dart": {
+    "success": 11
+   },
+   "test/chat/voice_mux_generation_test.dart": {
+    "success": 11
+   },
+   "test/chat/voice_reconnect_owner_test.dart": {
+    "success": 10
+   },
+   "test/chat/window_fold_test.dart": {
+    "success": 2
+   },
+   "test/chat/windows_markdown_targets_test.dart": {
+    "success": 9
+   },
+   "test/chat/withdraw_draft_policy_test.dart": {
+    "success": 4
+   },
+   "test/chat/withdraw_owner_test.dart": {
+    "success": 3
+   },
+   "test/chat/workspace_gallery_refresh_test.dart": {
+    "success": 1
+   },
+   "test/chat/workspace_image_connection_test.dart": {
+    "success": 6
+   },
+   "test/clipboard/api_key_paste_test.dart": {
+    "success": 8
+   },
+   "test/clipboard/field_paste_test.dart": {
+    "success": 22
+   },
+   "test/clipboard/paste_button_messenger_test.dart": {
+    "success": 14
+   },
+   "test/clipboard/paste_reader_test.dart": {
+    "success": 12
+   },
+   "test/clipboard/secret_field_paste_test.dart": {
+    "success": 4
+   },
+   "test/common/ask_ai_test.dart": {
+    "success": 15
+   },
+   "test/common/brief_notice_test.dart": {
+    "success": 13
+   },
+   "test/common/discard_guard_test.dart": {
+    "success": 8
+   },
+   "test/common/fluid_toggle_test.dart": {
+    "success": 7
+   },
+   "test/common/harmonyos_parity_test.dart": {
+    "success": 13
+   },
+   "test/common/motion_primitives_test.dart": {
+    "success": 17
+   },
+   "test/common/notice_queue_test.dart": {
+    "success": 6
+   },
+   "test/common/page_frame_test.dart": {
+    "success": 2
+   },
+   "test/common/perf_rendering_test.dart": {
+    "success": 5
+   },
+   "test/common/pressable_test.dart": {
+    "success": 14
+   },
+   "test/common/progress_halo_test.dart": {
+    "success": 5
+   },
+   "test/common/row_marks_geometry_test.dart": {
+    "success": 3
+   },
+   "test/common/ru200_controls_test.dart": {
+    "success": 4
+   },
+   "test/common/ru200_extra_controls_test.dart": {
+    "success": 3
+   },
+   "test/common/ru202_active_transition_test.dart": {
+    "success": 1
+   },
+   "test/common/ru3_ui_semantics_actions_test.dart": {
+    "success": 8
+   },
+   "test/common/ru4_action_handoff_test.dart": {
+    "success": 4
+   },
+   "test/common/ru4_field_semantics_test.dart": {
+    "success": 5
+   },
+   "test/common/ru4_ui_semantics_test.dart": {
+    "success": 10
+   },
+   "test/common/search_capsule_geometry_test.dart": {
+    "success": 5
+   },
+   "test/common/sheet_glass_test.dart": {
+    "success": 6
+   },
+   "test/common/sheet_title_bar_geometry_test.dart": {
+    "success": 4
+   },
+   "test/common/sliding_number_test.dart": {
+    "success": 3
+   },
+   "test/common/theme_controls_test.dart": {
+    "success": 6
+   },
+   "test/community/community_state_test.dart": {
+    "success": 9
+   },
+   "test/companion/companion_adapt_test.dart": {
+    "success": 16
+   },
+   "test/companion/companion_agent_phone_tools_test.dart": {
+    "success": 5
+   },
+   "test/companion/companion_agent_photo_tools_test.dart": {
+    "success": 2
+   },
+   "test/companion/companion_agent_task_tools_test.dart": {
+    "success": 18
+   },
+   "test/companion/companion_agent_test.dart": {
+    "success": 10
+   },
+   "test/companion/companion_agent_tools_test.dart": {
+    "success": 4
+   },
+   "test/companion/companion_always_on_receipt_test.dart": {
+    "success": 19
+   },
+   "test/companion/companion_appearance_ui_test.dart": {
+    "success": 12
+   },
+   "test/companion/companion_bundled_pack_test.dart": {
+    "success": 4
+   },
+   "test/companion/companion_compare_test.dart": {
+    "success": 13
+   },
+   "test/companion/companion_composer_input_test.dart": {
+    "success": 2
+   },
+   "test/companion/companion_context_test.dart": {
+    "success": 4
+   },
+   "test/companion/companion_easter_egg_test.dart": {
+    "success": 3
+   },
+   "test/companion/companion_elapsed_clock_test.dart": {
+    "success": 7
+   },
+   "test/companion/companion_file_stream_test.dart": {
+    "success": 9
+   },
+   "test/companion/companion_find_tasks_test.dart": {
+    "success": 16
+   },
+   "test/companion/companion_float_session_test.dart": {
+    "success": 22
+   },
+   "test/companion/companion_gallery_dump_test.dart": {
+    "skipped": 2
+   },
+   "test/companion/companion_greeting_test.dart": {
+    "success": 11
+   },
+   "test/companion/companion_homecoming_test.dart": {
+    "success": 1
+   },
+   "test/companion/companion_host_memory_transport_test.dart": {
+    "success": 40
+   },
+   "test/companion/companion_host_model_route_recovery_test.dart": {
+    "success": 6
+   },
+   "test/companion/companion_host_tasks_page_test.dart": {
+    "success": 63
+   },
+   "test/companion/companion_host_tasks_test.dart": {
+    "success": 15
+   },
+   "test/companion/companion_host_usage_owner_test.dart": {
+    "success": 81
+   },
+   "test/companion/companion_initiative_owner_test.dart": {
+    "success": 26
+   },
+   "test/companion/companion_initiative_test.dart": {
+    "success": 33
+   },
+   "test/companion/companion_invite_test.dart": {
+    "success": 37
+   },
+   "test/companion/companion_late_use_test.dart": {
+    "success": 8
+   },
+   "test/companion/companion_light_reply_test.dart": {
+    "success": 5
+   },
+   "test/companion/companion_light_test.dart": {
+    "success": 39
+   },
+   "test/companion/companion_lines_call_test.dart": {
+    "success": 7
+   },
+   "test/companion/companion_log_test.dart": {
+    "success": 37
+   },
+   "test/companion/companion_maps_test.dart": {
+    "success": 13
+   },
+   "test/companion/companion_memory_control_replay_test.dart": {
+    "success": 4
+   },
+   "test/companion/companion_memory_dates_replay_test.dart": {
+    "success": 2
+   },
+   "test/companion/companion_memory_embeddings_test.dart": {
+    "success": 10
+   },
+   "test/companion/companion_memory_idle_cache_test.dart": {
+    "success": 2
+   },
+   "test/companion/companion_memory_idle_replay_test.dart": {
+    "success": 2
+   },
+   "test/companion/companion_memory_input_test.dart": {
+    "success": 3
+   },
+   "test/companion/companion_memory_lifecycle_test.dart": {
+    "success": 26
+   },
+   "test/companion/companion_memory_owner_test.dart": {
+    "success": 14
+   },
+   "test/companion/companion_memory_page_test.dart": {
+    "success": 2
+   },
+   "test/companion/companion_memory_worker_test.dart": {
+    "success": 135
+   },
+   "test/companion/companion_moves_test.dart": {
+    "success": 13
+   },
+   "test/companion/companion_notice_channel_test.dart": {
+    "success": 2
+   },
+   "test/companion/companion_notice_model_test.dart": {
+    "success": 19
+   },
+   "test/companion/companion_notice_triage_test.dart": {
+    "success": 11
+   },
+   "test/companion/companion_notice_window_test.dart": {
+    "success": 8
+   },
+   "test/companion/companion_notices_page_test.dart": {
+    "success": 2
+   },
+   "test/companion/companion_old_webview_syntax_test.dart": {
+    "success": 1
+   },
+   "test/companion/companion_owner_test.dart": {
+    "success": 12,
+    "skipped": 3
+   },
+   "test/companion/companion_pack_roster_test.dart": {
+    "success": 18
+   },
+   "test/companion/companion_pack_test.dart": {
+    "success": 18
+   },
+   "test/companion/companion_pending_rename_test.dart": {
+    "success": 1
+   },
+   "test/companion/companion_public_lookup_test.dart": {
+    "success": 36
+   },
+   "test/companion/companion_recall_room_test.dart": {
+    "success": 10
+   },
+   "test/companion/companion_recall_test.dart": {
+    "success": 3
+   },
+   "test/companion/companion_receipts_test.dart": {
+    "success": 13
+   },
+   "test/companion/companion_reminder_test.dart": {
+    "success": 33
+   },
+   "test/companion/companion_reply_test.dart": {
+    "success": 21
+   },
+   "test/companion/companion_room_guard_test.dart": {
+    "success": 4
+   },
+   "test/companion/companion_screen_origins_test.dart": {
+    "success": 17
+   },
+   "test/companion/companion_screen_pace_test.dart": {
+    "success": 117
+   },
+   "test/companion/companion_server_test.dart": {
+    "success": 10
+   },
+   "test/companion/companion_session_bind_test.dart": {
+    "success": 6
+   },
+   "test/companion/companion_session_owner_test.dart": {
+    "success": 37
+   },
+   "test/companion/companion_session_tools_test.dart": {
+    "success": 5
+   },
+   "test/companion/companion_signal_initiative_test.dart": {
+    "success": 15
+   },
+   "test/companion/companion_signal_owner_test.dart": {
+    "success": 22
+   },
+   "test/companion/companion_signal_room_test.dart": {
+    "success": 11
+   },
+   "test/companion/companion_stage_guard_test.dart": {
+    "success": 7
+   },
+   "test/companion/companion_stage_query_test.dart": {
+    "success": 6
+   },
+   "test/companion/companion_stage_visibility_test.dart": {
+    "success": 9
+   },
+   "test/companion/companion_stream_state_test.dart": {
+    "success": 34,
+    "skipped": 1
+   },
+   "test/companion/companion_usage_normalized_test.dart": {
+    "success": 5
+   },
+   "test/companion/companion_voice_source_test.dart": {
+    "success": 56
+   },
+   "test/companion/companion_voice_test.dart": {
+    "success": 72
+   },
+   "test/companion/companion_widget_memory_test.dart": {
+    "success": 2
+   },
+   "test/companion/companion_workshop_test.dart": {
+    "success": 29
+   },
+   "test/companion/social/diplomatic_async_runner_test.dart": {
+    "success": 27
+   },
+   "test/companion/social/diplomatic_runner_test.dart": {
+    "success": 10
+   },
+   "test/companion/social/porch_empty_outfit_fields_test.dart": {
+    "success": 3
+   },
+   "test/companion/social/porch_gallery_dump_test.dart": {
+    "skipped": 16
+   },
+   "test/companion/social/porch_neighbor_list_test.dart": {
+    "success": 3
+   },
+   "test/companion/social/porch_outfit_edit_test.dart": {
+    "success": 13
+   },
+   "test/companion/social/porch_pair_sheet_test.dart": {
+    "success": 5
+   },
+   "test/companion/social/porch_visit_card_test.dart": {
+    "success": 1
+   },
+   "test/companion/social/porch_visit_live_test.dart": {
+    "success": 4
+   },
+   "test/companion/social/social_async_wire_test.dart": {
+    "success": 3
+   },
+   "test/companion/social/social_card_drafter_test.dart": {
+    "success": 16
+   },
+   "test/companion/social/social_card_visible_test.dart": {
+    "success": 14
+   },
+   "test/companion/social/social_clip_contacts_test.dart": {
+    "success": 4
+   },
+   "test/companion/social/social_clip_credentials_test.dart": {
+    "success": 4
+   },
+   "test/companion/social/social_contact_text_test.dart": {
+    "success": 7
+   },
+   "test/companion/social/social_day_cache_test.dart": {
+    "success": 4
+   },
+   "test/companion/social/social_draft_snapshot_test.dart": {
+    "success": 4
+   },
+   "test/companion/social/social_draft_variant_test.dart": {
+    "success": 1
+   },
+   "test/companion/social/social_generation_test.dart": {
+    "success": 24
+   },
+   "test/companion/social/social_identity_retry_test.dart": {
+    "success": 4
+   },
+   "test/companion/social/social_identity_storage_recovery_test.dart": {
+    "success": 6
+   },
+   "test/companion/social/social_invite_text_test.dart": {
+    "success": 2
+   },
+   "test/companion/social/social_island_cache_test.dart": {
+    "success": 2
+   },
+   "test/companion/social/social_kept_journal_cache_test.dart": {
+    "success": 9
+   },
+   "test/companion/social/social_line_length_test.dart": {
+    "success": 3
+   },
+   "test/companion/social/social_link_text_test.dart": {
+    "success": 12
+   },
+   "test/companion/social/social_locale_test.dart": {
+    "success": 2
+   },
+   "test/companion/social/social_mask_boundary_test.dart": {
+    "success": 4
+   },
+   "test/companion/social/social_model_route_test.dart": {
+    "success": 19
+   },
+   "test/companion/social/social_peer_card_limits_test.dart": {
+    "success": 3
+   },
+   "test/companion/social/social_public_text_test.dart": {
+    "success": 1
+   },
+   "test/companion/social/social_publication_clock_test.dart": {
+    "success": 8
+   },
+   "test/companion/social/social_pulse_cadence_test.dart": {
+    "success": 3
+   },
+   "test/companion/social/social_pulse_restart_test.dart": {
+    "success": 2
+   },
+   "test/companion/social/social_redaction_order_test.dart": {
+    "success": 3
+   },
+   "test/companion/social/social_room_sync_test.dart": {
+    "success": 6
+   },
+   "test/companion/social/social_roster_queue_test.dart": {
+    "success": 1
+   },
+   "test/companion/social/social_roster_recovery_test.dart": {
+    "success": 2
+   },
+   "test/companion/social/social_roster_test.dart": {
+    "success": 18
+   },
+   "test/companion/social/social_roster_write_failure_test.dart": {
+    "success": 6
+   },
+   "test/companion/social/social_route_cancel_test.dart": {
+    "success": 3
+   },
+   "test/companion/social/social_store_open_retry_test.dart": {
+    "success": 2
+   },
+   "test/companion/social/social_store_test.dart": {
+    "success": 28
+   },
+   "test/companion/social/social_two_phones_test.dart": {
+    "success": 174
+   },
+   "test/companion/social/social_visit_mail_test.dart": {
+    "success": 10
+   },
+   "test/companion/social/social_visit_memory_test.dart": {
+    "success": 10
+   },
+   "test/companion/social/social_visit_store_test.dart": {
+    "success": 14
+   },
+   "test/companion/social/social_visit_visible_test.dart": {
+    "success": 5
+   },
+   "test/companion/social/social_wire_test.dart": {
+    "success": 27
+   },
+   "test/companion/social/social_worker_vectors_test.dart": {
+    "success": 2
+   },
+   "test/companion/social/visit_cancel_test.dart": {
+    "success": 4
+   },
+   "test/companion/social/visit_fixtures_test.dart": {
+    "success": 10
+   },
+   "test/companion/social/visit_gift_ideas_test.dart": {
+    "success": 1
+   },
+   "test/companion/social/visit_memory_text_test.dart": {
+    "success": 5
+   },
+   "test/companion/social_card_codec_test.dart": {
+    "success": 6
+   },
+   "test/companion/social_client_test.dart": {
+    "success": 18
+   },
+   "test/companion/social_client_timeout_test.dart": {
+    "success": 1
+   },
+   "test/companion/social_mail_test.dart": {
+    "success": 14
+   },
+   "test/cordis/cordis_geometry_test.dart": {
+    "success": 4
+   },
+   "test/cordis/cordis_page_test.dart": {
+    "success": 13
+   },
+   "test/dev/frame_probe_test.dart": {
+    "success": 4
+   },
+   "test/diagnostics/app_error_log_test.dart": {
+    "success": 14
+   },
+   "test/diagnostics/archive_list_benchmark_test.dart": {
+    "success": 1
+   },
+   "test/diagnostics/automatic_diagnostics_provider_test.dart": {
+    "success": 7
+   },
+   "test/diagnostics/automatic_diagnostics_settings_test.dart": {
+    "success": 5
+   },
+   "test/diagnostics/automatic_diagnostics_test.dart": {
+    "success": 18
+   },
+   "test/diagnostics/automatic_diagnostics_ui_test.dart": {
+    "success": 6
+   },
+   "test/diagnostics/connection_diagnostics_test.dart": {
+    "success": 10
+   },
+   "test/diagnostics/diagnostics_bundle_test.dart": {
+    "success": 22
+   },
+   "test/diagnostics/diagnostics_export_ui_test.dart": {
+    "success": 11
+   },
+   "test/diagnostics/diagnostics_markdown_budget_test.dart": {
+    "success": 5
+   },
+   "test/diagnostics/diagnostics_markdown_test.dart": {
+    "success": 8
+   },
+   "test/diagnostics/diagnostics_pem_redaction_test.dart": {
+    "success": 6
+   },
+   "test/diagnostics/diagnostics_publish_test.dart": {
+    "success": 3
+   },
+   "test/diagnostics/diagnostics_refresh_test.dart": {
+    "success": 19
+   },
+   "test/diagnostics/diagnostics_sections_test.dart": {
+    "success": 4
+   },
+   "test/diagnostics/direct_launch_diagnostics_test.dart": {
+    "success": 16
+   },
+   "test/diagnostics/linked_paths_benchmark_test.dart": {
+    "success": 1
+   },
+   "test/diagnostics/phone_diagnostics_test.dart": {
+    "success": 6
+   },
+   "test/diagnostics/quoted_secret_redaction_test.dart": {
+    "success": 6
+   },
+   "test/diagnostics/recovery_export_geometry_test.dart": {
+    "success": 4
+   },
+   "test/diagnostics/redact_test.dart": {
+    "success": 13
+   },
+   "test/diagnostics/redaction_surrogate_boundary_test.dart": {
+    "success": 8
+   },
+   "test/diagnostics/remote_connection_history_test.dart": {
+    "success": 27
+   },
+   "test/diagnostics/runtime_log_fallback_test.dart": {
+    "success": 1
+   },
+   "test/diagnostics/shared_redaction_test.dart": {
+    "success": 168
+   },
+   "test/diagnostics/system_ime_diagnostics_test.dart": {
+    "success": 12
+   },
+   "test/diagnostics/system_ime_ui_test.dart": {
+    "success": 8
+   },
+   "test/diagnostics/voice_diagnostics_test.dart": {
+    "success": 3
+   },
+   "test/diagnostics/zip_writer_test.dart": {
+    "success": 3
+   },
+   "test/drawer/drawer_calendar_test.dart": {
+    "success": 10
+   },
+   "test/drawer/drawer_flows_test.dart": {
+    "success": 6
+   },
+   "test/drawer/drawer_folder_owner_test.dart": {
+    "success": 15
+   },
+   "test/drawer/drawer_geometry_test.dart": {
+    "success": 11
+   },
+   "test/drawer/drawer_list_lazy_test.dart": {
+    "success": 7
+   },
+   "test/drawer/drawer_name_unicode_test.dart": {
+    "success": 6
+   },
+   "test/drawer/drawer_notice_geometry_test.dart": {
+    "success": 5
+   },
+   "test/drawer/drawer_pin_owner_test.dart": {
+    "success": 17
+   },
+   "test/drawer/drawer_rename_dialog_lifecycle_test.dart": {
+    "success": 12
+   },
+   "test/drawer/drawer_state_test.dart": {
+    "success": 17
+   },
+   "test/drawer/folder_undo_lifecycle_test.dart": {
+    "success": 4
+   },
+   "test/drawer/identity_network_test.dart": {
+    "success": 13
+   },
+   "test/drawer/ios_rename_dialog_lifetime_test.dart": {
+    "success": 2
+   },
+   "test/drawer/remote_session_refresh_test.dart": {
+    "success": 3
+   },
+   "test/drawer/ru4_drawer_test.dart": {
+    "success": 3
+   },
+   "test/drawer/session_created_owner_test.dart": {
+    "success": 7
+   },
+   "test/engine/engine_capabilities_test.dart": {
+    "success": 4
+   },
+   "test/engine/engine_screen_actions_test.dart": {
+    "success": 8
+   },
+   "test/engine/file_sharing_ui_test.dart": {
+    "success": 11
+   },
+   "test/engine/harmony_reset_test.dart": {
+    "success": 29
+   },
+   "test/engine/linux_section_test.dart": {
+    "success": 7
+   },
+   "test/engine/runtime_upgrade_error_test.dart": {
+    "success": 2
+   },
+   "test/engine/startup_failure_state_test.dart": {
+    "success": 23
+   },
+   "test/engine/workspace_recovery_ui_test.dart": {
+    "success": 20
+   },
+   "test/engine_settings/bitset_field_test.dart": {
+    "success": 5
+   },
+   "test/engine_settings/credential_affinity_test.dart": {
+    "success": 1
+   },
+   "test/engine_settings/credential_order_test.dart": {
+    "success": 9
+   },
+   "test/engine_settings/engine_settings_geometry_test.dart": {
+    "success": 5
+   },
+   "test/engine_settings/engine_settings_pages_test.dart": {
+    "success": 20
+   },
+   "test/engine_settings/engine_settings_state_test.dart": {
+    "success": 16
+   },
+   "test/engine_settings/field_sheet_geometry_test.dart": {
+    "success": 4
+   },
+   "test/engine_settings/field_sheet_style_test.dart": {
+    "success": 2
+   },
+   "test/engine_settings/form_catalog_layout_test.dart": {
+    "success": 140
+   },
+   "test/engine_settings/host_affinity_test.dart": {
+    "success": 7
+   },
+   "test/engine_settings/new_chat_defaults_test.dart": {
+    "success": 15
+   },
+   "test/engine_settings/numeric_editor_test.dart": {
+    "success": 11
+   },
+   "test/engine_settings/refresh_order_test.dart": {
+    "success": 13
+   },
+   "test/engine_settings/scalar_save_test.dart": {
+    "success": 5
+   },
+   "test/engine_settings/schema_collapse_test.dart": {
+    "success": 9
+   },
+   "test/engine_settings/schema_documentation_test.dart": {
+    "success": 21
+   },
+   "test/engine_settings/schema_fields_test.dart": {
+    "success": 9
+   },
+   "test/engine_settings/schema_roles_test.dart": {
+    "success": 14
+   },
+   "test/engine_settings/schema_row_geometry_test.dart": {
+    "success": 6
+   },
+   "test/engine_settings/schema_structure_test.dart": {
+    "success": 8
+   },
+   "test/engine_settings/schema_structure_widgets_test.dart": {
+    "success": 6
+   },
+   "test/engine_settings/search_input_policy_test.dart": {
+    "success": 8
+   },
+   "test/engine_settings/secret_target_affinity_test.dart": {
+    "success": 21
+   },
+   "test/engine_settings/sequence_field_test.dart": {
+    "success": 8
+   },
+   "test/features/auto_default_repair_test.dart": {
+    "success": 5
+   },
+   "test/features/device_time_zone_test.dart": {
+    "success": 7
+   },
+   "test/features/feature_failures_test.dart": {
+    "success": 25
+   },
+   "test/features/feature_geometry_test.dart": {
+    "success": 6
+   },
+   "test/features/feature_logic_test.dart": {
+    "success": 16
+   },
+   "test/features/issue26_permission_defaults_test.dart": {
+    "success": 6
+   },
+   "test/features/job_output_test.dart": {
+    "success": 5
+   },
+   "test/features/permission_default_owner_test.dart": {
+    "success": 7
+   },
+   "test/features/preset_composition_test.dart": {
+    "success": 9
+   },
+   "test/features/preset_creation_owner_test.dart": {
+    "success": 21
+   },
+   "test/features/preset_editor_test.dart": {
+    "success": 9
+   },
+   "test/features/preset_internal_creation_owner_test.dart": {
+    "success": 4
+   },
+   "test/features/reach_catalog_test.dart": {
+    "success": 4
+   },
+   "test/features/schedule_editor_test.dart": {
+    "success": 26
+   },
+   "test/features/schedule_request_error_test.dart": {
+    "success": 3
+   },
+   "test/features/schedule_rules_test.dart": {
+    "success": 33
+   },
+   "test/features/schedule_zone_horizon_test.dart": {
+    "success": 4
+   },
+   "test/features/session_export_consumption_test.dart": {
+    "success": 8
+   },
+   "test/features/session_export_lifecycle_test.dart": {
+    "success": 4
+   },
+   "test/features/session_share_source_test.dart": {
+    "success": 4
+   },
+   "test/features/workspace_read_lifetime_test.dart": {
+    "success": 7
+   },
+   "test/feel/feel_test.dart": {
+    "success": 34
+   },
+   "test/files/artifact_menu_geometry_test.dart": {
+    "success": 1
+   },
+   "test/files/file_preview_test.dart": {
+    "success": 15
+   },
+   "test/files/files_geometry_test.dart": {
+    "success": 6
+   },
+   "test/files/files_page_test.dart": {
+    "success": 13
+   },
+   "test/files/russian_file_labels_test.dart": {
+    "success": 1
+   },
+   "test/files/sheet_files_test.dart": {
+    "success": 17
+   },
+   "test/files/text_preview_pagination_owner_test.dart": {
+    "success": 6
+   },
+   "test/files/workspace_api_test.dart": {
+    "success": 13
+   },
+   "test/files/workspace_live_test.dart": {
+    "skipped": 5
+   },
+   "test/files/workspace_preview_client_replacement_test.dart": {
+    "success": 2
+   },
+   "test/files/workspace_preview_watch_controls_test.dart": {
+    "success": 4
+   },
+   "test/forum/forum_auth_owner_test.dart": {
+    "success": 6
+   },
+   "test/forum/forum_auth_test.dart": {
+    "success": 15
+   },
+   "test/forum/forum_detail_page_owner_test.dart": {
+    "success": 4
+   },
+   "test/forum/forum_geometry_test.dart": {
+    "success": 5
+   },
+   "test/forum/forum_image_gallery_test.dart": {
+    "success": 2
+   },
+   "test/forum/forum_notification_refresh_owner_test.dart": {
+    "success": 8
+   },
+   "test/forum/forum_notifications_errors_test.dart": {
+    "success": 4
+   },
+   "test/forum/forum_notifications_owner_test.dart": {
+    "success": 8
+   },
+   "test/forum/forum_pages_test.dart": {
+    "success": 14
+   },
+   "test/forum/forum_parsing_test.dart": {
+    "success": 21
+   },
+   "test/forum/forum_topic_actions_owner_test.dart": {
+    "success": 10
+   },
+   "test/forum/forum_topics_owner_test.dart": {
+    "success": 12
+   },
+   "test/forum/paste_authorized_test.dart": {
+    "success": 2
+   },
+   "test/fx/beam/beam_engine_test.dart": {
+    "success": 17
+   },
+   "test/fx/beam/border_beam_preview_test.dart": {
+    "skipped": 1
+   },
+   "test/fx/beam/border_beam_test.dart": {
+    "success": 6
+   },
+   "test/fx/bot_avatar/bot_avatar_engine_test.dart": {
+    "success": 13
+   },
+   "test/fx/bot_avatar/bot_avatar_preview_test.dart": {
+    "skipped": 1
+   },
+   "test/fx/bot_avatar/bot_avatar_widget_test.dart": {
+    "success": 6
+   },
+   "test/fx/gooey/liquid_engine_test.dart": {
+    "success": 12
+   },
+   "test/fx/gooey/liquid_preview_test.dart": {
+    "skipped": 5
+   },
+   "test/fx/gooey/liquid_widget_test.dart": {
+    "success": 12
+   },
+   "test/fx/image_gen/engine_test.dart": {
+    "success": 19
+   },
+   "test/fx/image_gen/image_generation_preview_test.dart": {
+    "skipped": 1
+   },
+   "test/fx/image_gen/image_generation_test.dart": {
+    "success": 7
+   },
+   "test/fx/metal/metal_engine_test.dart": {
+    "success": 11
+   },
+   "test/fx/metal/metal_preview_test.dart": {
+    "skipped": 1
+   },
+   "test/fx/metal/metal_widgets_test.dart": {
+    "success": 5
+   },
+   "test/fx/orbs/orb_engine_test.dart": {
+    "success": 3
+   },
+   "test/fx/orbs/thinking_orb_preview_test.dart": {
+    "skipped": 1
+   },
+   "test/fx/orbs/thinking_orb_test.dart": {
+    "success": 6
+   },
+   "test/fx/voice_glow/voice_beam_preview_test.dart": {
+    "skipped": 1
+   },
+   "test/fx/voice_glow/voice_beam_test.dart": {
+    "success": 3
+   },
+   "test/fx/voice_glow/voice_driver_test.dart": {
+    "success": 20
+   },
+   "test/fx/voice_ring/voice_ring_engine_test.dart": {
+    "success": 17
+   },
+   "test/fx/voice_ring/voice_ring_preview_test.dart": {
+    "skipped": 3
+   },
+   "test/fx/voice_ring/voice_ring_widget_test.dart": {
+    "success": 3
+   },
+   "test/fx/waves/distortion_wave_preview_test.dart": {
+    "skipped": 2
+   },
+   "test/fx/waves/distortion_wave_test.dart": {
+    "success": 10
+   },
+   "test/fx/waves/wave_front_test.dart": {
+    "success": 29
+   },
+   "test/l10n/app_locale_test.dart": {
+    "success": 8
+   },
+   "test/l10n/host_text_test.dart": {
+    "success": 8
+   },
+   "test/l10n/language_switch_test.dart": {
+    "success": 3
+   },
+   "test/l10n/ru4_localization_test.dart": {
+    "success": 7
+   },
+   "test/l10n/russian_numbers_test.dart": {
+    "success": 2
+   },
+   "test/l10n/russian_surface_copy_test.dart": {
+    "success": 2
+   },
+   "test/landscape/capture/landscape_capture_test.dart": {
+    "skipped": 100
+   },
+   "test/landscape/landscape_geometry_test.dart": {
+    "success": 24
+   },
+   "test/launch/launch_cold_test.dart": {
+    "success": 22
+   },
+   "test/launch/launch_colors_test.dart": {
+    "success": 3
+   },
+   "test/launch/launch_import_test.dart": {
+    "success": 18
+   },
+   "test/launch/launch_media_test.dart": {
+    "success": 19
+   },
+   "test/launch/launch_ohos_test.dart": {
+    "success": 3
+   },
+   "test/launch/launch_overlay_test.dart": {
+    "success": 20
+   },
+   "test/launch/launch_preview_test.dart": {
+    "success": 1
+   },
+   "test/launch/launch_read_error_test.dart": {
+    "success": 4
+   },
+   "test/launch/launch_root_test.dart": {
+    "success": 10
+   },
+   "test/launch/launch_sound_test.dart": {
+    "success": 2
+   },
+   "test/launch/launch_thumb_ownership_test.dart": {
+    "success": 2
+   },
+   "test/launch/startup_trace_test.dart": {
+    "success": 9
+   },
+   "test/launch/whale_motion_test.dart": {
+    "success": 11
+   },
+   "test/links/app_links_test.dart": {
+    "success": 8
+   },
+   "test/links/link_host_shell_test.dart": {
+    "success": 10
+   },
+   "test/links/page_links_markdown_test.dart": {
+    "success": 2
+   },
+   "test/links/page_links_test.dart": {
+    "success": 13
+   },
+   "test/links/plugin_links_test.dart": {
+    "success": 10
+   },
+   "test/links/share_consumption_ack_loss_test.dart": {
+    "success": 1
+   },
+   "test/links/share_consumption_test.dart": {
+    "success": 9
+   },
+   "test/links/social_invite_links_test.dart": {
+    "success": 2
+   },
+   "test/links/social_startup_host_test.dart": {
+    "success": 3
+   },
+   "test/media/gallery_test.dart": {
+    "success": 21
+   },
+   "test/media/generate_header_test.dart": {
+    "success": 6
+   },
+   "test/media/media_card_test.dart": {
+    "success": 32
+   },
+   "test/media/media_catalog_test.dart": {
+    "success": 43
+   },
+   "test/media/media_grid_test.dart": {
+    "success": 46
+   },
+   "test/media/media_image_retry_test.dart": {
+    "success": 5
+   },
+   "test/media/media_market_test.dart": {
+    "success": 5
+   },
+   "test/media/media_settings_feedback_test.dart": {
+    "success": 5
+   },
+   "test/media/media_settings_page_test.dart": {
+    "success": 25
+   },
+   "test/media/media_settings_test.dart": {
+    "success": 11
+   },
+   "test/media/media_text_test.dart": {
+    "success": 4
+   },
+   "test/media/media_video_test.dart": {
+    "success": 17
+   },
+   "test/modes/mode_switch_test.dart": {
+    "success": 3
+   },
+   "test/modes/slim_mode_test.dart": {
+    "success": 10
+   },
+   "test/motion/fluid_motion_test.dart": {
+    "success": 67
+   },
+   "test/motion/frame_clock_binding_test.dart": {
+    "success": 1
+   },
+   "test/motion/stream_fluid_test.dart": {
+    "success": 40
+   },
+   "test/notify/alert_host_test.dart": {
+    "success": 14
+   },
+   "test/notify/background_pause_test.dart": {
+    "success": 25
+   },
+   "test/notify/chat_alerts_test.dart": {
+    "success": 33
+   },
+   "test/notify/companion_signal_alerts_test.dart": {
+    "success": 18
+   },
+   "test/notify/live_activity_test.dart": {
+    "success": 16
+   },
+   "test/notify/live_focus_title_test.dart": {
+    "success": 10
+   },
+   "test/notify/live_ios_test.dart": {
+    "success": 3
+   },
+   "test/notify/live_ohos_status_test.dart": {
+    "success": 9
+   },
+   "test/notify/live_resume_test.dart": {
+    "success": 1
+   },
+   "test/notify/notify_action_test.dart": {
+    "success": 14
+   },
+   "test/notify/notify_ohos_action_test.dart": {
+    "success": 8
+   },
+   "test/notify/notify_state_test.dart": {
+    "success": 35
+   },
+   "test/notify/pet_answer_generation_test.dart": {
+    "success": 3
+   },
+   "test/notify/turn_end_race_test.dart": {
+    "success": 21
+   },
+   "test/notify/voice_model_host_test.dart": {
+    "success": 3
+   },
+   "test/ohos/attachment_files_test.dart": {
+    "success": 14
+   },
+   "test/ohos/linux_environment_page_test.dart": {
+    "success": 12
+   },
+   "test/onboarding/local_optional_test.dart": {
+    "success": 36
+   },
+   "test/onboarding/official_channels_test.dart": {
+    "success": 17
+   },
+   "test/onboarding/parallel_setup_geometry_test.dart": {
+    "success": 37
+   },
+   "test/onboarding/parallel_setup_test.dart": {
+    "success": 34
+   },
+   "test/onboarding/runtime_setup_diagnostics_test.dart": {
+    "success": 7
+   },
+   "test/onboarding/runtime_setup_keep_test.dart": {
+    "success": 5
+   },
+   "test/onboarding/setup_figure_test.dart": {
+    "success": 4
+   },
+   "test/performance/display_image_test.dart": {
+    "success": 52
+   },
+   "test/performance/performance_state_test.dart": {
+    "success": 21
+   },
+   "test/performance/performance_ui_test.dart": {
+    "success": 26
+   },
+   "test/performance/refresh_rate_test.dart": {
+    "success": 25
+   },
+   "test/pets/codex_pet_converter_test.dart": {
+    "success": 20
+   },
+   "test/pets/overlay/overlay_channel_test.dart": {
+    "success": 16
+   },
+   "test/pets/overlay/pet_actions_test.dart": {
+    "success": 10
+   },
+   "test/pets/overlay/pet_overlay_keepalive_test.dart": {
+    "success": 3
+   },
+   "test/pets/overlay/pet_overlay_touch_test.dart": {
+    "success": 1
+   },
+   "test/pets/overlay/pet_voice_dialog_test.dart": {
+    "success": 1
+   },
+   "test/pets/pet_focus_background_test.dart": {
+    "success": 1
+   },
+   "test/pets/pet_import_test.dart": {
+    "success": 11
+   },
+   "test/pets/pet_library_test.dart": {
+    "success": 26
+   },
+   "test/pets/pet_mood_test.dart": {
+    "success": 41
+   },
+   "test/pets/pet_overlay_renderer_prefs_test.dart": {
+    "success": 4
+   },
+   "test/pets/pet_pack_test.dart": {
+    "success": 23
+   },
+   "test/pets/pet_pack_validator_test.dart": {
+    "success": 104
+   },
+   "test/pets/pet_parts_test.dart": {
+    "success": 13
+   },
+   "test/pets/pet_pixel_test.dart": {
+    "success": 23
+   },
+   "test/pets/pet_plugin_bars_test.dart": {
+    "success": 3
+   },
+   "test/pets/pet_prefs_test.dart": {
+    "success": 2
+   },
+   "test/pets/pet_sheets_test.dart": {
+    "success": 6
+   },
+   "test/pets/pet_sprite_blend_test.dart": {
+    "success": 4
+   },
+   "test/pets/pet_sprite_pause_test.dart": {
+    "success": 10
+   },
+   "test/pets/pet_stage_pause_gate_test.dart": {
+    "success": 5
+   },
+   "test/pets/pet_stage_test.dart": {
+    "success": 27
+   },
+   "test/pets/pet_workshop_export_test.dart": {
+    "success": 8
+   },
+   "test/phone/a11y_restore_test.dart": {
+    "success": 17
+   },
+   "test/phone/android_shell/android_shell_channel_test.dart": {
+    "success": 8
+   },
+   "test/phone/android_shell/android_shell_page_test.dart": {
+    "success": 16
+   },
+   "test/phone/background_parallelism_test.dart": {
+    "success": 16
+   },
+   "test/phone/background_preview_selection_test.dart": {
+    "success": 5
+   },
+   "test/phone/background_preview_test.dart": {
+    "success": 13
+   },
+   "test/phone/background_viewport_test.dart": {
+    "success": 4
+   },
+   "test/phone/dnd_admission_test.dart": {
+    "success": 1
+   },
+   "test/phone/dnd_channels_test.dart": {
+    "success": 15
+   },
+   "test/phone/ios_pet_pip_section_test.dart": {
+    "success": 11
+   },
+   "test/phone/ios_phone_link_section_test.dart": {
+    "success": 14
+   },
+   "test/phone/ios_phone_settings_test.dart": {
+    "success": 2
+   },
+   "test/phone/operator/phone_operator_bridge_test.dart": {
+    "success": 55
+   },
+   "test/phone/operator/phone_operator_config_test.dart": {
+    "success": 17
+   },
+   "test/phone/operator/phone_operator_context_test.dart": {
+    "success": 18
+   },
+   "test/phone/operator/phone_operator_evidence_test.dart": {
+    "success": 58
+   },
+   "test/phone/operator/phone_operator_legacy_test.dart": {
+    "success": 84
+   },
+   "test/phone/operator/phone_operator_loop_test.dart": {
+    "success": 39
+   },
+   "test/phone/operator/phone_operator_model_picker_test.dart": {
+    "success": 1
+   },
+   "test/phone/operator/phone_operator_model_test.dart": {
+    "success": 33
+   },
+   "test/phone/operator/phone_operator_model_timeout_test.dart": {
+    "success": 1
+   },
+   "test/phone/operator/phone_operator_plan_test.dart": {
+    "success": 16
+   },
+   "test/phone/operator/phone_operator_prelaunch_test.dart": {
+    "success": 28
+   },
+   "test/phone/operator/phone_operator_progress_test.dart": {
+    "success": 1
+   },
+   "test/phone/operator/phone_operator_provider_test.dart": {
+    "success": 1
+   },
+   "test/phone/operator/phone_operator_recovery_test.dart": {
+    "success": 9
+   },
+   "test/phone/operator/phone_operator_request_log_test.dart": {
+    "success": 2
+   },
+   "test/phone/operator/phone_operator_run_test.dart": {
+    "success": 154
+   },
+   "test/phone/operator/phone_operator_session_model_test.dart": {
+    "success": 3
+   },
+   "test/phone/operator/phone_operator_stream_test.dart": {
+    "success": 11
+   },
+   "test/phone/operator/phone_operator_verification_test.dart": {
+    "success": 7
+   },
+   "test/phone/phone_always_allow_test.dart": {
+    "success": 10
+   },
+   "test/phone/phone_approval_generation_test.dart": {
+    "success": 4
+   },
+   "test/phone/phone_auto_dismiss_test.dart": {
+    "success": 13
+   },
+   "test/phone/phone_background_guide_test.dart": {
+    "success": 3
+   },
+   "test/phone/phone_channel_test.dart": {
+    "success": 12
+   },
+   "test/phone/phone_confirm_mode_test.dart": {
+    "success": 5
+   },
+   "test/phone/phone_engine_prompt_test.dart": {
+    "success": 22
+   },
+   "test/phone/phone_local_ocr_test.dart": {
+    "success": 10
+   },
+   "test/phone/phone_pages_test.dart": {
+    "success": 19
+   },
+   "test/phone/phone_prompt_channel_test.dart": {
+    "success": 3
+   },
+   "test/phone/phone_result_notice_test.dart": {
+    "success": 6
+   },
+   "test/phone/phone_return_visibility_test.dart": {
+    "success": 13
+   },
+   "test/phone/phone_runtime_missing_test.dart": {
+    "success": 2
+   },
+   "test/phone/phone_screen_test.dart": {
+    "success": 36
+   },
+   "test/phone/phone_self_check_test.dart": {
+    "success": 33
+   },
+   "test/phone/phone_settings_observing_test.dart": {
+    "success": 3
+   },
+   "test/phone/phone_simplified_ui_test.dart": {
+    "success": 8
+   },
+   "test/phone/phone_skill_import_test.dart": {
+    "success": 12
+   },
+   "test/phone/phone_skill_metadata_test.dart": {
+    "success": 5
+   },
+   "test/phone/phone_skill_rename_pending_test.dart": {
+    "success": 9
+   },
+   "test/phone/phone_skill_replay_test.dart": {
+    "success": 4
+   },
+   "test/phone/phone_skill_script_text_test.dart": {
+    "success": 3
+   },
+   "test/phone/phone_skill_test.dart": {
+    "success": 4
+   },
+   "test/phone/phone_skill_use_ui_test.dart": {
+    "success": 4
+   },
+   "test/phone/phone_skills_install_recovery_test.dart": {
+    "success": 16
+   },
+   "test/phone/phone_skills_page_test.dart": {
+    "success": 46
+   },
+   "test/phone/phone_state_test.dart": {
+    "success": 14
+   },
+   "test/phone/phone_stop_watcher_test.dart": {
+    "success": 18
+   },
+   "test/phone/phone_task_interruption_test.dart": {
+    "success": 6
+   },
+   "test/phone/phone_trace_channel_test.dart": {
+    "success": 4
+   },
+   "test/phone/phone_trace_history_test.dart": {
+    "success": 4
+   },
+   "test/phone/phone_trace_operator_test.dart": {
+    "success": 8
+   },
+   "test/phone/phone_trace_self_check_channel_test.dart": {
+    "success": 2
+   },
+   "test/phone/phone_trace_self_check_panel_test.dart": {
+    "success": 6
+   },
+   "test/phone/phone_trace_self_check_test.dart": {
+    "success": 8
+   },
+   "test/phone/phone_trace_test.dart": {
+    "success": 24
+   },
+   "test/phone/phone_turn_end_test.dart": {
+    "success": 24
+   },
+   "test/phone/phone_turn_idle_race_test.dart": {
+    "success": 1
+   },
+   "test/phone/phone_turn_ownership_test.dart": {
+    "success": 7
+   },
+   "test/phone/phone_unlock_geometry_test.dart": {
+    "success": 5
+   },
+   "test/phone/phone_unlock_test.dart": {
+    "success": 19
+   },
+   "test/phone/privileged_keep_test.dart": {
+    "success": 13
+   },
+   "test/phone/privileged_paths_test.dart": {
+    "success": 13
+   },
+   "test/phone/system_actions_page_test.dart": {
+    "success": 29
+   },
+   "test/plugin_config/engine_ru_copy_test.dart": {
+    "success": 9
+   },
+   "test/plugin_config/plugin_config_bridge_test.dart": {
+    "success": 24
+   },
+   "test/plugin_config/plugin_config_compat_test.dart": {
+    "success": 7
+   },
+   "test/plugin_config/plugin_config_geometry_test.dart": {
+    "success": 3
+   },
+   "test/plugin_config/plugin_config_layout_test.dart": {
+    "success": 6
+   },
+   "test/plugin_config/plugin_config_live_conflict_test.dart": {
+    "success": 7
+   },
+   "test/plugin_config/plugin_config_load_owner_test.dart": {
+    "success": 3
+   },
+   "test/plugin_config/plugin_config_market_schemas_test.dart": {
+    "success": 22
+   },
+   "test/plugin_config/plugin_config_page_test.dart": {
+    "success": 21
+   },
+   "test/plugin_config/plugin_config_perf_test.dart": {
+    "success": 10
+   },
+   "test/plugin_config/plugin_config_r7_test.dart": {
+    "success": 22
+   },
+   "test/plugin_config/plugin_config_r7_widgets_test.dart": {
+    "success": 9
+   },
+   "test/plugin_config/plugin_config_scope_fresh_test.dart": {
+    "success": 12
+   },
+   "test/plugin_config/plugin_config_scope_test.dart": {
+    "success": 13
+   },
+   "test/plugin_config/plugin_config_state_test.dart": {
+    "success": 11
+   },
+   "test/plugin_config/plugin_config_web_jump_test.dart": {
+    "success": 6
+   },
+   "test/plugin_config/plugin_detail_loading_test.dart": {
+    "success": 6
+   },
+   "test/plugin_config/plugin_namespace_copy_test.dart": {
+    "success": 13
+   },
+   "test/plugins/connectors_mcp_test.dart": {
+    "success": 18
+   },
+   "test/plugins/installed_search_test.dart": {
+    "success": 8
+   },
+   "test/plugins/installed_semantics_test.dart": {
+    "success": 6
+   },
+   "test/plugins/inventory_accessibility_test.dart": {
+    "success": 12
+   },
+   "test/plugins/inventory_geometry_test.dart": {
+    "success": 1
+   },
+   "test/plugins/islands/island_file_chooser_test.dart": {
+    "success": 10
+   },
+   "test/plugins/islands/island_host_lifecycle_test.dart": {
+    "success": 2
+   },
+   "test/plugins/islands/island_logic_test.dart": {
+    "success": 20
+   },
+   "test/plugins/islands/island_names_test.dart": {
+    "success": 34
+   },
+   "test/plugins/islands/island_platform_test.dart": {
+    "success": 9
+   },
+   "test/plugins/islands/island_runtime_idle_and_pause_test.dart": {
+    "success": 3
+   },
+   "test/plugins/islands/island_view_target_test.dart": {
+    "success": 12
+   },
+   "test/plugins/islands/island_view_test.dart": {
+    "success": 23
+   },
+   "test/plugins/islands/issue44_island_diagnostics_test.dart": {
+    "success": 2
+   },
+   "test/plugins/issue25_plugin_identity_test.dart": {
+    "success": 2
+   },
+   "test/plugins/local_plugin_archive_test.dart": {
+    "success": 5
+   },
+   "test/plugins/market_category_locale_test.dart": {
+    "success": 2
+   },
+   "test/plugins/market_detail_category_locale_test.dart": {
+    "success": 5
+   },
+   "test/plugins/market_disclaimer_test.dart": {
+    "success": 3
+   },
+   "test/plugins/market_engagement_test.dart": {
+    "success": 4
+   },
+   "test/plugins/market_fetch_errors_test.dart": {
+    "success": 6
+   },
+   "test/plugins/market_install_boundaries_test.dart": {
+    "success": 7
+   },
+   "test/plugins/market_official_cache_test.dart": {
+    "success": 8
+   },
+   "test/plugins/market_official_test.dart": {
+    "success": 25
+   },
+   "test/plugins/market_response_status_test.dart": {
+    "success": 6
+   },
+   "test/plugins/market_risk_owner_test.dart": {
+    "success": 4
+   },
+   "test/plugins/market_tags_and_sources_test.dart": {
+    "success": 12
+   },
+   "test/plugins/media_install_consumer_owner_test.dart": {
+    "success": 9
+   },
+   "test/plugins/native/composer_bar_test.dart": {
+    "success": 19
+   },
+   "test/plugins/native/composer_owner_test.dart": {
+    "success": 10
+   },
+   "test/plugins/native/composer_strip_lifecycle_test.dart": {
+    "success": 9
+   },
+   "test/plugins/native/message_menu_plugins_test.dart": {
+    "success": 4
+   },
+   "test/plugins/native/native_capabilities_refresh_test.dart": {
+    "success": 1
+   },
+   "test/plugins/native/native_capabilities_test.dart": {
+    "success": 26
+   },
+   "test/plugins/native/native_controls_gesture_test.dart": {
+    "success": 19
+   },
+   "test/plugins/native/native_controls_lifecycle_test.dart": {
+    "success": 22
+   },
+   "test/plugins/native/native_effects_test.dart": {
+    "success": 8
+   },
+   "test/plugins/native/native_files_lifetime_test.dart": {
+    "success": 8
+   },
+   "test/plugins/native/native_files_test.dart": {
+    "success": 13
+   },
+   "test/plugins/native/native_geometry_test.dart": {
+    "success": 4
+   },
+   "test/plugins/native/native_icons_test.dart": {
+    "success": 4
+   },
+   "test/plugins/native/native_locale_test.dart": {
+    "success": 8
+   },
+   "test/plugins/native/native_model_test.dart": {
+    "success": 6
+   },
+   "test/plugins/native/native_panel_test.dart": {
+    "success": 10
+   },
+   "test/plugins/native/native_refresh_test.dart": {
+    "success": 1
+   },
+   "test/plugins/native/native_settings_test.dart": {
+    "success": 7
+   },
+   "test/plugins/native/new_seams_test.dart": {
+    "success": 19
+   },
+   "test/plugins/ohos_install_recovery_test.dart": {
+    "success": 8
+   },
+   "test/plugins/ohos_replace_cancel_test.dart": {
+    "success": 5
+   },
+   "test/plugins/plugin_build_consent_owner_test.dart": {
+    "success": 8
+   },
+   "test/plugins/plugin_initial_refresh_test.dart": {
+    "success": 5
+   },
+   "test/plugins/plugin_install_refused_test.dart": {
+    "success": 14
+   },
+   "test/plugins/plugin_install_result_owner_test.dart": {
+    "success": 4
+   },
+   "test/plugins/plugin_load_status_test.dart": {
+    "success": 15
+   },
+   "test/plugins/plugin_manage_test.dart": {
+    "success": 2
+   },
+   "test/plugins/plugin_operation_notice_l10n_test.dart": {
+    "success": 2
+   },
+   "test/plugins/plugin_operation_owner_test.dart": {
+    "success": 8
+   },
+   "test/plugins/plugin_reload_test.dart": {
+    "success": 34
+   },
+   "test/plugins/plugin_remove_undo_005_test.dart": {
+    "success": 10
+   },
+   "test/plugins/plugin_remove_undo_state_test.dart": {
+    "success": 13
+   },
+   "test/plugins/plugin_remove_undo_widget_test.dart": {
+    "success": 12
+   },
+   "test/plugins/plugin_restart_failure_test.dart": {
+    "success": 6
+   },
+   "test/plugins/plugin_update_consent_owner_test.dart": {
+    "success": 10
+   },
+   "test/plugins/plugins_refresh_test.dart": {
+    "success": 6
+   },
+   "test/plugins/plugins_safe_mode_test.dart": {
+    "success": 2
+   },
+   "test/plugins/plugins_screen_test.dart": {
+    "success": 23
+   },
+   "test/plugins/plugins_state_test.dart": {
+    "success": 20
+   },
+   "test/plugins/russian_market_semantics_test.dart": {
+    "success": 1
+   },
+   "test/plugins/sdk_english_diagnostics_test.dart": {
+    "success": 1
+   },
+   "test/plugins/sdk_parity_test.dart": {
+    "success": 25
+   },
+   "test/plugins/seams/adapters_test.dart": {
+    "success": 8
+   },
+   "test/plugins/seams/add6_hidden_boundary_test.dart": {
+    "success": 5
+   },
+   "test/plugins/seams/add6_schema_fallback_test.dart": {
+    "success": 16
+   },
+   "test/plugins/seams/common_page_lifecycle_test.dart": {
+    "success": 3
+   },
+   "test/plugins/seams/issue44_schema_routing_test.dart": {
+    "success": 7
+   },
+   "test/plugins/seams/mixed_namespace_red_test.dart": {
+    "success": 6
+   },
+   "test/plugins/seams/plugin_seat_test.dart": {
+    "success": 8
+   },
+   "test/plugins/seams/schema_config_locale_test.dart": {
+    "success": 2
+   },
+   "test/plugins/seams/seat_inventory_test.dart": {
+    "success": 7
+   },
+   "test/plugins/seams/seat_planner_test.dart": {
+    "success": 25
+   },
+   "test/plugins/seams/seat_preferences_test.dart": {
+    "success": 7
+   },
+   "test/plugins/seams/slot_catalog_test.dart": {
+    "success": 9
+   },
+   "test/plugins/seams/wave7_schema_routing_boundaries_test.dart": {
+    "success": 13
+   },
+   "test/plugins/seats/bundle_config_entries_test.dart": {
+    "success": 11
+   },
+   "test/plugins/seats/conversation_view_test.dart": {
+    "success": 15
+   },
+   "test/plugins/seats/plugin_overlay_layer_test.dart": {
+    "success": 4
+   },
+   "test/plugins/seats/plugin_seam_controls_test.dart": {
+    "success": 10
+   },
+   "test/plugins/seats/seat_links_test.dart": {
+    "success": 10
+   },
+   "test/plugins/view/local_preview_test.dart": {
+    "skipped": 1
+   },
+   "test/plugins/view/plugin_controls_model_test.dart": {
+    "success": 11
+   },
+   "test/plugins/view/plugin_controls_parity_test.dart": {
+    "success": 46
+   },
+   "test/plugins/view/plugin_controls_review_regression_test.dart": {
+    "success": 18
+   },
+   "test/plugins/view/plugin_controls_state_test.dart": {
+    "success": 11
+   },
+   "test/plugins/view/plugin_controls_widget_test.dart": {
+    "success": 28
+   },
+   "test/plugins/view/plugin_formula_array_consumer_test.dart": {
+    "success": 3
+   },
+   "test/plugins/view/plugin_mark_icon_test.dart": {
+    "success": 5
+   },
+   "test/plugins/view/plugin_tool_card_test.dart": {
+    "success": 14
+   },
+   "test/plugins/view/plugin_view_fuzz_test.dart": {
+    "success": 19
+   },
+   "test/plugins/view/plugin_view_interaction_test.dart": {
+    "success": 16
+   },
+   "test/plugins/view/plugin_view_model_test.dart": {
+    "success": 35
+   },
+   "test/plugins/view/plugin_view_polish_test.dart": {
+    "success": 77
+   },
+   "test/plugins/view/plugin_view_styles_model_test.dart": {
+    "success": 11
+   },
+   "test/plugins/view/plugin_view_styles_parity_test.dart": {
+    "success": 1
+   },
+   "test/plugins/view/plugin_view_styles_review_regression_test.dart": {
+    "success": 21
+   },
+   "test/plugins/view/plugin_view_styles_widget_test.dart": {
+    "success": 32
+   },
+   "test/plugins/voice_scribe_localization_test.dart": {
+    "success": 1
+   },
+   "test/plugins/voice_scribe_settings_test.dart": {
+    "success": 11
+   },
+   "test/providers/antigravity_test.dart": {
+    "success": 18
+   },
+   "test/providers/form_field_geometry_test.dart": {
+    "success": 5
+   },
+   "test/providers/model_context_test.dart": {
+    "success": 4
+   },
+   "test/providers/onboarding_provider_test.dart": {
+    "success": 1
+   },
+   "test/providers/provider_form_test.dart": {
+    "success": 54
+   },
+   "test/providers/provider_headers_backend_test.dart": {
+    "success": 2
+   },
+   "test/providers/provider_input_policy_test.dart": {
+    "success": 11
+   },
+   "test/providers/provider_model_test.dart": {
+    "success": 18
+   },
+   "test/providers/providers_logic_test.dart": {
+    "success": 46
+   },
+   "test/providers/providers_pages_test.dart": {
+    "success": 13
+   },
+   "test/providers/subscription_ack_edit_test.dart": {
+    "success": 1
+   },
+   "test/providers/subscription_ack_window_test.dart": {
+    "success": 2
+   },
+   "test/providers/subscription_copy_retry_test.dart": {
+    "success": 2
+   },
+   "test/providers/subscription_error_test.dart": {
+    "success": 7
+   },
+   "test/providers/subscription_poll_owner_test.dart": {
+    "success": 3
+   },
+   "test/providers/subscription_prompt_title_test.dart": {
+    "success": 12
+   },
+   "test/providers/subscriptions_test.dart": {
+    "success": 37
+   },
+   "test/remote/agent_host_package_test.dart": {
+    "success": 2
+   },
+   "test/remote/agent_host_state_test.dart": {
+    "success": 3
+   },
+   "test/remote/compact_history_setting_test.dart": {
+    "success": 3
+   },
+   "test/remote/devices_page_test.dart": {
+    "success": 1
+   },
+   "test/remote/exec_host_bridge_test.dart": {
+    "success": 10
+   },
+   "test/remote/hosts_state_test.dart": {
+    "success": 33
+   },
+   "test/remote/live_ssh_test.dart": {
+    "skipped": 7
+   },
+   "test/remote/local_connection_test.dart": {
+    "success": 3
+   },
+   "test/remote/local_http_startup_test.dart": {
+    "success": 16
+   },
+   "test/remote/network_resume_path_test.dart": {
+    "success": 1
+   },
+   "test/remote/pairing_scanner_test.dart": {
+    "success": 6
+   },
+   "test/remote/pairing_system_scanner_test.dart": {
+    "success": 9
+   },
+   "test/remote/pairing_test.dart": {
+    "success": 10
+   },
+   "test/remote/private_key_file_budget_test.dart": {
+    "success": 14
+   },
+   "test/remote/relay_account_storage_scope_test.dart": {
+    "success": 1
+   },
+   "test/remote/relay_backend_test.dart": {
+    "success": 20
+   },
+   "test/remote/relay_cancellation_test.dart": {
+    "success": 2
+   },
+   "test/remote/relay_credit_test.dart": {
+    "success": 12
+   },
+   "test/remote/relay_host_switch_ownership_test.dart": {
+    "success": 5
+   },
+   "test/remote/relay_login_lifecycle_test.dart": {
+    "success": 17
+   },
+   "test/remote/relay_login_origin_test.dart": {
+    "success": 4
+   },
+   "test/remote/relay_login_publish_test.dart": {
+    "success": 1
+   },
+   "test/remote/relay_login_submit_test.dart": {
+    "success": 1
+   },
+   "test/remote/relay_logout_owner_test.dart": {
+    "success": 6
+   },
+   "test/remote/relay_password_relogin_test.dart": {
+    "success": 10
+   },
+   "test/remote/relay_publication_state_test.dart": {
+    "success": 4
+   },
+   "test/remote/relay_server_selection_test.dart": {
+    "success": 7
+   },
+   "test/remote/remote_bootstrap_test.dart": {
+    "success": 26
+   },
+   "test/remote/remote_direct_test.dart": {
+    "success": 4
+   },
+   "test/remote/remote_network_details_test.dart": {
+    "success": 15
+   },
+   "test/remote/remote_network_inspection_test.dart": {
+    "success": 5
+   },
+   "test/remote/remote_network_route_test.dart": {
+    "success": 3
+   },
+   "test/remote/remote_panels_test.dart": {
+    "success": 4
+   },
+   "test/remote/remote_startup_test.dart": {
+    "success": 10
+   },
+   "test/remote/remote_startup_widget_test.dart": {
+    "success": 3
+   },
+   "test/remote/remote_widgets_test.dart": {
+    "success": 20
+   },
+   "test/remote/ru_agent_ssh_semantics_test.dart": {
+    "success": 13
+   },
+   "test/remote/session_backup_page_test.dart": {
+    "success": 10
+   },
+   "test/remote/session_backup_store_test.dart": {
+    "success": 26
+   },
+   "test/remote/ssh_attach_form_test.dart": {
+    "success": 2
+   },
+   "test/remote/ssh_auth_abort_test.dart": {
+    "success": 17
+   },
+   "test/remote/ssh_cancellation_test.dart": {
+    "success": 5
+   },
+   "test/remote/ssh_exec_channel_test.dart": {
+    "success": 3
+   },
+   "test/remote/ssh_forward_deadline_test.dart": {
+    "success": 3
+   },
+   "test/remote/ssh_host_load_recovery_test.dart": {
+    "success": 5
+   },
+   "test/remote/ssh_host_read_recovery_test.dart": {
+    "success": 10
+   },
+   "test/remote/ssh_key_callback_lifetime_test.dart": {
+    "success": 12
+   },
+   "test/remote/ssh_key_decode_test.dart": {
+    "success": 4
+   },
+   "test/remote/ssh_link_test.dart": {
+    "success": 35
+   },
+   "test/remote/ssh_probe_timeout_test.dart": {
+    "success": 2
+   },
+   "test/remote/ssh_recovery_ownership_test.dart": {
+    "success": 2
+   },
+   "test/remote/ssh_save_ack_test.dart": {
+    "success": 7
+   },
+   "test/remote/ssh_secret_load_edits_test.dart": {
+    "success": 11
+   },
+   "test/remote/ssh_secret_load_errors_test.dart": {
+    "success": 7
+   },
+   "test/remote/ssh_start_completion_test.dart": {
+    "success": 27,
+    "skipped": 2
+   },
+   "test/remote/traffic/remote_traffic_test.dart": {
+    "success": 10
+   },
+   "test/remote/webrtc_peer_audio_test.dart": {
+    "success": 1
+   },
+   "test/remote/webrtc_peer_cleanup_test.dart": {
+    "success": 5
+   },
+   "test/remote_web/remote_web_test.dart": {
+    "success": 36
+   },
+   "test/replay/open_conversation_test.dart": {
+    "success": 2
+   },
+   "test/replay/replay_page_test.dart": {
+    "success": 10
+   },
+   "test/replay/replay_timeline_test.dart": {
+    "success": 5
+   },
+   "test/runtime/android_background_turns_test.dart": {
+    "success": 2
+   },
+   "test/runtime/background_protection_test.dart": {
+    "success": 6
+   },
+   "test/runtime/continued_run_channel_test.dart": {
+    "success": 5
+   },
+   "test/runtime/ios_reset_recovery_entry_test.dart": {
+    "success": 10
+   },
+   "test/runtime/ios_uninstall_failure_preference_test.dart": {
+    "success": 4
+   },
+   "test/runtime/local_paths_test.dart": {
+    "success": 4
+   },
+   "test/runtime/ohos_clipboard_consumer_test.dart": {
+    "success": 13
+   },
+   "test/runtime/ohos_idle_diagnostics_test.dart": {
+    "success": 3
+   },
+   "test/runtime/ohos_install_record_test.dart": {
+    "success": 1
+   },
+   "test/runtime/phone_callback_bridge_test.dart": {
+    "success": 5
+   },
+   "test/runtime/phone_session_lifecycle_test.dart": {
+    "success": 3
+   },
+   "test/runtime/remote_background_test.dart": {
+    "success": 6
+   },
+   "test/runtime/runtime_bridge_parsing_test.dart": {
+    "success": 1
+   },
+   "test/runtime/runtime_bridge_subscription_test.dart": {
+    "success": 1
+   },
+   "test/runtime/runtime_controller_test.dart": {
+    "success": 15
+   },
+   "test/runtime/runtime_logs_test.dart": {
+    "success": 10
+   },
+   "test/runtime/runtime_recovery_test.dart": {
+    "success": 13
+   },
+   "test/runtime/runtime_reset_keep_test.dart": {
+    "success": 2
+   },
+   "test/safe_mode/harmony_safe_mode_test.dart": {
+    "success": 14
+   },
+   "test/safe_mode/issue24_launch_failure_test.dart": {
+    "success": 15
+   },
+   "test/safe_mode/recovery_actions_accessibility_test.dart": {
+    "success": 6
+   },
+   "test/safe_mode/recovery_actions_geometry_test.dart": {
+    "success": 7
+   },
+   "test/safe_mode/recovery_wait_widgets_test.dart": {
+    "success": 3
+   },
+   "test/safe_mode/safe_mode_logic_test.dart": {
+    "success": 18
+   },
+   "test/safe_mode/safe_mode_widgets_test.dart": {
+    "success": 13
+   },
+   "test/search/archive_browser_test.dart": {
+    "success": 11
+   },
+   "test/search/archive_initial_loading_test.dart": {
+    "success": 2
+   },
+   "test/search/session_search_checkpoint_io_test.dart": {
+    "success": 2
+   },
+   "test/search/session_search_logic_test.dart": {
+    "success": 50
+   },
+   "test/search/session_search_reconnect_test.dart": {
+    "success": 11
+   },
+   "test/search/session_search_supplementary_case_test.dart": {
+    "success": 10
+   },
+   "test/search/session_search_widget_test.dart": {
+    "success": 12
+   },
+   "test/secrets/hosted_storage_recovery_test.dart": {
+    "success": 11
+   },
+   "test/secrets/secure_storage_test.dart": {
+    "success": 7
+   },
+   "test/session/conversation_panel_test.dart": {
+    "success": 39
+   },
+   "test/session/exec_host_sheet_test.dart": {
+    "success": 10
+   },
+   "test/session/pull_request_panel_test.dart": {
+    "success": 8
+   },
+   "test/session/session_detail_rebuild_test.dart": {
+    "success": 6
+   },
+   "test/session/session_detail_test.dart": {
+    "success": 7
+   },
+   "test/session/session_geometry_test.dart": {
+    "success": 2
+   },
+   "test/session/subagents_entry_test.dart": {
+    "success": 2
+   },
+   "test/session/workspace_upload_test.dart": {
+    "success": 4
+   },
+   "test/settings/about_page_test.dart": {
+    "success": 16
+   },
+   "test/settings/app_icon_picker_test.dart": {
+    "success": 16
+   },
+   "test/settings/background_guide_test.dart": {
+    "success": 16
+   },
+   "test/settings/background_protection_page_test.dart": {
+    "success": 21
+   },
+   "test/settings/chat_suggestions_test.dart": {
+    "success": 4
+   },
+   "test/settings/chat_text_size_test.dart": {
+    "success": 3
+   },
+   "test/settings/credential_recovery_test.dart": {
+    "success": 26
+   },
+   "test/settings/direct_engine_settings_test.dart": {
+    "success": 19
+   },
+   "test/settings/dsh200_ru_mcp_hyperos_semantics_test.dart": {
+    "success": 10
+   },
+   "test/settings/index/guide_nav_test.dart": {
+    "success": 4
+   },
+   "test/settings/index/index_sync_test.dart": {
+    "success": 21
+   },
+   "test/settings/index/open_target_test.dart": {
+    "success": 2
+   },
+   "test/settings/index/spot_highlight_test.dart": {
+    "success": 4
+   },
+   "test/settings/index/spots_test.dart": {
+    "success": 9
+   },
+   "test/settings/launch_screen_section_test.dart": {
+    "success": 16
+   },
+   "test/settings/launch_section_late_result_test.dart": {
+    "success": 7
+   },
+   "test/settings/media_save_failure_test.dart": {
+    "success": 6
+   },
+   "test/settings/media_settings_test.dart": {
+    "success": 11
+   },
+   "test/settings/notification_settings_harmony_test.dart": {
+    "success": 28
+   },
+   "test/settings/palette_width_test.dart": {
+    "success": 10
+   },
+   "test/settings/quick_panel_settings_test.dart": {
+    "success": 14
+   },
+   "test/settings/reply_prefs_entry_test.dart": {
+    "success": 3
+   },
+   "test/settings/ru200_named_controls_test.dart": {
+    "success": 8
+   },
+   "test/settings/ru2_settings_semantics_test.dart": {
+    "success": 17
+   },
+   "test/settings/russian_settings_semantics_test.dart": {
+    "success": 3
+   },
+   "test/settings/search/settings_search_geometry_test.dart": {
+    "success": 6
+   },
+   "test/settings/search/settings_search_test.dart": {
+    "success": 28
+   },
+   "test/settings/settings_geometry_test.dart": {
+    "success": 7
+   },
+   "test/settings/settings_hub_geometry_test.dart": {
+    "success": 1
+   },
+   "test/settings/settings_overview_remote_test.dart": {
+    "success": 5
+   },
+   "test/settings/shortcut_picture_ownership_test.dart": {
+    "success": 1
+   },
+   "test/settings/theme_studio_test.dart": {
+    "success": 11
+   },
+   "test/settings/third_party_licenses_test.dart": {
+    "success": 9
+   },
+   "test/settings/voice_settings_test.dart": {
+    "success": 19
+   },
+   "test/settings/wallpaper_section_test.dart": {
+    "success": 14
+   },
+   "test/share/conversation_file_name_test.dart": {
+    "success": 6
+   },
+   "test/share/conversation_save_source_test.dart": {
+    "success": 4
+   },
+   "test/share/mermaid_csp_test.dart": {
+    "success": 1
+   },
+   "test/share/qr_code_test.dart": {
+    "success": 17
+   },
+   "test/share/qr_logo_test.dart": {
+    "success": 13
+   },
+   "test/share/scroll_edge_fade_test.dart": {
+    "success": 2
+   },
+   "test/share/share_card_geometry_test.dart": {
+    "success": 26
+   },
+   "test/share/share_content_test.dart": {
+    "success": 17
+   },
+   "test/share/share_entries_test.dart": {
+    "success": 2
+   },
+   "test/share/share_export_test.dart": {
+    "success": 5
+   },
+   "test/share/share_image_budget_test.dart": {
+    "success": 4
+   },
+   "test/share/share_image_save_source_test.dart": {
+    "success": 5
+   },
+   "test/share/share_preview_render_test.dart": {
+    "skipped": 13
+   },
+   "test/share_code/agents_backup_identity_test.dart": {
+    "success": 6
+   },
+   "test/share_code/agents_backup_test.dart": {
+    "success": 5
+   },
+   "test/share_code/conversation_authorization_test.dart": {
+    "success": 3
+   },
+   "test/share_code/conversation_share_test.dart": {
+    "success": 23
+   },
+   "test/share_code/conversation_unicode_test.dart": {
+    "success": 7
+   },
+   "test/share_code/gist_envelope_test.dart": {
+    "success": 7
+   },
+   "test/share_code/guest_fs_write_skill_test.dart": {
+    "success": 4
+   },
+   "test/share_code/import_decode_result_test.dart": {
+    "success": 9
+   },
+   "test/share_code/import_decode_scheduling_test.dart": {
+    "success": 2
+   },
+   "test/share_code/profile_query_sanitizer_test.dart": {
+    "success": 3
+   },
+   "test/share_code/replay_viewer_sync_test.dart": {
+    "success": 3
+   },
+   "test/share_code/reply_prefs_test.dart": {
+    "success": 2
+   },
+   "test/share_code/share_code_sheets_test.dart": {
+    "success": 11
+   },
+   "test/share_code/share_codec_test.dart": {
+    "success": 18
+   },
+   "test/share_code/share_content_test.dart": {
+    "success": 1
+   },
+   "test/share_code/share_flow_logic_test.dart": {
+    "success": 11
+   },
+   "test/share_code/share_link_utf8_test.dart": {
+    "success": 5
+   },
+   "test/share_code/share_save_source_test.dart": {
+    "success": 3
+   },
+   "test/share_code/share_security_test.dart": {
+    "success": 8
+   },
+   "test/share_code/skill_import_backup_test.dart": {
+    "success": 6
+   },
+   "test/share_code/skill_import_replacement_controls_test.dart": {
+    "success": 8
+   },
+   "test/share_code/workshop_setup_share_test.dart": {
+    "success": 7
+   },
+   "test/share_hosted/hosted_client_test.dart": {
+    "success": 7
+   },
+   "test/share_hosted/hosted_crypto_test.dart": {
+    "success": 10
+   },
+   "test/share_hosted/hosted_links_state_test.dart": {
+    "success": 6
+   },
+   "test/share_hosted/hosted_load_failure_test.dart": {
+    "success": 8
+   },
+   "test/share_hosted/hosted_open_test.dart": {
+    "success": 11
+   },
+   "test/share_hosted/hosted_timeout_test.dart": {
+    "success": 3
+   },
+   "test/shell/adaptive/adaptive_layout_test.dart": {
+    "success": 25
+   },
+   "test/shell/adaptive/adaptive_scaffold_test.dart": {
+    "success": 11
+   },
+   "test/shell/adaptive/detail_sheet_test.dart": {
+    "success": 15
+   },
+   "test/shell/adaptive/home_back_test.dart": {
+    "success": 2
+   },
+   "test/shell/adaptive/layout_prefs_test.dart": {
+    "success": 4
+   },
+   "test/shell/adaptive/page_frame_wide_test.dart": {
+    "success": 4
+   },
+   "test/shell/api_key_geometry_test.dart": {
+    "success": 1
+   },
+   "test/shell/auto_resume_banner_test.dart": {
+    "success": 5
+   },
+   "test/shell/home_shell_perf_test.dart": {
+    "success": 2
+   },
+   "test/shell/page_transition_test.dart": {
+    "success": 12
+   },
+   "test/shell/quick_panel_test.dart": {
+    "success": 40
+   },
+   "test/shell/root_gate_autostart_test.dart": {
+    "success": 7
+   },
+   "test/shell/russian_journeys_test.dart": {
+    "success": 6
+   },
+   "test/shell/shell_geometry_test.dart": {
+    "success": 7
+   },
+   "test/shell/shell_logic_test.dart": {
+    "success": 32
+   },
+   "test/shell/talk_heatmap_test.dart": {
+    "success": 11
+   },
+   "test/shell/visit_calendar_test.dart": {
+    "success": 6
+   },
+   "test/speech/deepseek_speech_gap_test.dart": {
+    "success": 2
+   },
+   "test/speech/deepseek_speech_test.dart": {
+    "success": 15
+   },
+   "test/speech/remote_speech_test.dart": {
+    "success": 4
+   },
+   "test/speech/speech_out_test.dart": {
+    "success": 13
+   },
+   "test/speech/streaming_asr_download_test.dart": {
+    "success": 7
+   },
+   "test/speech/turn_words_test.dart": {
+    "success": 3
+   },
+   "test/speech/voice_call_page_test.dart": {
+    "success": 20
+   },
+   "test/speech/voice_call_test.dart": {
+    "success": 36
+   },
+   "test/speech/voice_input_cloud_test.dart": {
+    "success": 9
+   },
+   "test/state/android_features_test.dart": {
+    "success": 57
+   },
+   "test/state/archive_bulk_reentry_test.dart": {
+    "success": 2
+   },
+   "test/state/archive_delay_test.dart": {
+    "success": 25
+   },
+   "test/state/archive_membership_test.dart": {
+    "success": 2
+   },
+   "test/state/cache_state_test.dart": {
+    "success": 10
+   },
+   "test/state/composer_insert_test.dart": {
+    "success": 14
+   },
+   "test/state/continued_run_owner_test.dart": {
+    "success": 7
+   },
+   "test/state/drawer_archive_test.dart": {
+    "success": 4
+   },
+   "test/state/drawer_delete_test.dart": {
+    "success": 19
+   },
+   "test/state/easter_egg_state_test.dart": {
+    "success": 6
+   },
+   "test/state/engine_control_test.dart": {
+    "success": 4
+   },
+   "test/state/engine_gateway_error_text_test.dart": {
+    "success": 21
+   },
+   "test/state/engine_recovery_gate_test.dart": {
+    "success": 13
+   },
+   "test/state/fork_prompt_receipt_test.dart": {
+    "success": 12
+   },
+   "test/state/gateway_consumer_error_text_test.dart": {
+    "success": 24
+   },
+   "test/state/github_stars_state_test.dart": {
+    "success": 3
+   },
+   "test/state/header_schedule_state_test.dart": {
+    "success": 7
+   },
+   "test/state/host_label_l10n_test.dart": {
+    "success": 4
+   },
+   "test/state/late_release_route_reentry_test.dart": {
+    "success": 1
+   },
+   "test/state/local_session_log_consent_test.dart": {
+    "success": 1
+   },
+   "test/state/market_stats_test.dart": {
+    "success": 14
+   },
+   "test/state/panels_team_control_order_test.dart": {
+    "success": 14
+   },
+   "test/state/panels_team_control_reconnect_test.dart": {
+    "success": 4
+   },
+   "test/state/phone_thought_test.dart": {
+    "success": 5
+   },
+   "test/state/projection_seed_owner_test.dart": {
+    "success": 14
+   },
+   "test/state/pull_request/github_pulls_test.dart": {
+    "success": 21
+   },
+   "test/state/pull_request/workspace_git_test.dart": {
+    "success": 18
+   },
+   "test/state/read_list_account_detach_test.dart": {
+    "success": 8
+   },
+   "test/state/read_list_account_mux_test.dart": {
+    "success": 14
+   },
+   "test/state/read_list_account_source_test.dart": {
+    "success": 5
+   },
+   "test/state/read_list_cache_test.dart": {
+    "success": 19
+   },
+   "test/state/read_list_connection_test.dart": {
+    "success": 6
+   },
+   "test/state/read_list_identity_test.dart": {
+    "success": 8
+   },
+   "test/state/read_list_pages_test.dart": {
+    "success": 5
+   },
+   "test/state/read_list_refresh_test.dart": {
+    "success": 14
+   },
+   "test/state/read_list_runtime_lifecycle_test.dart": {
+    "success": 3
+   },
+   "test/state/reply_versions_test.dart": {
+    "success": 7
+   },
+   "test/state/run_pulse_background_test.dart": {
+    "success": 2
+   },
+   "test/state/run_pulse_sampling_test.dart": {
+    "success": 2
+   },
+   "test/state/run_pulse_test.dart": {
+    "success": 14
+   },
+   "test/state/session_control_stream_test.dart": {
+    "success": 5
+   },
+   "test/state/session_deletion_test.dart": {
+    "success": 14
+   },
+   "test/state/session_ready_refresh_test.dart": {
+    "success": 8
+   },
+   "test/state/session_titles_reconnect_test.dart": {
+    "success": 2
+   },
+   "test/state/session_titles_test.dart": {
+    "success": 17
+   },
+   "test/state/state_error_text_test.dart": {
+    "success": 4
+   },
+   "test/state/system_actions_state_test.dart": {
+    "success": 12
+   },
+   "test/state/table_tint_test.dart": {
+    "success": 5
+   },
+   "test/state/track_d_perf_test.dart": {
+    "success": 6
+   },
+   "test/state/ui_mode_state_test.dart": {
+    "success": 5
+   },
+   "test/state/undo_cross_flow_test.dart": {
+    "success": 9
+   },
+   "test/state/undo_notice_window_test.dart": {
+    "success": 6
+   },
+   "test/state/undo_same_identity_test.dart": {
+    "success": 3
+   },
+   "test/state/unknown_results_banner_owner_test.dart": {
+    "success": 7
+   },
+   "test/state/unknown_results_test.dart": {
+    "success": 5
+   },
+   "test/state/usage_control_read_order_test.dart": {
+    "success": 4
+   },
+   "test/state/usage_control_reconnect_test.dart": {
+    "success": 2
+   },
+   "test/state/usage_empty_snapshot_test.dart": {
+    "success": 2
+   },
+   "test/state/usage_initial_generation_test.dart": {
+    "success": 2
+   },
+   "test/state/visit_days_state_test.dart": {
+    "success": 3
+   },
+   "test/state/wave7_real_http_cache_test.dart": {
+    "success": 6
+   },
+   "test/state/workshop_account_state_test.dart": {
+    "success": 10
+   },
+   "test/state/workshop_auth_state_test.dart": {
+    "success": 14
+   },
+   "test/state/workshop_catalog_state_test.dart": {
+    "success": 11
+   },
+   "test/state/workshop_dependencies_test.dart": {
+    "success": 9
+   },
+   "test/state/workshop_install_state_test.dart": {
+    "success": 11
+   },
+   "test/state/workshop_installed_state_test.dart": {
+    "success": 17
+   },
+   "test/state/workshop_mutation_preflight_test.dart": {
+    "success": 15
+   },
+   "test/state/workshop_page_local_samples_test.dart": {
+    "success": 70
+   },
+   "test/state/workshop_page_personal_samples_test.dart": {
+    "success": 34
+   },
+   "test/state/workshop_page_preview_samples_test.dart": {
+    "success": 9
+   },
+   "test/state/workshop_page_publish_samples_test.dart": {
+    "success": 73
+   },
+   "test/state/workshop_page_recovery_samples_test.dart": {
+    "success": 9
+   },
+   "test/state/workshop_pending_recovery_test.dart": {
+    "success": 15
+   },
+   "test/state/workshop_preferences_test.dart": {
+    "success": 12
+   },
+   "test/state/workshop_preview_publish_test.dart": {
+    "success": 9
+   },
+   "test/state/workshop_publication_test.dart": {
+    "success": 7
+   },
+   "test/state/workshop_publish_recovery_test.dart": {
+    "success": 22
+   },
+   "test/state/workshop_publish_sources_test.dart": {
+    "success": 16
+   },
+   "test/state/workshop_publish_state_test.dart": {
+    "success": 37
+   },
+   "test/state/workshop_report_state_test.dart": {
+    "success": 7
+   },
+   "test/state/workshop_submissions_state_test.dart": {
+    "success": 12
+   },
+   "test/system_entry/compose_inbox_test.dart": {
+    "success": 14
+   },
+   "test/system_entry/current_session_host_restore_test.dart": {
+    "success": 14
+   },
+   "test/system_entry/current_session_restore_test.dart": {
+    "success": 2
+   },
+   "test/system_entry/launcher_entries_test.dart": {
+    "success": 17
+   },
+   "test/system_entry/launcher_icon_geometry_test.dart": {
+    "success": 9
+   },
+   "test/system_entry/link_router_fallback_test.dart": {
+    "success": 2
+   },
+   "test/system_entry/ohos_launcher_config_test.dart": {
+    "success": 7
+   },
+   "test/system_entry/share_intake_test.dart": {
+    "success": 9
+   },
+   "test/system_entry/share_link_punctuation_test.dart": {
+    "success": 13
+   },
+   "test/system_entry/share_new_draft_budget_test.dart": {
+    "success": 6
+   },
+   "test/system_entry/siri_ready_channel_test.dart": {
+    "success": 1
+   },
+   "test/system_entry/siri_web_entry_test.dart": {
+    "success": 4
+   },
+   "test/system_entry/system_entry_flow_test.dart": {
+    "success": 33
+   },
+   "test/system_entry/system_entry_manifest_test.dart": {
+    "success": 7
+   },
+   "test/tavern/audio_cross_witness_test.dart": {
+    "success": 1
+   },
+   "test/tavern/audio_restore_queue_test.dart": {
+    "success": 4
+   },
+   "test/tavern/deferred_tavern_test.dart": {
+    "success": 12
+   },
+   "test/tavern/tavern_arrival_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_arrive_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_audio_section_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_background_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_backup_test.dart": {
+    "success": 9
+   },
+   "test/tavern/tavern_bookmark_first_write_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_bookmarks_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_branch_here_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_branch_navigation_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_branches_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_canvas_answer_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_canvas_audio_merge_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_canvas_audio_owners_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_canvas_audio_startup_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_canvas_audio_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_canvas_calls_test.dart": {
+    "success": 16
+   },
+   "test/tavern/tavern_canvas_character_updates_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_context_history_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_delta_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_canvas_frames_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_host_test.dart": {
+    "success": 15
+   },
+   "test/tavern/tavern_canvas_mvu_import_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_paging_order_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_preset_observers_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_preset_preload_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_reading_recovery_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_canvas_regex_partial_write_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_renderer_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_stream_delivery_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_canvas_stream_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_canvas_test.dart": {
+    "success": 32
+   },
+   "test/tavern/tavern_card_fonts_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_card_scripts_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_card_theme_test.dart": {
+    "success": 12
+   },
+   "test/tavern/tavern_channels_test.dart": {
+    "success": 19
+   },
+   "test/tavern/tavern_chapter_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_character_continue_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_character_render_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_chat_files_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_chat_recovery_test.dart": {
+    "success": 13
+   },
+   "test/tavern/tavern_chat_search_list_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_chat_stream_test.dart": {
+    "success": 21
+   },
+   "test/tavern/tavern_chat_tool_section_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_code_spans_test.dart": {
+    "success": 18
+   },
+   "test/tavern/tavern_components_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_cost_alert_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_deepseek_import_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_delete_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_dice_engine_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_dice_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_display_test.dart": {
+    "success": 13
+   },
+   "test/tavern/tavern_drafts_engine_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_drafts_test.dart": {
+    "success": 9
+   },
+   "test/tavern/tavern_editor_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_export_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_font_styles_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_generation_edits_test.dart": {
+    "success": 10
+   },
+   "test/tavern/tavern_generation_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_group_preview_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_group_tool_turns_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_group_ui_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_home_sections_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_immersive_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_import_files_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_ink_test.dart": {
+    "success": 9
+   },
+   "test/tavern/tavern_inspector_cache_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_inspector_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_inspector_usage_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_intake_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_interact_test.dart": {
+    "success": 12
+   },
+   "test/tavern/tavern_island_floor_data_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_island_readiness_test.dart": {
+    "success": 13
+   },
+   "test/tavern/tavern_island_renderer_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_island_story_lifetime_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_islands_test.dart": {
+    "success": 20
+   },
+   "test/tavern/tavern_key_missing_test.dart": {
+    "success": 9
+   },
+   "test/tavern/tavern_library_book_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_library_report_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_link_import_test.dart": {
+    "success": 10
+   },
+   "test/tavern/tavern_live2d_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_live_display_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_lorebook_binding_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_lorebook_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_lorebook_test_page_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_lorebooks_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_markers_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_narrow_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_novel_indent_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_packs_engine_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_packs_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_page_perf_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_pages_test.dart": {
+    "success": 9
+   },
+   "test/tavern/tavern_personas_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_pinned_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_preset_page_test.dart": {
+    "success": 19
+   },
+   "test/tavern/tavern_presets_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_preview_t16_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_preview_t17_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_preview_t24_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_quick_replies_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_quick_reply_store_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_read_aloud_stop_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_reading_pages_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_reading_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_regex_edit_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_regex_test.dart": {
+    "success": 9
+   },
+   "test/tavern/tavern_regex_try_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_rejoin_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_report_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_runs_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_script_host_test.dart": {
+    "success": 13
+   },
+   "test/tavern/tavern_script_wire_test.dart": {
+    "success": 10
+   },
+   "test/tavern/tavern_scripts_page_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_search_jump_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_search_test.dart": {
+    "success": 13
+   },
+   "test/tavern/tavern_send_as_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_session_usage_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_settings_regroup_test.dart": {
+    "success": 4
+   },
+   "test/tavern/tavern_settings_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_shelf_select_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_shelf_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_slash_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_speak_next_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_sprites_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_st_theme_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_stage_director_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_stage_test.dart": {
+    "success": 6
+   },
+   "test/tavern/tavern_stage_variables_test.dart": {
+    "success": 11
+   },
+   "test/tavern/tavern_state_hints_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_storybook_test.dart": {
+    "success": 14
+   },
+   "test/tavern/tavern_thinking_clock_test.dart": {
+    "success": 1
+   },
+   "test/tavern/tavern_toasts_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_tool_policy_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_tool_turns_test.dart": {
+    "success": 9
+   },
+   "test/tavern/tavern_turn_notice_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_usage_lifetime_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_usage_line_test.dart": {
+    "success": 8
+   },
+   "test/tavern/tavern_usage_page_test.dart": {
+    "success": 3
+   },
+   "test/tavern/tavern_vn_pages_test.dart": {
+    "success": 5
+   },
+   "test/tavern/tavern_vn_test.dart": {
+    "success": 17
+   },
+   "test/tavern/tavern_voice_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_webview_pause_and_stream_perf_test.dart": {
+    "success": 7
+   },
+   "test/tavern/tavern_webview_settings_test.dart": {
+    "success": 2
+   },
+   "test/tavern/tavern_write_own_test.dart": {
+    "success": 2
+   },
+   "test/terminal/ios_terminal_rename_lifetime_test.dart": {
+    "success": 2
+   },
+   "test/terminal/terminal_geometry_test.dart": {
+    "success": 7
+   },
+   "test/terminal/terminal_hold_lifecycle_test.dart": {
+    "success": 10
+   },
+   "test/terminal/terminal_input_configuration_test.dart": {
+    "success": 7
+   },
+   "test/terminal/terminal_live_test.dart": {
+    "skipped": 1
+   },
+   "test/terminal/terminal_page_test.dart": {
+    "success": 25
+   },
+   "test/terminal/terminal_paste_owner_test.dart": {
+    "success": 11
+   },
+   "test/terminal/terminal_reader_semantics_test.dart": {
+    "success": 1
+   },
+   "test/terminal/terminal_rename_dialog_lifecycle_test.dart": {
+    "success": 11
+   },
+   "test/terminal/terminal_rename_unicode_test.dart": {
+    "success": 3
+   },
+   "test/terminal/terminal_shell_owner_test.dart": {
+    "success": 5
+   },
+   "test/terminal/terminal_state_test.dart": {
+    "success": 23
+   },
+   "test/theme/ios_feel_test.dart": {
+    "success": 11
+   },
+   "test/theme/ios_wording_test.dart": {
+    "success": 4
+   },
+   "test/theme/motion_test.dart": {
+    "success": 6
+   },
+   "test/theme/palette_contrast_test.dart": {
+    "success": 161
+   },
+   "test/theme/palette_preview_test.dart": {
+    "skipped": 1
+   },
+   "test/theme/selection_chrome_test.dart": {
+    "success": 2
+   },
+   "test/theme/sliding_glass_test.dart": {
+    "success": 9
+   },
+   "test/themes/theme_gallery_dump_test.dart": {
+    "skipped": 24
+   },
+   "test/themes/theme_pack_test.dart": {
+    "success": 11
+   },
+   "test/themes/theme_seams_wiring_test.dart": {
+    "success": 16
+   },
+   "test/ui/workshop/workshop_browse_test.dart": {
+    "success": 16
+   },
+   "test/ui/workshop/workshop_companion_auto_cover_test.dart": {
+    "success": 5
+   },
+   "test/ui/workshop/workshop_installed_test.dart": {
+    "success": 32
+   },
+   "test/ui/workshop/workshop_mine_test.dart": {
+    "success": 26
+   },
+   "test/ui/workshop/workshop_pet_thumbnail_test.dart": {
+    "success": 1
+   },
+   "test/ui/workshop/workshop_preview_view_test.dart": {
+    "success": 7
+   },
+   "test/ui/workshop/workshop_publish_test.dart": {
+    "success": 73
+   },
+   "test/ui/workshop/workshop_report_test.dart": {
+    "success": 12
+   },
+   "test/ui/workshop/workshop_sign_in_test.dart": {
+    "success": 3
+   },
+   "test/ui/workshop/workshop_text_test.dart": {
+    "success": 2
+   },
+   "test/ui/workshop/workshop_theme_auto_cover_test.dart": {
+    "success": 3
+   },
+   "test/ui_config/app_theme_test.dart": {
+    "success": 2
+   },
+   "test/ui_config/appearance_override_test.dart": {
+    "success": 6
+   },
+   "test/ui_config/check_mjs_parity_test.dart": {
+    "success": 30
+   },
+   "test/ui_config/companion_adapt_skill_test.dart": {
+    "success": 2
+   },
+   "test/ui_config/guide_skill_test.dart": {
+    "success": 11
+   },
+   "test/ui_config/local_source_test.dart": {
+    "success": 12
+   },
+   "test/ui_config/parser_test.dart": {
+    "success": 43
+   },
+   "test/ui_config/pet_theme_skill_test.dart": {
+    "success": 3
+   },
+   "test/ui_config/plugin_skill_test.dart": {
+    "success": 4
+   },
+   "test/ui_config/remote_source_test.dart": {
+    "success": 15
+   },
+   "test/ui_config/schema_sync_test.dart": {
+    "success": 9
+   },
+   "test/ui_config/skill_autoinstall_lifecycle_test.dart": {
+    "success": 5
+   },
+   "test/ui_config/skill_autoinstall_root_test.dart": {
+    "success": 2
+   },
+   "test/ui_config/skill_install_test.dart": {
+    "success": 8
+   },
+   "test/ui_config/skill_native_lifecycle_test.dart": {
+    "success": 13
+   },
+   "test/ui_config/state_test.dart": {
+    "success": 12
+   },
+   "test/ui_config/support_skill_test.dart": {
+    "success": 2
+   },
+   "test/ui_config/widgets_test.dart": {
+    "success": 6
+   },
+   "test/update/beta_channel_test.dart": {
+    "success": 13
+   },
+   "test/update/checker_test.dart": {
+    "success": 15
+   },
+   "test/update/delta_test.dart": {
+    "success": 7
+   },
+   "test/update/download_cancel_headers_test.dart": {
+    "success": 10
+   },
+   "test/update/download_range_number_test.dart": {
+    "success": 4
+   },
+   "test/update/downloader_test.dart": {
+    "success": 11
+   },
+   "test/update/mirror_config_test.dart": {
+    "success": 21
+   },
+   "test/update/ohos_notice_contract_test.dart": {
+    "success": 14
+   },
+   "test/update/ohos_notice_sheet_test.dart": {
+    "success": 5
+   },
+   "test/update/ohos_notice_test.dart": {
+    "success": 1
+   },
+   "test/update/privileged_installer_test.dart": {
+    "success": 12
+   },
+   "test/update/privileged_sheet_test.dart": {
+    "success": 7
+   },
+   "test/update/privileged_state_test.dart": {
+    "success": 17
+   },
+   "test/update/release_test.dart": {
+    "success": 12
+   },
+   "test/update/update_cached_cancel_test.dart": {
+    "success": 5
+   },
+   "test/update/update_delta_test.dart": {
+    "success": 13
+   },
+   "test/update/update_digest_binding_test.dart": {
+    "success": 10
+   },
+   "test/update/update_discard_test.dart": {
+    "success": 3
+   },
+   "test/update/update_download_size_guard_test.dart": {
+    "success": 4
+   },
+   "test/update/update_file_completion_cancel_test.dart": {
+    "success": 4
+   },
+   "test/update/update_http_lifecycle_test.dart": {
+    "success": 2
+   },
+   "test/update/update_http_redirect_timeout_test.dart": {
+    "success": 5
+   },
+   "test/update/update_install_message_test.dart": {
+    "success": 2
+   },
+   "test/update/update_install_outcome_test.dart": {
+    "success": 7
+   },
+   "test/update/update_launch_check_test.dart": {
+    "success": 2
+   },
+   "test/update/update_ownership_test.dart": {
+    "success": 11
+   },
+   "test/update/update_retry_phase_test.dart": {
+    "success": 6
+   },
+   "test/update/update_sheet_locale_test.dart": {
+    "success": 6
+   },
+   "test/update/update_startup_cleanup_test.dart": {
+    "success": 6
+   },
+   "test/update/update_state_test.dart": {
+    "success": 25
+   },
+   "test/update/updater_agent_test.dart": {
+    "success": 5
+   },
+   "test/update/version_test.dart": {
+    "success": 10
+   },
+   "test/usage/ohos_device_contract_test.dart": {
+    "success": 3
+   },
+   "test/usage/usage_e2e_test.dart": {
+    "success": 3
+   },
+   "test/usage/usage_ledger_test.dart": {
+    "success": 20
+   },
+   "test/usage/usage_stats_test.dart": {
+    "success": 24
+   },
+   "test/usage/usage_ui_test.dart": {
+    "success": 16
+   },
+   "test/usage/usage_upgrade_notice_test.dart": {
+    "success": 12
+   },
+   "test/usage/usage_v4_ledger_test.dart": {
+    "success": 6
+   },
+   "test/voice/native_trial_test.dart": {
+    "success": 3
+   },
+   "test/voice/streaming_asr_integration_test.dart": {
+    "skipped": 1
+   },
+   "test/voice/streaming_asr_test.dart": {
+    "success": 5
+   },
+   "test/voice/streaming_pcm_test.dart": {
+    "success": 2
+   },
+   "test/voice/voice_model_assets_test.dart": {
+    "success": 5
+   },
+   "test/voice/voice_model_cancel_owner_test.dart": {
+    "success": 3
+   },
+   "test/voice/voice_model_download_test.dart": {
+    "success": 17
+   },
+   "test/voice/voice_model_state_test.dart": {
+    "success": 26
+   },
+   "test/voice/voice_model_stop_test.dart": {
+    "success": 6
+   },
+   "test/wallpaper/backdrop_pack_test.dart": {
+    "success": 4
+   },
+   "test/wallpaper/wallpaper_frames_test.dart": {
+    "success": 7
+   },
+   "test/wallpaper/wallpaper_import_test.dart": {
+    "success": 25
+   },
+   "test/wallpaper/wallpaper_picture_ownership_test.dart": {
+    "success": 1
+   },
+   "test/wallpaper/wallpaper_render_test.dart": {
+    "success": 17
+   },
+   "test/wallpaper/wallpaper_search_test.dart": {
+    "success": 2
+   },
+   "test/wallpaper/wallpaper_surfaces_test.dart": {
+    "success": 19
+   },
+   "test/wallpaper/wallpaper_video_test.dart": {
+    "success": 4
+   },
+   "test/web/web_accessibility_test.dart": {
+    "success": 2
+   },
+   "test/web/web_back_bridge_test.dart": {
+    "success": 16
+   },
+   "test/web/web_back_test.dart": {
+    "success": 16
+   },
+   "test/web/web_background_attachments_test.dart": {
+    "success": 17
+   },
+   "test/web/web_compose_expiry_test.dart": {
+    "success": 6
+   },
+   "test/web/web_file_chooser_page_test.dart": {
+    "success": 3
+   },
+   "test/web/web_file_chooser_test.dart": {
+    "success": 18
+   },
+   "test/web/web_navigation_test.dart": {
+    "success": 4
+   },
+   "test/web/web_open_bridge_test.dart": {
+    "success": 5
+   },
+   "test/web/web_open_plugins_test.dart": {
+    "success": 18
+   },
+   "test/web/web_open_settings_test.dart": {
+    "success": 42
+   },
+   "test/web/web_open_target_test.dart": {
+    "success": 7
+   },
+   "test/web/web_phone_layout_test.dart": {
+    "success": 3
+   },
+   "test/web/web_renderer_test.dart": {
+    "success": 13
+   },
+   "test/web/web_sidebar_bridge_test.dart": {
+    "success": 1
+   },
+   "test/web/web_view_page_test.dart": {
+    "success": 31
+   },
+   "test/whale_island/whale_island_client_test.dart": {
+    "success": 7
+   },
+   "test/whale_island/whale_island_dna_test.dart": {
+    "success": 4
+   },
+   "test/whale_island/whale_island_poster_test.dart": {
+    "success": 6
+   },
+   "test/whale_island/whale_island_preview_cache_test.dart": {
+    "success": 3
+   },
+   "test/whale_island/whale_island_server_test.dart": {
+    "success": 3
+   },
+   "test/whale_island/whale_island_stage_sheet_test.dart": {
+    "success": 12
+   },
+   "test/workshop/github_device_flow_test.dart": {
+    "success": 8
+   },
+   "test/workshop/workshop_client_test.dart": {
+    "success": 33
+   },
+   "test/workshop/workshop_companion_slot_test.dart": {
+    "success": 14
+   },
+   "test/workshop/workshop_cover_test.dart": {
+    "success": 4
+   },
+   "test/workshop/workshop_export_contract_test.dart": {
+    "success": 3
+   },
+   "test/workshop/workshop_export_test.dart": {
+    "success": 6
+   },
+   "test/workshop/workshop_http_test.dart": {
+    "success": 5
+   },
+   "test/workshop/workshop_installed_test.dart": {
+    "success": 12
+   },
+   "test/workshop/workshop_local_e2e_test.dart": {
+    "skipped": 1
+   },
+   "test/workshop/workshop_models_test.dart": {
+    "success": 17
+   },
+   "test/workshop/workshop_preview_prepare_test.dart": {
+    "success": 10
+   },
+   "test/workshop/workshop_preview_test.dart": {
+    "success": 19
+   },
+   "test/workshop/workshop_repository_test.dart": {
+    "success": 26
+   },
+   "test/workshop/workshop_ru_accessibility_test.dart": {
+    "success": 1
+   },
+   "test/workshop/workshop_theme_preview_test.dart": {
+    "success": 4
+   },
+   "test/workspace/issue52_empty_workspace_test.dart": {
+    "success": 18
+   },
+   "test/workspace/workspace_flows_test.dart": {
+    "success": 24
+   },
+   "test/workspace/workspace_geometry_test.dart": {
+    "success": 3
+   },
+   "test/workspace/workspace_prefs_owner_test.dart": {
+    "success": 2
+   },
+   "test/workspace/workspaces_state_test.dart": {
+    "success": 18
+   },
+   "test/remote/agent_host_link_test.dart": {
+    "success": 3,
+    "skipped": 2
+   },
+   "test/agents/lineage_test.dart": {
+    "success": 10
+   },
+   "test/bots/bots_duplicate_test.dart": {
+    "success": 5
+   },
+   "test/bots/bots_usage_scanning_test.dart": {
+    "success": 4
+   },
+   "test/bots/bots_working_folder_test.dart": {
+    "success": 4
+   },
+   "test/bots/room_continue_test.dart": {
+    "success": 3
+   },
+   "test/bots/room_full_text_test.dart": {
+    "success": 6
+   },
+   "test/bots/room_relay_limit_test.dart": {
+    "success": 5
+   },
+   "test/bots/room_text_completeness_test.dart": {
+    "success": 4
+   },
+   "test/chat/activity_strip_golden_test.dart": {
+    "success": 11
+   },
+   "test/chat/chat_shell_test.dart": {
+    "success": 6
+   },
+   "test/chat/composer_mention_picker_test.dart": {
+    "success": 7
+   },
+   "test/chat/composer_mention_test.dart": {
+    "success": 14
+   },
+   "test/chat/dock/dock_golden_test.dart": {
+    "success": 1
+   },
+   "test/chat/empty_actions_test.dart": {
+    "success": 18
+   },
+   "test/chat/fork_toast_test.dart": {
+    "success": 4
+   },
+   "test/chat/message_flow_test.dart": {
+    "success": 20
+   },
+   "test/chat/message_menu_test.dart": {
+    "success": 7
+   },
+   "test/chat/model_sheet_test.dart": {
+    "success": 16
+   },
+   "test/chat/plus_panel_test.dart": {
+    "success": 14
+   },
+   "test/chat/quote_test.dart": {
+    "success": 9
+   },
+   "test/chat/run_info_golden_test.dart": {
+    "success": 5
+   },
+   "test/chat/tool_images_test.dart": {
+    "success": 5
+   },
+   "test/common/risk_notice_test.dart": {
+    "success": 10
+   },
+   "test/common/sheet_dismissal_test.dart": {
+    "success": 9
+   },
+   "test/community/community_page_test.dart": {
+    "success": 9
+   },
+   "test/features/features_pages_test.dart": {
+    "success": 11
+   },
+   "test/features/session_export_test.dart": {
+    "success": 7
+   },
+   "test/features/skill_use_test.dart": {
+    "success": 10
+   },
+   "test/icons/app_icons_test.dart": {
+    "success": 2
+   },
+   "test/integration/wiring_test.dart": {
+    "success": 12
+   },
+   "test/launch/launch_icon_test.dart": {
+    "success": 5
+   },
+   "test/media/generate_mode_test.dart": {
+    "success": 19
+   },
+   "test/notify/background_net_test.dart": {
+    "success": 16
+   },
+   "test/onboarding/local_chat_golden_test.dart": {
+    "success": 2
+   },
+   "test/pets/overlay/overlay_settings_tile_test.dart": {
+    "success": 18
+   },
+   "test/phone/phone_floating_bar_test.dart": {
+    "success": 13
+   },
+   "test/plugins/market_official_golden_test.dart": {
+    "success": 1
+   },
+   "test/plugins/native/chat_plugins_sheet_test.dart": {
+    "success": 14
+   },
+   "test/plugins/plugin_load_status_widget_test.dart": {
+    "success": 8
+   },
+   "test/plugins/plugin_reload_widget_test.dart": {
+    "success": 7
+   },
+   "test/plugins/seats/plugin_web_places_test.dart": {
+    "success": 5
+   },
+   "test/plugins/seats/seats_pages_test.dart": {
+    "success": 18
+   },
+   "test/plugins/view/plugin_card_fold_test.dart": {
+    "success": 1
+   },
+   "test/plugins/view/plugin_view_app_accent_test.dart": {
+    "success": 5
+   },
+   "test/plugins/view/plugin_view_figures_test.dart": {
+    "success": 14
+   },
+   "test/settings/appearance_page_test.dart": {
+    "success": 10
+   },
+   "test/settings/icon_shortcut_sheet_test.dart": {
+    "success": 7
+   },
+   "test/settings/voice_model_card_test.dart": {
+    "success": 8
+   },
+   "test/share/share_panel_test.dart": {
+    "success": 29
+   },
+   "test/share/share_picker_test.dart": {
+    "success": 8
+   },
+   "test/share_hosted/hosted_links_page_test.dart": {
+    "success": 10
+   },
+   "test/shell/adaptive/adaptive_home_test.dart": {
+    "success": 13
+   },
+   "test/shell/brand_mark_test.dart": {
+    "success": 5
+   },
+   "test/star/star_prompt_test.dart": {
+    "success": 41
+   },
+   "test/tiles/feature_tile_test.dart": {
+    "success": 12
+   },
+   "test/tiles/tile_style_picker_test.dart": {
+    "success": 3
+   },
+   "test/update/update_golden_test.dart": {
+    "success": 17
+   },
+   "test/wallpaper/wallpaper_editor_test.dart": {
+    "success": 3
+   },
+   "test/wallpaper/wallpaper_screens_test.dart": {
+    "success": 5
+   },
+   "test/web/web_mode_test.dart": {
+    "success": 22
+   }
+  },
+  "mixedSourcesRun": "ru202-mixed-plan.json: only named behavioral tests (not screenshot comparisons); see separateRuns and perFile"
+ },
+ "android": {
+  "classes": 499,
+  "tests": 5099,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "lint": {
+   "lintVitalArm64Release": {
+    "exit": 0
+   },
+   "lintArm64Debug": {
+    "result": "BUILD FAILED",
+    "levels": {
+     "Error": 34,
+     "Warning": 344,
+     "Hint": 2
+    },
+    "errors": {
+     "MissingPermission": 1,
+     "NewApi": 33
+    },
+    "filesIdenticalToPriorRelease": 13,
+    "errorsInChangedFiles": 0,
+    "details": "ru202-android-lint.json"
+   }
+  },
+  "instrumentation": "compileArm64DebugAndroidTestKotlin only"
+ },
+ "node": {
+  "localEngineAntigravitySimulated": 113,
+  "agentHost": 418,
+  "installedWebLocaleBootstrap": 2,
+  "failed": 0
+ },
+ "python": {
+  "buildTools": 189,
+  "localization": 61,
+  "sqlitePreparationCases": 6,
+  "failed": 0
+ },
+ "notPerformed": [
+  "Physical device or Android emulator",
+  "Spoken output on TalkBack and Jieshuo+",
+  "Live account login, online quota/model and actual SSH to a third party",
+  "User-data upgrade on a device",
+  "HyperOS runtime policy handling",
+  "Downloading or translating a real ML Kit language pack"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+  "visitCalendarTitle": "Дни посещений",
+  "visitStreakLabel": "Подряд",
+  "visitDaysUnit": "{count, plural, one{день} few{дня} many{дней} other{дня}}",
+  "@visitDaysUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitThisMonth": "В этом месяце",
+  "visitInAll": "Всего",
+  "visitMonthPrevious": "Предыдущий месяц",
+  "visitMonthNext": "Следующий месяц",
+  "visitDayCame": "{date}, посещение отмечено",
+  "@visitDayCame": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitMilestoneFirst": "Твой первый пузырёк. Добро пожаловать к морю!",
+  "visitMilestone3": "Три дня подряд. Кит запомнил тебя.",
+  "visitMilestone7": "Целая неделя. На берегу появилось знакомое лицо.",
+  "visitMilestone14": "Две недели подряд. Даже волны тебя узнают.",
+  "visitMilestone30": "Тридцать дней. Пузырьков накопилось на целый месяц.",
+  "visitMilestone100": "Сто дней. Теперь и тебе принадлежит частичка этого моря.",
+  "visitMilestone365": "Целый год. Спасибо за каждый день.",
+  "visitTopLine": "{count, plural, one{Здесь {count} день} few{Здесь {count} дня} many{Здесь {count} дней} other{Здесь {count} дня}}",
+  "@visitTopLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitStarsLine": "{stars} звёзд на GitHub",
+  "@visitStarsLine": {
+    "placeholders": {
+      "stars": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "talkHeatPastYear": "Диалоги за последний год",
+  "talkHeatTurnsUnit": "{count, plural, one{ход} few{хода} many{ходов} other{хода}}",
+  "@talkHeatTurnsUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkHeatLess": "Меньше",
+  "talkHeatMore": "Больше",
+  "talkHeatBest": "{count, plural, one{Рекорд за день: {count} ход} few{Рекорд за день: {count} хода} many{Рекорд за день: {count} ходов} other{Рекорд за день: {count} хода}}",
+  "@talkHeatBest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkHeatEmpty": "Напишите сообщение, и сегодняшняя клетка загорится.",
+  "talkHeatFilling": "Считываем историю диалогов…"
+}

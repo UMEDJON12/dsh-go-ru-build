@@ -1,0 +1,4 @@
+{
+  "hiveRoomModelUnavailable": "该成员不支持所选模型或推理深度。",
+  "hiveRoomModelRestoreFailed": "无法还原此成员的设置。请在下一轮前检查模型和推理深度。"
+}

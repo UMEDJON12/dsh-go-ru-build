@@ -1,0 +1,18 @@
+{
+  "hiveAccessImageFailed": "Не удалось загрузить изображение",
+  "hiveAccessChooseRecipient": "Выбрать получателя",
+  "hiveAccessImageLoading": "Загрузка изображения",
+  "hiveAccessPermission": "Запрос разрешения",
+  "hiveAccessReviewConfirm": "Запросить независимую проверку?",
+  "hiveAccessReviewDisclosure": "Текущий агент может передать часть этой переписки или результаты работы агентам на подключённом хосте: {agents}.",
+  "hiveAccessCopyMessage": "Копировать сообщение",
+  "hiveAccessAcrossConfirm": "Начать совместную работу на нескольких устройствах?",
+  "hiveAccessAcrossDisclosure": "Задача и связанные с ней общие сообщения или файлы могут передаваться этим участникам и на их устройства: {members}.",
+  "hiveAccessNotFound": "Этот объект больше недоступен",
+  "hiveAccessAttachmentLimit": "Превышен допустимый размер или количество вложений",
+  "hiveAccessUnsupported": "Этот хост не поддерживает такое действие",
+  "hiveAccessDisconnected": "Связь прервана. Подключитесь снова и повторите попытку.",
+  "hiveAccessBusy": "Агент занят или на хосте достигнут предел числа сеансов",
+  "hiveAccessInvalidInput": "Проверьте запрос и повторите попытку",
+  "hiveAccessActionFailed": "Хост не смог выполнить запрос"
+}

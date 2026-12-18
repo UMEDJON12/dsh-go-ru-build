@@ -1,0 +1,163 @@
+{
+  "plugViewInvalid": "Ошибка интерфейса плагина",
+  "plugViewEmpty": "Пока нет данных",
+  "plugViewImageUnavailable": "Не удаётся показать изображение",
+  "plugViewUnavailableList": "Не удаётся показать список",
+  "plugViewUnavailableKeyValue": "Не удаётся показать сведения",
+  "plugViewUnavailableProgress": "Не удаётся показать прогресс",
+  "plugViewUnavailableTable": "Не удаётся показать таблицу",
+  "plugViewUnavailableActions": "Не удаётся показать кнопки",
+  "plugViewFrom": "От {name}",
+  "@plugViewFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewUnknownTone": "Неизвестный tone {value}, пропущен; доступно: good, warn, bad, info, muted",
+  "@plugViewUnknownTone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewBadActionId": "Неверный id действия {value}; элемент не нажимается",
+  "@plugViewBadActionId": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewBadAction": "Действие должно быть строкой id или {shape}; пропущено",
+  "@plugViewBadAction": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewArgsLimit": "Аргументы действия превышают {limit, plural, one{{limit} байт} few{{limit} байта} many{{limit} байт} other{{limit} байта}}; пропущено",
+  "@plugViewArgsLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewUnknownIcon": "Неизвестная иконка {value}; рисуется иконка по умолчанию",
+  "@plugViewUnknownIcon": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewExpectedItems": "Ожидался массив из {shape}",
+  "@plugViewExpectedItems": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewSkippedItem": "Ожидался {shape}; элемент пропущен",
+  "@plugViewSkippedItem": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewBadMax": "max должен быть числом больше 0; используется 100",
+  "plugViewColumnLimit": "{first, plural, one{{first} столбец} few{{first} столбца} many{{first} столбцов} other{{first} столбца}}, превышение предела {second}",
+  "@plugViewColumnLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewFirstColumns": "Показано только {limit, plural, one{{limit} столбец} few{{limit} столбца} many{{limit} столбцов} other{{limit} столбца}}",
+  "@plugViewFirstColumns": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewFirstRows": "Показано только {limit, plural, one{{limit} строка} few{{limit} строки} many{{limit} строк} other{{limit} строки}}",
+  "@plugViewFirstRows": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewOnePrimary": "В представлении не больше одной главной кнопки; эта рисуется как обычная",
+  "plugViewBadImageSource": "Изображения принимают ресурс плагина (asset:<path>, png, jpg, webp или gif) или URL data:image/…",
+  "plugViewBadAspect": "aspect должен быть числом от 0.25 до 4; пропущено",
+  "plugViewImageTooLarge": "Изображение data: превышает {limit, plural, one{{limit} байт} few{{limit} байта} many{{limit} байт} other{{limit} байта}}",
+  "@plugViewImageTooLarge": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewImageDecode": "Не удаётся декодировать изображение (только PNG, JPEG, WebP, GIF)",
+  "plugViewImagePixels": "Изображение превышает предел размера: 4096 на сторону, 4 млн пикселей всего",
+  "plugViewTooDeep": "JSON вложен глубже, чем {limit, plural, one{{limit} уровень} few{{limit} уровня} many{{limit} уровней} other{{limit} уровня}}",
+  "@plugViewTooDeep": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewV2Content": "Содержимое плагина",
+  "plugViewVersionFallback": "Версия представления {version} не поддерживается; используется совместимое",
+  "@plugViewVersionFallback": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewStyleInvalid": "Неверный стиль; ожидается {values}",
+  "@plugViewStyleInvalid": {
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewStyleReserved": "Этот вид зарезервирован для приложения; пропущено",
+  "plugViewStyleContainerOnly": "Этот стиль только для stack и row",
+  "plugViewStyleTextOnly": "Этот стиль только для text, metric и callout",
+  "plugViewContrastAdjusted": "{mode}: {before} исправлен на {after}, контраст не ниже {minimum}:1",
+  "@plugViewContrastAdjusted": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      },
+      "minimum": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewRichLimit": "Форматированный текст превышает предел; обрезано",
+  "plugViewBadTrend": "trend принимает 2–{max} чисел (можно null); пропущено",
+  "plugViewGalleryPicture": "Изображение {index}"
+}

@@ -1,0 +1,232 @@
+{
+  "plugslotsSurfaceComposerTools": "Инструменты панели «+»",
+  "plugslotsSurfaceSessionActions": "Действия в чате",
+  "plugslotsSurfaceTurnNote": "Примечания к ходу",
+  "plugslotsSurfaceComposerActions": "Кнопки поля ввода",
+  "plugslotsSurfaceMessageActions": "Меню сообщения",
+  "plugslotsSurfaceComposerStrip": "Строка состояния",
+  "plugslotsSurfacePanel": "Панели",
+  "plugslotsNativeUi": "Нативный интерфейс",
+  "plugslotsIssueCount": "{count, plural, one{{count} проблема} few{{count} проблемы} many{{count} проблем} other{{count} проблемы}}",
+  "@plugslotsIssueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsAllGood": "Проблем нет",
+  "plugslotsViewSize": "Размер вида {size}",
+  "@plugslotsViewSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsInvokeMs": "{ms} мс",
+  "@plugslotsInvokeMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsLastView": "Последний вид",
+  "plugslotsLastInvoke": "Последний отклик",
+  "plugslotsProblems": "Проблемы",
+  "plugslotsNoProblems": "Проблем нет",
+  "plugslotsWantsDraft": "{plugin} хочет прочитать ваш черновик",
+  "@plugslotsWantsDraft": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsWantsClipboard": "{plugin} хочет прочитать буфер обмена",
+  "@plugslotsWantsClipboard": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsWantsBoth": "{plugin} хочет прочитать ваш черновик и буфер обмена",
+  "@plugslotsWantsBoth": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsWantsWhen": "Только при нажатии",
+  "plugslotsAllow": "Разрешить",
+  "plugslotsNoResponse": "{plugin} не ответил",
+  "@plugslotsNoResponse": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsFailed": "{plugin} столкнулся с проблемой",
+  "@plugslotsFailed": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsNeedsChat": "Сначала откройте чат",
+  "plugslotsFromPlugin": "От {plugin}",
+  "@plugslotsFromPlugin": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsPanelOffline": "Плагин недоступен",
+  "plugslotsIssueTooMany": "Не больше {max}; остальные скрыты",
+  "@plugslotsIssueTooMany": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsIssueTrimmed": "Больше {max} символов; сокращено",
+  "@plugslotsIssueTrimmed": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsIssueNeedsApp": "Нужен DSH Go {version} или новее",
+  "@plugslotsIssueNeedsApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueNewerProtocol": "Нужна версия приложения новее",
+  "plugslotsIssueUnknownIcon": "Неизвестный значок; взят стандартный",
+  "plugslotsIssueUnknownEffect": "Неподдерживаемый эффект «{name}»",
+  "@plugslotsIssueUnknownEffect": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueLate": "Ответ пришёл позже 3 с после нажатия; пропущено",
+  "plugslotsIssueHttps": "Только ссылки https",
+  "plugslotsIssueUnknownPage": "Нет страницы «{page}»",
+  "@plugslotsIssueUnknownPage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueThrottled": "Слишком частые уведомления; пропущено",
+  "plugslotsIssueInvoke": "Сбой вызова: {message}",
+  "@plugslotsIssueInvoke": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueStream": "Сбой данных: {message}",
+  "@plugslotsIssueStream": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueMissing": "Не хватает обязательного поля",
+  "plugslotsIssueDuplicate": "Повторяющийся id; пропущено",
+  "plugslotsIssueNoPlacement": "Негде показать",
+  "plugslotsWantsMessage": "{plugin} хочет прочитать этот ответ",
+  "@plugslotsWantsMessage": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsCodeInvalidManifest": "Манифест неверен; нативные части отключены",
+  "plugslotsCodeInvalidField": "Неверный формат; пропущено",
+  "plugslotsCodeUnknownField": "Неизвестное поле; пропущено",
+  "plugslotsCodeUnknownSurface": "Здесь пока не поддерживается; пропущено",
+  "plugslotsCodeTooMany": "Слишком много; лишние скрыты",
+  "plugslotsCodeTooLong": "Слишком длинно; сокращено",
+  "plugslotsCodeNoHandler": "Плагин пока не обрабатывает это; скрыто",
+  "plugslotsCodeUndeclared": "Зарегистрировано, но не объявлено; пропущено",
+  "plugslotsCodeViewFile": "Не удалось прочитать файл вида",
+  "plugslotsCodeBadEffect": "Неверное действие; пропущено",
+  "plugslotsCodeViolation": "Не удалось {count, plural, one{{count} раз} few{{count} раза} many{{count} раз} other{{count} раза}}",
+  "@plugslotsCodeViolation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsCodeDegraded": "Слишком много ошибок; отключено до следующего запуска",
+  "plugslotsCodeTimeout": "Плагин не ответил вовремя",
+  "plugslotsCodeRateLimited": "Слишком частые нажатия",
+  "plugslotsCodeNotFound": "Плагин отключён или отсутствует",
+  "plugslotsCodePluginError": "Сбой плагина",
+  "plugslotsCodeInvalidView": "Неверный вид",
+  "plugslotsCodeLimit": "Слишком много подписок",
+  "plugslotsCodeOther": "Другая проблема",
+  "plugslotsCodeUnknownEffect": "Неподдерживаемое действие; пропущено",
+  "plugslotsNotDone": "Не завершено",
+  "plugslotsWorking": "Выполняется",
+  "plugslotsTapToCancel": "Нажмите, чтобы отменить",
+  "plugslotsCodeTooManyPending": "Ещё две в работе",
+  "plugslotsCodeNoStream": "Соединение оборвалось",
+  "plugslotsVoiceAsk": "Разрешить {plugin} слушать вас?",
+  "@plugslotsVoiceAsk": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsVoiceWhen": "Чтение остановится, как только вы заговорите. Голос проверяется на этом телефоне, не сохраняется и не отправляется",
+  "plugslotsVoiceDeny": "Не разрешать",
+  "plugslotsVoiceSwitch": "Слушать ваш голос",
+  "plugslotsPickerUnavailable": "На этом устройстве выбор файлов недоступен",
+  "plugslotsPickerBusy": "Сначала завершите текущий выбор файлов",
+  "plugslotsPickerLimit": "До {count} файлов, по 8 MiB, всего 16 MiB",
+  "@plugslotsPickerLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsPickerFailed": "Не удалось передать файлы плагину. Попробуйте ещё раз",
+  "plugslotsWebPlacesTitle": "В DSH Web",
+  "plugslotsPlaceBesideComposer": "Рядом с полем ввода",
+  "plugslotsPlaceHeader": "Шапка чата",
+  "plugslotsPlaceMessages": "В сообщениях",
+  "plugslotsPlaceOverlay": "Плавающий слой",
+  "plugslotsPlaceSidebar": "Боковая панель",
+  "plugslotsPlaceRightbar": "Правая боковая панель",
+  "plugslotsPlaceFiles": "Предпросмотр файлов",
+  "plugslotsPlaceSettings": "Настройки",
+  "plugslotsPlacePlugins": "Страница плагинов",
+  "plugslotsPlaceNewChat": "Новый чат",
+  "plugslotsPlaceElsewhere": "В другом месте",
+  "plugslotsPlaceUnknown": "Его веб-интерфейс",
+  "plugslotsChatEntry": "Плагины",
+  "plugslotsChatWebFrom": "Веб-плагины · {names}"
+}

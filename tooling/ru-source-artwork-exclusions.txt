@@ -1,0 +1,11 @@
+# Paths relative to the checkout; trailing / means omit recursively.
+# Excludes only original media and non-runtime precomputed test images.
+app/tool/pet_src/
+app/tool/whale_src/
+docs/assets/
+site/home/dist/assets/author/
+site/home/dist/assets/features/
+# Full directory component at any depth of app/test:
+app/test/**/goldens/
+# Never ship the original companion art pack or other unreviewed binary additions:
+app/assets/companion/whale-girl.zip

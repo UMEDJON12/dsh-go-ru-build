@@ -1,0 +1,334 @@
+{
+  "agentEffortBusy": "Дождитесь завершения ответа или подключения чата.",
+  "agentEffortUnavailable": "Этот уровень размышлений недоступен в текущем чате.",
+  "agentEffortNotSaved": "Не удалось применить уровень размышлений. Повторите попытку.",
+  "agentEffortWake": "Возобновить чат для выбора уровня размышлений",
+  "agentEffortReopenSheet": "Чтобы изменить уровень в другом чате, откройте его выбор модели.",
+  "agentBackendGroup": "Движок агента",
+  "agentBackendDsh": "DSH",
+  "agentBackendDshSubtitle": "Встроен в DSH Go",
+  "agentBackendDetecting": "Поиск агентов на этом хосте…",
+  "agentBackendReady": "Готов",
+  "agentBackendNeedsLogin": "Требуется вход",
+  "agentBackendNotInstalled": "Не установлен",
+  "agentBackendInstallComponent": "Нажмите для установки",
+  "agentBackendInstalling": "Установка…",
+  "agentBackendInstallFailed": "Не удалось установить: {detail}",
+  "@agentBackendInstallFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "agentBackendInstalled": "Агент {name} готов к работе",
+  "@agentBackendInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentBackendStale": "Устарел",
+  "agentBackendAcp": "ACP",
+  "agentBackendHowToInstall": "Установить {name} на этом хосте",
+  "@agentBackendHowToInstall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentBackendLoginHint": "Для {name} не выполнен вход. Запустите агента на хосте и войдите или следуйте его подсказкам после начала чата.",
+  "@agentBackendLoginHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentBackendBusy": "Агент ещё отвечает на предыдущее сообщение. Дождитесь завершения",
+  "agentBackendOffline": "Связь с хостом потеряна. Повторное подключение…",
+  "agentBackendStarting": "Запуск {name}…",
+  "@agentBackendStarting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentBackendRunning": "Работает",
+  "agentBackendPlaceholder": "Сообщение для {name}…",
+  "@agentBackendPlaceholder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentBackendEmptyHint": "{name} ведёт этот чат на хосте и продолжит работу, даже если вы закроете чат.",
+  "@agentBackendEmptyHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentBackendHistory": "Прошлые сеансы",
+  "agentBackendHistoryTitle": "Сеансы агента {name}",
+  "@agentBackendHistoryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentBackendHistoryEmpty": "Пока нет сеансов, которые можно продолжить",
+  "agentBackendHistoryFailed": "Не удалось загрузить прошлые сеансы",
+  "agentBackendDetectFailed": "Не удалось проверить. Нажмите, чтобы повторить",
+  "agentBackendMore": "Другие агенты",
+  "agentBackendUseAnyway": "Всё равно использовать",
+  "agentOpenTooMany": "На хосте запущено максимальное число сеансов. Сначала завершите один из них",
+  "agentOpenNotInstalled": "{name} ещё не установлен на хосте. Установите агента и попробуйте снова",
+  "@agentOpenNotInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentOpenSignIn": "Для {name} не выполнен вход. Войдите и попробуйте снова",
+  "@agentOpenSignIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentOpenTimeout": "Хост не ответил. Попробуйте чуть позже",
+  "agentSubmitUnsure": "Не удалось подтвердить отправку. Проверьте, появилось ли сообщение в чате, прежде чем отправлять его снова",
+  "agentProvidersNone": "Ни один сервис моделей пока не подключён",
+  "agentProvidersReadyCount": "Подключено сервисов: {count}",
+  "@agentProvidersReadyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agentProvidersConnected": "Подключено",
+  "agentProvidersAccounts": "Войти в аккаунт",
+  "agentProvidersPlan": "Использует вашу действующую подписку без отдельной оплаты за запросы",
+  "agentProvidersKeys": "Использовать ключ API",
+  "agentProvidersAll": "Все провайдеры ({count})",
+  "@agentProvidersAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agentProvidersCustom": "Пользовательский адрес API",
+  "agentProvidersCustomHint": "Адрес и ключ сервиса, совместимого с OpenAI API или Anthropic API",
+  "agentProvidersNote": "Данные входа и ключи хранятся на хосте и применяются к новым чатам",
+  "agentProvidersViaAccount": "Аккаунт",
+  "agentProvidersViaHost": "Настроено на хосте",
+  "agentProvidersFromHost": "Источник на хосте: {source}",
+  "@agentProvidersFromHost": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "agentProvidersDisconnectTitle": "Отключить {name}?",
+  "@agentProvidersDisconnectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentProvidersDisconnectBody": "Сохранённые на хосте данные входа или ключ будут удалены.",
+  "agentProvidersUnavailable": "Не удалось проверить вход для {name}. Сначала установите или обновите агента на странице «Агенты»",
+  "@agentProvidersUnavailable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentProviderLoginTitle": "Подключить {name}",
+  "@agentProviderLoginTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentProviderStarting": "Подготовка…",
+  "agentProviderWorking": "Выполняется…",
+  "agentProviderOpen": "Открыть страницу входа",
+  "agentProviderDeviceHint": "Откройте страницу входа и введите этот код",
+  "agentProviderBrowserHint": "Завершите вход в браузере, затем вернитесь сюда",
+  "agentProviderPasteHint": "После входа вставьте сюда адрес из адресной строки браузера или код со страницы",
+  "agentProviderDone": "Подключено: {name}",
+  "@agentProviderDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentProviderFailed": "Не удалось подключить",
+  "agentEndpointsTitle": "Пользовательские адреса API",
+  "agentEndpointsSaved": "Сохранённые адреса API",
+  "agentEndpointsAdd": "Добавить адрес API",
+  "agentEndpointsEdit": "Изменить адрес API",
+  "agentEndpointsHint": "Укажите адрес, ключ и названия моделей сервиса, совместимого с OpenAI API или Anthropic API",
+  "agentEndpointsNote": "После сохранения модели появятся в списке моделей нового чата",
+  "agentEndpointName": "Название",
+  "agentEndpointProtocol": "Тип API",
+  "agentEndpointModels": "Модели",
+  "agentEndpointModelsHint": "Возьмите названия моделей из документации провайдера. Несколько названий разделите запятыми",
+  "agentEndpointModelsMissing": "Введите хотя бы одно название модели",
+  "agentEndpointSaved": "Сохранено: {name}",
+  "@agentEndpointSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modelChannelsTitle": "Каналы моделей",
+  "modelChannelsSubtitle": "Введите ключ один раз. Им смогут пользоваться все совместимые агенты",
+  "modelChannelsOf": "Каналы моделей агента {name}",
+  "@modelChannelsOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modelChannelsOneHint": "Новые чаты используют аккаунт или один из каналов ниже",
+  "modelChannelsManyHint": "Можно подключить несколько каналов и выбирать модель прямо в чате",
+  "modelChannelsKeys": "Каналы API",
+  "modelChannelsAdd": "Добавить канал",
+  "modelChannelsAddHint": "Ключ провайдера или собственный адрес API и ключ",
+  "modelChannelsUnused": "Этот канал пока не используется ни одним агентом",
+  "modelChannelsAccounts": "Подключения агентов",
+  "modelChannelsAccountsNote": "У каждого агента свой аккаунт. Общий вход не поддерживается. Нажмите, чтобы войти или сменить аккаунт.",
+  "modelChannelsAccount": "Вход в аккаунт",
+  "modelChannelsAll": "Управлять всеми каналами",
+  "modelChannelsDshHint": "Собственные каналы и подписки DSH",
+  "modelChannelsRunsOn": "Использует {name}",
+  "@modelChannelsRunsOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modelChannelsCount": "Каналы: {count}",
+  "@modelChannelsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelChannelsLoadFailed": "Не удалось загрузить каналы моделей",
+  "modelChannelsUnsupported": "Этот хост пока не поддерживает каналы моделей. Сначала обновите его",
+  "modelChannelAddresses": "Адреса",
+  "modelChannelOfficial": "официальный адрес",
+  "modelChannelGeminiUrlHint": "Оставьте пустым, чтобы использовать официальный адрес Google",
+  "modelChannelKeyKeep": "Оставьте пустым, чтобы сохранить текущий ключ ({tail}). Новый ключ получат все агенты, использующие этот канал",
+  "@modelChannelKeyKeep": {
+    "placeholders": {
+      "tail": {
+        "type": "String"
+      }
+    }
+  },
+  "modelChannelUsers": "Агенты, использующие канал",
+  "modelChannelNoUsers": "С текущими настройками ни один агент пока не может использовать этот канал",
+  "modelChannelSwitches": "После включения новые чаты агента будут использовать этот канал",
+  "modelChannelDshNote": "DSH хранит ключи отдельно. Чтобы включить канал для DSH, повторно введите ключ выше",
+  "modelChannelDshNeedsKey": "Введите ключ ещё раз, чтобы передать его в DSH",
+  "modelChannelGiveFailed": "Сохранено, но не удалось передать ключ: {names}",
+  "@modelChannelGiveFailed": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "modelChannelModelsWait": "Список появится автоматически после ввода адреса и ключа",
+  "modelChannelModelsFound": "Найдено моделей: {count}. Нажмите «Выбрать», чтобы указать нужные",
+  "@modelChannelModelsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelChannelModelsChoose": "Выбрать",
+  "modelChannelModelsUse": "Использовать выбранные ({count})",
+  "@modelChannelModelsUse": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelChannelModelsDefaultHint": "Выделена модель по умолчанию. Нажмите на другую, чтобы изменить выбор",
+  "modelChannelModelsManual": "Не удалось загрузить список моделей ({reason}). Введите названия через запятую",
+  "@modelChannelModelsManual": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "modelChannelModelsPick": "Выберите нужные модели",
+  "modelChannelRemove": "Удалить канал",
+  "modelChannelRemoveBody": "Канал станет недоступен всем агентам, которые его используют. Они вернутся к входу через свои аккаунты.",
+  "agentSettingsChannels": "Каналы моделей",
+  "agentOpenGone": "Сеанса больше нет на хосте. Начните новый чат",
+  "agentSessionEnded": "Сеанс остановлен на хосте. Следующее сообщение запустит его снова",
+  "agentOpeningSession": "Открытие сеанса",
+  "agentAsleep": "Приостановлен",
+  "agentWaking": "Возобновляется",
+  "agentLoginTitle": "Войти в {name}",
+  "@agentLoginTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentLoginChecking": "Проверка входа…",
+  "agentLoginSignedIn": "Для {name} выполнен вход на этом хосте",
+  "@agentLoginSignedIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentLoginStarting": "Получение кода для входа…",
+  "agentLoginEnterCode": "Откройте страницу входа и введите этот код в браузере",
+  "agentLoginTapToCopy": "Нажмите, чтобы скопировать",
+  "agentLoginOpenPage": "Открыть страницу входа",
+  "agentLoginOnHost": "Для входа в {name} выполните эту команду в терминале на хосте.",
+  "@agentLoginOnHost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentLoginBusy": "Другой вход ещё не завершён",
+  "agentLoginExpired": "Срок действия кода истёк. Попробуйте снова.",
+  "agentLoginFailed": "Не удалось войти"
+}

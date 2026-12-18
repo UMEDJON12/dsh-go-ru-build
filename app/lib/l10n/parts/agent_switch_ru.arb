@@ -1,0 +1,32 @@
+{
+  "agentSwitchTitle": "Сменить агента",
+  "agentSwitchDisclosure": "Открыть новый чат с агентом {name}? Если вы отправите показанный контекст, его получит другой поставщик. Пока ничего не отправлено. Перед отправкой черновик можно проверить и отредактировать.",
+  "@agentSwitchDisclosure": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSwitchCopyPin": "Закрепить и новый чат",
+  "agentSwitchFailed": "Не удалось сменить агента. Проверьте соединение и повторите попытку.",
+  "agentSwitchWait": "Дождитесь, пока текущий чат загрузится или закончит отвечать.",
+  "agentSwitchUntitled": "Чат без названия",
+  "agentSwitchOpened": "Выбран агент {name}. Выберите модель и уровень размышлений.",
+  "@agentSwitchOpened": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSwitchDraftReady": "Открыт чат с агентом {name}. Контекст в черновике, он ещё не отправлен.",
+  "@agentSwitchDraftReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSwitchMetadataFailed": "Не удалось перенести название или закрепление."
+}

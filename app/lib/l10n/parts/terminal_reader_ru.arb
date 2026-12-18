@@ -1,0 +1,7 @@
+{
+  "terminalReaderTitle": "Доступный терминал",
+  "terminalReaderCommand": "Команда терминала",
+  "terminalReaderSend": "Отправить команду",
+  "terminalReaderCopy": "Скопировать последние строки вывода",
+  "terminalReaderClose": "Вернуться к обычному терминалу"
+}

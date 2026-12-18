@@ -1,0 +1,10 @@
+{
+  "unifiedSessionsPinned": "Закреплённые",
+  "unifiedSessionsOrganizer": "Папки и фильтры DSH",
+  "unifiedSessionsReturn": "Вернуться к общему списку",
+  "unifiedSessionsHistory": "Все чаты",
+  "unifiedSessionsMoreActions": "Действия с чатом «{title}»",
+  "unifiedSessionsLoadFailed": "Не удалось загрузить часть чатов",
+  "unifiedSessionsOpenFailed": "Этот чат недоступен на текущем хосте",
+  "unifiedSessionsUnpinned": "Другие чаты"
+}

@@ -1,0 +1,33 @@
+{
+  "artifacts": [
+    {
+      "abi": "arm64-v8a",
+      "bytes": 117640,
+      "path": "jniLibs/arm64-v8a/libtawcroot.so",
+      "sha256": "1e4386d32bbb0d25a8c66c21ccf092ebe279ded999e7b3f81ab26f7602656767"
+    },
+    {
+      "abi": "x86_64",
+      "bytes": 134944,
+      "path": "jniLibs/x86_64/libtawcroot.so",
+      "sha256": "9525bf1f8231f5b55d0e722a72b868f1952f3480f6ea2bc1927fef156e3c5f96"
+    }
+  ],
+  "ndkVersion": "28.2.13676358",
+  "schema": 2,
+  "source": {
+    "archiveSha256": "74487243bde86c303e786e79cd4a13e98c3279cae4ab7725dcf5fa51c0b530c1",
+    "commit": "a49a4075228f4801dadc1eee584aed33fe8ea4ce",
+    "repo": "wmww/tawc"
+  },
+  "sourcePatches": [
+    {
+      "path": "tawcroot/bind-aware-oracle.diff",
+      "sha256": "2c6bb6c7fe009f7e6c46482ead3d750195d3d25767cb9a7f4c563e9cd4cdd0ef"
+    },
+    {
+      "path": "tawcroot/shm-bind-precedence.diff",
+      "sha256": "07bc1e5c84018be3a433358795be25019735805e967eeb2c327b8cd20b0a1b1a"
+    }
+  ]
+}

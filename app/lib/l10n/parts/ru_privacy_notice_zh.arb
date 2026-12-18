@@ -1,0 +1,3 @@
+{
+  "shellUsagePrivacyAndroidNoReports": "此版本的 DSH Go RU 不发送匿名使用统计或每日活跃报告。识别文字和扫描二维码时，Google ML Kit 可能会独立向 Google 发送自身的统计数据。"
+}

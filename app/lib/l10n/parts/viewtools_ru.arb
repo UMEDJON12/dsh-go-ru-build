@@ -1,0 +1,87 @@
+{
+  "viewUiTimerStart": "Запустить таймер",
+  "viewUiTimerPause": "Приостановить таймер",
+  "viewUiTimerResume": "Продолжить отсчёт",
+  "viewUiTimerReset": "Сбросить таймер",
+  "viewUiTimerPaused": "Приостановлен",
+  "viewUiTimerDone": "Время вышло",
+  "viewUiTimerDays": "{count, plural, one{день} few{дня} many{дней} other{дня}}",
+  "@viewUiTimerDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiTimerLeftTitle": "Обратный отсчёт",
+  "viewUiTimerSinceTitle": "Времени прошло",
+  "viewUiTimerLeft": "Осталось {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}} {rest}",
+  "@viewUiTimerLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiTimerSince": "Прошло {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}} {rest}",
+  "@viewUiTimerSince": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiTimerUntil": "Для обратного отсчёта укажите корректную дату и время, например 2026-12-31T00:00:00+08:00",
+  "viewUiTimerSeconds": "Длительность таймера: от 1 секунды до 1 дня",
+  "viewUiSummaryTimer": "Таймер: {value}",
+  "@viewUiSummaryTimer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiChecklistFirst": "Показаны только первые {limit} пунктов",
+  "@viewUiChecklistFirst": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiChecklistProgress": "{done} из {total}",
+  "@viewUiChecklistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiChecklistAllDone": "Все пункты выполнены",
+  "viewUiChecklistClear": "Снять все отметки",
+  "viewUiSummaryChecklist": "Список дел: {value}",
+  "@viewUiSummaryChecklist": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSummaryApp": "[Мини-приложение] {value}",
+  "@viewUiSummaryApp": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

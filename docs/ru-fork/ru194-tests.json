@@ -1,0 +1,289 @@
+{
+  "version_name": "1.9.0-ru.4",
+  "version_code": 12140041,
+  "package_name": "com.umedjon.dshgo.ru",
+  "target": "arm64-v8a",
+  "source_193_sha256": "111a5a6abf7cdb657e514b734a6a4dfc47ab096edd21f9207d09e2a5fdec1122",
+  "apk_193_sha256": "9a7accfc3b3ef6ef898b20561e6825c8219ade9081de734c85bd7581e22724e5",
+  "signed_apk_sha256": "1ddb8fb829f771903f851a2ef6493c709e626c9dffab0f6164cf874ab7c52cb3",
+  "signed_apk_bytes": 285557238,
+  "certificate_sha256": "6fee8859f34c878f0d951a724f60791695c9345097aa75ac59f6e75b891be6b2",
+  "same_signer_v2_v3": true,
+  "zipalign_p16_4": true,
+  "analysis": "flutter analyze --no-pub: No issues found!",
+  "flutter": {
+    "local": {
+      "passed": 296,
+      "failed": 0,
+      "nonfatal_tap_warnings": 4,
+      "files": [
+        "test/agents/team_messages_errors_test.dart",
+        "test/agents/team_page_test.dart",
+        "test/chat/compact_composer_test.dart",
+        "test/chat/composer_voice_test.dart",
+        "test/chat/dock/timeline_sheet_test.dart",
+        "test/chat/dsh_ui/dsh_ui_app_test.dart",
+        "test/chat/dsh_ui/dsh_ui_chart_readout_test.dart",
+        "test/chat/dsh_ui/dsh_ui_fullscreen_test.dart",
+        "test/chat/reader_controls_access_test.dart",
+        "test/chat/reader_regression_test.dart",
+        "test/chat/reader_retained_viewport_test.dart",
+        "test/chat/reader_reveal_test.dart",
+        "test/chat/ru190_accessibility_test.dart",
+        "test/chat/ru190_thoughts_test.dart",
+        "test/chat/ru4_composer_test.dart",
+        "test/chat/ru4_dock_test.dart",
+        "test/chat/ru4_scroll_test.dart",
+        "test/chat/ru4_steps_test.dart",
+        "test/chat/ru4_thinking_test.dart",
+        "test/chat/ru4_urls_test.dart",
+        "test/chat/ru4_usage_test.dart",
+        "test/chat/ru5_translation_test.dart",
+        "test/l10n/ru4_localization_test.dart",
+        "test/plugin_config/engine_ru_copy_test.dart",
+        "test/providers/antigravity_test.dart",
+        "test/session/exec_host_sheet_test.dart",
+        "test/settings/chat_text_size_test.dart",
+        "test/settings/ru2_settings_semantics_test.dart",
+        "test/shell/talk_heatmap_test.dart",
+        "test/terminal/terminal_reader_semantics_test.dart"
+      ]
+    },
+    "extended": {
+      "passed": 169,
+      "failed": 0,
+      "nonfatal_tap_warnings": 0,
+      "files": [
+        "test/chat/attachment_file_budget_test.dart",
+        "test/chat/attachment_gallery_test.dart",
+        "test/chat/attachment_owner_test.dart",
+        "test/chat/attachment_viewer_focus_test.dart",
+        "test/chat/attachments_test.dart",
+        "test/plugins/view/plugin_tool_card_test.dart",
+        "test/providers/model_context_test.dart",
+        "test/providers/provider_input_policy_test.dart",
+        "test/providers/provider_model_test.dart",
+        "test/providers/providers_logic_test.dart",
+        "test/state/phone_thought_test.dart"
+      ]
+    },
+    "diagnostics": {
+      "passed": 62,
+      "failed": 0,
+      "nonfatal_tap_warnings": 0,
+      "files": [
+        "test/chat/agy_failure_test.dart",
+        "test/chat/notice_action_test.dart",
+        "test/chat/turn_failure_text_test.dart"
+      ]
+    }
+  },
+  "android": {
+    "tests": 5023,
+    "skipped": 0,
+    "errors": 0,
+    "failures": [
+      {
+        "name": "thinkingAndJugglingWereCutAtRest",
+        "reason": "java.lang.AssertionError: expected:<FramePx(left=-31, top=-45, right=155, bottom=128)> but was:<FramePx(left=-8, top=-38, right=132, bottom=121)>",
+        "class": "io.github.ccch1mneyyy.dsh_app.pet.PetFramesTest"
+      },
+      {
+        "name": "everyDragPixelIsInsideTheHeldFrame",
+        "reason": "java.lang.AssertionError: pink-fish: FramePx(left=8, top=9, right=76, bottom=80) would be cut at rest FramePx(left=0, top=0, right=84, bottom=85)",
+        "class": "io.github.ccch1mneyyy.dsh_app.pet.PetFramesTest"
+      },
+      {
+        "name": "tappingTheSleepingFishKeepsItsOutgoingPixelsUntilTheBlendEnds",
+        "reason": "java.lang.AssertionError",
+        "class": "io.github.ccch1mneyyy.dsh_app.pet.PetFramesTest"
+      },
+      {
+        "name": "everyAnimationIsWholeAndGrowsOnlyWhereNeeded",
+        "reason": "java.lang.AssertionError: deepy-whale small @2.0 thinking: drawn FramePx(left=-4, top=-19, right=66, bottom=61), frame FramePx(left=-16, top=-24, right=88, bottom=64), rest FramePx(left=0, top=0, right=88, bottom=64) left",
+        "class": "io.github.ccch1mneyyy.dsh_app.pet.PetFramesTest"
+      }
+    ],
+    "passed": 5019,
+    "classes": 485,
+    "added_failures": 0,
+    "unchanged_failure_ids_and_prior_message_prefixes": true,
+    "antigravity_suites": {
+      "io.github.ccch1mneyyy.dsh_app.runtime.AntigravityLinkTest": 3,
+      "io.github.ccch1mneyyy.dsh_app.runtime.AntigravityProtocolTest": 8
+    },
+    "instrumentation": "compiled only; no device"
+  },
+  "cli_and_plugin": {
+    "node_passed": 86,
+    "node_failed": 0,
+    "tested": [
+      "catalog only folds real siblings; no fake default or unauthenticated fallback",
+      "status finds the signed-in primary agy even if a second route is not connected",
+      "manual input accepts mixed-case callback matching only the verified active flow",
+      "old chat resolves the default alias through the real model, but picker never lists it",
+      "DSH image is only read through the normalized attachment service; history retains document handles, not private reasoning",
+      "real schema projection sanitizes RE2, repairs untyped arrays, strips internal names, preserves exact DSH names",
+      "loopback bridge refuses unknown origin, missing capability and non-admitted tools",
+      "real ACP stdio + HTTP MCP → DSH callback → same reply: tools",
+      "real ACP stdio + HTTP MCP → DSH callback → same reply: deny",
+      "real ACP stdio + HTTP MCP → DSH callback → same reply: batch",
+      "real ACP stdio + HTTP MCP → DSH callback → same reply: replay",
+      "no silent loss of content or leaked diagnostics: secret",
+      "no silent loss of content or leaked diagnostics: privateError",
+      "no silent loss of content or leaked diagnostics: old",
+      "no silent loss of content or leaked diagnostics: noimage",
+      "cancelling a DSH turn terminates the subprocess",
+      "secrets fail closed in errors, tool parameters, callback URLs and model output",
+      "ru.2 markers are retained; a status refresh does not invalidate a session, unlike new login",
+      "never replay a pending tool result after a fresh login on the same route",
+      "compatibility: model + thought_level when no atomic model route is advertised",
+      "ACP → DSH: modern",
+      "ACP → DSH: modern-atomic",
+      "ACP → DSH: compat",
+      "ACP → DSH: already",
+      "ACP → DSH: string-id",
+      "ACP → DSH: split",
+      "ACP → DSH: close-race",
+      "ACP → DSH: no-lf",
+      "ACP → DSH: banner",
+      "ACP → DSH: bracket-warning",
+      "safe agy error: auth",
+      "safe agy error: unknown",
+      "safe agy error: unknown-rpc",
+      "safe agy error: rpc",
+      "safe agy error: nonzero",
+      "safe agy error: proot",
+      "safe agy error: signal",
+      "safe agy error: spawn",
+      "safe agy error: models",
+      "safe agy error: empty-proxy",
+      "safe agy error: empty-auth",
+      "safe agy error: limit",
+      "safe agy error: billing",
+      "safe agy error: banner-failed",
+      "safe agy error: stale",
+      "safe agy error: quiet",
+      "safe agy error: thought",
+      "safe agy error: lost",
+      "safe agy error: update-error",
+      "safe agy error: malformed",
+      "safe agy error: secret",
+      "structured provider diagnostic: BILLING_DISABLED",
+      "structured provider diagnostic: VALIDATION_REQUIRED",
+      "structured provider diagnostic: TOS_VIOLATION",
+      "structured provider diagnostic: LICENSE_REQUIRED",
+      "structured provider diagnostic: TOS_VIOLATION",
+      "structured provider diagnostic: VALIDATION_REQUIRED",
+      "structured provider diagnostic: MODEL_NOT_FOUND",
+      "structured provider diagnostic: INVALID_ARGUMENT",
+      "structured provider diagnostic: RESOURCE_EXHAUSTED",
+      "structured provider diagnostic: DNS",
+      "structured provider diagnostic: DEADLINE_EXCEEDED",
+      "structured provider diagnostic: TLS",
+      "untrusted diagnostic fields and control characters never reach the UI",
+      "split stderr code is recognized, absence of evidence invents no HTTP status",
+      "no automatic downgrade after context mismatch/state updates",
+      "unmodified upstream ACP fixture: chat reaches the public DSH stream",
+      "unmodified upstream ACP fixture: banner",
+      "unmodified upstream ACP fixture: empty-proxy",
+      "unmodified upstream ACP fixture: empty-auth",
+      "official loopback URI and separate manual redirect with S256 and state",
+      "manual: normalize whitespace, uppercase HTTPS, single-use full link including state or raw code",
+      "manual: reject wrong session/host/scheme, replay of automatic URLs, blank and malformed values",
+      "synthetic CLI manages ephemeral loopback; application only delivers a validated outbound URL",
+      "busy loopback, CLI timeout, no connectivity and cancellation map to fixed errors, not success",
+      "bounded pipes stop hung subprocess on deadline and cancellation",
+      "manual input accepted only inside a waiting CLI, invalid input can be corrected, duplicate ignored",
+      "existing CLI detected by status (help via stderr), settings and credential markers untouched",
+      "failed or cancelled reconnect never logs out or changes the previous route, account marker and settings unrelated to CLI policy",
+      "known prior connection gets expired state and disappears from model picker",
+      "no cli does not install on passive check; explicit reconnect never calls logout first",
+      "atomic single-account overrides preserve unrelated settings and prevent accidental overwrite",
+      "only approved ARM64 manifests; no cross-site URLs or modification of a pinned installer",
+      "parse Gemini weekly and 5-hour quota buckets with fractions and absolute/relative reset time",
+      "one retry via official usage on 401, revoked token never retried more than once",
+      "raw diagnostics and account metadata never appear in public errors or returned quota values"
+    ],
+    "upstream_fixture_sha256": "1a685c8e59fea92314fb8edf701c3780fb5147976ed98af3d36a7c399663335e",
+    "offline_comparison": [
+      "ru.3 chat ok",
+      "ru.3 empty-proxy TRANSPORT Google Antigravity не вернул ответ. Повторите попытку. ",
+      "ru.3 empty-auth TRANSPORT Google Antigravity не вернул ответ. Повторите попытку. ",
+      "ru.3 banner emitted warning as answer",
+      "ru.4 chat ok",
+      "ru.4 empty-proxy TRANSPORT Google Antigravity: Соединение отклонено. Проверьте сеть и настройки прокси. Причина: CONNECTION_REFUSED",
+      "ru.4 empty-auth AUTH_REQUIRED Google Antigravity: Откройте «Модели» и войдите в Google Antigravity. Причина: AUTH_REQUIRED",
+      "ru.4 banner TRANSPORT Google Antigravity: Соединение отклонено. Проверьте сеть и настройки прокси. Причина: CONNECTION_REFUSED"
+    ],
+    "runtime": [
+      "DSH finish.error -> LlmFailure: 400/403/429, process interruption and silent network error: PASS.",
+      "DSH 0.3.0-rc.1: catalog, XHigh, image, file, ACP, MCP, reasoning, 5 approvals (3 accepted, 2 denied), file read/write, local bash fixture, phone request refused, 5 result round-trips, usage, removal: PASS."
+    ],
+    "cli_version": "1.5.30",
+    "arm64_qemu": [
+      {
+        "version": "1.5.30",
+        "methods": [
+          "initialize",
+          "session/new"
+        ],
+        "tools": 0,
+        "pipe": true,
+        "anonymousRpc": -32000,
+        "noPrompt": true
+      },
+      {
+        "version": "1.5.30",
+        "methods": [
+          "initialize",
+          "session/new"
+        ],
+        "tools": 1,
+        "pipe": true,
+        "anonymousRpc": -32000,
+        "noPrompt": true
+      }
+    ],
+    "x86_64_linux": {
+      "initialize": true,
+      "anonymous_session_new_rpc": -32000,
+      "prompt": false
+    },
+    "environment_and_direct_paths": 31
+  },
+  "python": {
+    "tooling": 189,
+    "localization": 2
+  },
+  "localization": {
+    "catalog": {
+      "parts": 96,
+      "keys": 10243,
+      "parameters": 1739,
+      "parameterized_messages": 1399,
+      "plural_blocks": 335,
+      "english_equal": 121
+    },
+    "android": {
+      "string": 434,
+      "plurals": 6
+    },
+    "reviewed_module_ids": 328,
+    "engine": {
+      "verified_manifests": 37,
+      "manifest_module_ids": 289,
+      "fixture_rows": 247,
+      "distinct_fixture_modules": 239,
+      "stock_titles": 293,
+      "stock_descriptions": 284
+    }
+  },
+  "not_performed": [
+    "Physical POCO/HyperOS, Android instrumentation, Jieshuo+ and TalkBack voice playback",
+    "Real Google login, prompt, quota or model response with a personal account",
+    "Real PRoot launch: ptrace denied on this Linux host; ARM64 CLI verified with QEMU, not on Android",
+    "Upgrade over in-use device data",
+    "Entire unfiltered Flutter suite"
+  ]
+}

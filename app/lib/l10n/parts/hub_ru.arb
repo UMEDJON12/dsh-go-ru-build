@@ -1,0 +1,388 @@
+{
+  "hubSessionDetails": "Детали чата",
+  "hubTerminal": "Терминал",
+  "hubSessionNoTurns": "Пока нет завершённых ходов",
+  "hubSessionElapsed": "Время",
+  "hubSessionSteps": "Шаги",
+  "hubSessionChangedFiles": "Изменённые файлы",
+  "hubSessionTrajectoryHint": "Здесь появятся шаги и время каждого хода",
+  "hubSessionLoadEarlier": "Загрузить более ранние ходы",
+  "hubSessionShowInChat": "Показать в чате",
+  "hubSessionShowSteps": "Показать шаги",
+  "hubSessionError": "Ошибка",
+  "hubSessionInterrupted": "Прервано",
+  "hubSessionOutputLimit": "Достигнут предел вывода",
+  "hubSessionNoChanges": "Файлы ещё не менялись",
+  "hubSessionShellChangesHint": "Файлы, изменённые через shell-команды, здесь не показаны",
+  "hubSessionChanges": "Изменения чата",
+  "hubSessionChangesNote": "Учитываются только изменения из загруженной истории, сделанные инструментами записи и правки",
+  "hubSessionNoGoal": "Пока нет цели или задач",
+  "hubSessionGoalHint": "Для сложных задач ИИ составляет список дел. Следите за прогрессом здесь",
+  "hubSessionGoal": "Цель",
+  "hubSessionPlanMode": "Режим плана",
+  "hubSessionPlanSwitching": "Переключение режима плана",
+  "hubSessionPlanHint": "ИИ сначала составляет план, не меняя файлы",
+  "hubSessionTodos": "Задачи",
+  "hubSessionNotStarted": "Не начато",
+  "hubSessionTokenSpeed": "токенов/с",
+  "hubSessionTurnUsage": "Расход по ходам",
+  "hubSessionNoSubagents": "Пока нет субагентов",
+  "hubSessionDelegations": "История делегирования",
+  "hubTabTrajectory": "Ход работы",
+  "hubTabChanges": "Изменения",
+  "hubTabFiles": "Файлы",
+  "hubTabProgress": "Прогресс",
+  "hubTabContext": "Контекст",
+  "hubTabSubagents": "Субагенты",
+  "hubTabJobs": "Задачи",
+  "hubSessionJobs": "Задачи",
+  "hubPlugins": "Плагины",
+  "hubSettingsFullAccessTitle": "Включить полный доступ?",
+  "hubSettingsFullAccessBody": "ИИ не будет спрашивать перед выполнением команд и изменением файлов.",
+  "hubSettingsStorageTitle": "Разрешить ИИ доступ к файлам телефона?",
+  "hubSettingsStorageAllow": "Разрешить доступ",
+  "hubSettingsStorageDenied": "Доступ к хранилищу не выдан. Включите «Доступ ко всем файлам» для DSH Go в настройках системы и повторите попытку.",
+  "hubSettingsRestartRequired": "Вступит в силу после перезапуска движка",
+  "hubSettingsRestartNow": "Перезапустить сейчас",
+  "hubSettingsInterface": "Интерфейс",
+  "hubSettingsChat": "Чат",
+  "hubSettingsAutoCommands": "Автозапуск команд",
+  "hubSettingsPhoneFiles": "Доступ к файлам телефона",
+  "hubSettingsPhoneFilesHint": "ИИ может читать и изменять хранилище телефона",
+  "hubSettingsVisualReplies": "Визуальные ответы",
+  "hubSettingsVisualRepliesHint": "Графики, сравнения и нажимаемые варианты",
+  "hubSettingsPhoneControl": "Управление телефоном",
+  "hubSettingsPhoneControlHint": "Видеть экран и нажимать за вас",
+  "hubSettingsPreferences": "Личные предпочтения",
+  "hubSettingsAppearance": "Оформление",
+  "hubSettingsChatTextSize": "Размер текста в чате",
+  "hubSettingsCollapseSteps": "Сворачивать шаги после завершения",
+  "hubSettingsCollapseStepsHint": "Сжимать размышления и вызовы инструментов в одну строку",
+  "hubSettingsWebPhoneLayout": "Мобильная раскладка веб-версии",
+  "hubSettingsWebPhoneLayoutHint": "Адаптировать DSH Web под экраны телефонов",
+  "hubSettingsEngineExtensions": "Движок и расширения",
+  "hubSettingsEngine": "Локальный движок",
+  "hubSettingsProviders": "Модели",
+  "hubSettingsEngineSettings": "Параметры движка",
+  "hubSettingsShareConfig": "Поделиться конфигурацией",
+  "hubSettingsAllFeatures": "Все функции",
+  "hubSettingsAbout": "О приложении",
+  "hubSettingsCommunity": "Сообщество",
+  "hubSettingsLicenses": "Лицензии открытого ПО",
+  "hubSettingsAccount": "Аккаунт DeepSeek",
+  "hubSettingsSigningIn": "Вход…",
+  "hubSettingsInvalidKey": "Неверный API-ключ. Не удаётся проверить баланс",
+  "hubSettingsNoApiKey": "API-ключ не задан",
+  "hubSettingsApiKeyHint": "Добавьте API-ключ, чтобы начать общение",
+  "hubSettingsSignInAccount": "Войти в DeepSeek",
+  "hubSettingsOrApiKey": "Или добавьте API-ключ",
+  "hubPluginShare": "Поделиться плагином",
+  "hubPluginDetails": "Детали плагина",
+  "hubPluginFeatured": "Выбор редакции",
+  "hubPluginWebOnly": "Только в веб-версии",
+  "hubPluginStars": "Звёзды",
+  "hubPluginSource": "Источник",
+  "hubPluginInstalledVersion": "Установленная версия",
+  "hubPluginRequiresDsh": "Требуется DSH",
+  "hubPluginPackageName": "Имя пакета",
+  "hubPluginHomepage": "Домашняя страница",
+  "hubPluginRepository": "Репозиторий",
+  "hubPluginManageTitle": "Управление плагином",
+  "hubPluginManage": "Управление",
+  "hubPluginSafeModeInstall": "Установка недоступна в безопасном режиме",
+  "hubPluginInstallCommand": "Получить команду установки",
+  "hubPluginInstallComputer": "Установить на компьютер",
+  "hubPluginInstalling": "Установка…",
+  "hubPluginAllowBuilds": "Разрешить скрипты и повторить",
+  "hubPluginRetryInstall": "Повторить установку",
+  "hubPluginOfficial": "Официальный DSH",
+  "hubPluginNotLoaded": "Не загрузился",
+  "hubPluginComponents": "Компоненты",
+  "hubPluginSafeModeRemove": "В безопасном режиме удаление недоступно",
+  "hubPluginRemoveCommand": "Получить команду удаления",
+  "hubPluginRemoveComputer": "Удалить на компьютере",
+  "hubPluginUninstall": "Удалить",
+  "hubSessionTurns": "{count, plural, one{{count} ход} few{{count} хода} many{{count} ходов} other{{count} хода}}",
+  "hubSessionTurnsRunning": "{count, plural, one{{count} ход · В работе} few{{count} хода · В работе} many{{count} ходов · В работе} other{{count} хода · В работе}}",
+  "hubSessionStepCount": "{count, plural, one{{count} шаг} few{{count} шага} many{{count} шагов} other{{count} шага}}",
+  "hubSessionWaitTime": "Ждал вас {duration}",
+  "hubSessionTurn": "Ход {turn}",
+  "hubSessionFileCount": "{count, plural, one{Изменён {count} файл} few{Изменено {count} файла} many{Изменено {count} файлов} other{Изменено {count} файла}}",
+  "hubSessionEditCount": "{count, plural, one{Изменено {count} раз} few{Изменено {count} раза} many{Изменено {count} раз} other{Изменено {count} раза}}",
+  "hubSessionTurnOf": "Ход {turn} / {total}",
+  "hubSessionCacheHit": "Кэш {percent}",
+  "hubSessionBlocked": "Заблокировано",
+  "hubSessionBlockedReason": "Заблокировано: {reason}",
+  "hubSessionTodoSemantics": "{content}, {status}",
+  "hubSettingsStorageBody": "ИИ может читать и изменять ваши фото, загрузки и документы. Движок перезапустится один раз.",
+  "hubSettingsBalance": "Баланс {amount}",
+  "hubSettingsBalanceLow": "Низкий баланс: {amount}",
+  "hubSettingsAccountSemantics": "Аккаунт: {title}, {subtitle}",
+  "hubSettingsHostSemantics": "Удалённый хост: {name}, {status}",
+  "hubSettingsApiKey": "Ключ API DeepSeek",
+  "hubPluginBrowserFailed": "Не удалось открыть браузер. Откройте {address} вручную",
+  "hubPluginYearMonth": "{month, select, 1{янв} 2{фев} 3{мар} 4{апр} 5{май} 6{июн} 7{июл} 8{авг} 9{сен} 10{окт} 11{ноя} 12{дек} other{{month}}} {year}",
+  "hubPluginUpdateTo": "Обновить до {version}",
+  "hubPluginInstallOn": "Установить на {host}",
+  "hubPluginComponentCount": "{count, plural, one{{count} компонент} few{{count} компонента} many{{count} компонентов} other{{count} компонента}}",
+  "hubPluginComponentSeparator": ", ",
+  "hubGroupAi": "ИИ",
+  "hubGroupCapabilities": "Возможности",
+  "hubGroupGeneral": "Общие",
+  "hubGroupHosts": "Хосты",
+  "hubGroupHelp": "Справка и сведения о приложении",
+  "hubPersonalization": "Персонализация",
+  "hubPersonalizationAboutYou": "О вас",
+  "hubPersonalizationReplies": "Ответы",
+  "hubPersonalizationWorkStyle": "Стиль работы",
+  "hubPrivacy": "Приватность и доступ",
+  "hubPrivacySharing": "Общий доступ",
+  "hubInterfaceHome": "Главная",
+  "hubInterfaceWebHint": "Официальное веб-приложение DSH",
+  "hubInterfaceOpenWeb": "Открыть веб-приложение",
+  "hubInterfacePhoneLayout": "Макет для телефона",
+  "hubTableTint": "Фон таблиц",
+  "hubTableTintFollow": "Тема",
+  "hubTableTintFill": "С фоном",
+  "hubTableTintNone": "Без фона",
+  "hubTableTintFillHint": "Чередование строк — длинные таблицы легче читать",
+  "hubTableTintFollowHint": "Фон только у заголовка, тело — как в ответе",
+  "hubTableTintNoneHint": "Только линии сетки, самый лёгкий",
+  "hubAbout": "О DSH Go",
+  "hubAboutAuthor": "Оригинальный автор DSH Go",
+  "hubAboutWebsite": "Личный сайт",
+  "hubAboutBilibili": "Профиль Bilibili",
+  "hubAboutX": "Профиль X",
+  "hubAboutGithub": "Профиль GitHub",
+  "hubAboutNewVersion": "Доступно обновление",
+  "hubValueSet": "Задано",
+  "hubValueOff": "Выкл.",
+  "hubValueOneStep": "Остался один шаг",
+  "hubValueAllowed": "Разрешено",
+  "hubValueNeedsSetup": "Настроить",
+  "hubValueHosts": "{count, plural, one{{count} хост} few{{count} хоста} many{{count} хостов} other{{count} хоста}}",
+  "@hubValueHosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubValueNoHosts": "Нет",
+  "hubValuePlugins": "{count, plural, one{{count} плагин} few{{count} плагина} many{{count} плагинов} other{{count} плагина}}",
+  "@hubValuePlugins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubEngineStartup": "Запуск",
+  "hubThemeLightDark": "Светлая и тёмная",
+  "hubPermissionPhone": "Телефон",
+  "hubPermissionPhoneConfirm": "Подтверждение управления телефоном",
+  "hubHardwareEnterSends": "Отправка по Enter с внешней клавиатуры",
+  "hubHardwareEnterSendsHint": "Если включено, Shift+Enter вставляет перенос строки. Экранная клавиатура по-прежнему переносит строку; Ctrl/⌘+Enter отправляет всегда.",
+  "hubQuickPanel": "Панель быстрого доступа",
+  "hubQuickPanelSwipe": "Быстрый доступ в чате",
+  "hubQuickPanelSwipeHint": "Со скринридером нажмите «Быстрый доступ» вверху чата. Без скринридера проведите справа налево за пределами таблиц и блоков кода.",
+  "hubQuickPanelItems": "Что показывать",
+  "hubQuickPanelItemsNone": "Выберите хотя бы один пункт для быстрого доступа на экране нового чата.",
+  "easterEggKnockHint": "{remaining, plural, one{Остался {remaining} стук} few{Осталось {remaining} стука} many{Осталось {remaining} стуков} other{Осталось {remaining} стука}}",
+  "@easterEggKnockHint": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "easterEggKeepsakePill": "Памятные знаки: {unlocked} из {total}",
+  "@easterEggKeepsakePill": {
+    "placeholders": {
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "easterEggTicketEyebrow": "ГЛУБИННЫЙ СОНАР · СКРЫТЫЙ КАНАЛ",
+  "easterEggTicketTitle": "Вы нашли дверь под дымоходом",
+  "easterEggTicketBody": "Спасибо, что достучались. DSH Go — маленькая летучая рыба в вашем телефоне. Пусть она поможет воплотить самые смелые идеи.",
+  "easterEggTicketFirstEcho": "Первое эхо",
+  "easterEggTicketHull": "Корпус",
+  "easterEggTicketBadges": "Памятные знаки",
+  "easterEggOpenCabinet": "Открыть коллекцию",
+  "easterEggKeepTicket": "Сохранить пропуск",
+  "easterEggCabinetTitle": "На память о морских глубинах",
+  "easterEggCabinetSubtitle": "Маленькие знаки на память о плавании. Некоторые пригодятся для будущих карточек.",
+  "easterEggViewTicket": "Посмотреть посадочный талон",
+  "easterEggBadgeUnlit": "Не получено",
+  "easterEggBadgeKnockerTitle": "Стук в дымоход",
+  "easterEggBadgeKnockerDesc": "Десять нажатий на имя автора пробудили эхо в дымоходе",
+  "easterEggBadgeNightTitle": "Ночная вахта",
+  "easterEggBadgeNightDesc": "Вы поймали сигнал из глубины в тихий час после полуночи",
+  "easterEggBadgeNightHint": "Подсказка: зайдите сюда между полуночью и пятью утра",
+  "easterEggBadgeCabinTitle": "Секрет на двоих",
+  "easterEggBadgeCabinDesc": "В каюте есть тот, с кем можно поделиться секретом",
+  "easterEggBadgeCabinHint": "Подсказка: пригласите кого-нибудь в каюту и послушайте ответ",
+  "easterEggBadgeVoyagerTitle": "За горизонтом",
+  "easterEggBadgeVoyagerDesc": "Вы заглянули на chimneys.ai или подключились к удалённому хосту",
+  "easterEggBadgeVoyagerHint": "Подсказка: откройте chimneys.ai по ссылке выше или добавьте удалённый хост",
+  "easterEggBadgeWorkshopTitle": "Мастер на борту",
+  "easterEggBadgeWorkshopDesc": "Ваша работа опубликована в мастерской и доступна другим пользователям",
+  "easterEggBadgeWorkshopHint": "Подсказка: опубликуйте в мастерской работу, прошедшую проверку",
+  "stargazerBadgeTitle": "Звездочёт",
+  "stargazerBadgeDesc": "Звезда для DSH Go на GitHub · Знак для @{login}",
+  "@stargazerBadgeDesc": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerBadgeHint": "Подсказка: поставьте звезду DSH Go на GitHub и подтвердите её в разделе «О приложении», чтобы получить медаль",
+  "stargazerInviteEyebrow": "ЗВЕЗДОЧЁТ · ПАМЯТНАЯ МЕДАЛЬ",
+  "stargazerInviteTitle": "Пиксельный знак звездочёта",
+  "stargazerInviteBody": "Поставьте звезду на GitHub, чтобы украсить знак золотой звездой и поставить клеймо на обороте",
+  "stargazerInviteAction": "Рассмотреть",
+  "stargazerPlaqueEyebrow": "ЗНАК ЗВЕЗДОЧЁТА",
+  "stargazerPlaqueTitle": "Нажмите для просмотра в 3D",
+  "stargazerTiltHint": "Проведите пальцем для обзора на 360°. Переверните знак, чтобы увидеть клеймо",
+  "stargazerSheetTitle": "Просмотр знака",
+  "stargazerInspectFront": "Лицевая сторона",
+  "stargazerInspectBack": "Обратная сторона",
+  "stargazerInspectZoom": "Крупный план",
+  "stargazerSheetLead": "Каждая звезда на GitHub помогает проекту. Подтвердите звезду, чтобы выгравировать своё имя на знаке. Доступ ограничен открытыми данными и не даёт прав записи.",
+  "stargazerSignInTitle": "Подключите GitHub, чтобы подтвердить звезду",
+  "stargazerSignInLead": "Приложение видит только публичный профиль и наличие звезды. Доступа к данным репозиториев и прав записи нет.",
+  "stargazerVerifySignedIn": "Подтвердить звезду @{login} и получить медаль",
+  "@stargazerVerifySignedIn": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerConnectAndVerify": "Подключить GitHub и подтвердить звезду",
+  "stargazerOpenRepo": "Поставить звезду DSH Go на GitHub",
+  "stargazerChecking": "Проверяем звезду GitHub для @{login}…",
+  "@stargazerChecking": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerNotYetStarred": "Вы вошли как @{login}, но звезды у проекта пока нет. Поставьте её на GitHub и повторите проверку, чтобы получить медаль.",
+  "@stargazerNotYetStarred": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerVerifyAgain": "Звезда поставлена. Проверить снова",
+  "stargazerNetworkError": "Не удалось связаться с GitHub. Повторите попытку чуть позже.",
+  "stargazerUnconfigured": "Вход через GitHub в этой сборке не настроен.",
+  "stargazerForgedTitle": "Ваша позолоченная медаль готова",
+  "stargazerForgedBody": "Медаль останется в разделе «О приложении» и в коллекции. В каюте вас ждёт благодарность.",
+  "stargazerEngravedAccount": "Владелец",
+  "stargazerEngravedDate": "Дата звезды",
+  "stargazerSwitchAccount": "Сменить аккаунт GitHub",
+  "whaleIslandTitle": "Китовый остров · Каюта в 3D",
+  "whaleIslandNumberedTitle": "Китовый остров № {serialNo}",
+  "@whaleIslandNumberedTitle": {
+    "placeholders": {
+      "serialNo": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandCardLitPendingSubtitle": "Лампа уже горит. Получите номер острова в общем реестре",
+  "whaleIslandOneTapStarCta": "Поставить звезду на GitHub и получить остров",
+  "whaleIslandVerifyNowSignedIn": "Звезда уже есть? Проверить @{login}",
+  "@whaleIslandVerifyNowSignedIn": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "whaleIslandVerifyNowConnect": "Звезда уже есть? Подключите GitHub, чтобы получить остров",
+  "whaleIslandReturnGuideSignedIn": "Вернитесь сюда после того, как поставите звезду. Мы проверим её и выгравируем номер автоматически.",
+  "whaleIslandReturnGuideSignIn": "Поставьте звезду и подключите GitHub, чтобы получить уникальный номер.",
+  "whaleIslandDaysTogether": "{days, plural, one{{days} день вместе} few{{days} дня вместе} many{{days} дней вместе} other{{days} дня вместе}}",
+  "@whaleIslandDaysTogether": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandMoodNight": "Ночь",
+  "whaleIslandMoodSunset": "Закат",
+  "whaleIslandMoodMorning": "Утро",
+  "whaleIslandCamOverview": "Общий вид",
+  "whaleIslandCamWhale": "Кит",
+  "whaleIslandCamPlaque": "Табличка",
+  "whaleIslandSyncNumber": "Получить номер острова",
+  "whaleIslandSyncingNumber": "Получаем номер острова в общем реестре…",
+  "whaleIslandClaimSyncError": "Звезда подтверждена, но реестр островов недоступен. Нажмите «Получить номер острова» позже, чтобы получить свой номер.",
+  "whaleIslandClaimUnauthorized": "Сеанс GitHub истёк. Подключите GitHub снова, чтобы получить номер острова.",
+  "whaleIslandStageLoading": "Загружаем каюту в 3D…",
+  "whaleIslandStageUnavailable": "Не удалось загрузить 3D-сцену Китового острова. Повторите попытку.",
+  "whaleIslandZeroScopeNote": "Без прав записи. Проверяется только публичная звезда",
+  "whaleIslandUnlockCelebration": "Добро пожаловать домой, хранитель Китового острова № {serialNo}",
+  "@whaleIslandUnlockCelebration": {
+    "placeholders": {
+      "serialNo": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandStatsScarcity": "Поселились: {claimed}. Следующий номер: {nextSerial}",
+  "@whaleIslandStatsScarcity": {
+    "placeholders": {
+      "claimed": {
+        "type": "int"
+      },
+      "nextSerial": {
+        "type": "String"
+      }
+    }
+  },
+  "whaleIslandSettingsEntryTitle": "Китовый остров · Диорама в 3D",
+  "whaleIslandSettingsEntryUnlit": "Поставьте звезду, чтобы получить свой номер",
+  "whaleIslandEntryValueUnlit": "Поставить звезду и получить номер",
+  "whaleIslandSettingsEntryLit": "Остров № {serial} · Открыть диораму с обзором на 360°",
+  "@whaleIslandSettingsEntryLit": {
+    "placeholders": {
+      "serial": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandStarPromptCardTitle": "Поставьте звезду, чтобы получить диораму с уникальным номером",
+  "whaleIslandStarPromptCardSub": "829 440 уникальных комнат · Табличка с рельефным номером",
+  "whaleIslandStarPromptPreviewBtn": "Предпросмотр в 3D",
+  "whaleIslandPosterBtn": "Карточка",
+  "whaleIslandPosterTitle": "Карточка Китового острова",
+  "whaleIslandPosterSave": "Сохранить в галерею",
+  "whaleIslandPosterShare": "Поделиться карточкой",
+  "whaleIslandPosterSaved": "Сохранено в галерею",
+  "whaleIslandPosterSaveFailed": "Не удалось сохранить. Попробуйте системное меню «Поделиться».",
+  "whaleIslandPosterUnlitHint": "Поставьте звезду DSH Go, чтобы получить номер",
+  "whaleIslandCardUnnumbered": "Китовый остров · Без номера",
+  "whaleIslandCardPalette": "Цвета карточки",
+  "whaleIslandCardVerseCreamStudio": "Дневной свет на холсте.\nНичто не торопится.",
+  "whaleIslandCardVerseMidnightGalaxy": "Глубокой ночью\nне спят звёзды и лампа.",
+  "whaleIslandCardVerseForestLetter": "Письмо ещё не дописано,\nа деревья за окном чуть зеленее.",
+  "whaleIslandCardVerseSunsetAmber": "Солнце опустилось,\nи в домике зажёгся свет.",
+  "whaleIslandCardVerseDeepseaCabin": "Снаружи — глубина.\nВнутри — тёплый свет.",
+  "whaleIslandCardVerseSakuraLoft": "Чай почти остыл,\nа лепестки всё падают.",
+  "hubAboutRussianEdition": "О DSH Go RU",
+  "hubAboutRussianFork": "Независимая русскоязычная сборка на основе DSH Go. Автор исходного проекта: ccch1mneyyy.",
+  "hubAboutOriginalProject": "Исходный проект на GitHub"
+}

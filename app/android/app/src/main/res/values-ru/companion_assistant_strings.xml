@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="companion_assistant_label">DSH Go Кита</string>
+  <string name="companion_channel">Кита</string>
+  <string name="companion_reply">Ответить</string>
+  <string name="companion_always_here">Всегда здесь</string>
+  <string name="companion_open_task">Открыть задачу</string>
+  <string name="companion_you">Вы</string>
+  <string name="companion_is_here">Кита здесь</string>
+</resources>

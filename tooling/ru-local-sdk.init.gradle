@@ -1,0 +1,11 @@
+// Local plugin builds target the same installed SDK as the app; min and target unchanged.
+gradle.beforeProject { p ->
+  p.pluginManager.withPlugin('com.android.library') {
+    p.extensions.getByName('androidComponents').finalizeDsl { a ->
+      if (a.compileSdk != null && a.compileSdk < 36) {
+        println("Local tests: ${p.name} compileSdk ${a.compileSdk} -> 36")
+        a.compileSdk = 36
+      }
+    }
+  }
+}

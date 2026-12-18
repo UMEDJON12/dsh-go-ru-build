@@ -1,0 +1,67 @@
+{
+  "definitions": {
+    "file": "each Dart source in lib except generated localization and *.g.dart",
+    "interactive_or_semantic_matches": "syntactic call-site matches including accessibility wrappers; not count of controls on devices",
+    "handlers": "distinct source lines with visible error or logging tokens, includes diagnostics not shown in UI",
+    "candidate": "direct rendered string or exception literal; not parser dataflow or external text"
+  },
+  "totals": {
+    "files": 1604,
+    "source_lines": 550487,
+    "interactive_or_semantic_matches": 3494,
+    "handlers": 3755,
+    "language_variant_lines": 122,
+    "refs": 16660
+  },
+  "candidate_totals": {
+    "raw-error": 596,
+    "display-literal": 187
+  },
+  "equal_en_multitoken_catalog": [
+    [
+      "activityThinkingGif",
+      "thinking.gif"
+    ],
+    [
+      "brandXiaomiOs",
+      "Xiaomi / Redmi (HyperOS, MIUI)"
+    ],
+    [
+      "brandHuaweiOs",
+      "Huawei / Honor (HarmonyOS, MagicOS)"
+    ],
+    [
+      "brandSamsungOs",
+      "Samsung (One UI)"
+    ],
+    [
+      "companionModelFlash",
+      "DeepSeek Flash"
+    ],
+    [
+      "marketSourcePro",
+      "DSH Market Pro"
+    ],
+    [
+      "connectorTencentMeeting",
+      "Tencent Meeting"
+    ],
+    [
+      "connectorTencentDocs",
+      "Tencent Docs"
+    ],
+    [
+      "remoteWebTitle",
+      "DSH Web"
+    ],
+    [
+      "tavernAuxiliaryDeepSeek",
+      "DeepSeek Flash"
+    ],
+    [
+      "webTitle",
+      "DSH Web"
+    ]
+  ],
+  "scope": "Authored Dart source, use sites and reviewed new literal candidates, not the behavior of a physical screen reader."
+}

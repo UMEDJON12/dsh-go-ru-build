@@ -1,0 +1,47 @@
+{
+  "pinnedBaseSha256": "0d3ed7e2be19bd87c964959706e6da1dbe222839b7747b7714219b6b8ff76072",
+  "runtimeVersion": "r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-c398859b1d9a-ru2-be5e4d6eb809",
+  "rootfsSha256": "681de7f46d12a8300c22294d29bb0d1dcdc8ac235ffb87afc9f1f50556022c48",
+  "rootfsBytes": 201206028,
+  "tarSha256": "8063c66c923b5a3aa44bdedec5080f858e33c26a505dae0f106a50dac4df4db8",
+  "tarBytes": 973762560,
+  "entries": {
+    "dir": 6724,
+    "file": 31438,
+    "symlink": 1681
+  },
+  "upgrade": {
+    "baseId": "4e5b05dadfef6bb2a6dbd00872ec8309320b1fc9c12b922d7a50157d6737fc38",
+    "paths": [
+      "opt/dsh",
+      "opt/node",
+      "opt/dsh-go",
+      "etc/dsh-app",
+      "etc/profile.d/dsh-app.sh",
+      "usr/local/lib/node_modules/pnpm",
+      "usr/local/bin/dsh",
+      "usr/local/bin/node",
+      "usr/local/bin/npm",
+      "usr/local/bin/npx",
+      "usr/local/bin/corepack",
+      "usr/local/bin/pnpm",
+      "usr/local/bin/pnpx",
+      "usr/local/bin/pn",
+      "usr/local/bin/pnx"
+    ],
+    "schema": 1,
+    "ubuntuVersion": "24.04.5"
+  },
+  "guestByteVerified": 9,
+  "standaloneSourceMirrorsVerified": 8,
+  "runtimeAssetsVerified": 5,
+  "transportCompression": {
+    "preset": 6,
+    "threads": 3,
+    "decoderMemoryMiB": 9,
+    "uncompressedTarBytes": 973762560,
+    "uncompressedTarSha256": "8063c66c923b5a3aa44bdedec5080f858e33c26a505dae0f106a50dac4df4db8",
+    "savedComparedWithInitialCandidateBytes": 25641208,
+    "sizeDeltaComparedWithPreviousReleaseBytes": 900
+  }
+}

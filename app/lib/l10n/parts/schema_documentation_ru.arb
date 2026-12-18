@@ -1,0 +1,21 @@
+{
+  "schemaDocumentationTitle": "Описание полей",
+  "schemaDocumentationOverview": "Обзор",
+  "schemaDocumentationEach": "Каждый элемент",
+  "schemaDocumentationPosition": "Элемент {position}",
+  "@schemaDocumentationPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "schemaDocumentationOption": "Вариант {option}",
+  "@schemaDocumentationOption": {
+    "placeholders": {
+      "option": {
+        "type": "int"
+      }
+    }
+  }
+}

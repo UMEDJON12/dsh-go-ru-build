@@ -1,0 +1,66 @@
+{
+  "pluginConfigUnsaved": "Не сохранено",
+  "pluginConfigSecretSet": "Задано",
+  "pluginConfigAdvanced": "Дополнительно",
+  "pluginConfigSearchHint": "Поиск настроек",
+  "pluginConfigNoMatch": "Нет подходящих настроек",
+  "pluginConfigOpenWeb": "Настроить в веб-версии",
+  "pluginConfigOpenWebHint": "Собственная страница плагина",
+  "pluginConfigResetAll": "Сбросить всё по умолчанию",
+  "pluginConfigResetAllTitle": "Сбросить всё по умолчанию?",
+  "pluginConfigReset": "Сбросить",
+  "pluginConfigChanges": "{count, plural, one{{count} изменение} few{{count} изменения} many{{count} изменений} other{{count} изменения}}",
+  "@pluginConfigChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginConfigAppliesOnReload": "Сохранение перезагрузит плагин",
+  "pluginConfigSaving": "Сохранение…",
+  "pluginConfigReloading": "Перезагрузка…",
+  "pluginConfigApplied": "Применено",
+  "pluginConfigFailed": "Не применено",
+  "pluginConfigRestored": "Прежние настройки восстановлены",
+  "pluginConfigStopped": "Не применено, прежние настройки восстановить не удалось",
+  "pluginConfigRestore": "Восстановить",
+  "pluginConfigDiscard": "Отменить",
+  "pluginConfigNotStarted": "Плагин не запустился",
+  "pluginConfigNone": "Нечего настраивать",
+  "pluginConfigInvalidOperation": "Это изменение нельзя применить",
+  "pluginConfigGone": "Плагин больше не работает. Обновлено.",
+  "pluginConfigUnknown": "Соединение прервано. Настройки перечитаны.",
+  "pluginConfigUnsupported": "Здесь пока нельзя настроить",
+  "pluginConfigSecretUnbound": "Нужна поддержка плагина",
+  "pluginConfigListFailed": "Не удалось прочитать список плагинов. Повторите позже.",
+  "pluginConfigListUpdating": "Список плагинов обновляется. Повторите чуть позже.",
+  "pluginConfigFixed": "Задано файлом конфигурации",
+  "pluginConfigFixedNote": "Задано файлом конфигурации. Здесь только просмотр.",
+  "pluginConfigReadOnly": "Только чтение",
+  "pluginConfigEntryTitle": "{bundle} · {entry}",
+  "@pluginConfigEntryTitle": {
+    "placeholders": {
+      "bundle": {
+        "type": "String"
+      },
+      "entry": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginConfigNameSpeechToText": "Распознавание речи",
+  "pluginConfigNameSenseVoice": "Распознавание SenseVoice",
+  "pluginConfigNameSpeechApi": "API транскрипции",
+  "pluginConfigNameTranslator": "Сервис перевода",
+  "pluginConfigNameSessionIndex": "Индекс сессий",
+  "pluginConfigNameSessionSearchTool": "Инструмент поиска по сессиям",
+  "pluginConfigNameTerminalService": "Сервис терминала",
+  "pluginConfigNameTerminalBash": "Терминал Bash",
+  "pluginConfigNameTerminalPwsh": "Терминал PowerShell",
+  "pluginConfigNameTerminalTools": "Инструменты терминала",
+  "pluginConfigNameWorktree": "Менеджер рабочих деревьев",
+  "pluginConfigNameWorktreeTools": "Инструменты рабочих деревьев",
+  "pluginConfigNameRalphWorkflow": "Движок рабочих процессов",
+  "pluginConfigNameRalphTools": "Инструменты Ralph"
+}

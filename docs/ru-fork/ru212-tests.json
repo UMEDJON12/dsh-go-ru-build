@@ -1,0 +1,191 @@
+{
+  "versionName": "2.1.0-ru.2",
+  "versionCode": 12140047,
+  "flutter": {
+    "core": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "exitCode": 0,
+      "localFixtureLog": {
+        "file": "ru212-regression-prepared-1157.log",
+        "sha256": "2519c6a56d4a833e5be0124e7b10ea560ceb7be2eb1c0d96026090b1f2dee40c"
+      }
+    },
+    "olderSupplementalBatch": {
+      "passBeforeCutoff": 99,
+      "skipBeforeCutoff": 2,
+      "nonpassingBeforeCutoff": 11,
+      "timeoutExitCode": 124,
+      "nonpassingIsolation": {
+        "preferenceQueueInSharedFakeAsyncZone": 8,
+        "realLoopbackWebSocketInMockHttpZone": 3
+      },
+      "note": "Not a passing run; the core entry point and original standalone suites are separate.",
+      "localFixtureLog": {
+        "file": "ru212-flutter-compat-1212.log",
+        "sha256": "5f857e54419797a6c33942ef32fc2b2c4292974525571a30c992a83e7dd145ed"
+      }
+    },
+    "standaloneRetry": {
+      "pinTitleMetadata": {
+        "pass": 8,
+        "tests": 8
+      },
+      "hiveModelsState": "not run: second isolated file hit the shared memory guard while compiling",
+      "exitCode": 125,
+      "localFixtureLog": {
+        "file": "ru212-flutter-standalone-1306.log",
+        "sha256": "acdca7ca5ea7ddfe134839575b2ea1db95e6725cff57440d100d86a6df3ee69a"
+      }
+    }
+  },
+  "node": {
+    "broad": {
+      "tests": 712,
+      "pass": 705,
+      "fail": 5,
+      "cancelled": 2,
+      "skipped": 0,
+      "localFixtureLog": {
+        "file": "node-ru212-final-isolated.log",
+        "sha256": "9ca7dbee696fdb3849fbb709bbb07a21e99252214cd4778c86d8dded03cdded6"
+      }
+    },
+    "allSevenNonpassingCasesReranSuccessfully": true,
+    "retrySuite": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "localFixtureLog": {
+        "file": "node-ru212-lifecycle-rerun.log",
+        "sha256": "04be5e019ade62f9d1de286d21cbe4b3796a3f758a37e61d6551d0954a9a0550"
+      }
+    },
+    "modelsAndAcp": {
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "localFixtureLog": {
+        "file": "node-models-and-acp-rerun.log",
+        "sha256": "9f9a137e683b8ccea1744b5584461ede57ae07faeab36d55e29546d163df923c"
+      }
+    },
+    "localRealAdapterWithMockProvider": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "localFixtureLog": {
+        "file": "node-room-acp-real-adapter3.log",
+        "sha256": "a4455542fa218e69f77d35d54d1828207364612c37e76e20ac5362f12c33e654"
+      }
+    },
+    "web": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "localFixtureLog": {
+        "file": "web-ru212-regression.log",
+        "sha256": "ed5caddfb570b9424a0aaf8f185ff2956c3b0ed5141efd460950b30ebd2ff59e"
+      }
+    }
+  },
+  "dartClientHive": {
+    "pass": 33,
+    "tests": 33,
+    "localFixtureLog": {
+      "file": "dart-hive-regression.log",
+      "sha256": "366502de500510fe0982fb6339ceb6ff992519ccad434260dd313433a33c0117"
+    }
+  },
+  "python": {
+    "pass": 24,
+    "tests": 24,
+    "localFixtureLog": {
+      "file": "python-ru212-regression-final.log",
+      "sha256": "1a11f46b026cd9f2ede004c46946df5e94a8917eb4c79666a6a7727693b3e9f2"
+    }
+  },
+  "localeKeyParity": {
+    "parts": 121,
+    "keys": 11455,
+    "localeCodes": [
+      "zh",
+      "en",
+      "ru"
+    ]
+  },
+  "android": {
+    "jvm": {
+      "task": ":app:testArm64DebugUnitTest",
+      "targetPlatform": "android-arm64",
+      "exitCode": 0,
+      "suites": 499,
+      "tests": 5100,
+      "passed": 5100,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "engineUpgrade": {
+        "tests": 13,
+        "passed": 13
+      },
+      "toolingFlutterDebugBuildExplicitlySkipped": true,
+      "log": {
+        "file": "ru212-android-jvm-audio-publication.log",
+        "sha256": "859590c7e521773f495f595177443929dd683a00c254f048208a1d43b70bde1a"
+      }
+    },
+    "releaseBinary": {
+      "status": "passed",
+      "freshFlutterAndAndroidRelease": true,
+      "package": "com.umedjon.dshgo.ru",
+      "abi": "arm64-v8a",
+      "apkFilename": "DSH-Go-RU-2.1.0-ru.2-arm64.apk",
+      "apkBytes": 289189947,
+      "apkSHA256": "18ade492bbec2807840923538e834fc94efa0ec80cf6f006bd5bb15132df6aab",
+      "signers": 1,
+      "signatureSchemes": [
+        "v2",
+        "v3"
+      ],
+      "certificateSHA256": "6fee8859f34c878f0d951a724f60791695c9345097aa75ac59f6e75b891be6b2",
+      "zipalign16KiB": true,
+      "releaseLintVital": "No issues found",
+      "fullLintNotRun": true,
+      "retainedArm64NativeLibraries": 21,
+      "dexFiles": 1,
+      "dexClasses": 10114,
+      "publicEntrypointConstructors": 49,
+      "aotBytes": 62391176,
+      "aotSHA256": "5f6e418302269ba57d593de90f86a6c28014765a96507b34ede2661775ab7fe1",
+      "newAotMarkersVerified": 8,
+      "nativeRussianResources": 433,
+      "russianPlurals": 6,
+      "guestChanged": 9,
+      "guestAdded": 1,
+      "guestRemoved": 0,
+      "guestSameJournalPaths": 15,
+      "releaseInputsSHA256": "a883e72d86a57adfbdefac8eebfdfdf863ea20a78740d0c0b44c019af1056a73",
+      "binaryReports": [
+        "ru212-manifest.json",
+        "ru212-r8.json",
+        "ru212-resource-table.json",
+        "ru212-dependency-proof.json"
+      ]
+    }
+  },
+  "limitations": [
+    "No physical POCO install or Jieshuo+/TalkBack speech.",
+    "No real user provider logins or data exchange.",
+    "Automated nodes, permission paths, attachments and engine switches used local fixtures."
+  ]
+}

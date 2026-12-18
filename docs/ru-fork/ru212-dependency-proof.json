@@ -1,0 +1,22 @@
+{
+  "audioswitch": {
+    "gav": "com.github.davidliu:audioswitch:039a35aefab7747c557242fa216c9ea11743b604",
+    "publisher": "https://jitpack.io/",
+    "pom": "Verified groupId, artifactId, version and packaging aar; .module not published",
+    "bytes": 95318,
+    "publisherSha1": "1ccf9f90b6f098fbd0b4b1c0e2eca1018b52d85a",
+    "computedSha256": "c8240221daa9a96d4ea01a4dc6f6f6b10b4903d2a71f9b57f838bdfeb6c3fcbc",
+    "archive": "ZIP CRC verified, AndroidManifest.xml and classes.jar present"
+  },
+  "arm64FlutterEngine": {
+    "revision": "deb287481e3ce9468f3434937ced4240a70539ca",
+    "publisher": "https://storage.googleapis.com/download.flutter.io/",
+    "verification": "Four pinned ARM64-only debug/release native and embedding artifacts verified against official GCS object length and MD5",
+    "SHA256": {
+      "flutter_embedding_debug": "dc61d3cce023b28d0da84817bff4edcc6a72f9e8cfba93063e117292af855708",
+      "flutter_embedding_release": "395504a17bbc944fb69089792a70bff1bc281d302fe736341220957bddf39b6a",
+      "arm64_v8a_debug": "e58ef2523b336de488f6d19df27a63c032cfe6c09e1d55c26b6a4f22dc735695",
+      "arm64_v8a_release": "d940eba5aca3b58c785ef7f093cb351c871e1410c6b122c7eb1b31a9ca18225f"
+    }
+  }
+}

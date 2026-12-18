@@ -1,0 +1,32 @@
+{
+  "agentSwitchTitle": "切换 Agent",
+  "agentSwitchDisclosure": "打开与 {name} 的新对话？如果发送预览里的上下文，内容将交给另一服务提供方。现在不会发送；发送前可以查看和编辑草稿。",
+  "@agentSwitchDisclosure": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSwitchCopyPin": "也置顶新对话",
+  "agentSwitchFailed": "无法切换 Agent。请检查连接并重试。",
+  "agentSwitchWait": "请等待当前对话加载完成或结束回复。",
+  "agentSwitchUntitled": "未命名对话",
+  "agentSwitchOpened": "已切换到 {name}。请选择模型和思考深度。",
+  "@agentSwitchOpened": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSwitchDraftReady": "已打开与 {name} 的对话。上下文在草稿中，尚未发送。",
+  "@agentSwitchDraftReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSwitchMetadataFailed": "未能继承对话名称或置顶状态。"
+}

@@ -1,0 +1,23 @@
+{
+  "nearbyThisChat": "Этот чат",
+  "nearbyPermissionTitle": "Разрешения для этого чата",
+  "nearbyNewChatDefault": "Новые чаты: {name}",
+  "@nearbyNewChatDefault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbySetAsDefault": "Использовать для новых чатов",
+  "nearbyManageModels": "Управление моделями",
+  "nearbyPermissionPill": "Разрешения для этого чата: {name}",
+  "@nearbyPermissionPill": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyChange": "Изменить"
+}

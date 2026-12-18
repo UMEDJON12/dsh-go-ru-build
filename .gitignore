@@ -1,0 +1,29 @@
+# Secrets & Keys
+signing-private/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+keystore.properties
+local.properties
+google-services.json
+.env
+.env.*
+
+# Build artifacts & caches
+build/
+.dart_tool/
+node_modules/
+.gradle/
+.cxx/
+tmp/
+*.apk
+*.aab
+*.zip
+*.log
+.DS_Store
+
+# Heavy runtime assets (stored in build-assets release)
+runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz

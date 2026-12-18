@@ -1,0 +1,3018 @@
+{
+  "android_platforms": [
+    34,
+    35,
+    36
+  ],
+  "excluded_build_only_tasks": [
+    ":app:compileFlutterBuildArm64Debug"
+  ],
+  "gradle": "9.3.1",
+  "java": "Temurin 17.0.21.1",
+  "scope": "Android JVM tests; no instrumented phone",
+  "suite_count": 499,
+  "task": ":app:testArm64DebugUnitTest",
+  "test_suites": {
+    "io.github.ccch1mneyyy.dsh_app.ThoughtTranslationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.companion.CompanionMapScopeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.companion.CompanionNotificationNameTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.companion.CompanionReminderTimeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.companion.NoticeInboxTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.diagnostics.DiagnosticsTailTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.diagnostics.EvidenceStoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.diagnostics.SystemImeEvidenceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 13
+    },
+    "io.github.ccch1mneyyy.dsh_app.diagnostics.SystemImeLogcatTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.GuestFilesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 18
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.LegacyDownloadsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.OpenCopiesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.PdfPagesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.NioSafPosixTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafCopyMoveLayoutTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafCopyMovePermissionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafDocumentAccessTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafDocumentIdTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafDocumentListingTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafDocumentNamesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafDocumentRevocationsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafDocumentStreamTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafDocumentsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 25
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafDocumentsUiPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafFailureRecoveryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafFileOpsInvalidationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafFileOpsProgressTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafFileOpsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 27
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafHostPathsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafLinuxFlagsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafPathResolverTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 31
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafPermissionPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafPermissionStoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafPoolMigrationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafShareConcurrencyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafShareStateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.files.saf.SafWritePermissionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.i18n.AppStringsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.icons.LauncherIconsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 30
+    },
+    "io.github.ccch1mneyyy.dsh_app.icons.LauncherManifestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.icons.PictureShortcutsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.islands.IslandPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.islands.RussianDshWebTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.launch.LaunchClipsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.launch.LaunchGeometryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.launch.LaunchThemesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.links.LinkCopySlotsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.links.LinkDirectoryNameTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.links.LinkFileNameTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.links.LinkSurrogateNameTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.media.MediaPermissionQueueTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.media.MediaUniqueTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.media.MediaVideoUniqueTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.media.MediaVideosTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.mlkit.MlKitInitializationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.nativefiles.SelectedFileBudgetTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.nativemedia.ClipPathTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.nativemedia.MicArbiterTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.nativemedia.NativeTrialTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.nativemedia.NeuralGateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.nativemedia.OrtSpeechModelsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.nativemedia.SpeechGateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.nativemedia.WhisperMelTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.notify.ChatNotifierPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.notify.LiveActivityPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.notify.LiveContentTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 14
+    },
+    "io.github.ccch1mneyyy.dsh_app.notify.RussianXiaomiFocusTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.notify.XiaomiFocusTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.performance.DeviceCacheTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.performance.PerformanceRulesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.performance.ThermalPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.CompanionFloatPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.EdgeSnapTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 17
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.FrameClockTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.OverlayAccessTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.OverlayActivityDimmingTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.OverlayMachineTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 21
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.OverlayWindowOwnerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 21
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetActionStateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetActionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetBubbleTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetFramesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 20
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetOverlayScreenWatchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetPackTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 23
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetPushTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetScreenshotTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetTapsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.PetWheelTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 18
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.ResultSilenceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.pet.Ru4AskMicActionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.ActionDeadlineTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.BackgroundWindowPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.CompanionEngineSessionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.CoordinateRoundConsentTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.DiagnosticsToolTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.FocusObservationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.JsonTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.OwnWriteScopeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneAndroidShellTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 23
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneAutoDismissPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneBackgroundCapacityTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 31
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCallTailOwnerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCallWorkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCallerGuestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCallerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCapacityStatusDeliveryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCoordinateImageCommitTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCoordinateOnceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 17
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCoordinateSourceReceiptTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCorePolicyRevocationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 13
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneCorePromptOwnerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 138
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneDisplayExecutionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneDisplaySelectionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneEngineExitTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneFocusRoundConsentTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneLocalDismissTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 55
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneLocalOcrPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneMainLoanTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneNativeReplyCommitTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneOcrPublicationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 24
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneOcrReadOnlyIndexTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneOperatorBridgeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 127
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneOriginalImageSourcesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhonePeriodicTickAndStatusTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhonePlanApprovalTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhonePlanLifecycleTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 27
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhonePreparedResourcesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneProbeCommandsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhonePromptNoticeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhonePromptTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 49
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneRecentObservationsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 18
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneRuntimeCoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 232
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneRuntimeResourcesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneScreenWorkersTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneSearchSubmitConsentTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneSearchSubmitContinuationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneSelfCheckExtendedReportTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneSelfCheckReportTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneSkillSessionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneStaleRefreshTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneStopSourceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneSwitchDispatchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTargetResolutionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTaskChangeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTaskJournalTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTaskObservationsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 31
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTaskResultNotificationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTaskReturnTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTaskSessionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 131
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTasksFinishTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTasksIdleTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTasksInterruptedTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneTasksPauseTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneThoughtsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneToolSchemaTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneUnlocksCoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneVisualPermissionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 20
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PhoneVisualScopesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.PreparedInputFocusTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.RestrictedSettingsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SafetyGateActionLabelsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SafetyGateEnglishTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SafetyGateImageSourcesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SafetyGateOnceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SafetyGateSearchSubmitTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SafetyGateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 19
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SafetyGateTimeoutTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SearchInputFactsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SensitiveWordsRegressionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SerialWorkerAdmissionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SerialWorkerQueueTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SerialWorkerTimeoutOwnerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SkillReplaySupportTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SystemAppFactsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SystemDispatchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.SystemHandlersTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.VisualTargetsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.BallGeometryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 29
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.CaptureVisibilityTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.CollectedItemsPageTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.CompanionScreenChangeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.CoordinateDispatchDeadlineTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.CoordinateDispatchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.CoordinateGestureResultTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.CoordinateScrollEventTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.DispatchTargetMatchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.EdgeBeamModelTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 20
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.EventTextStoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.FocusInputObservationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 13
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.FocusReadbackTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.FoldClockTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 20
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ImageCoordinateReuseTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ImageObservationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ImageReadSourcesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.InjectionWindowTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.KeeperPlanTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrBoundaryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrCodeRegionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrDedupTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrRegionRetentionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrSecretAnnotationsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrSecretValuesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrVisualTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 25
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MainCollectWindowTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MainCoordinateBudgetFactsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MainCoordinateDispatchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MainFocusSelectionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MainScreenPublicationsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MainTapAdmissionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MainVisualEvidenceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MainVisualStateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MarkorNavigationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.MlKitLocalOcrContractTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.NativeNotificationScrollTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.NativeReadObservationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.NativeSecretPathTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.NavigationMaterialsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.OverlayModelTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 27
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.OverlayPrefsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.OverlayPreviewQueueTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.OverlaySteerEntryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.OwnNotificationBoundsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.PhoneWindowEventsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.PrivateGesturePathTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ProtectedSettingsLanguageTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ProtectedTitleTextsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ReadBackMismatchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.RepeatedStatusOwnershipTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenCoordinateReuseTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 19
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenDigestAlignmentTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 22
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenDigestOcrTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenDigestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenFormatEncodingTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenFormatTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 17
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenFormatUnicodeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenObservationFormatTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 20
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenObservationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenTextPrefixTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.ScreenVerdictTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.StatusOwnershipTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.a11y.WindowContentTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.AdbEndpointTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.AdbFramedSessionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 17
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundAdmissionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundAfterVisualTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundCollectPageTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundCollectTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 20
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundCompactCompletenessTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 18
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundCoordinateBaselineTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundCoordinateBoundsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundCoordinateContextTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundCoordinateTargetTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundCoordinatesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 18
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundDetailTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundDispatchObservationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundDispatchTargetTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundDisplayIoTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundDisplayPurposeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundDisplayTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 13
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundFrameReadinessTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundGateConnectionStateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundGateRetryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 13
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundLabelConsistencyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundLocalDismissTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundLocalOcrTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundNativeGrantsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundNavigationProtocolTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundObserveTargetTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 19
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundOpenTasksTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundPartialConditionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundPreviewChoiceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundPreviewDeliveryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundPreviewStateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 17
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundPreviewWorkerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundReplayResourceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundRuntimeRecoveryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundRuntimeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 41
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundSensitiveParityTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundTargetMatchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 29
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundTaskSlotTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 13
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundTreeLabelTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundTreeUnicodeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundViewportTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundVisualObservationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundWindowSelectionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.FramedMuxServerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.FramedMuxSessionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.InputProbeDiagnosticsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.MuxProtocolTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.OwnedTaskHandoffTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.OwnerScopeIoTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.OwnerScopesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.PrivilegedActionGateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.PrivilegedCallsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.PrivilegedChannelDeathTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.PrivilegedInputReasonTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.PrivilegedKeepReadinessTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.PrivilegedKeepStateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.PrivilegedMuxAdmissionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.PrivilegedPathPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.ProbeActivitySessionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.ProbeCleanupTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.RootBackendTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.SecureSettingsGrantTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.SelfCheckMainSamplesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.SelfCheckProbeRequestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.SelfCheckTargetC2EvidenceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.SelfCheckTargetC2RequestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.SelfCheckTargetEvidenceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.SelfCheckTargetRequestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.ShizukuCleanupTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.ShizukuStatusTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.SwipeGeometryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.TargetIdentityTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.TreeRegistrationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.background.TreeTransactionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneCollectUntilBenchmarkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneConditionWaitBenchmarkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneDeviceBenchmarkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhonePlanBenchmarkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneReadPlanBenchmarkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneTargetAdmissionBenchmarkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneTargetMatchingBenchmarkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 14
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneTargetReceiptBenchmarkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneTaskBenchmarkPeerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneWaitBenchmarkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.ChangedDispatchBaselineTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.LocalDismissCandidatesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.OcrConditionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 21
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.PartialAggregateConditionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.PartialConditionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.PartialGoneConditionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 23
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.PhoneInterpreterTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 102
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.PhonePlanParserTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 27
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.PhonePlanResultTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.PhoneSelectorTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 26
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.PlanInvocationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.RuntimeDriverWaitTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.RuntimeLaunchWaitTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.RuntimeSensitiveStopTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.runtime.RuntimeWaiterTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 39
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.selfcheck.TargetFramePatternTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.selfcheck.TargetStateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 21
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.shell.ShellEnvironmentTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.shell.ShellJobCoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 18
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.shell.ShellProtocolTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.shell.ShellShizukuBackendContractTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillArchiveClockTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillArchivePruneTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillCapacityTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillCatalogFramesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillClosedControlCompilerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillClosedControlStoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillConditionBudgetTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillConditionProjectionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 14
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillCoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 40
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillDraftLifecycleTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillDrafterTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillDraftsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 30
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillExpandedTextBudgetTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillImportTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillInterventionAccountingTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillKeptRestoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillKnowledgeServiceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 31
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillKnowledgeStoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillKnowledgeV2Test": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillLegacyScoreWindowTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillLocalActionReceiptTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillMetadataTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillObservedConditionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillObservedReplayTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillOutcomesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPackageMentionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPageKnowledgeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPlanDraftTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 18
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPlanResolverTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPostconditionInputEchoTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 20
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPostconditionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPreparedCaseFoldTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPreparedOriginTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPreparedRunTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 48
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillPreparedSelectorTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillReplayEventsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillReplayRequestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillReplaySelectionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 13
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillRestoreConflictTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillRoleOnlyTargetTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillRouteTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillScriptCompilerPrivacyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillScriptCompilerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 25
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillScriptEditingTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 13
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillScriptReplayTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 24
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillScriptStoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillScriptTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillSelectorProjectionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillServiceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 37
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillStateMirrorTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 17
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillStoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 14
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillTerminalRepairTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillUnicodeInputEchoTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 26
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneTaskTraceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 21
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.trace.PhoneTraceDrainTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.trace.PhoneTracePlanTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.trace.PhoneTraceSelfCheckTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 19
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.trace.PhoneTraceSessionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.trace.PhoneTraceStateRaceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.trace.PhoneTraceStoreTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.phone.trace.PhoneTraceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 24
+    },
+    "io.github.ccch1mneyyy.dsh_app.remote.RemoteWakeLockPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.AndroidGroupNamesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.AntigravityLinkTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.AntigravityProtocolTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.AutoRestartPolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.CrashClassifierTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.DemandWakeLockTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.DirectAliasMarkerBoundaryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.DirectFailureTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.DirectLaunchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 22
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.DirectUpgradeAliasTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.DnsConfigLogTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.EngineUpgradeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.GuestAgentsModeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 17
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.GuestDnsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.GuestDnsWriteTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 14
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.GuestSetupTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.InitialProbeGateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.InstallAlertTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.Issue24LaunchFailureTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.Issue75HeapOomTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.L2sMigrationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 28
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.LastKnownGoodBootTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.LastKnownGoodLockTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.LastKnownGoodReadTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.LastKnownGoodTawcProfileTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.LaunchDiagnosticsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.LaunchStartTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.LkgPlanTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.LogRedactorTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.ManagedSkillInstallerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 29
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.ManagedSkillPoolTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.ManagedSkillReadyGateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.NetworkAccessTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.ParallelXZInputStreamTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.PhoneSkillBundleInstallerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.PhoneSkillBundleReaderTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 10
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.PhoneSkillInstallerTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.PrivacyGuestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.ProcessLaunchGuardTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 14
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.ProfilePatchMigrationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.ProotLaunchFailureTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.ProotTempFilesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeDurabilityTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeHomeSwapTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeInstallerRecoveryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeLogsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeManifestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeProcessOwnershipTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeRecoveryGateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeResetCarriedHomeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeResetKeepTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 26
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeResetSkillJournalTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeSafMaintenanceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeServiceRecoveryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeUpgradeCompatibilityTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 14
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeUpgradeIntegrationTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 15
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeUpgradeTawcMetadataTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.RuntimeUpgradeTawcOsReleaseTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.SafeDirectoryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.SafeMoveAsideTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.SafePolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.SafeTawcPreflightTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.SpeechGuestTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.StartupDeadlineEvidenceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.StartupFailureStateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.StartupTimelineTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.TarExtractorTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.TawcFallbackAttributionTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.TawcrootLaunchTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.TawcrootLinksSpecialTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.TawcrootLinksTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 17
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.VendorSettingsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.runtime.WorkspaceRecoveryModeTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.share.ShareNamesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 12
+    },
+    "io.github.ccch1mneyyy.dsh_app.share.ShareSlotPruneTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.shortcuts.ScreenshotEntryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.shortcuts.ShortcutLabelsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.speech.VoiceCallServiceStateTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "io.github.ccch1mneyyy.dsh_app.text.CachedTextActionsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.update.ApkInstallerFailureTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.update.SelfUpdateArgumentsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.update.privileged.PrivilegedSelfUpdaterPersistenceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "io.github.ccch1mneyyy.dsh_app.update.privileged.SelfUpdatePolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.update.privileged.SelfUpdateRecoveryTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "io.github.ccch1mneyyy.dsh_app.update.privileged.SelfUpdateStreamsTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.update.privileged.SelfUpdateTempFilesTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "io.github.ccch1mneyyy.dsh_app.usage.UsageDeviceTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "io.github.ccch1mneyyy.dsh_app.voice.StreamingPcmTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "io.github.ccch1mneyyy.dsh_app.voice.VoicePolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 9
+    },
+    "io.github.ccch1mneyyy.dsh_app.web.WebFilePolicyTest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    }
+  },
+  "totals": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 5099
+  },
+  "version": "2.1.0-ru.1"
+}

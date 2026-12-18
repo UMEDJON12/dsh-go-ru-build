@@ -1,0 +1,14 @@
+{
+  "mediaImageLoading": "Загрузка изображения",
+  "mediaImageReload": "Перезагрузить изображение",
+  "mediaImageReloadHint": "Читает файл заново, без повторной генерации и списания средств",
+  "mediaVideoNoPoster": "Нажмите для воспроизведения видео",
+  "mediaSavedFilesCount": "Сохранено {count} файлов в галерею",
+  "@mediaSavedFilesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

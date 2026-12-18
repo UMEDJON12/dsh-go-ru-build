@@ -1,0 +1,48 @@
+{
+  "hiveSeatModelDefault": "默认",
+  "hiveSeatModelCaption": "模型",
+  "hiveSeatModelReasoning": "推理深度",
+  "hiveSeatModelLoading": "正在加载可用设置…",
+  "hiveSeatModelUnsupported": "无法为此成员选择模型或推理深度。",
+  "hiveSeatModelBusy": "成员工作时不能修改这些设置。",
+  "hiveSeatModelError": "无法加载可用设置，请重试。",
+  "hiveSeatModelRetry": "重新加载设置",
+  "hiveSeatModelDisplay": "{caption}: {value}",
+  "hiveSeatModelValue": "{agent}，{caption}：{value}",
+  "@hiveSeatModelDisplay": {
+    "placeholders": {
+      "caption": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@hiveSeatModelValue": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "caption": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveSeatModelSaving": "正在保存模型设置…",
+  "hiveSeatModelNextValue": "{current}。后续轮次：{next}",
+  "@hiveSeatModelNextValue": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "hiveSeatModelNoReasoning": "此模型不提供推理深度设置。"
+}

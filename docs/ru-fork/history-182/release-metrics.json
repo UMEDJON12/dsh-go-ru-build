@@ -1,0 +1,142 @@
+{
+  "catalogKeys": 9927,
+  "catalogHanCharactersFound": 0,
+  "overlayPaths": 490,
+  "releasedDartAppPathsIncludingBrandGlyph": 95,
+  "changedSemanticsCallSiteLinesComparedToPinnedUpstream": 63,
+  "pathsContainingDiffCallSites": 32,
+  "definitions": {
+    "catalogKeys": "all values in the shipped Russian ARB, independent curated identifiers; 656 new or updated plus three newly created and one newly corrected time-unit rule",
+    "changedSemanticsCallSites": "plus-lines of unified diff versus pinned upstream in Flutter app lib naming common semantics wrappers, not unique accessibility nodes or tested gestures"
+  },
+  "semanticsPaths": [
+    {
+      "path": "app/lib/ui/chat/chat_list.dart",
+      "addedLines": 2
+    },
+    {
+      "path": "app/lib/ui/chat/composer.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/chat/dsh_ui/dsh_ui_actions.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/chat/dsh_ui/dsh_ui_app_block.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/chat/dsh_ui/dsh_ui_app_page.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/chat/dsh_ui/dsh_ui_app_view.dart",
+      "addedLines": 3
+    },
+    {
+      "path": "app/lib/ui/chat/dsh_ui/dsh_ui_timer.dart",
+      "addedLines": 2
+    },
+    {
+      "path": "app/lib/ui/chat/render/markdown_blocks.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/chat/render/markdown_body.dart",
+      "addedLines": 3
+    },
+    {
+      "path": "app/lib/ui/chat/widgets/approval_card.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/chat/widgets/assistant_message.dart",
+      "addedLines": 2
+    },
+    {
+      "path": "app/lib/ui/chat/widgets/thinking_pill.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/chat/widgets/tool_row.dart",
+      "addedLines": 2
+    },
+    {
+      "path": "app/lib/ui/chat/widgets/turn_process.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/chat/widgets/user_bubble.dart",
+      "addedLines": 4
+    },
+    {
+      "path": "app/lib/ui/common/search_capsule.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/companion/companion_page.dart",
+      "addedLines": 2
+    },
+    {
+      "path": "app/lib/ui/files/table_view.dart",
+      "addedLines": 2
+    },
+    {
+      "path": "app/lib/ui/files/workspace_browser.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/plugins/plugin_detail_sheet.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/plugins/plugin_widgets.dart",
+      "addedLines": 2
+    },
+    {
+      "path": "app/lib/ui/providers/provider_widgets.dart",
+      "addedLines": 4
+    },
+    {
+      "path": "app/lib/ui/remote/remote_web/remote_web_page.dart",
+      "addedLines": 3
+    },
+    {
+      "path": "app/lib/ui/settings/about_page.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/settings/settings_widgets.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/tavern/tavern_stepper.dart",
+      "addedLines": 1
+    },
+    {
+      "path": "app/lib/ui/terminal/terminal_page.dart",
+      "addedLines": 3
+    },
+    {
+      "path": "app/lib/ui/web/web_view_page.dart",
+      "addedLines": 6
+    },
+    {
+      "path": "app/lib/ui/whale_island/whale_island_poster.dart",
+      "addedLines": 3
+    },
+    {
+      "path": "app/lib/ui/whale_island/whale_island_stage_sheet.dart",
+      "addedLines": 3
+    },
+    {
+      "path": "app/lib/ui/workshop/workshop_sign_in.dart",
+      "addedLines": 2
+    },
+    {
+      "path": "app/lib/ui/workshop/workshop_widgets.dart",
+      "addedLines": 1
+    }
+  ]
+}

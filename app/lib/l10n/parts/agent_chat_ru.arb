@@ -1,0 +1,162 @@
+{
+  "agentSendSteer": "Уточнение отправляется",
+  "agentQueued": "В очереди",
+  "agentCompactedTokens": "Контекст сжат. Токены: было {before}, стало {after}",
+  "@agentCompactedTokens": {
+    "placeholders": {
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "agentPlansTitle": "Планы",
+  "agentPlanOpen": "Ожидает одобрения",
+  "agentRelaysTitle": "Сообщения между агентами",
+  "agentRelayMain": "Основной агент",
+  "agentRelaySent": "Отправлено",
+  "agentRelayDelivered": "Доставлено",
+  "agentRelayHeld": "Приостановлено",
+  "agentRelayRefused": "Отклонено",
+  "agentRelayExpired": "Срок истёк",
+  "agentGoalPause": "Пауза",
+  "agentLaneEarlier": "Ранее",
+  "agentMcpReconnect": "Подключить заново",
+  "agentMcpEnable": "Включить",
+  "agentMcpDisable": "Выключить",
+  "agentMcpActionFailed": "Не удалось выполнить действие: {reason}",
+  "@agentMcpActionFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "agentContextTools": "Инструменты",
+  "agentContextDetail": "Подробности",
+  "agentContextMore": "Ещё {count}",
+  "@agentContextMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agentRunningHintQueue": "Агент работает. Сообщение встанет в очередь",
+  "agentRunningHintInterrupt": "Агент работает. Отправка прервёт текущую задачу",
+  "agentRunningHintBusy": "Агент работает. Удерживайте кнопку отправки, чтобы прервать задачу",
+  "agentPlanReviewTitle": "План готов к проверке",
+  "agentPlanReviewExpand": "Показать весь план",
+  "agentPlanReviewCollapse": "Свернуть",
+  "agentPlanReviewNoteHint": "Что изменить (необязательно)",
+  "agentPlanReviewSendNote": "Продолжить планирование",
+  "agentAuthTitle": "Требуется вход",
+  "agentAuthOpenLink": "Открыть страницу входа",
+  "agentAuthInputHint": "Вставьте сюда",
+  "agentAuthSubmit": "Отправить",
+  "agentLaneTitle": "Субагент",
+  "agentLaneRunning": "Работает",
+  "agentLaneDone": "Готово",
+  "agentLaneFailed": "Ошибка",
+  "agentLaneCancelled": "Остановлено",
+  "agentLaneUnknown": "Не запущен",
+  "agentLaneTools": "Вызовы инструментов: {count}",
+  "@agentLaneTools": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agentLaneTokens": "Токены: {count}",
+  "@agentLaneTokens": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agentSlashNewHint": "Начать новый чат. Текущий останется на хосте",
+  "agentSlashLoginHint": "Войти в аккаунт этого агента",
+  "agentSlashClearLabel": "Очистить",
+  "agentSlashLoginLabel": "Войти",
+  "agentSlashModeHint": "Переключить режим работы агента",
+  "agentSlashInitLabel": "Инициализация",
+  "agentSlashInitHint": "Поручить агенту изучить проект и записать инструкции для себя",
+  "agentSlashContextLabel": "Контекст",
+  "agentSlashContextHint": "Посмотреть, сколько контекста занято",
+  "agentHandoffTitle": "Продолжить с другим агентом",
+  "agentHandoffIntro": "Выберите агента, которому хотите передать задачу. Вы увидите, что будет передано. До подтверждения ничего не отправится.",
+  "agentHandoffNone": "На этом хосте пока нет другого готового агента.",
+  "agentHandoffTo": "Передать агенту {name}",
+  "@agentHandoffTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentHandoffPreview": "Этот текст появится в поле ввода нового чата. Его можно отредактировать перед отправкой.",
+  "agentHandoffStart": "Начать чат с {name}",
+  "@agentHandoffStart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentHandoffBack": "Выбрать другого",
+  "agentHandoffFailed": "Не удалось прочитать журнал сеанса. Попробуйте чуть позже.",
+  "agentHandoffLead": "Часть задачи уже выполнена в {source}. Продолжи работу. Вот записи того сеанса без изменений:",
+  "@agentHandoffLead": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "agentHandoffGoal": "Цель: ",
+  "agentHandoffAsked": "Что я просил:",
+  "agentHandoffDone": "Сделано:",
+  "agentHandoffTodo": "Осталось:",
+  "agentHandoffFiles": "Изменённые файлы:",
+  "agentHandoffChecks": "Выполненные команды:",
+  "agentHandoffExit": "код выхода: {code}",
+  "@agentHandoffExit": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "agentHandoffAsk": "Сначала разберись, на чём остановилась работа, затем расскажи, как планируешь её продолжить.",
+  "agentPermissionAlways": "Всегда разрешать",
+  "agentPermissionAlwaysConfirmTitle": "Сохранить это разрешение?",
+  "agentPermissionAlwaysConfirmBody": "Агент может в дальнейшем выполнять подобные действия без запроса. Область разрешения определяет сам агент.",
+  "agentPlanReviewReady": "Начать выполнение плана?",
+  "agentPlanReviewApprove": "Выполнить план",
+  "agentPlanReviewApproveAutoEdits": "Выполнить план и разрешить автоматическое редактирование",
+  "agentPlanReviewApproveManualEdits": "Выполнить план с подтверждением каждой правки",
+  "agentPlanReviewApproveClearContext": "Очистить контекст и выполнить план",
+  "agentPlanReviewKeep": "Продолжить планирование",
+  "agentAuthChooseMethod": "Выберите способ входа в Codex",
+  "agentAuthChatGptOAuth": "Войти через ChatGPT",
+  "agentAuthChatGptOAuthDetail": "Используется вход через dsh-auth. Токены из памяти передаются только сервисам OpenAI.",
+  "agentAuthDeviceCode": "Войти по коду устройства",
+  "agentAuthDeviceCodeDetail": "Введите код в браузере. Codex сохранит данные входа.",
+  "agentAuthOpenAiKey": "Введите ключ API OpenAI",
+  "agentAuthOpenAiKeyDetail": "Ключ сохранится в хранилище учётных данных Codex.",
+  "agentAuthDeviceCodePrompt": "Введите этот код на странице подтверждения: {code}",
+  "agentAuthWaitingBrowser": "Ожидается подтверждение в браузере. Вход можно отменить.",
+  "@agentAuthDeviceCodePrompt": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "agentAlreadyAllowed": "Уже разрешено на другом устройстве",
+  "agentAlreadyRefused": "Уже отклонено на другом устройстве"
+}

@@ -1,0 +1,4 @@
+{
+  "hiveRoomModelUnavailable": "The chosen model or reasoning depth is unavailable for this participant.",
+  "hiveRoomModelRestoreFailed": "Could not restore this participant’s settings. Check the model and reasoning depth before the next turn."
+}

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="phone_a11y_label">Управление телефоном DSH</string>
+  <string name="phone_a11y_description">Работает, только когда вы просите DSH что-то сделать на телефоне: он читает текст на текущем экране (при необходимости делает снимок экрана), а затем нажимает, вводит текст и свайпает по вашему запросу. Содержимое экрана отправляется выбранной в DSH модели DeepSeek. Пока он работает, панель вверху экрана позволяет в любой момент поставить на паузу, остановить или вмешаться; перед отправкой, оплатой или удалением DSH сначала спросит. DSH никогда не заполняет пароли и коды подтверждения, не платит за вас и не меняет системные настройки и разрешения.</string>
+  <string name="overlay_ball_running">DSH работает с вашим телефоном. Нажмите, чтобы развернуть, удерживайте, чтобы остановить</string>
+  <string name="overlay_ball_paused">Пауза. Нажмите, чтобы развернуть, удерживайте, чтобы остановить</string>
+  <string name="overlay_ball_waiting">DSH ждёт вас. Нажмите, чтобы развернуть</string>
+  <string name="overlay_ball_stopped">Остановлено</string>
+  <string name="overlay_collapse">Скрыть подробности</string>
+  <string name="overlay_expand">Показать подробности</string>
+  <string name="overlay_fold">Свернуть в шарик</string>
+  <string name="overlay_fold_row">Свернуть в шарик</string>
+  <string name="overlay_hold_hint">Удерживайте паузу или шарик секунду, чтобы остановить</string>
+  <string name="overlay_thought">О чём думает DSH</string>
+  <string name="overlay_stop_description">Остановить действия DSH</string>
+  <string name="overlay_back_description">Вернуться в DSH Go RU</string>
+  <string name="overlay_stop_row">Остановить</string>
+  <string name="overlay_step">Шаг %1$d</string>
+  <string name="overlay_dsh_working">DSH работает</string>
+  <string name="overlay_screen_view">Фоновый экран, только просмотр. Нажмите, чтобы изменить размер</string>
+  <string name="overlay_screen_minimize">Свернуть фоновый экран</string>
+  <string name="overlay_screen_restore">Фоновый экран свёрнут. Нажмите, чтобы развернуть</string>
+  <string name="overlay_paused_short">Пауза</string>
+  <string name="overlay_waiting">Ждёт вашего ответа внизу</string>
+  <string name="overlay_waived">Подтверждение не требуется</string>
+  <string name="overlay_meta_separator">" · "</string>
+  <string name="overlay_unlocks_review">Просмотр</string>
+  <string name="overlay_unlock_system">системные настройки</string>
+  <string name="overlay_unlock_secrets">пароли и коды</string>
+  <string name="overlay_unlock_own_app">сам DSH Go</string>
+  <string name="overlay_list_separator">", "</string>
+  <string name="overlay_move_left">Переместить влево</string>
+  <string name="overlay_move_centre">Переместить в центр</string>
+  <string name="overlay_move_right">Переместить вправо</string>
+  <string name="overlay_preview_waiting">Ожидание фонового экрана…</string>
+  <string name="overlay_preview_protected">Защищённый экран. Предпросмотр скрыт.</string>
+  <string name="overlay_preview_unavailable">Предпросмотр фонового экрана недоступен.</string>
+  <string name="overlay_control_rejected">Задача не приняла это действие.</string>
+  <string name="overlay_steer_rejected">Не отправлено. Задача больше не принимает это сообщение; текст сохранён.</string>
+  <string name="overlay_preview_in_use">Идёт предпросмотр другой задачи</string>
+  <string name="background_parallel_limit_invalid">Выберите 1, 2 или 3 фоновые задачи.</string>
+  <string name="background_parallel_limit_save_failed">Не удалось сохранить лимит фоновых задач. Повторите попытку.</string>
+</resources>

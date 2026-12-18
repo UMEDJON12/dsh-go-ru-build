@@ -1,0 +1,13 @@
+{
+  "phoneStartupFailureStopping": "Сбой запуска; остановка",
+  "phoneStartupFailureStoppingDetail": "Сбой запуска; остановка. {reason}",
+  "@phoneStartupFailureStoppingDetail": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneStartupTokenTimeout": "Истекло время ожидания запуска: токен запуска не пришёл за 180 секунд. Проверьте логи.",
+  "phoneStartupPortNotReady": "Токен запуска получен, но локальный порт сервиса так и не открылся. Проверьте логи."
+}

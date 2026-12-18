@@ -1,0 +1,82 @@
+{
+  "previous_sha256": "a0ed6a0707d14eb8d89a39a341ae49154763055c3c9ea327935074e046d39353",
+  "official_sha256": "2edf499846cd9cc30e8c6ef0159edb9bc60b7b307f57f9440b15204231aa3151",
+  "signed_sha256": "73bafef79e4b86342e975e845c085018b6204f2e96035819f2bf9a18f8b81992",
+  "signed_size": 285478405,
+  "runtime": "r16-dsh0.3.0-rc.1-node24.22.3-ubuntu24.04.5-48b320360490",
+  "previous_runtime": "r15-dsh0.2.2-rc.1-node24.22.1-ubuntu24.04.5-1a2121516743",
+  "entry_counts": {
+    "dir": 6701,
+    "file": 31282,
+    "symlink": 1681
+  },
+  "match_official_runtime_sha256": {
+    "assets/runtime/licenses/libandroid-shmem-copyright.txt": "0dd43abe17196b0224cb0b159819af798cd508a82a21e5870126fff4e899a7eb",
+    "assets/runtime/licenses/libtalloc-notice.txt": "ffde7dbdefef9fb7d779f55497b86d2e4012cb2428aadaa06cf8547561d3b8d4",
+    "assets/runtime/licenses/proot-COPYING.txt": "0ffa6454acbe7e410ac6f0007df83b9b3161fe55484c1f4b87487c0f2d228a6d",
+    "assets/runtime/manifest.json": "83ecda1fc95629654f365bd83cc71bc64bf739557193264881dc4dfde848ffba",
+    "assets/runtime/rootfs-arm64-v8a.tar.xz": "6b8ad83d5393e2cca9bc35a7ae5f3b5445c88b36dedb28522cc51fba518dfd60",
+    "lib/arm64-v8a/libandroid-shmem.so": "84475798e07c8174dbbfaec70a827fdb02f19ffa69a589380c13e7507fd0e731",
+    "lib/arm64-v8a/libproot-loader.so": "1da54355333cca3fb6ee10e3b82a24df24fb230c99241ce83809bf9e240609b5",
+    "lib/arm64-v8a/libproot.so": "052423fcc8a4c8c67f7b438ef9970f4c2360a37d9cb7c06f863aaeaa2473c2bd",
+    "lib/arm64-v8a/libtalloc.so": "160d39bc0d7ed946f22310d1d6f20addda21b02b0972dffe929fe49951543941",
+    "lib/arm64-v8a/libtawcroot.so": "1e4386d32bbb0d25a8c66c21ccf092ebe279ded999e7b3f81ab26f7602656767"
+  },
+  "upgrade_policy": {
+    "baseId": "4e5b05dadfef6bb2a6dbd00872ec8309320b1fc9c12b922d7a50157d6737fc38",
+    "paths": [
+      "opt/dsh",
+      "opt/node",
+      "opt/dsh-go",
+      "etc/dsh-app",
+      "etc/profile.d/dsh-app.sh",
+      "usr/local/lib/node_modules/pnpm",
+      "usr/local/bin/dsh",
+      "usr/local/bin/node",
+      "usr/local/bin/npm",
+      "usr/local/bin/npx",
+      "usr/local/bin/corepack",
+      "usr/local/bin/pnpm",
+      "usr/local/bin/pnpx",
+      "usr/local/bin/pn",
+      "usr/local/bin/pnx"
+    ],
+    "schema": 1,
+    "ubuntuVersion": "24.04.5"
+  },
+  "aot_binary_strings": {
+    "dshgo-ru-thought-ticker-v190": true,
+    "offline-thought-model-zh": true,
+    "Системное уведомление:": true,
+    "Загрузить китайский пакет": true,
+    "Удалить китайский пакет": true,
+    "translateZh": true
+  },
+  "native_binary_strings": [
+    "translateZh",
+    "statusZh",
+    "downloadZh",
+    "deleteZh",
+    "requested_zh_ru",
+    "requested_en_ru",
+    "DSH_TELEMETRY_DISABLED",
+    "ru-privacy.patch.yml"
+  ],
+  "aot_library_sha256": "42bdd3a308a3a6b0139cd9ba651ba5221edf24f950499ae9bcd75776092ed75d",
+  "arm64_lib_count": 21,
+  "added_arm64": [
+    "lib/arm64-v8a/libtranslate_jni.so"
+  ],
+  "official_arm64_count": 20,
+  "web_content_count": 34,
+  "official_web_content_count": 33,
+  "removed_assets": [
+    "assets/flutter_assets/assets/companion/whale-girl.zip"
+  ],
+  "additional_assets": [
+    "assets/flutter_assets/assets/translate/2.0x/google-translate.png",
+    "assets/flutter_assets/assets/translate/3.0x/google-translate.png",
+    "assets/flutter_assets/assets/translate/google-translate.png",
+    "assets/flutter_assets/assets/web/dsh_web_russian_status.js"
+  ]
+}

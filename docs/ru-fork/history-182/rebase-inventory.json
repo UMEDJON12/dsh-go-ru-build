@@ -1,0 +1,37 @@
+{
+  "source": "efaf41757af2e6e9323da8c7964a1a00fac1c31d",
+  "old": "68de249c698b822de85e0f8b474db86b03e4193b",
+  "source_release_sha": "096ac418354bd9e5b690937af916780b9c4c9ec5f406fa02f1ab48530b66cb46",
+  "status_per_file": {
+    "clean three-way": 23,
+    "exact port": 266,
+    "manual conflicts": 9,
+    "locale regenerated": 96
+  },
+  "manual_conflicts": [
+    "app/lib/app.dart",
+    "app/lib/ui/chat/chat_list.dart",
+    "app/lib/ui/chat/widgets/user_bubble.dart",
+    "app/lib/ui/engine_settings/namespace_copy.dart",
+    "app/lib/ui/remote/remote_web/remote_web_page.dart",
+    "app/lib/ui/settings/appearance/theme_studio_controls.dart",
+    "app/lib/ui/theme/accent.dart",
+    "app/lib/ui/workshop/workshop_browse.dart",
+    "app/lib/ui/workshop/workshop_text.dart"
+  ],
+  "keys": 9924,
+  "exact_or_prior_ru": 9278,
+  "groups": 92,
+  "new_and_edited": 656,
+  "new": 644,
+  "fork_keys": [
+    "botsTerminalReadOutput",
+    "botsTerminalOutputEmpty",
+    "botsTerminalOutputRefresh",
+    "hubAboutRussianEdition",
+    "hubAboutRussianFork",
+    "hubAboutOriginalProject",
+    "localeRu",
+    "viewQuickStart"
+  ]
+}

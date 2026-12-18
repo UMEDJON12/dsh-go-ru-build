@@ -1,0 +1,139 @@
+{
+  "@@locale": "ru",
+  "accessPickTitle": "С чем должен помочь DSH Go?",
+  "accessPickMessage": "Выберите нужные функции, затем по очереди дайте им разрешения",
+  "accessPickConfirm": "Включить выбранное",
+  "accessSkip": "Пропустить",
+  "accessFeatureFiles": "Чтение и запись файлов на телефоне",
+  "accessFeatureFilesNeeds": "Нужен доступ к файлам",
+  "accessFeaturePet": "Питомец поверх других приложений",
+  "accessFeaturePetNeeds": "Нужен показ поверх других приложений",
+  "accessFeaturePhone": "Управление телефоном",
+  "accessFeaturePhoneNeeds": "Нужны специальные возможности и уведомления",
+  "accessFeatureBackground": "Работа в фоне",
+  "accessFeatureBackgroundNeeds": "Сообщит о завершении задач; нужны уведомления и работа в фоне",
+  "accessFeatureVoice": "Голосовой ввод",
+  "accessFeatureVoiceNeeds": "Нужен микрофон",
+  "accessFeatureAlerts": "Оповещения об ответах",
+  "accessFeatureAlertsNeeds": "Нужны уведомления",
+  "accessVoiceModel": "Работает без интернета. Для этого нужно скачать голосовую модель (около {size} МБ)",
+  "@accessVoiceModel": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "accessVoiceMetered": "Сейчас вы в мобильной сети. Загрузка расходует трафик",
+  "accessFilesRiskBody": "ИИ сможет читать и менять фото, загрузки и документы.",
+  "accessStepCount": "Шаг {index} из {total}",
+  "@accessStepCount": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "accessTurnOn": "Включить",
+  "accessOpenSettings": "Открыть настройки",
+  "accessItsSet": "Настроено",
+  "accessOpenAgain": "Открыть снова",
+  "accessIsOn": "Вкл.",
+  "accessNotOnYet": "Пока не включено",
+  "accessDidYouSet": "Удалось включить?",
+  "accessWhere": "Где: {path}",
+  "@accessWhere": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "accessOpenFailed": "Не удалось открыть системные настройки",
+  "accessMicTitle": "Разрешить доступ к микрофону",
+  "accessMicWhy": "Для голосового ввода",
+  "accessStorageTitle": "Разрешить доступ к файлам",
+  "accessStorageWhy": "ИИ сможет читать и изменять фотографии, загрузки и документы",
+  "accessNotifyTitle": "Разрешить уведомления",
+  "accessNotifyWhy": "Вы узнаете, когда задача завершится или потребуется ваше участие",
+  "accessBatteryTitle": "Разрешить работу в фоне",
+  "accessBatteryWhy": "Задачи продолжаются при переключении приложений",
+  "accessVendorBackgroundWhy": "Система не обрывает задачи в фоне",
+  "accessAutostartTitle": "Разрешить автозапуск",
+  "accessAutostartWhy": "DSH Go восстановится после очистки системой",
+  "accessVivoAutostartPath": "Управление разрешениями › Автозапуск › {app}",
+  "@accessVivoAutostartPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessXiaomiAutostartPath": "Управление приложениями › {app} › Автозапуск",
+  "@accessXiaomiAutostartPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessA11yTitle": "Включить специальные возможности",
+  "accessA11yWhy": "Служба «Управление телефоном DSH» читает содержимое экрана и выполняет нажатия",
+  "accessPopupTitle": "Разрешить всплывающие окна в фоне",
+  "accessPopupWhy": "Возвращает в DSH Go после управления телефоном",
+  "accessVivoPopupPath": "Управление разрешениями › {app} › Всплывающие окна в фоне",
+  "@accessVivoPopupPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessXiaomiPopupPath": "Управление приложениями › {app} › Другие разрешения › Всплывающие окна при работе в фоне",
+  "@accessXiaomiPopupPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessOverlayTitle": "Разрешить показ поверх других приложений",
+  "accessOverlayWhy": "Питомец появляется поверх других приложений",
+  "accessOverlayGreyed": "Переключатель серый?",
+  "accessRestrictedTitle": "Сначала разрешить ограниченные настройки",
+  "accessRestrictedTap": "В разделе «Специальные возможности» выберите «Управление телефоном DSH». Если появится сообщение «Ограниченные настройки», нажмите «ОК»",
+  "accessRestrictedMenu": "В сведениях о приложении нажмите три точки справа вверху и выберите «Разрешить ограниченные настройки»",
+  "accessRestrictedAdvanced": "В сведениях о приложении откройте «Дополнительные настройки» и включите «Разрешить ограниченные настройки»",
+  "accessRestrictedBack": "Вернитесь в раздел «Специальные возможности» и включите службу «Управление телефоном DSH»",
+  "accessRestrictedHelp": "Показать",
+  "accessOpenA11y": "Открыть специальные возможности",
+  "accessOpenAppInfo": "Открыть сведения о приложении",
+  "accessStateOn": "Вкл.",
+  "accessStateOff": "Выкл.",
+  "accessStateVisited": "Посещено",
+  "accessStateUnknown": "Настроить",
+  "accessSummaryAllSet": "Всё готово",
+  "accessSummaryLeft": "{count, plural, one{Осталось настроить {count} разрешение} few{Осталось настроить {count} разрешения} many{Осталось настроить {count} разрешений} other{Осталось настроить {count} разрешения}}",
+  "@accessSummaryLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accessSummaryMessage": "Остальное можно включить в любой момент в разделе «Настройки › Общие › Системные разрешения»",
+  "accessFinishFailed": "Не удалось завершить настройку",
+  "accessVoiceDownload": "Голосовая модель (около {size} МБ) начнёт скачиваться, когда движок будет готов. Прогресс — в разделе «Настройки › Общие › Голосовой ввод».",
+  "@accessVoiceDownload": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "accessPageTitle": "Системные разрешения",
+  "accessPageSubtitle": "Какие разрешения Android нужны каждой функции"
+}

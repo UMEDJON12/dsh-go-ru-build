@@ -1,0 +1,101 @@
+{
+  "workshopMinePublish": "Отправить",
+  "workshopMinePublishHint": "Появится в «Обзоре» после одобрения",
+  "workshopMineCreatorStats": "Статистика автора",
+  "workshopMineCreatorWorks": "Одобренные работы",
+  "workshopMineCreatorDownloads": "Всего установок",
+  "workshopMineCreatorLikes": "Всего отметок «Нравится»",
+  "workshopMineSignInTitle": "Публикации привязаны к аккаунту GitHub",
+  "workshopMineSignInMessage": "Войдите, чтобы увидеть отправленные работы.",
+  "workshopMineConsentTitle": "Ещё один шаг",
+  "workshopMineConsentMessage": "Мастерская сверяет вашу личность по входу через GitHub. Согласитесь, чтобы видеть свои публикации.",
+  "workshopMineConsentAction": "Подробнее",
+  "workshopMineEmptyTitle": "Публикаций пока нет",
+  "workshopMineEmptyMessage": "Сделали питомца или Киту? Отправьте, чтобы другие могли пользоваться.",
+  "workshopMineEmptyFiltered": "Нет публикаций с таким статусом",
+  "workshopMineLoadFailed": "Не удалось загрузить ваши публикации",
+  "workshopMineStale": "Не удалось получить свежие данные. Показано загруженное раньше.",
+  "workshopMineLoadMore": "Загрузить ещё",
+  "workshopMineStatusPending": "На проверке",
+  "workshopMineStatusApproved": "Одобрено",
+  "workshopMineStatusRejected": "Отклонено",
+  "workshopMineStatusWithdrawn": "Отозвано",
+  "workshopMineStatusDraft": "Черновик",
+  "workshopMineDetailTitle": "Публикация",
+  "workshopMineRefreshOne": "Обновить эту",
+  "workshopMineAboutPending": "Отправлено, ждёт проверки. Появится в «Обзоре» после одобрения.",
+  "workshopMineAboutApproved": "Одобрено. Публично ли оно сейчас — смотрите в «Обзоре».",
+  "workshopMineAboutRejected": "Не одобрено.",
+  "workshopMineAboutWithdrawn": "Отозвано. Отменить нельзя.",
+  "workshopMineAboutDraft": "Файл ещё не загружен, поэтому на проверку не попал.",
+  "workshopMineReviewReason": "Комментарий проверяющего",
+  "workshopMineWithdrawReason": "Причина отзыва",
+  "workshopMineWithdrawReasonHint": "Например: не тот файл или хочу сначала изменить",
+  "workshopMineCreatedAt": "Отправлено",
+  "workshopMineUpdatedAt": "Последнее обновление",
+  "workshopMineDetailStale": "Не удалось обновить. Показан статус, загруженный раньше.",
+  "workshopMineAccountChanged": "Аккаунт сменился",
+  "workshopMineAccountChangedMessage": "Публикация принадлежит прежнему аккаунту и больше не показывается.",
+  "workshopMineWithdraw": "Отозвать",
+  "workshopMineWithdrawConfirmTitle": "Отозвать публикацию?",
+  "workshopMineWithdrawConfirmMessage": "Отменить это нельзя. Если «{title}» уже опубликована, эту версию больше никто не сможет скачать, а тот же номер версии нельзя будет опубликовать снова.",
+  "@workshopMineWithdrawConfirmMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMineWithdrawConfirm": "Отозвать",
+  "workshopMineWithdrawing": "Отзываем…",
+  "workshopMineWithdrawDone": "Публикация отозвана",
+  "workshopMineWithdrawUnknown": "Неизвестно, отозвано ли. Сначала проверьте результат и не отзывайте повторно.",
+  "workshopMineWithdrawQuery": "Проверить результат",
+  "workshopMineWithdrawStill": "Отзыва не было. Можете отозвать снова, если всё ещё нужно.",
+  "workshopMineWithdrawReconciled": "Теперь она отозвана.",
+  "workshopMineReasonEmpty": "Сначала напишите причину.",
+  "workshopMineReasonTooLong": "Не больше {max} символов. Сейчас длиннее.",
+  "@workshopMineReasonTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMineReasonBadChars": "Есть недопустимые символы. Уберите их и попробуйте снова.",
+  "workshopMineReasonRejected": "Причину не приняли. Измените её и попробуйте снова.",
+  "workshopReportTarget": "{title} · {version}",
+  "@workshopReportTarget": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopReportReason": "Причина",
+  "workshopReportReasonHint": "Что с ним не так, например нарушение прав или неподходящий контент",
+  "workshopReportNote": "Проверяющий рассмотрит жалобу. Сама по себе жалоба работу не снимает.",
+  "workshopReportSubmit": "Отправить жалобу",
+  "workshopReportSending": "Отправка…",
+  "workshopReportDone": "Жалоба получена. Проверяющий её рассмотрит.",
+  "workshopReportSignInTitle": "Для жалобы нужен аккаунт GitHub",
+  "workshopReportSignInMessage": "Войдите, чтобы отправить жалобу.",
+  "workshopReportConsentMessage": "Мастерская сверяет вашу личность по входу через GitHub. Согласитесь, чтобы отправить жалобу.",
+  "workshopReportUnknownTitle": "Неизвестно, дошла ли",
+  "workshopReportUnknownMessage": "Прошлая жалоба могла дойти, а могла и нет, проверить это нельзя. Повторная отправка может создать дубликат.",
+  "workshopReportUnknownOther": "Та жалоба была про {id} {version}.",
+  "@workshopReportUnknownOther": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopReportUnknownAgain": "Понимаю, заполнить заново"
+}

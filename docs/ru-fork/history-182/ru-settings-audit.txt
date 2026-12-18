@@ -1,0 +1,29 @@
+branch lib/ui/settings/appearance/theme_studio_problems.dart:143 final english = AppLocale.isEnglish;
+branch lib/ui/settings/appearance/theme_studio_sheet.dart:97 glyphLocale: AppLocale.isEnglish ? AppLocale.zhCN : null,
+literal lib/ui/settings/diagnostics_page.dart:124 'DSH'
+literal lib/ui/settings/easter_egg_sheet.dart:118 '— ${AppInfo.author} · ${AppInfo.authorWebsiteHost}'
+branch lib/ui/settings/media/media_service_detail_page.dart:51 : mediaServiceTitle(service, presets, english: AppLocale.isEnglish, russian: AppLocale.isRussian);
+branch lib/ui/settings/media/media_service_detail_page.dart:84 final english = AppLocale.isEnglish;
+branch lib/ui/settings/media/media_settings_home.dart:200 title: mediaServiceTitle(service, presets, english: AppLocale.isEnglish, russian: AppLocale.isRussian),
+branch lib/ui/settings/media/media_settings_home.dart:236 (preset, preset.title(AppLocale.isEnglish, russian: AppLocale.isRussian)),
+literal lib/ui/plugins/plugin_actions.dart:262 '• $name'
+literal lib/ui/plugins/plugin_detail_sheet.dart:241 'npm'
+literal lib/ui/providers/provider_form_page.dart:523 'x-opencode-session'
+literal lib/ui/providers/providers_page.dart:180 'DeepSeek'
+literal lib/ui/providers/providers_page.dart:198 'DeepSeek'
+literal lib/ui/features/preset_editor/preset_editor_page.dart:310 'my-preset'
+ARB reference coverage 1444 missing RU: []
+catalog brandHuaweiOs: 'Huawei / Honor (HarmonyOS, MagicOS)'
+catalog brandOppo: 'OPPO / OnePlus / realme'
+catalog brandOppoOs: 'OPPO / OnePlus / realme (ColorOS)'
+catalog brandSamsungOs: 'Samsung (One UI)'
+catalog brandVivoOs: 'vivo / iQOO (OriginOS)'
+catalog brandXiaomi: 'Xiaomi / Redmi'
+catalog brandXiaomiOs: 'Xiaomi / Redmi (HyperOS, MIUI)'
+catalog marketSourcePro: 'DSH Market Pro'
+catalog pluginsActionFailure: '{action}: {reason}'
+catalog pluginsInventorySemantics: '{title}, {status}'
+catalog plugslotsInvokeMs: '{ms} ms'
+Android XML: Counter({'string': 429, 'plurals': 6})
+Android missing: []
+Android placeholder discrepancies: []

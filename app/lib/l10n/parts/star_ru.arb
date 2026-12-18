@@ -1,0 +1,28 @@
+{
+  "starPromptTitle": "{hours, plural, =0{Я с вами в DSH Go уже полчаса~} one{Я с вами в DSH Go уже {hours} час~} few{Я с вами в DSH Go уже {hours} часа~} many{Я с вами в DSH Go уже {hours} часов~} other{Я с вами в DSH Go уже {hours} часа~}}",
+  "@starPromptTitle": {
+    "description": "The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "starPromptBody": "DSH Go — бесплатный проект с открытым кодом. Если с ним ваш телефон стал чуть приятнее, поставьте ему звезду — для этого китёнка это очень много значит!",
+  "starPromptPlea": "Ну пожалуйста~ Это правда важно!!",
+  "starPromptBody2": "Похоже, вам здесь нравится! Звезда займёт пару секунд, поможет другим найти DSH Go и придаст этому китёнку сил!",
+  "starPromptPlea2": "Всего одна звёздочка от вас~",
+  "starPromptBody3": "DSH Go бесплатен, без рекламы — именно звёзды помогают другим его увидеть. Если он вам помог, подарите этому китёнку звезду?",
+  "starPromptPlea3": "Этот китёнок ждёт с надеждой~",
+  "starPromptBody4": "Я всё это время рядом. Если DSH Go — приложение, которое вы открываете каждый день, звезда — лучшая благодарность для его автора.",
+  "starPromptPlea4": "Ну пожалуйста, всего одно нажатие~",
+  "starPromptBody5": "Это мой последний вопрос. Со звездой или без, я всё равно буду рядом. Но если захотите, звезда очень порадует этого китёнка!",
+  "starPromptPlea5": "Последний раз, ну пожалуйста!",
+  "starPromptStar": "Поставить звезду на GitHub",
+  "starPromptDone": "Уже поставлена",
+  "starPromptLater": "Может, позже",
+  "starSettingsTitle": "Поставить звезду DSH Go на GitHub",
+  "starMonthTitle": "DSH Go уже месяц~",
+  "starMonthBody": "За первый месяц публичной беты DSH Go выпустил 20+ релизов и кучу новых функций и по-прежнему бесплатен и открыт. Чем больше звёзд, тем больше людей его находят — на его первый месяц подарите ему звезду?",
+  "starMonthPlea": "Более 35 000 человек уже поставили звезду — вашей не хватает~ Помогите сделать ИИ доступным для всех!"
+}

@@ -1,0 +1,140 @@
+{
+  "speechReadAloud": "Читать вслух",
+  "speechReadAloudStop": "Остановить чтение",
+  "speechReadSection": "Читать вслух",
+  "speechReadFooter": "Используется кнопкой чтения вслух под ответами, в комнате Киты и в голосовых звонках.",
+  "speechVoiceTitle": "Голос чтения",
+  "speechVoiceHello": "Здравствуйте, это голос чтения.",
+  "speechVoiceDeepseek": "DeepSeek",
+  "speechVoiceDeepseekHint": "Оплачивается аккаунтом DeepSeek, в который вы вошли; если вы не вошли или аккаунт не может оплатить речь — API-ключ из настроек. Настраивать ничего не нужно",
+  "speechVoiceDeepseekFooter": "Оплата по числу прочитанных символов; цены — на платформе DeepSeek. Блоки кода, таблицы и адреса ссылок не читаются.",
+  "speechVoiceStella": "Stella (женский голос)",
+  "speechVoiceTide": "Tide (мужской голос)",
+  "speechVoiceStellaShort": "Stella",
+  "speechVoiceTideShort": "Tide",
+  "speechVoiceFollow": "Как при чтении вслух",
+  "speechVoiceFollowHint": "Голос чтения из Настроек › Голос",
+  "speechNotSetUp": "Голос для чтения ещё не выбран. Выберите его в разделе «Настройки › Голос».",
+  "speechNoCredential": "Сначала войдите в DeepSeek или добавьте API-ключ в настройках",
+  "speechAccountUnusable": "Ваш аккаунт DeepSeek не может использовать голос напрямую.\nДобавьте API-ключ в настройках.",
+  "speechSignIn": "Ваш аккаунт DeepSeek не может оплатить речь (сессия входа истекла или речь принимает только API-ключ). Войдите снова или добавьте API-ключ в настройках",
+  "speechUnauthorized": "API-ключ DeepSeek отклонён. Проверьте его в настройках",
+  "speechBalance": "Недостаточно средств на балансе DeepSeek",
+  "speechRateLimited": "Слишком много запросов. Попробуйте чуть позже",
+  "speechNothingToRead": "В этом ответе нет текста для чтения",
+  "speechNotHeard": "Не расслышали. Скажите ещё раз",
+  "speechTooLong": "Запись слишком длинная. Попробуйте частями покороче",
+  "speechBusy": "Сервис речи занят. Попробуйте чуть позже",
+  "speechNetwork": "Нет связи с сервисом речи. Проверьте сеть",
+  "speechReadFailed": "Не удалось прочитать вслух",
+  "speechListenFailed": "Не удалось распознать",
+  "speechCloudNotice": "Голос отправляется в DeepSeek на распознавание. Чтобы распознавать на телефоне, переключитесь на голосовую модель.",
+  "speechCloudNotSetUp": "Облачное распознавание не настроено",
+  "speechCallTile": "Голосовой звонок",
+  "speechCallSection": "Голосовые звонки",
+  "speechCallFooter": "В звонке сделайте паузу после сказанного — фраза отправится; ответ читается вслух по мере написания.",
+  "speechCallBargeIn": "Перебивать голосом",
+  "speechCallBargeInHint": "Когда вы говорите поверх ИИ, он затихает; на «да» продолжает, на всё остальное — останавливается",
+  "speechCallSpoken": "Устные ответы",
+  "speechCallSpokenHint": "Первое сообщение звонка просит отвечать коротко и разговорно",
+  "speechCallSpeaker": "Громкая связь по умолчанию",
+  "speechCallSpeakerHint": "Подключённые наушники всегда в приоритете",
+  "speechCallHint": "(Это голосовой звонок: мои слова приходят через распознавание речи. Отвечайте кратко и разговорно, без Markdown, списков, таблиц и блоков кода.)",
+  "speechCallCutNote": "(Я перебиваю вас на «{heard}»; остального не слышу.)",
+  "@speechCallCutNote": {
+    "placeholders": {
+      "heard": {
+        "type": "String"
+      }
+    }
+  },
+  "speechCallCutEarly": "(Перебиваю вас, не дав сказать ни слова; этот ответ не слышу.)",
+  "speechCallCue": "Звук размышления",
+  "speechCallCueHint": "Тихий звук, когда ответ начинается не сразу",
+  "speechCallBackground": "Оставлять вызов в фоне",
+  "speechCallBackgroundHint": "Продолжайте говорить при переключении приложений или блокировке экрана; завершится, если выключить или система ограничит",
+  "speechLiveSection": "Живые субтитры",
+  "speechLiveName": "Потоковый распознаватель",
+  "speechLiveSystemName": "Системный распознаватель (путунхуа)",
+  "speechLiveSystemReadyNote": "Предоставляется HarmonyOS, модель скачивать не нужно; звонки используют его автоматически",
+  "speechLiveSystemBusy": "Используется",
+  "speechLiveSystemBusyNote": "Его занял голосовой ввод или другое распознавание; нажмите «Повторить», когда освободится",
+  "speechLiveSystemFailedNote": "Системное распознавание сейчас недоступно на этом телефоне: {reason}",
+  "@speechLiveSystemFailedNote": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "speechLiveSystemFooter": "Субтитры и определение перебивания работают на телефоне через распознаватель HarmonyOS; текст для ИИ по-прежнему берётся из распознавания, выбранного выше, а облачный вариант загружает запись.",
+  "speechLiveAbsentNote": "Скачайте его: в звонках ваши слова будут появляться по ходу речи, а при перебивании ответ остановится быстрее. Около {mb}; работает на телефоне",
+  "@speechLiveAbsentNote": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "speechLiveReadyNote": "Занято {mb}. Звонки используют его автоматически",
+  "@speechLiveReadyNote": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "speechLiveBlocked": "Выключено",
+  "speechLiveBlockedNote": "На этом телефоне он падал, поэтому живые субтитры выключены; звонки работают как раньше. Удалите его и скачайте заново, чтобы попробовать ещё раз.",
+  "speechLiveFooter": "Субтитры и перебивание работают на телефоне; текст для ИИ по-прежнему берётся из распознавания, выбранного выше, а облачное распознавание загружает запись.",
+  "speechLiveDeleteTitle": "Удалить потоковый распознаватель?",
+  "speechLiveDeleteBody": "В звонках перестанут показываться живые субтитры. Скачать его снова можно в любое время.",
+  "speechCallStarting": "Соединение",
+  "speechCallListening": "Слушаю",
+  "speechCallHearing": "Вы говорите",
+  "speechCallThinking": "Думаю",
+  "speechCallSpeaking": "Говорю. Коснитесь шара, чтобы пропустить",
+  "speechCallMuted": "Микрофон выключен",
+  "speechCallEnded": "Звонок завершён",
+  "speechCallEndPermission": "Нет разрешения на микрофон",
+  "speechCallEndMicrophone": "Микрофон занят или не открывается",
+  "speechCallEndNoRecognizerSignedIn": "Звонку нужно распознавание речи. Аккаунт, в который вы вошли, здесь не может оплатить речь DeepSeek (подключённый DSH старее или вы работаете через DSH Remote): добавьте API-ключ DeepSeek в настройках или скачайте голосовую модель в Настройках › Голос",
+  "speechCallEndNoRecognizer": "Для звонка нужно распознавание записей: войдите в DeepSeek, добавьте API-ключ или скачайте голосовую модель",
+  "speechCallEndBackground": "Звонки завершаются, когда приложение уходит в фон",
+  "speechCallEndFailed": "Ошибка записи; звонок завершён",
+  "speechCallSendFailed": "Не отправилось. Скажите ещё раз",
+  "speechCallSkipHint": "Пропустить этот ответ",
+  "speechCallTranscript": "Субтитры",
+  "speechCallTranscriptHint": "Всё, что сказано в этом звонке",
+  "speechCallTranscriptEmpty": "Пока ничего не сказано. Всё, что вы оба скажете, записывается здесь построчно.",
+  "speechCallTranscriptCut": "Здесь вы перебили",
+  "speechCallMute": "Без звука",
+  "speechCallUnmute": "Со звуком",
+  "speechCallHangUp": "Завершить",
+  "speechCallSpeakerOn": "Динамик",
+  "speechCallEarpiece": "Телефон",
+  "speechBackdropTitle": "Фон звонка",
+  "speechCallSettings": "Настройки звонка",
+  "speechCallPause": "Пауза перед её ответом",
+  "speechCallPauseQuick": "Короткая",
+  "speechCallPauseNormal": "Средняя",
+  "speechCallPausePatient": "Длинная",
+  "speechCallPauseHint": "Если она перебивает, пока вы молчите, выберите «Длинная»; если кажется, что она отвечает медленно, — «Короткая».",
+  "speechCallSpeechSection": "Голос и распознавание",
+  "speechCallVoice": "Её голос",
+  "speechCallSpeechHint": "Изменения вступят в силу со следующей фразы.",
+  "speechBackdropSea": "Морская глубина",
+  "speechBackdropImage": "Моя картинка",
+  "speechBackdropImagePick": "Выберите картинку",
+  "speechBackdropCompanion": "Кита",
+  "speechBackdropHint": "Картинки размываются и затемняются, чтобы субтитры читались. Если выбрать Киту, она будет говорить вместе с голосом.",
+  "speechBackdropHintChange": "Нажмите «Моя картинка» ещё раз, чтобы сменить её. Если выбрать Киту, она будет говорить вместе с голосом.",
+  "speechBackdropNoCompanion": "Сначала поселите её в комнате Киты, чтобы она могла быть в звонках.",
+  "speechBackdropReplace": "Сменить картинку",
+  "speechBackdropPickFailed": "Эту картинку нельзя использовать. Попробуйте другую",
+  "speechCallVisual": "Свет",
+  "speechCallVisualRing": "Ореол",
+  "speechCallVisualMono": "Линия",
+  "speechCallVisualGlass": "Шар",
+  "speechInsecure": "Адрес этого сервиса не https — ключ так не отправить"
+}

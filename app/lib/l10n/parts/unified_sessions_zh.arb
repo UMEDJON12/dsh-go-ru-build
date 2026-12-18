@@ -1,0 +1,17 @@
+{
+  "unifiedSessionsPinned": "已置顶的对话",
+  "unifiedSessionsOrganizer": "DSH 文件夹与筛选",
+  "unifiedSessionsReturn": "返回统一对话列表",
+  "unifiedSessionsHistory": "全部对话",
+  "unifiedSessionsMoreActions": "“{title}”的操作",
+  "@unifiedSessionsMoreActions": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "unifiedSessionsLoadFailed": "无法加载部分对话记录",
+  "unifiedSessionsOpenFailed": "当前主机无法打开此对话",
+  "unifiedSessionsUnpinned": "其他对话"
+}

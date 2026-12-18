@@ -1,0 +1,52 @@
+{
+  "riskDontShowAgain": "Больше не показывать",
+  "riskAskAi": "Не уверены? Спросите ИИ",
+  "riskConfirmAlwaysAction": "Пропускать подтверждение",
+  "riskFullAccessAction": "Включить полный доступ",
+  "riskAutoReviewAction": "Включить автопроверку",
+  "riskAllowForChatTitle": "Разрешить всё в этом чате?",
+  "riskAllowForChatBody": "Команды и изменения в этом чате выполняются без запроса. Отключить можно в любой момент над полем ввода.",
+  "riskAllowForChatAction": "Разрешить всё",
+  "riskPetOverlayTitle": "Показывать поверх других приложений?",
+  "riskPetOverlayBody": "Включите «Показ поверх других приложений» для DSH Go в системных настройках, чтобы питомец мог появляться вне приложения.",
+  "riskPetOverlayAction": "Открыть настройки",
+  "askAiTooltip": "Спросить ИИ",
+  "askAiHelpTitle": "Помощь",
+  "askAiHelpSubtitle": "Спросите ИИ о чём угодно здесь",
+  "askAiAboutApp": "О приложении DSH Go: {question}",
+  "askAiWithGuide": "О приложении DSH Go: {question}\nОтветьте по приложенной инструкции.",
+  "askAiNoGuide": "На этом хосте нет инструкции DSH Go, поэтому ответы могут быть неточными",
+  "askAiQuestionOverview": "Что умеет DSH Go и с чего начать?",
+  "askAiQuestionPhoneControl": "Как работает управление телефоном и в чём риски?",
+  "askAiQuestionPhoneAlways": "Что даёт «Всегда пропускать подтверждение» в управлении телефоном и чем это рискованнее, чем спрашивать каждый раз?",
+  "askAiQuestionAppRules": "Зачем нужен список приложений в управлении телефоном и чем рискованно разрешать банковские и платёжные приложения?",
+  "askAiQuestionFullAccess": "Что происходит при включённом полном доступе и в чём риски?",
+  "askAiQuestionPhoneFiles": "Если включён «Доступ к файлам телефона», какие файлы ИИ может читать и менять и как его отключить?",
+  "askAiQuestionAllowForChat": "Что пропускает «Разрешить для чата» и как это отключить?",
+  "askAiQuestionPlugins": "Что умеют плагины и в чём риски сторонних?",
+  "askAiQuestionRemote": "Как подключить свой компьютер или сервер и чем это отличается от этого телефона?",
+  "riskAllowForRoomTitle": "Разрешить действия агента {name} в этой группе?",
+  "@riskAllowForRoomTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "riskAllowForRoomBody": "Агент {name} сможет выполнять команды и изменять файлы в этой группе без подтверждения. Это можно отменить в настройках прав участника.",
+  "@riskAllowForRoomBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "riskAllowForRoomAction": "Разрешить действия агента {name}",
+  "@riskAllowForRoomAction": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

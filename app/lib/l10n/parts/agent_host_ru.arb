@@ -1,0 +1,58 @@
+{
+  "agentHostUse": "Запускать агентов на этом компьютере",
+  "agentHostUseHint": "Claude, Codex и другие агенты работают на компьютере даже после отключения телефона",
+  "agentHostTitle": "Служба агентов на компьютере",
+  "agentHostInstalling": "Установка на компьютере…",
+  "agentHostStarting": "Запуск…",
+  "agentHostStopping": "Остановка…",
+  "agentHostRemoving": "Удаление…",
+  "agentHostRunning": "Работает, версия {version}",
+  "@agentHostRunning": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "agentHostUpdating": "Новая версия готова и запустится, когда агенты закончат работу",
+  "agentHostRolledBack": "Не удалось запустить новую версию. Продолжает работать {version}",
+  "@agentHostRolledBack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "agentHostAutostart": "Запускать при включении компьютера",
+  "agentHostAutostartHint": "Запускается автоматически после перезагрузки",
+  "agentHostAutostartLogin": "Запускается при входе в систему и останавливается при выходе",
+  "agentHostAutostartUnsupported": "На этом компьютере автоматический запуск недоступен",
+  "agentHostAutoUpdate": "Обновлять автоматически",
+  "agentHostAutoUpdateHint": "Обновляется вместе с DSH Go, когда агенты не заняты",
+  "agentHostRemove": "Удалить с компьютера",
+  "agentHostRemoveTitle": "Удалить службу агентов с компьютера?",
+  "agentHostRemoveBody": "Агенты остановятся. Программа и запись автозапуска будут удалены. Чаты, каналы и настройки останутся на компьютере.",
+  "agentHostRemoveAction": "Удалить",
+  "agentHostStopTitle": "Остановить агентов на компьютере?",
+  "agentHostStopBody": "Агент ещё работает, и текущий запрос не будет завершён. Чат сохранится.",
+  "agentHostStopAction": "Остановить",
+  "agentHostNoNode": "На компьютере не найден Node.js. Установите версию 22 или новее и попробуйте снова",
+  "agentHostOldNode": "На компьютере установлен Node.js {version}. Нужна версия 22 или новее",
+  "@agentHostOldNode": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "agentHostNoShell": "На компьютере нельзя выполнять команды",
+  "agentHostFailed": "Не удалось запустить службу агентов на компьютере",
+  "agentHostChangeFailed": "Не удалось изменить настройку: {reason}",
+  "@agentHostChangeFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "agent-team": [
+    "maxMembers",
+    "maxTasks",
+    "maxMessageBytes",
+    "disposalTimeoutMs"
+  ],
+  "tool-agent-team": [
+    "interrupt",
+    "freshProvider",
+    "forkProvider"
+  ],
+  "cot-translation": [
+    "provider",
+    "targetLanguage"
+  ],
+  "translator": [
+    "provider",
+    "googleEndpoint",
+    "bingEndpoint",
+    "timeoutMs",
+    "maxTextChars",
+    "maxResponseBytes",
+    "deepseekTimeoutMs",
+    "deepseekMaxOutputTokens"
+  ],
+  "forge": [
+    "activeIntervalMs",
+    "idleIntervalMs",
+    "maxBackoffMs",
+    "fetchTimeoutMs"
+  ],
+  "forge-github": [
+    "ghCommand",
+    "hosts",
+    "timeoutMs",
+    "maxOutputBytes"
+  ],
+  "forge-panel": [
+    "gitCommand",
+    "gitTimeoutMs",
+    "graceMs",
+    "maxOutputBytes",
+    "readinessTimeoutMs",
+    "maxBranches",
+    "worktreePrefix",
+    "maxDiffBytes",
+    "maxUntrackedFiles",
+    "maxCachedDiffBytes"
+  ],
+  "forge-session": [
+    "discoveryTimeoutMs"
+  ],
+  "forge-worktree": [
+    "directory",
+    "namePrefix",
+    "gitCommand",
+    "nodeCommand",
+    "timeoutMs",
+    "graceMs",
+    "maxOutputBytes"
+  ],
+  "worktree": [
+    "directory",
+    "namePrefix",
+    "gitCommand",
+    "nodeCommand",
+    "timeoutMs",
+    "graceMs",
+    "maxOutputBytes"
+  ],
+  "experimental-inspector": [
+    "host",
+    "port",
+    "clientOrigins",
+    "captureFetch",
+    "maxRequestBodyBytes",
+    "maxResponseBodyBytes",
+    "maxBodyChunkBytes",
+    "maxJournalBytes",
+    "maxRetainedRequests",
+    "maxSourceFrameBytes",
+    "maxSourceRecordsPerFrame",
+    "maxQueuedRecords",
+    "maxQueuedBytes",
+    "startupTimeoutMs",
+    "stopTimeoutMs",
+    "clientReconnectBaseMs",
+    "clientReconnectMaxMs",
+    "clientRuntimeTimeoutMs",
+    "queryTimeoutMs",
+    "maxClientRuntimeObjects",
+    "maxClientRuntimeProperties",
+    "maxClientSourceBytes",
+    "maxCordisNodes",
+    "maxDisconnectedCordisTrees"
+  ],
+  "plugin-market": [
+    "indexes",
+    "fetchTimeoutMs",
+    "maxBytes",
+    "cacheTtlMs",
+    "detailMaxBytes",
+    "detailImageMaxBytes",
+    "detailRepositoryMaxBytes",
+    "detailCacheMaxBytes",
+    "detailCacheDir",
+    "detailGitTimeoutMs",
+    "detailNpmFileSources",
+    "detailGitlabHosts"
+  ],
+  "optional-ralph-workflow": [
+    "provider",
+    "maxConcurrentAgents",
+    "maxTotalAgents",
+    "maxItemsPerCall",
+    "syncTimeoutMs"
+  ],
+  "tool-ralph": [
+    "subagentProvider",
+    "maxRounds",
+    "maxHandoffChars",
+    "maxResultChars"
+  ],
+  "optional-session-query-sqlite": [
+    "path",
+    "openAt",
+    "journalMode",
+    "defaultLimit",
+    "maxLimit",
+    "snippetChars",
+    "readWindowMax",
+    "persistedReadConcurrency",
+    "preparedSessionCacheSize"
+  ],
+  "optional-tool-session-query": [
+    "maxSearchResults",
+    "searchTimeoutMs"
+  ],
+  "optional-session-title-all-prompts": [
+    "targetWords",
+    "targetCjkCharacters",
+    "maxInputBytes",
+    "maxOutputTokens",
+    "timeoutMs",
+    "provider",
+    "model"
+  ],
+  "optional-terminal-bash": [
+    "backendType",
+    "shellDialect",
+    "shellPath",
+    "shellArgs",
+    "rows",
+    "cols",
+    "scrollbackLines",
+    "scrollbackMaxBytes",
+    "maxReadBytes",
+    "pollIntervalMs",
+    "exactProbeAfterMs",
+    "idleSilenceMs",
+    "handoffGraceMs",
+    "promptTailGraceMs",
+    "timeoutMs",
+    "disposeGraceMs"
+  ],
+  "optional-terminal-pwsh": [
+    "backendType",
+    "shellDialect",
+    "shellPath",
+    "shellArgs",
+    "rows",
+    "cols",
+    "scrollbackLines",
+    "scrollbackMaxBytes",
+    "maxReadBytes",
+    "pollIntervalMs",
+    "exactProbeAfterMs",
+    "idleSilenceMs",
+    "handoffGraceMs",
+    "promptTailGraceMs",
+    "timeoutMs",
+    "disposeGraceMs"
+  ],
+  "optional-tool-terminal": [
+    "enableRunInBackground",
+    "maxResultBytes"
+  ],
+  "api-speech-to-text": [
+    "maxAudioBytes",
+    "maxDurationSeconds"
+  ],
+  "speech-to-text": [
+    "defaultProvider",
+    "language"
+  ],
+  "speech-to-text-sensevoice": [
+    "providerId",
+    "dataRoot",
+    "modelDirectory",
+    "vadModelPath",
+    "precision",
+    "modelOrigin",
+    "modelOrigins",
+    "modelProbeTimeoutMs",
+    "threads",
+    "segmentSeconds",
+    "vadThreshold",
+    "minSpeechSeconds",
+    "minSilenceSeconds",
+    "vadOnsetPaddingSeconds",
+    "maxAudioBytes",
+    "prepareTimeoutMs",
+    "inferenceTimeoutMs",
+    "idleTimeoutMs",
+    "maxPending",
+    "graceMs",
+    "maxLogBytes",
+    "maxResponseBytes",
+    "progressIntervalMs"
+  ],
+  "action-cards": [
+    "queuedMessageLimit"
+  ]
+}

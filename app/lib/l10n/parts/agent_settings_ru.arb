@@ -1,0 +1,159 @@
+{
+  "agentSettingsTitle": "Настройки агента",
+  "agentSettingsEntryHint": "Вход, ключи API и настройки новых чатов",
+  "agentSettingsSignInGroup": "Аккаунт и вход",
+  "agentSettingsSignIn": "Вход",
+  "agentSettingsApi": "Ключи API",
+  "agentSettingsKeysSaved": "{count, plural, one{Сохранён {count} ключ} few{Сохранено {count} ключа} many{Сохранено {count} ключей} other{Сохранено {count} ключа}}",
+  "@agentSettingsKeysSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agentSettingsDefaults": "Настройки новых чатов",
+  "agentSettingsDefaultsUnknown": "Модель, размышления и разрешения",
+  "agentSettingsDefaultsLater": "Доступно после первого чата",
+  "agentSettingsDefaultsHint": "Применяется только к новым чатам. При выборе «По умолчанию» используются настройки агента {name}.",
+  "@agentSettingsDefaultsHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSettingsDefaultChoice": "Как настроено в {name}",
+  "@agentSettingsDefaultChoice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSettingsUpdate": "Обновить",
+  "agentSettingsUpdateHint": "Эта версия устарела. Обновите её до версии, поддерживаемой DSH Go",
+  "agentSettingsUpdating": "Обновление…",
+  "agentSettingsInstall": "Установить",
+  "agentSettingsUpdateUnsupported": "На этом хосте нельзя обновить {name} автоматически",
+  "@agentSettingsUpdateUnsupported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSettingsGone": "На этом хосте больше нет этого агента",
+  "agentSettingsUnavailable": "Этот хост не поддерживает запуск внешних агентов",
+  "agentSignInAccount": "Вход в аккаунт выполнен",
+  "agentSignInMissing": "Вход не выполнен",
+  "agentSignInUnknown": "Если понадобится войти, агент попросит об этом в чате",
+  "agentSignInMethods": "Способы входа",
+  "agentSignInRunOnHost": "Выполните на хосте: {command}",
+  "@agentSignInRunOnHost": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSignInSwitchAccount": "Сменить аккаунт",
+  "agentSignInSwitchCodex": "Сначала выйдите из текущего аккаунта, затем войдите снова через браузер",
+  "agentSignInSwitchTitle": "Сменить аккаунт?",
+  "agentSignInSwitchBody": "Агент {name} сначала выйдет из текущего аккаунта. До нового входа на хосте не будет активного аккаунта.",
+  "@agentSignInSwitchBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSignInSwitchConfirm": "Сменить",
+  "agentSignInSwitchOnHost": "Выполните эту команду в терминале на хосте и войдите в другой аккаунт.",
+  "agentSignInTerminal": "Войти через терминал на хосте",
+  "agentSignInTerminalOnce": "Достаточно войти один раз для всех следующих чатов",
+  "agentSignInTerminalHint": "Для {name} вход возможен только на хосте. Выполните там эту команду в терминале, следуйте подсказкам, затем откройте чат.",
+  "@agentSignInTerminalHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSignInGoogle": "Войти через Google",
+  "agentSignInGoogleHint": "Войдите в браузере, затем вернитесь с кодом",
+  "agentSignInGooglePaste": "Войдите в браузере, скопируйте код авторизации со страницы и вернитесь сюда",
+  "agentSignInGoogleCode": "Код авторизации или адрес перенаправления",
+  "agentSignInGoogleReopen": "Открыть браузер снова",
+  "agentSignInGoogleCodeInvalid": "Это не похоже на код. Скопируйте код со страницы и попробуйте снова.",
+  "agentSignInTerminalRun": "Выполните эту команду в терминале на хосте и следуйте подсказкам.",
+  "agentSignInDetails": "Подробности",
+  "agentSignInBackToAccount": "Вернуться к входу через аккаунт",
+  "agentSignInBackToAccountHint": "В новых чатах используется аккаунт агента {name}",
+  "@agentSignInBackToAccountHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentSignInUsesAccount": "Новые чаты будут использовать аккаунт",
+  "agentApiKeysSaved": "Сохранённые ключи",
+  "agentApiKeysAdd": "Добавить ключ API",
+  "agentApiKeysEdit": "Изменить ключ API",
+  "agentApiKeysUses": "Новые чаты используют {name}",
+  "@agentApiKeysUses": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentApiKeysLoadFailed": "Не удалось прочитать сохранённые ключи",
+  "agentApiKeysUnsupported": "Этот хост пока не поддерживает ключи API. Обновите на нём DSH Go и попробуйте снова.",
+  "agentsTitle": "Агенты",
+  "agentsReady": "{count, plural, one{Доступен {count} агент} few{Доступно {count} агента} many{Доступно {count} агентов} other{Доступно {count} агента}}",
+  "agentsInUse": "Используется",
+  "agentsUse": "Открыть чат с агентом",
+  "agentsNote": "Агенты для работы с кодом работают на этом хосте. Каждый использует свой аккаунт или ключ API.",
+  "agentsManage": "Управление агентами",
+  "agentsManageHint": "Установка, вход, ключи API и настройки по умолчанию",
+  "agentsInstallHint": "Установить {name} на этом хосте",
+  "agentSignInClaude": "Войти в аккаунт Claude",
+  "agentSignInCode": "Код авторизации",
+  "agentSignInSwitchPaste": "Войти в другой аккаунт через браузер",
+  "agentModeAcceptEdits": "Разрешить правки",
+  "agentModePlan": "Режим планирования",
+  "agentModeBypass": "Без проверок разрешений",
+  "agentModeReadOnly": "Только чтение",
+  "agentModeAuto": "Автоматически",
+  "agentModeFullAccess": "Полный доступ",
+  "agentControlModeAgyDefault": "Самостоятельно изменяет файлы. Перед выполнением команд запрашивает разрешение",
+  "agentControlModeAgyAuto": "Выполняет большинство действий самостоятельно. Перед необратимыми действиями запрашивает разрешение",
+  "agentSettingsDefaultsUnknownModels": "Модель и уровень размышлений",
+  "agentsAfterInstall": "После установки здесь можно войти в аккаунт, настроить ключи API и выбрать модель и разрешения для новых чатов.",
+  "agentsPick": "Выбрать агента",
+  "agentLiveTitle": "Активные сеансы",
+  "agentLiveWaiting": "Ждёт вашего ответа",
+  "agentLiveIdle": "Бездействует",
+  "agentLiveEnd": "Завершить",
+  "agentLiveEndAll": "Завершить все",
+  "agentLiveEndSession": "Завершить сеанс",
+  "agentLiveEndTitle": "Завершить этот сеанс?",
+  "agentLiveEndAllTitle": "{count, plural, one{Завершить {count} сеанс?} few{Завершить {count} сеанса?} many{Завершить {count} сеансов?} other{Завершить сеансы ({count})?}}",
+  "agentLiveEndBody": "Агент ещё работает. Если завершить сеанс, текущий запрос останется без результата. Чат сохранится, и работу можно будет продолжить новым сообщением.",
+  "agentLiveEndFailed": "Не удалось завершить: {detail}",
+  "agentLiveNote": "Агент запускается, когда он нужен в чате, и автоматически останавливается после бездействия. Чат сохраняется, и работу можно продолжить новым сообщением.",
+  "terminalOpenFailed": "Сейчас не удалось открыть терминал",
+  "terminalRunThere": "Выполнить в терминале",
+  "terminalCommandHint": "Открыть терминал в папке этого чата",
+  "agentLiveIdleFor": "{minutes, plural, one{Без активности {minutes} минуту} few{Без активности {minutes} минуты} many{Без активности {minutes} минут} other{Без активности {minutes} минуты}}",
+  "agentLimitsTitle": "Работа и завершение сеансов",
+  "agentLimitsIdle": "Завершать после бездействия",
+  "agentLimitsIdleNow": "Сразу",
+  "agentLimitsIdleMinutes": "{minutes, plural, one{{minutes} минута} few{{minutes} минуты} many{{minutes} минут} other{{minutes} минуты}}",
+  "agentLimitsMax": "Не больше одновременных сеансов",
+  "agentLimitsNote": "Завершается только неактивный сеанс, который нигде не открыт. Работающие сеансы и сеансы, ожидающие вашего ответа, не завершаются.",
+  "agentLimitsFailed": "Не удалось изменить настройку: {detail}",
+  "agentModeDontAsk": "Не запрашивать разрешение"
+}

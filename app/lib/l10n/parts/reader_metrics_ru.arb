@@ -1,0 +1,10 @@
+{
+  "readerTokenTotal": "Токенов: {total}",
+  "@readerTokenTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  }
+}

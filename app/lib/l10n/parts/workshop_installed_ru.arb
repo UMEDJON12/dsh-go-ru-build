@@ -1,0 +1,61 @@
+{
+  "workshopInstalledEmptyTitle": "Пока ничего из мастерской",
+  "workshopInstalledEmptyMessage": "Питомцы и Киты из «Обзора» появятся здесь.",
+  "workshopInstalledEmptyAction": "Обзор",
+  "workshopInstalledLoadFailedTitle": "Не удаётся прочитать установленное",
+  "workshopInstalledLoadStale": "Не удалось заново прочитать телефон. Показан прошлый результат.",
+  "workshopInstalledCatalogStale": "Данные об обновлениях и отзывах могут быть устаревшими.",
+  "workshopInstalledCatalogUnknown": "Данные об обновлениях и отзывах сейчас недоступны.",
+  "workshopInstalledStatusUpdate": "Есть обновление",
+  "workshopInstalledStatusWithdrawn": "Эта версия отозвана",
+  "workshopInstalledStatusOtherOrigin": "Из другой мастерской",
+  "workshopInstalledStatusNotListed": "Сейчас нет в мастерской",
+  "workshopInstalledStatusCompanionOff": "Киты сейчас отключены",
+  "workshopInstalledStatusRewritten": "Отличается от той же версии в мастерской",
+  "workshopInstalledStatusRemoving": "Удаление…",
+  "workshopInstalledStatusRemoveFailed": "Не удалось удалить",
+  "workshopInstalledStatusRemoved": "Удалено",
+  "workshopInstalledIssueBroken": "Пакет повреждён",
+  "workshopInstalledIssueUnreadable": "Пакет не читается",
+  "workshopInstalledIssueRecord": "Запись об установке не совпадает",
+  "workshopInstalledIssueOther": "С этим элементом что-то не так",
+  "workshopInstalledNoteBroken": "Пакет повреждён и может не работать.",
+  "workshopInstalledNoteUnreadable": "Не удалось прочитать файлы пакета.",
+  "workshopInstalledNoteRecord": "Его запись об установке не совпадает.",
+  "workshopInstalledNoteOther": "С этим элементом что-то не так, больше ничего прочитать нельзя.",
+  "workshopInstalledNoteUntrusted": "Запись об установке ненадёжна, поэтому удалить отсюда нельзя.",
+  "workshopInstalledNoteOtherOrigin": "Это из другой мастерской, поэтому обновления здесь не проверить.",
+  "workshopInstalledNoteNotListed": "Сейчас в мастерской его нет. Копия на этом телефоне не затронута.",
+  "workshopInstalledNoteRewritten": "Та же версия в мастерской отличается по содержимому. Копия на этом телефоне не изменена.",
+  "workshopInstalledNoteMinApp": "Версия в мастерской требует более нового приложения.",
+  "workshopInstalledNoteUnavailable": "Версию из мастерской сейчас установить нельзя.",
+  "workshopInstalledNoteGone": "Этого элемента больше нет на телефоне.",
+  "workshopInstalledNoteUnread": "Записи об установке на этом телефоне сейчас не читаются. Это состояние на недавний момент.",
+  "workshopInstalledRemoveFailed": "Не удалось удалить. {reason}",
+  "@workshopInstalledRemoveFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopInstalledFactKind": "Тип",
+  "workshopInstalledFactId": "ID элемента",
+  "workshopInstalledFactOrigin": "Источник",
+  "workshopInstalledFactLocalId": "Локальный ID",
+  "workshopInstalledRemoveTitle": "Удалить «{title}»?",
+  "@workshopInstalledRemoveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopInstalledRemoveMessage": "Копия на этом телефоне будет удалена. Чтобы пользоваться снова, получите её заново из мастерской.",
+  "workshopInstalledRemoveNoReinstall": "Сейчас его нет в мастерской, так что вернуть может не получиться.",
+  "workshopInstalledRemovedRefreshIssue": "Удалено, но список не обновился. Потяните вниз, чтобы обновить.",
+  "workshopInstalledRemovedLocalIssue": "Удалено, но кое-где данные не обновились. Перезапустите приложение, чтобы их обновить.",
+  "workshopInstalledDismissFailure": "Понятно",
+  "workshopInstalledShareSetup": "Поделиться моим набором",
+  "workshopInstalledShareSetupHint": "Один код для установленных материалов «Мастерской» и плагинов"
+}

@@ -1,0 +1,7 @@
+{
+  "ru210CompanionServiceUrl": "服务地址（URL）",
+  "ru210CompanionApiKey": "API 密钥",
+  "ru210CompanionModelsUnavailable": "无法加载模型。请检查服务地址与 API 密钥后重试。",
+  "ru210CompanionTestFailed": "无法验证连接。请检查服务地址与模型名称后重试。",
+  "ru210ComputerDshStartFailed": "无法在电脑上启动 DSH。请检查电脑上的 DSH 后重试。"
+}

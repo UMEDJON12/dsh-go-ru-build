@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="remote_background_channel">Удалённое подключение</string>
+  <string name="remote_background_notification">Помогает поддерживать удалённое подключение активным в фоне.</string>
+</resources>

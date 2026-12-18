@@ -1,0 +1,31 @@
+{
+  "count_source": 448,
+  "count_retained": 433,
+  "russian_values": 433,
+  "russian_plurals": [
+    "plurals/notify_reminder_count",
+    "plurals/notify_reminders",
+    "plurals/overlay_seconds",
+    "plurals/overlay_seconds_remaining",
+    "plurals/phone_log_clipboard_write",
+    "plurals/phone_log_type"
+  ],
+  "not_retained": [
+    "string/overlay_pause",
+    "string/overlay_paused",
+    "string/pet_ask_hold_to_talk",
+    "string/pet_ask_mic_failed",
+    "string/pet_ask_mic_permission",
+    "string/phone_notice_open_url_in",
+    "string/phone_open_channel",
+    "string/phone_open_notice",
+    "string/phone_scope_busy",
+    "string/phone_scope_history_full",
+    "string/phone_scope_mode_mismatch",
+    "string/phone_system_confirm_unknown",
+    "string/phone_system_unknown_app",
+    "string/phone_tap_open",
+    "string/safe_stop_engine_first"
+  ],
+  "manual_check": []
+}

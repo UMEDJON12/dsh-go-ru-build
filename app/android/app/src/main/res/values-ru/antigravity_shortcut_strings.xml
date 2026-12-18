@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="antigravity_quota_replace_title">Заменить ярлык «Узнать лимит Gemini»?</string>
+    <string name="antigravity_quota_replace_message">Прежний файл будет сохранён в той же папке под именем main.lua.bak. Новый ярлык откроет экран DSH Go RU, на котором можно проверить лимит.</string>
+    <string name="antigravity_quota_replace_confirm">Сохранить копию и заменить</string>
+    <string name="antigravity_quota_replace_cancel">Отмена</string>
+</resources>

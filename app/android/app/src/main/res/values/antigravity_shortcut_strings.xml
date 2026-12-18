@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="antigravity_quota_replace_title">Replace the Gemini quota shortcut?</string>
+    <string name="antigravity_quota_replace_message">The previous file will be backed up as main.lua.bak in the same folder. The new shortcut opens DSH Go RU, where you can check your quota.</string>
+    <string name="antigravity_quota_replace_confirm">Back up and replace</string>
+    <string name="antigravity_quota_replace_cancel">Cancel</string>
+</resources>

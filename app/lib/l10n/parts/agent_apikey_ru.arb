@@ -1,0 +1,65 @@
+{
+  "agentApiKeyUseAccount": "Войти в аккаунт",
+  "agentApiKeyAccountSignedIn": "Вход выполнен",
+  "agentApiKeyAccountBrowser": "Войти в ChatGPT в браузере",
+  "agentApiKeyUse": "Использовать ключ API",
+  "agentApiKeyClaudeHint": "Anthropic или совместимый провайдер, например DeepSeek, Kimi или Zhipu",
+  "agentApiKeyCodexHint": "OpenAI или сервис, совместимый с Responses API",
+  "agentApiKeyUseGemini": "Использовать ключ Gemini API",
+  "agentApiKeyGeminiHint": "Ключ, созданный в Google AI Studio",
+  "agentApiKeyGeminiHelper": "Создаётся в Google AI Studio. Хранится только на хосте и больше не показывается",
+  "agentApiKeyNewChatsOnly": "Изменения применяются только к новым чатам. В открытых чатах настройки не меняются.",
+  "agentApiKeySwitched": "Новые чаты будут использовать ключ API {name}",
+  "@agentApiKeySwitched": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentApiKeySwitchFailed": "Не удалось переключить: {reason}",
+  "@agentApiKeySwitchFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "agentApiKeyRemoveTitle": "Удалить ключ API {name}?",
+  "@agentApiKeyRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentApiKeyRemoveBody": "Ключ также будет удалён с хоста. Открытые чаты не изменятся.",
+  "agentApiKeyProvider": "Провайдер",
+  "agentApiKeyOfficial": "Официальный",
+  "agentApiKeyCustom": "Пользовательский",
+  "agentApiKeyCustomClaudeHint": "Адрес API, совместимого с Anthropic",
+  "agentApiKeyCustomCodexHint": "Адрес API, совместимого с OpenAI Responses API",
+  "agentApiKeyUrlInvalid": "Введите адрес https:// без данных для входа, параметров запроса и ключа",
+  "agentApiKeyMissing": "Введите ключ API",
+  "agentApiKeyInvalid": "В ключе не должно быть пробелов или символов вне ASCII",
+  "agentApiKeyStaysOnHost": "Хранится только на хосте и больше не показывается",
+  "agentApiKeyReplaces": "Заменит сохранённый ключ ({tail})",
+  "@agentApiKeyReplaces": {
+    "placeholders": {
+      "tail": {
+        "type": "String"
+      }
+    }
+  },
+  "agentApiKeyModel": "Модель (необязательно)",
+  "agentApiKeyModelHint": "Оставьте пустым, чтобы использовать модель провайдера по умолчанию",
+  "agentApiKeySaving": "Сохранение…",
+  "agentApiKeySaveFailed": "Не удалось сохранить: {reason}",
+  "@agentApiKeySaveFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+// ACP settings compatibility test: real installed host and vendor adapter,
+// only the credential-free subprocess is a protocol fixture.
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+for (const subdir of ['agent-host', 'bridge/dsh-go-bridge']) {
+  const base = new URL('../runtime/' + subdir + '/lib/', import.meta.url);
+  const vendor = await import(new URL('vendor/agent-backends/agent-backends.mjs', base));
+  const { AgentHub } = await import(new URL('agents/hub.js', base));
+  const { createAgentCommands, runAgentCommand } = await import(new URL('agents/commands.js', base));
+  test(subdir + ': same saved ACP session receives and restores the chosen thinking level', async t => {
+    const root = mkdtempSync(join(tmpdir(), 'dsh-acp-level-'));
+    const script = join(root, 'agy.mjs');
+    const history = join(root, 'events.jsonl');
+    const backendId = 'acp:agy';
+    const key = backendId + '/saved-conversation';
+    const hubs = [];
+    t.after(async () => {
+      await Promise.all(hubs.map(h => h.dispose()));
+      rmSync(root, { recursive: true, force: true });
+    });
+    writeFileSync(script, String.raw`
+import assert from 'node:assert/strict';
+import { appendFileSync } from 'node:fs';
+import { createInterface } from 'node:readline';
+if (process.argv.includes('--version')) { console.log('agy 1.5.32'); process.exit(0); }
+const history = process.argv[2];
+let current = 'medium';
+const config = () => [
+  { type: 'select', id: 'model', category: 'model', currentValue: 'gemini-4-hydrogen',
+    options: [{ value: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen' }] },
+  { type: 'select', id: 'reasoning_effort', category: 'thought_level', currentValue: current,
+    options: ['low','medium','high','xhigh'].map(value => ({value, name:value})) },
+];
+for await (const line of createInterface({input:process.stdin})) {
+  const { id, method, params } = JSON.parse(line);
+  const send = result => console.log(JSON.stringify({ jsonrpc:'2.0', id, result }));
+  const note = details => appendFileSync(history, JSON.stringify({ method, ...details }) + '\n');
+  if (method === 'initialize') {
+    send({ protocolVersion: 1, agentCapabilities: { sessionCapabilities: { resume: {} } } });
+  } else if (method === 'session/resume') {
+    assert.equal(params.sessionId, 'saved-conversation');
+    note({ sessionId:params.sessionId });
+    send({ sessionId:params.sessionId, configOptions:config() });
+  } else if (method === 'session/set_config_option') {
+    assert.equal(params.sessionId, 'saved-conversation');
+    assert.equal(params.configId, 'reasoning_effort');
+    assert.ok(['low','medium','high','xhigh'].includes(params.value));
+    note({ sessionId:params.sessionId, value:params.value });
+    current = params.value;
+    send({ configOptions:config() });
+  } else {
+    // No unexpected prompt, tool, session/new or authentication is allowed.
+    assert.fail(method);
+  }
+}
+`);
+    const agy = vendor.ACP_PRESETS.find(spec => spec.key === 'agy');
+    const options = {
+      dataRoot: join(root, 'data'),
+      load: async () => ({
+        ...vendor,
+        ACP_PRESETS: [{ ...agy, command: process.execPath, args: [script, history], versionArgs: [script, '--version'] }],
+      }),
+    };
+    const make = () => {
+      const h = new AgentHub(options);
+      hubs.push(h);
+      return h;
+    };
+    const resume = hub => hub.start({ backendId, target: { kind: 'resume', sessionId: 'saved-conversation', cwd: root } });
+    const original = make();
+    assert.throws(() => original.attach(key, () => {}), { code:'not-live' });
+    assert.equal(await resume(original), key);
+    const set = effort => runAgentCommand(createAgentCommands(original), { id: 1, op: 'effort', key, effort });
+    const replied = await set('low');
+    assert.equal(replied.ok, true);
+    const after = (await original.prepareAttachment(key))(() => {});
+    assert.equal(after.capabilities.effort.current, 'low');
+    after.detach();
+    assert.equal((await set(null)).ok, false);
+    await original.dispose();
+    const following = make();
+    assert.equal(await resume(following), key);
+    const restored = (await following.prepareAttachment(key))(() => {});
+    assert.equal(restored.capabilities.effort.current, 'low');
+    restored.detach();
+    const calls = readFileSync(history, 'utf8').trim().split('\n').map(JSON.parse);
+    assert.deepEqual(calls.map(({method}) => method), [
+      'session/resume','session/set_config_option','session/resume','session/set_config_option',
+    ]);
+    assert.ok(calls.every(row => row.sessionId === 'saved-conversation'));
+  });
+}

@@ -1,0 +1,85 @@
+{
+  "androidShellTitle": "Команды Android",
+  "androidShellEntryHint": "Отдельный канал системных команд, по умолчанию выключен",
+  "androidShellSubtitle": "Запускайте системные команды Android на этом телефоне через Shizuku или прямой ADB, а не bash в Ubuntu.",
+  "androidShellEnable": "Разрешить команды Android",
+  "androidShellEnableHint": "Отдельный переключатель, не зависит от режима «не беспокоить» и подтверждения экрана. Он только добавляет канал команд Android; инструменты Ubuntu, такие как bash и run_code, продолжают работать, и оба варианта можно использовать одновременно.",
+  "androidShellConfirmationNote": "Каждая команда требует подтверждения и может изменить системные настройки и файлы.",
+  "androidShellMasterOff": "Сначала включите «Управление телефоном» на предыдущей странице.",
+  "androidShellRiskTitle": "Разрешить системные команды Android?",
+  "androidShellRiskBody": "Команды выполняются с фактическим UID выбранного канала и могут менять приложения, системные настройки и общие файлы. Правила для приложений на экране не защитят от них полностью. Каждая команда по-прежнему требует отдельного нативного подтверждения. Разрешайте только те команды, которые понимаете и которым доверяете.",
+  "androidShellRiskAction": "Разрешить команды Android",
+  "androidShellBackend": "Способ подключения",
+  "androidShellDetails": "Подробности",
+  "androidShellReady": "Подключено",
+  "androidShellShizukuHint": "Используйте установленный запущенный Shizuku с явной авторизацией. Android 14, специальные возможности и режим «не беспокоить» не требуются.",
+  "androidShellAdb": "Прямой ADB",
+  "androidShellAdbHint": "Подключается к беспроводной отладке этого телефона с приватным ADB-идентификатором приложения. Другие устройства не затрагиваются.",
+  "androidShellInstalled": "Shizuku установлен",
+  "androidShellRunning": "Shizuku запущен",
+  "androidShellGranted": "Shizuku авторизован",
+  "androidShellPaired": "ADB сопряжён",
+  "androidShellConnected": "ADB подключён",
+  "androidShellAuthorize": "Запросить авторизацию Shizuku",
+  "androidShellAuthorizeHint": "Установите и запустите Shizuku, затем нажмите эту кнопку, чтобы авторизовать dsh-Go. Открытие или обновление страницы не запрашивает разрешение.",
+  "androidShellStatus": "Статус выполнения",
+  "androidShellUid": "Фактический UID",
+  "androidShellUidUnknown": "Ещё не сообщён",
+  "androidShellRefresh": "Обновить статус",
+  "androidShellStop": "Остановить выполнение команд Android",
+  "androidShellStopHint": "Отменить текущие команды и остановить отдельное выполнение Shell, не отключая управление экраном.",
+  "androidShellPairingGuide": "В параметрах разработчика включите «Беспроводная отладка» и выберите «Подключение устройства с помощью кода сопряжения». Код применяется только для этого сопряжения, не сохраняется и не пишется в журнал.",
+  "androidShellStartPairing": "Открыть руководство по сопряжению",
+  "androidShellPair": "Ввести код сопряжения",
+  "androidShellPairSubmit": "Сопрячь",
+  "androidShellPairCode": "Шестизначный код сопряжения",
+  "androidShellPairPort": "Порт сопряжения (необязательно)",
+  "androidShellPairPortHint": "Укажите порт из окна сопряжения, а не порт подключения с главной страницы беспроводной отладки. Оставьте пустым для автоопределения.",
+  "androidShellConnect": "Подключить ADB",
+  "androidShellConnectChannel": "Подключить выбранный канал",
+  "androidShellConnectPort": "Порт подключения (необязательно)",
+  "androidShellConnectPortHint": "Укажите порт из пункта «IP-адрес и порт» на главной странице беспроводной отладки, а не порт сопряжения. Подключается только этот телефон. Оставьте пустым для автоопределения.",
+  "androidShellErrorCode": "Код ошибки: {code}",
+  "@androidShellErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "androidShellLimits": "До {seconds} секунд и {bytes} байт вывода на команду",
+  "@androidShellLimits": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "androidShellErrorDisabled": "Выполнение команд Android отключено.",
+  "androidShellErrorNotConnected": "Выбранный канал не подключён.",
+  "androidShellErrorShizukuMissing": "Сначала установите Shizuku.",
+  "androidShellErrorShizukuStopped": "Запустите Shizuku, затем обновите статус.",
+  "androidShellErrorPermissionRequired": "Требуется явная авторизация в Shizuku.",
+  "androidShellErrorAdbNotPaired": "Сначала сопрягите телефон с беспроводной отладкой, затем подключите ADB.",
+  "androidShellErrorConnectFailed": "Подключение не удалось. Проверьте выбранный канал и текущий порт беспроводной отладки, затем повторите.",
+  "androidShellErrorIdentityChanged": "Идентификатор канала изменился. Остановите Android Shell, затем повторите авторизацию или подключение.",
+  "androidShellErrorHelperStartFailed": "Вспомогательный процесс для выполнения команд Android не запустился. Команда не выполнена.",
+  "androidShellErrorBusy": "Другая операция ещё выполняется. Повторите позже или сначала остановите Android Shell.",
+  "androidShellErrorInvalidArguments": "Неверный ввод. Нужен шестизначный код сопряжения и порт от 1 до 65535.",
+  "androidShellErrorCancelled": "Операция отменена.",
+  "androidShellErrorTimeout": "Время ожидания истекло. Сначала проверьте результат; не повторяйте отправленную команду автоматически.",
+  "androidShellErrorConfirmationDenied": "Команда не подтверждена.",
+  "androidShellErrorCleanupFailed": "Очистка при остановке не завершена. Повторите остановку, прежде чем выполнять новые команды.",
+  "androidShellErrorLocked": "Телефон заблокирован. Разблокируйте его и повторите.",
+  "androidShellErrorConfirmationUnavailable": "Не удаётся показать нативное подтверждение. Вернитесь в приложение и проверьте разрешение на уведомления.",
+  "androidShellErrorTransportLost": "Канал отключился. Сначала проверьте результат; не повторяйте отправленную команду автоматически. При необходимости подключитесь заново.",
+  "androidShellErrorProtocolMismatch": "Нативный модуль не поддерживает этот протокол Shell. Обновите приложение.",
+  "androidShellErrorNativeUnavailable": "Нативный модуль выполнения команд Android недоступен в этой сборке.",
+  "androidShellErrorInvalidResponse": "Не получен корректный нативный статус. Обновите статус или приложение.",
+  "androidShellErrorStopped": "Этот раунд завершён или приостановлен. Включите выполнение команд Android снова и повторите.",
+  "androidShellErrorStopFailed": "Остановка не подтверждена. Обновите статус и повторите остановку.",
+  "androidShellErrorUnknown": "Не удалось подтвердить результат. Сначала проверьте его; не повторяйте отправленную команду автоматически."
+}
