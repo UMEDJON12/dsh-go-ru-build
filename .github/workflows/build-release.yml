@@ -20,7 +20,7 @@ permissions:
 jobs:
   build-release:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
 
     steps:
       - name: Checkout repository
@@ -48,12 +48,16 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-dsh-
 
-      - name: Install Android Build Tools 35
+      - name: Install Android SDK, Build Tools 36, and NDK 28.2
         run: |
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
-          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" > /dev/null
-          echo "BT=$SDK_ROOT/build-tools/35.0.0" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --install 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358' > /dev/null
+          NDK="$SDK_ROOT/ndk/28.2.13676358"
+          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
+          echo "BT=$SDK_ROOT/build-tools/36.0.0" >> "$GITHUB_ENV"
 
       - name: Download runtime asset from build-assets release
         env:
@@ -78,6 +82,7 @@ jobs:
       - name: Get Flutter packages and build release APK
         working-directory: app
         run: |
+          export GRADLE_OPTS="-Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
           flutter pub get
           flutter build apk --release --target-platform android-arm64 --android-skip-build-dependency-validation
 
