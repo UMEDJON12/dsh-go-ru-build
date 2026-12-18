@@ -44,15 +44,18 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Cache Gradle
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Cache Flutter pub packages
         uses: actions/cache@v4
         with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-dsh-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('app/pubspec.lock') }}
           restore-keys: |
-            ${{ runner.os }}-gradle-dsh-
+            ${{ runner.os }}-pub-
 
       - name: Install Android SDK, Build Tools 36, and NDK 28.2
         run: |
@@ -91,7 +94,7 @@ jobs:
           export GRADLE_OPTS="-Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
           (cd app && flutter pub get)
           chmod +x app/android/gradlew 2>/dev/null || true
-          (cd app/android && ./gradlew --no-daemon assembleRelease -Ptarget-platform=android-arm64)
+          (cd app/android && ./gradlew --no-daemon --build-cache assembleRelease -Ptarget-platform=android-arm64)
 
       - name: Verify APK (apksigner, aapt2)
         run: |
