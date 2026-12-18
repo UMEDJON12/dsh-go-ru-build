@@ -72,8 +72,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           mkdir -p runtime/out/arm64-v8a/assets/runtime
+          gh release download build-assets -p "runtime-arm64-meta.tar.gz" -D /tmp --clobber
+          tar -xzf /tmp/runtime-arm64-meta.tar.gz -C .
+          rm -f /tmp/runtime-arm64-meta.tar.gz
           gh release download build-assets -p "rootfs-arm64-v8a.tar.xz" -D runtime/out/arm64-v8a/assets/runtime --clobber
+          python3 -I tooling/check_runtime_bundle.py arm64
 
       - name: Restore signing keys from Secrets
         env:
