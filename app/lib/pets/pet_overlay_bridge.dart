@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../companion/companion_float.dart';
+import '../state/agent_backend_state.dart';
 import '../state/android_features.dart';
 import '../state/live_activity_state.dart';
 import '../state/notify_state.dart';
@@ -34,6 +35,11 @@ final petOverlayBridgeProvider = Provider<void>((ref) {
   final os = ref.read(operatingSystemProvider);
   if (os == 'ios' || os == 'android') {
     ref.read(notifyChannelProvider).onLiveStop((host, session) async {
+      final ext = ref.read(agentChatProvider);
+      if (ext.running && session != null && ext.sessionId == session) {
+        await ref.read(agentChatProvider.notifier).stop();
+        return true;
+      }
       final fallback = ref.read(petStateProvider).target;
       final resolvedHost = host ?? fallback?.host.encode();
       final resolvedSession = session ?? fallback?.sessionId;

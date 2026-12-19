@@ -10,8 +10,10 @@ import '../notify/live_activity.dart';
 import '../notify/live_art.dart';
 import '../pets/pet_signals.dart';
 import '../pets/pet_state.dart';
+import 'agent_backend_state.dart';
 import 'android_features.dart';
 import 'appearance_state.dart';
+import 'hosts_state.dart';
 import 'locale_state.dart';
 import 'notify_state.dart';
 
@@ -20,15 +22,96 @@ export '../notify/live_activity.dart';
 /// Titles seen running or focused, so a finished conversation keeps its name.
 final _liveTitlesProvider = Provider<Map<PetTarget, String>>((ref) => <PetTarget, String>{});
 
+String _externalEngineLabel(String backendId) => switch (backendId) {
+  'codex' => 'Codex',
+  'acp:agy' => 'Google Antigravity',
+  _ => backendId,
+};
+
+final _externalLiveSnapshotProvider = Provider<
+  ({
+    bool running,
+    bool waitingApproval,
+    bool waitingQuestion,
+    String backendId,
+    String? sessionId,
+    String? title,
+    DateTime? since,
+  })
+>((ref) {
+  final view = ref.watch(
+    agentChatProvider.select(
+      (v) => (
+        running: v.running,
+        waitingApproval: v.approvals.isNotEmpty,
+        waitingQuestion: v.questions.isNotEmpty,
+        backendId: v.backendId,
+        sessionId: v.sessionId,
+        title: v.title,
+        since: v.turns.lastOrNull?.start ?? v.pending?.time,
+      ),
+    ),
+  );
+  return view;
+});
+
+LiveActivity? _externalLiveActivityOf(
+  ({
+    bool running,
+    bool waitingApproval,
+    bool waitingQuestion,
+    String backendId,
+    String? sessionId,
+    String? title,
+    DateTime? since,
+  }) ext,
+  HostRef host,
+) {
+  final waiting = ext.waitingApproval || ext.waitingQuestion;
+  if (!ext.running && !waiting) return null;
+  final l10n = appL10n;
+  final rawTitle = ext.title?.trim();
+  final title = (rawTitle != null && rawTitle.isNotEmpty) ? rawTitle : _externalEngineLabel(ext.backendId);
+  final target = (ext.sessionId != null && ext.sessionId!.isNotEmpty) ? PetTarget(host, ext.sessionId!) : null;
+  if (waiting) {
+    final question = ext.waitingQuestion && !ext.waitingApproval;
+    return LiveActivity(
+      kind: LiveKind.waiting,
+      title: title,
+      text: question ? l10n.commonWaitingAnswer : l10n.commonWaitingApproval,
+      chip: question ? l10n.liveChipQuestion : l10n.liveChipApproval,
+      focusChip: question ? l10n.liveFocusChipQuestion : l10n.liveFocusChipApproval,
+      publicText: l10n.livePublicWaiting,
+      mood: PetStateName.notification,
+      since: ext.since,
+      target: target,
+      hasActiveRuns: true,
+    );
+  }
+  return LiveActivity(
+    kind: LiveKind.running,
+    title: title,
+    text: l10n.liveWorking,
+    chip: l10n.liveChipWorking,
+    focusChip: l10n.liveFocusChipWorking,
+    publicText: l10n.livePublicRunning,
+    mood: PetStateName.working,
+    since: ext.since,
+    target: target,
+    hasActiveRuns: true,
+  );
+}
+
 /// What the live activity shows now; null: nothing. Reads the pet's own
-/// signals, so it sees exactly what the pet sees.
+/// signals, so it sees exactly what the pet sees, and falls back to the
+/// active external agent chat (Codex / Google Antigravity) when running.
 final liveActivityProvider = Provider<LiveActivity?>((ref) {
   ref.watch(appLanguageProvider);
   final signals = ref.watch(petSignalsProvider);
   final titles = ref.watch(_liveTitlesProvider);
   learnLiveTitles(titles, signals.runs, focus: signals.focus);
   final prefs = ref.watch(notifyPrefsProvider);
-  return liveActivityOf(
+  final dsh = liveActivityOf(
     pet: ref.watch(petStateProvider),
     runs: signals.runs,
     pending: signals.pending,
@@ -37,6 +120,10 @@ final liveActivityProvider = Provider<LiveActivity?>((ref) {
     showDone: prefs.done,
     showFailed: prefs.failed,
   );
+  if (dsh != null && (dsh.kind == LiveKind.running || dsh.kind == LiveKind.waiting)) return dsh;
+  final ext = ref.watch(_externalLiveSnapshotProvider);
+  final host = ref.watch(activeHostProvider);
+  return _externalLiveActivityOf(ext, host) ?? dsh;
 });
 
 /// What `dsh/notify` is told: off with notifications or the switch, else the
@@ -46,12 +133,16 @@ final livePushProvider = Provider<LivePush>((ref) {
   final os = ref.watch(operatingSystemProvider);
   final enabled = ref.watch(notifyPrefsProvider.select((p) => p.enabled && p.live));
   final activity = enabled ? ref.watch(liveActivityProvider) : null;
+  final ext = enabled ? ref.watch(_externalLiveSnapshotProvider) : null;
   final hasActiveRuns = enabled
-      ? (activity?.hasActiveRuns ?? ref.watch(petSignalsProvider.select((s) => s.runs.isNotEmpty)))
+      ? (activity?.hasActiveRuns ??
+            (ext?.running == true || ref.watch(petSignalsProvider.select((s) => s.runs.isNotEmpty))))
       : false;
   final target = activity?.target;
+  final extCanStop =
+      ext != null && ext.running && ext.sessionId != null && target != null && target.sessionId == ext.sessionId;
   final canStop = os == 'android'
-      ? ref.watch(petStateProvider.select((s) => s.canStop && target != null && s.target == target))
+      ? (extCanStop || ref.watch(petStateProvider.select((s) => s.canStop && target != null && s.target == target)))
       : null;
   final accentArgb = os == 'android' ? ref.watch(accentProvider).seed.toARGB32() : null;
   final locale = AppLocale.current.languageCode;
@@ -87,7 +178,7 @@ final iosLiveProvider = Provider<IosLive>((ref) {
     tint: accent.seed.toARGB32(),
     tintDark: accent.seedDark.toARGB32(),
     canStop: canStop,
-    locale: AppLocale.isEnglish ? 'en' : 'zh',
+    locale: AppLocale.current.languageCode,
   );
 });
 

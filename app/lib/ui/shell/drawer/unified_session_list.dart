@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';
@@ -427,6 +428,7 @@ Future<void> editUnifiedDrawerRow(
         if (!stillOwner()) return;
       }
       await notifier.rename(row.identity, title);
+      if (context.mounted) unawaited(SemanticsService.announce(title.trim(), Directionality.of(context)));
     } else {
       final pin = action == UnifiedDrawerAction.pin;
       // A DSH row may stand for several already pinned reply variants.
@@ -446,18 +448,21 @@ Future<void> editUnifiedDrawerRow(
       } else {
         await notifier.setPinnedBatch(targets.map((id) => UnifiedChatKey(row.key.host, row.key.agentEngine, id)), pin);
       }
+      if (context.mounted) {
+        unawaited(
+          SemanticsService.announce(pin ? l10n.shellPinned : l10n.shellUnpin, Directionality.of(context)),
+        );
+      }
     }
   } catch (_) {
     if (!context.mounted || !currentScope()) return;
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        content: Text(switch (action) {
-          UnifiedDrawerAction.rename => l10n.shellRenameFailed,
-          UnifiedDrawerAction.pin => l10n.shellPinFailed,
-          UnifiedDrawerAction.unpin => l10n.shellUnpinFailed,
-        }),
-      ),
-    );
+    final msg = switch (action) {
+      UnifiedDrawerAction.rename => l10n.shellRenameFailed,
+      UnifiedDrawerAction.pin => l10n.shellPinFailed,
+      UnifiedDrawerAction.unpin => l10n.shellUnpinFailed,
+    };
+    unawaited(SemanticsService.announce(msg, Directionality.of(context)));
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(msg)));
   } finally {
     owner?.close();
   }
