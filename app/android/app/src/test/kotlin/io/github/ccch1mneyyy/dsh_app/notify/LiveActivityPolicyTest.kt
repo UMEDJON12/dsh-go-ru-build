@@ -16,6 +16,13 @@ class LiveActivityPolicyTest {
         publicText = "DSH is working",
     )
 
+    @Test fun canPostLiveActivityAllowsOngoingShadeFallback() {
+        assertTrue(canPostLiveActivity(enabled = true, notificationsAllowed = true))
+        assertFalse(canPostLiveActivity(enabled = false, notificationsAllowed = true))
+        assertFalse(canPostLiveActivity(enabled = true, notificationsAllowed = false))
+        assertFalse(canPostLiveActivity(enabled = false, notificationsAllowed = false))
+    }
+
     @Test fun nullTransitionHoldsOnlyForActiveRunningAndCancelsOtherwise() {
         val running = content(LiveContent.Kind.RUNNING)
         // Normal turn-end gap while waiting for Dart's 1.5s doneHold -> HOLD to prevent flicker.

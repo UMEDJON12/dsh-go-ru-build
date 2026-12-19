@@ -33,6 +33,12 @@ import io.github.ccch1mneyyy.dsh_app.runtime.DshService
 import io.github.ccch1mneyyy.dsh_app.runtime.VendorSettings
 import io.github.ccch1mneyyy.dsh_app.theme.ThemeAccent
 
+/** Pure decision for whether [LiveActivity] may post (ongoing shade fallback when promotion/Focus is unavailable). */
+internal fun canPostLiveActivity(
+    enabled: Boolean,
+    notificationsAllowed: Boolean,
+): Boolean = enabled && notificationsAllowed
+
 /** Decision for a null (idle) update while an island notification may be active. */
 internal enum class LiveNullAction { CANCEL_NOW, HOLD }
 
@@ -607,7 +613,7 @@ object LiveActivity {
             shownKey = null
         }
         checkIsland(ctx, fresh = forced)
-        val permitted = enabled(ctx) && (canPromote(ctx) || XiaomiFocus.allowed(ctx))
+        val permitted = canPostLiveActivity(enabled = enabled(ctx), notificationsAllowed = posts(ctx))
         val content = if (permitted) LiveContent.pick(phoneContent(ctx), agent) else null
         if (content == null) {
             when (decideNullTransition(permitted, explicitClear, shown, fromHoldTimeout)) {
