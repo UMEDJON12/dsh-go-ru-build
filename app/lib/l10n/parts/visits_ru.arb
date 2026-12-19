@@ -1,69 +1,26 @@
 {
-  "visitCalendarTitle": "Дни посещений",
+  "visitCalendarTitle": "Дни визитов",
   "visitStreakLabel": "Подряд",
   "visitDaysUnit": "{count, plural, one{день} few{дня} many{дней} other{дня}}",
-  "@visitDaysUnit": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "visitThisMonth": "В этом месяце",
+  "visitThisMonth": "За месяц",
   "visitInAll": "Всего",
   "visitMonthPrevious": "Предыдущий месяц",
   "visitMonthNext": "Следующий месяц",
-  "visitDayCame": "{date}, посещение отмечено",
-  "@visitDayCame": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "visitMilestoneFirst": "Твой первый пузырёк. Добро пожаловать к морю!",
-  "visitMilestone3": "Три дня подряд. Кит запомнил тебя.",
-  "visitMilestone7": "Целая неделя. На берегу появилось знакомое лицо.",
-  "visitMilestone14": "Две недели подряд. Даже волны тебя узнают.",
-  "visitMilestone30": "Тридцать дней. Пузырьков накопилось на целый месяц.",
-  "visitMilestone100": "Сто дней. Теперь и тебе принадлежит частичка этого моря.",
-  "visitMilestone365": "Целый год. Спасибо за каждый день.",
-  "visitTopLine": "{count, plural, one{Здесь {count} день} few{Здесь {count} дня} many{Здесь {count} дней} other{Здесь {count} дня}}",
-  "@visitTopLine": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "visitDayCame": "{date}, был визит",
+  "visitMilestoneFirst": "Первый пузырёк — добро пожаловать к морю",
+  "visitMilestone3": "3 дня подряд — кит тебя запомнил",
+  "visitMilestone7": "Целая неделя — знакомое лицо у моря",
+  "visitMilestone14": "Две недели подряд — даже волны тебя узнают",
+  "visitMilestone30": "30 дней подряд — целый месяц пузырьков",
+  "visitMilestone100": "100 дней — частичка этого моря твоя",
+  "visitMilestone365": "Целый год — спасибо, что приходишь каждый день",
+  "visitTopLine": "{count, plural, one{{count} день здесь} few{{count} дня здесь} many{{count} дней здесь} other{{count} дня здесь}}",
   "visitStarsLine": "{stars} звёзд на GitHub",
-  "@visitStarsLine": {
-    "placeholders": {
-      "stars": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "talkHeatPastYear": "Диалоги за последний год",
-  "talkHeatTurnsUnit": "{count, plural, one{ход} few{хода} many{ходов} other{хода}}",
-  "@talkHeatTurnsUnit": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "talkHeatPastYear": "Чаты за последний год",
+  "talkHeatTurnsUnit": "{count, plural, one{раунд} few{раунда} many{раундов} other{раунда}}",
   "talkHeatLess": "Меньше",
   "talkHeatMore": "Больше",
-  "talkHeatBest": "{count, plural, one{Рекорд за день: {count} ход} few{Рекорд за день: {count} хода} many{Рекорд за день: {count} ходов} other{Рекорд за день: {count} хода}}",
-  "@talkHeatBest": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "talkHeatEmpty": "Напишите сообщение, и сегодняшняя клетка загорится.",
-  "talkHeatFilling": "Считываем историю диалогов…"
+  "talkHeatBest": "{count, plural, one{Рекорд за день: {count} раунд} few{Рекорд за день: {count} раунда} many{Рекорд за день: {count} раундов} other{Рекорд за день: {count} раунда}}",
+  "talkHeatEmpty": "Поболтай немного — и сегодняшняя клетка зажжётся",
+  "talkHeatFilling": "Листаем прошлые чаты…"
 }

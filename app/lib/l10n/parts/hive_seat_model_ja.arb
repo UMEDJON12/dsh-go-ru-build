@@ -1,0 +1,15 @@
+{
+  "hiveSeatModelDefault": "Default",
+  "hiveSeatModelCaption": "Model",
+  "hiveSeatModelReasoning": "Reasoning depth",
+  "hiveSeatModelLoading": "Loading available settings…",
+  "hiveSeatModelUnsupported": "Model or reasoning selection is unavailable for this participant.",
+  "hiveSeatModelBusy": "Selection is not supported while this participant is working.",
+  "hiveSeatModelError": "Could not load the available settings. Try again.",
+  "hiveSeatModelRetry": "Retry loading settings",
+  "hiveSeatModelDisplay": "{caption}: {value}",
+  "hiveSeatModelValue": "{agent}, {caption}: {value}",
+  "hiveSeatModelSaving": "Saving model settings…",
+  "hiveSeatModelNextValue": "{current}. Next turns: {next}",
+  "hiveSeatModelNoReasoning": "This model does not offer a reasoning depth setting."
+}

@@ -76,7 +76,7 @@ Future<List<SharedWorkshopItem>> loadInstalledWorkshopShareItems(Ref ref) async 
     final local = await repo.installed();
     final snapshot = ref.read(workshopCatalogProvider).snapshot;
     final catalog = snapshot?.catalog;
-    final lang = AppLocale.current.toLanguageTag();
+    final lang = AppLocale.current.languageCode;
     final out = <SharedWorkshopItem>[];
     final seen = <String>{};
     for (final entry in local.whereType<WorkshopInstalled>()) {
@@ -87,11 +87,11 @@ Future<List<SharedWorkshopItem>> loadInstalledWorkshopShareItems(Ref ref) async 
       final publicMeta = catalog?.find(receipt.kind, receipt.id)?.metadata;
       final title = publicMeta == null
           ? null
-          : localizedHostText(
-              publicMeta.title,
-              locale: lang,
-              fallback: publicMeta.title.values.where((v) => v.trim().isNotEmpty).firstOrNull,
-            );
+          : (publicMeta.title[lang]?.trim().isNotEmpty == true
+                ? publicMeta.title[lang]!.trim()
+                : (lang != 'zh' && publicMeta.title['en']?.trim().isNotEmpty == true)
+                ? publicMeta.title['en']!.trim()
+                : publicMeta.title.values.where((v) => v.trim().isNotEmpty).firstOrNull?.trim());
       out.add(
         SharedWorkshopItem(
           kind: receipt.kind,

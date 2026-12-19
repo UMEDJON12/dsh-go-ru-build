@@ -698,13 +698,17 @@ Future<ImportPlan> planImport(
 }
 
 String _workshopEntryTitle(WorkshopEntry entry, {required String fallback}) {
-  final lang = AppLocale.current.toLanguageTag();
-  return localizedHostText(
-        entry.metadata.title,
-        locale: lang,
-        fallback: entry.metadata.title.values.where((v) => v.trim().isNotEmpty).firstOrNull,
-      ) ??
-      fallback;
+  final lang = AppLocale.current.languageCode;
+  final own = entry.metadata.title[lang]?.trim();
+  if (own != null && own.isNotEmpty) return own;
+  if (lang != 'zh') {
+    final en = entry.metadata.title['en']?.trim();
+    if (en != null && en.isNotEmpty) return en;
+  }
+  for (final other in entry.metadata.title.values) {
+    if (other.trim().isNotEmpty) return other.trim();
+  }
+  return fallback;
 }
 
 bool _sameFiles(Map<String, String> a, Map<String, String> b) =>

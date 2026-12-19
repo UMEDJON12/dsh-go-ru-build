@@ -34,7 +34,7 @@ enum ThemeImageSlot {
 
 const _fontExtensions = ['.ttf', '.otf'];
 
-String _t(String zh, String en, String ru) => AppLocale.inline(zh, en, ru);
+String _t(String zh, String en, [String? ru]) => AppLocale.inline(zh, en, ru ?? en);
 
 Future<({String name, Uint8List bytes})?> _pickBounded(List<String> extensions, int maxBytes) async {
   final picked = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: extensions);
@@ -158,8 +158,8 @@ class ThemeStudioController extends ChangeNotifier {
     // A new theme is the user's own: the template's titles, tags and attribution stay behind.
     return ThemePack(
       id: id,
-      name: _t('${base.name} · 自定义', '${base.displayName('en')} · Custom', '${base.displayName('ru')} · Своя тема'),
-      description: base.displayDescription(AppLocale.current.languageCode),
+      name: AppLocale.usesEnglishFallback ? '${base.displayName('en')} · Custom' : '${base.name} · 自定义',
+      description: base.description,
       palette: base.palette,
       surfaces: base.surfaces,
       typography: base.typography,

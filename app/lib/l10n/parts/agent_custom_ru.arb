@@ -1,31 +1,17 @@
 {
-  "agentCustomTitle": "Пользовательские агенты",
-  "agentCustomIntro": "Можно добавить любой агент командной строки с поддержкой ACP. Он будет работать на этом хосте.",
-  "agentCustomEmpty": "Пользовательских агентов пока нет",
+  "agentCustomTitle": "Свои агенты",
+  "agentCustomIntro": "Можно добавить любого CLI-агента с поддержкой ACP — он будет работать на этом хосте.",
+  "agentCustomEmpty": "Своих агентов пока нет",
   "agentCustomAdd": "Добавить агента",
   "agentCustomAdding": "Добавление…",
-  "agentCustomLoadFailed": "Не удалось загрузить пользовательских агентов",
+  "agentCustomLoadFailed": "Не удалось загрузить своих агентов",
   "agentCustomPresets": "Популярные",
   "agentCustomCommand": "Команда",
-  "agentCustomCommandHelper": "Выполняется на хосте. Сначала установите программу на нём.",
-  "agentCustomRuns": "Запускает",
+  "agentCustomCommandHelper": "Выполняется на хосте. Сначала установите программу там.",
+  "agentCustomRuns": "Будет запущено",
   "agentCustomCopyCommand": "Скопировать команду",
   "agentCustomRemoveTitle": "Удалить «{name}»?",
-  "@agentCustomRemoveTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "agentCustomRemoveBody": "Агент исчезнет только из списка на этом хосте. Сама программа останется установленной.",
+  "agentCustomRemoveBody": "Агент исчезнет только из списка на этом хосте — сама программа останется установленной.",
   "agentCustomRemoveFailed": "Не удалось удалить: {detail}",
-  "@agentCustomRemoveFailed": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "agentCustomEntryHint": "Добавьте любой агент командной строки с поддержкой ACP"
+  "agentCustomEntryHint": "Добавить любого CLI-агента с поддержкой ACP"
 }

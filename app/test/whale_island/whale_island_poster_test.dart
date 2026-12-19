@@ -79,9 +79,8 @@ void main() {
 
     for (final locale in AppLocale.supported) {
       AppLocale.use(locale);
-      final english = locale == AppLocale.en;
-      final ru = locale == AppLocale.ru;
       final l10n = lookupL10n(locale);
+      final english = locale.languageCode != 'zh';
       await tester.pumpWidget(
         MaterialApp(
           theme: withTestFonts(buildDarkTheme()),
@@ -105,26 +104,8 @@ void main() {
       expect(find.byKey(const ValueKey('whale-island-poster-cover')), findsNothing);
       expect(find.text(l10n.whaleIslandNumberedTitle(42)), findsOneWidget);
       // The room's name in one script as the title, in the other beside the number.
-      expect(
-        find.text(
-          ru
-              ? 'Чай под цветущей сакурой'
-              : english
-              ? 'Tea in Blossom Haze'
-              : '樱雾茶寮',
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.text(
-          ru
-              ? 'Остров'
-              : english
-              ? '樱雾茶寮'
-              : 'Tea in Blossom Haze',
-        ),
-        findsOneWidget,
-      );
+      expect(find.text(english ? 'Tea in Blossom Haze' : '樱雾茶寮'), findsOneWidget);
+      expect(find.text(english ? '樱雾茶寮' : 'Tea in Blossom Haze'), findsOneWidget);
       expect(find.text(l10n.whaleIslandCardVerseSakuraLoft), findsOneWidget);
       expect(find.text('@flyingfish_dev'), findsOneWidget);
       expect(find.text('2026.08.22'), findsOneWidget);

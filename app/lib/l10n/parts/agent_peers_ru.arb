@@ -1,92 +1,28 @@
 {
-  "peersToolList": "Кто здесь",
+  "peersToolList": "Кто здесь есть",
   "peersToolSend": "Написать агенту",
-  "peersToolWait": "Дождаться ответа",
-  "peersToolRead": "Читать переписку",
-  "peersAsk": "Спросить агента {agent}",
-  "@peersAsk": {
-    "placeholders": {
-      "agent": {
-        "type": "String"
-      }
-    }
-  },
-  "peersTell": "Оставить заметку для агента {agent}",
-  "@peersTell": {
-    "placeholders": {
-      "agent": {
-        "type": "String"
-      }
-    }
-  },
+  "peersToolWait": "Ждать ответ",
+  "peersToolRead": "Прочитать чат",
+  "peersAsk": "Спросить {agent}",
+  "peersTell": "Заметка для {agent}",
   "peersReply": "Ответить",
   "peersWithdraw": "Отозвать вопрос",
   "peersAsks": "спрашивает",
   "peersAnswers": "отвечает",
   "peersNotes": "оставил заметку",
   "peersSilent": "не ответил",
-  "peersTalk": "Беседа с агентами: {agents}",
-  "@peersTalk": {
-    "placeholders": {
-      "agents": {
-        "type": "String"
-      }
-    }
-  },
-  "peersWaiting": "Ожидание ответа: {agents}",
-  "@peersWaiting": {
-    "placeholders": {
-      "agents": {
-        "type": "String"
-      }
-    }
-  },
+  "peersTalk": "С {agents}",
+  "peersWaiting": "Ожидание ответа от {agents}",
   "peersSays": "{agent}: {text}",
-  "@peersSays": {
-    "placeholders": {
-      "agent": {
-        "type": "String"
-      },
-      "text": {
-        "type": "String"
-      }
-    }
-  },
-  "peersReplyTo": "отвечает агенту {agent}",
-  "@peersReplyTo": {
-    "placeholders": {
-      "agent": {
-        "type": "String"
-      }
-    }
-  },
-  "peersCut": "Осталось символов в чате агента {agent}: {count}",
-  "@peersCut": {
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "agent": {
-        "type": "String"
-      }
-    }
-  },
-  "peersWhole": "Читать полностью. Символов: {count}",
-  "@peersWhole": {
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "peersWorkOpen": "Создал группу",
-  "peersWorkDone": "Выполнил задачу",
-  "peersWorkAsk": "Спрашивает вас",
+  "peersReplyTo": "отвечает {agent}",
+  "peersCut": "Далее ещё {count} симв. — в чате с {agent}",
+  "peersWhole": "Читать целиком · {count} симв.",
+  "peersWorkOpen": "Открыл комнату",
+  "peersWorkDone": "Завершил задачу",
+  "peersWorkAsk": "Просит решить",
   "peersWorkDrop": "Вернул задачу",
   "peersWorkTake": "Взял задачу",
   "peersWorkAdd": "Составил список задач",
-  "peersWorkStep": "Сообщил о ходе работы",
-  "peersWorkLook": "Просмотрел задачи группы"
+  "peersWorkStep": "Сообщил о прогрессе",
+  "peersWorkLook": "Посмотрел задачи в комнате"
 }

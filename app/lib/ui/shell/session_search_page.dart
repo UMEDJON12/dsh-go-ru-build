@@ -463,7 +463,7 @@ class _SearchBody extends ConsumerWidget {
         ModalRoute.isCurrentOf(context) != false) {
       ref.watch(sessionListRefreshProvider(archivedOnly ? SessionArchiveFilter.archived : null));
     }
-    final connected = ref.watch(activeConnectionProvider.select((c) => c.value != null));
+    final connected = ref.watch(activeConnectionProvider.select((c) => c.value?.hasDsh ?? false));
     final host = ref.watch(activeHostProvider);
     final hostName =
         ref.watch(hostNameProvider(host)) ??
@@ -578,53 +578,59 @@ Future<void> _openArchived(
   SessionSummary session,
   ValueChanged<String> onPick,
 ) async {
-  final container = ProviderScope.containerOf(context, listen: false);
-  final owner = container.read(activeHostProvider);
-  final connection = container.read(activeConnectionProvider).value;
-  final generation = connection?.client.mux.generation;
-  final deletionOwner = captureSessionDeletionOwner(ref);
-  var retired = false;
-  final hosts = container.listen(activeHostProvider, (_, next) {
-    if (next != owner) retired = true;
-  });
-  final connections = container.listen(activeConnectionProvider, (_, next) {
-    if (next.isLoading || next.hasError || !identical(next.value, connection)) retired = true;
-  }, fireImmediately: true);
-  bool owned() =>
-      !retired && !hosts.closed && !connections.closed && identical(connection?.client.mux.generation, generation);
-  try {
-    final action = await showAppSheet<_ArchivedAction>(
-      context,
-      builder: (sheet) => SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SheetHeader(sessionTitle(session)),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(kSheetGutter, 0, kSheetGutter, 8),
-              child: Text(
-                context.l10n.shellRestoreBeforeOpening,
-                style: Theme.of(sheet).textTheme.bodyMedium
-                    ?.copyWith(color: Theme.of(sheet).colorScheme.onSurfaceVariant),
+    final container = ProviderScope.containerOf(context, listen: false);
+    final owner = container.read(activeHostProvider);
+    final rawConnection = container.read(activeConnectionProvider).value;
+    final connection = rawConnection != null && rawConnection.hasDsh ? rawConnection : null;
+    final generation = connection?.client.mux.generation;
+    final deletionOwner = captureSessionDeletionOwner(ref);
+    var retired = false;
+    final hosts = container.listen(activeHostProvider, (_, next) {
+      if (next != owner) retired = true;
+    });
+    final connections = container.listen(activeConnectionProvider, (_, next) {
+      if (next.isLoading ||
+          next.hasError ||
+          (connection != null && next.value?.hasDsh != true) ||
+          !identical(next.value, connection)) {
+        retired = true;
+      }
+    }, fireImmediately: true);
+    bool owned() =>
+        !retired && !hosts.closed && !connections.closed && identical(connection?.client.mux.generation, generation);
+    try {
+      final action = await showAppSheet<_ArchivedAction>(
+        context,
+        builder: (sheet) => SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SheetHeader(sessionTitle(session)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(kSheetGutter, 0, kSheetGutter, 8),
+                child: Text(
+                  context.l10n.shellRestoreBeforeOpening,
+                  style: Theme.of(sheet).textTheme.bodyMedium
+                      ?.copyWith(color: Theme.of(sheet).colorScheme.onSurfaceVariant),
+                ),
               ),
-            ),
-            SheetGroup(
-              children: [
-                ListTile(
-                  leading: const Icon(AppIcons.unarchive),
-                  title: Text(context.l10n.shellRestoreAndOpen),
-                  onTap: () => Navigator.pop(sheet, _ArchivedAction.restore),
-                ),
-                SessionDeleteTile(
-                  ids: [session.sessionId],
-                  owner: deletionOwner,
-                  archived: true,
-                  onTap: () => Navigator.pop(sheet, _ArchivedAction.delete),
-                ),
-              ],
-            ),
+              SheetGroup(
+                children: [
+                  ListTile(
+                    leading: const Icon(AppIcons.unarchive),
+                    title: Text(context.l10n.shellRestoreAndOpen),
+                    onTap: () => Navigator.pop(sheet, _ArchivedAction.restore),
+                  ),
+                  SessionDeleteTile(
+                    ids: [session.sessionId],
+                    owner: deletionOwner,
+                    archived: true,
+                    onTap: () => Navigator.pop(sheet, _ArchivedAction.delete),
+                  ),
+                ],
+              ),
             const SizedBox(height: 12),
           ],
         ),

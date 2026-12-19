@@ -111,8 +111,8 @@ else
   # Gradle treats 1 as pubspec's placeholder and replaces it with the build minute.
   ((code != 1)) || die "build number 1 is reserved for the pubspec placeholder; omit --build-number for automatic numbering"
 fi
-if ((ru)) && ((code <= 12140044)); then
-  die "Russian upgrade requires versionCode over the previous 2.0.0-ru.2 (12140044)"
+if ((ru)) && ((code <= 12192044)); then
+  die "Russian upgrade requires versionCode over the previous 2.1.0-ru.6 (12192044)"
 fi
 when=$(python3 "$ROOT/tooling/build_number.py" --decode "$code" 2>/dev/null || echo "custom")
 

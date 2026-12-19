@@ -243,3 +243,19 @@ test('invalid level for a new model is refused and the exact previous model+dept
   await assert.rejects(applyNativeModelChoice(session, { model: 'new', reasoningEffort: 'low' }), { code: 'room-model-unavailable' });
   assert.deepEqual([selected, effort], ['old', 'medium']);
 });
+
+test('renaming a member keeps its reasoning choice and the first task attachment', async t => {
+  const f = await fixture(t);
+  const choice = { model: 'codex-sol', reasoningEffort: 'medium' };
+  const { room } = await f.commands['room-open']({
+    agents: ['codex'], cwd: f.root, text: 'Read the test note.',
+    memberModels: { codex: choice },
+    files: [{ name: 'notes.txt', mediaType: 'text/plain', data: Buffer.from('test').toString('base64') }],
+  });
+  await until(() => f.history.some(item => item.who === 'codex'));
+  await f.commands['room-seat-rename']({ room, seat: 'codex', name: 'Редактор' });
+  const log = f.log(room), member = log.seats().get('codex');
+  assert.equal(member.name, 'Редактор');
+  assert.deepEqual(member.modelChoice, choice);
+  assert.equal(log.all().find(record => record.start).files[0].name, 'notes.txt');
+});

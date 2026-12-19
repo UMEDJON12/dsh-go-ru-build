@@ -52,8 +52,9 @@ String shortTime(DateTime? time, {DateTime? now}) {
 
 /// `12345` → `1.2 万` (zh), `12K` (en), `12 тыс.` (ru); `980` → `980`.
 String compactCount(int value) {
-  if (!AppLocale.isChinese) {
-    return NumberFormat.compact(locale: AppLocale.current.toLanguageTag()).format(value);
+  final catalogLang = appL10n.localeName.split('_').first;
+  if (catalogLang != 'zh' && catalogLang != 'ja' && catalogLang != 'ko') {
+    return NumberFormat.compact(locale: AppLocale.current.languageCode).format(value);
   }
   if (value >= 100000000) return appL10n.botsCountHundredMillion((value / 100000000).toStringAsFixed(1));
   if (value >= 10000) return appL10n.botsCountTenThousand((value / 10000).toStringAsFixed(value >= 100000 ? 0 : 1));

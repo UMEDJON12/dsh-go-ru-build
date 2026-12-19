@@ -275,8 +275,6 @@
   "shellSkillInstallCheck": "3. Run {command} after writing the files. If it runs, installation is complete (a message about ui.json not existing yet is normal).",
   "shellSemanticsSeparator": ", ",
   "shellChatsArchivedPartial": "{count, plural, =1{Archived 1 chat} other{Archived {count} chats}}; {failed, plural, =1{couldn’t archive 1 chat} other{couldn’t archive {failed} chats}}",
-  "shellSessionPlugins": "Plugins for this chat",
-  "shellSessionOverview": "Chat information",
   "shellPanelOverview": "Info",
   "shellPanelWorkspace": "Workspace",
   "shellPanelModel": "Model",
@@ -357,5 +355,7 @@
   "autoResumeResumed": "Picked up",
   "autoResumeUnflushed": "Back, though its last output may not have been saved",
   "autoResumeFailedItem": "Couldn’t be recovered",
-  "autoResumeUntitled": "Untitled session"
+  "autoResumeUntitled": "Untitled session",
+  "shellSessionPlugins": "Plugins for this chat",
+  "shellSessionOverview": "Chat information"
 }

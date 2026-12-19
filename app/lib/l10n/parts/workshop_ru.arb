@@ -1,208 +1,135 @@
 {
   "workshopTitle": "Мастерская",
-  "workshopSubtitle": "Темы, питомцы и Киты от других людей. Установите те, что понравятся",
-  "workshopEntrySubtitle": "Питомцы и Киты от других авторов",
+  "workshopSubtitle": "Темы, питомцы и компаньоны от сообщества — устанавливайте, что нравится",
+  "workshopEntrySubtitle": "Найдите питомцев и компаньонов от других пользователей",
   "workshopTabBrowse": "Обзор",
   "workshopTabMine": "Мои публикации",
   "workshopKindAll": "Все",
   "workshopKindPet": "Пиксельные питомцы",
-  "workshopKindCompanion": "Киты",
+  "workshopKindCompanion": "Компаньоны",
   "workshopKindTheme": "Темы",
-  "workshopSearchHint": "Поиск работ, авторов и тегов",
+  "workshopSearchHint": "Поиск работ, авторов или тегов",
   "workshopCategoryAll": "Все категории",
-  "workshopCategoryAi": "Искусственный интеллект",
+  "workshopCategoryAi": "ИИ",
   "workshopCategoryGame": "Игры",
   "workshopCategoryAnimal": "Животные",
   "workshopCategoryAnime": "Аниме",
   "workshopCategoryDsh": "DSH",
-  "workshopCategoryFandom": "Фандомы",
+  "workshopCategoryFandom": "Фандом",
   "workshopCategoryMinimal": "Минимализм",
   "workshopCategoryGlass": "Стекло",
   "workshopCategoryRetro": "Ретро",
-  "workshopCategoryOriginal": "Авторские",
+  "workshopCategoryOriginal": "Оригинал",
   "workshopCategoryOther": "Другое",
   "workshopResetFilters": "Сбросить фильтры",
   "workshopGet": "Получить",
   "workshopRefresh": "Обновить",
-  "workshopByAuthor": "От {author}",
-  "@workshopByAuthor": {
-    "placeholders": {
-      "author": {
-        "type": "String"
-      }
-    }
-  },
+  "workshopByAuthor": "Автор: {author}",
   "workshopEmptyTitle": "Здесь пока пусто",
-  "workshopEmptyMessage": "Никто ещё ничего не загрузил. Если вы сделали питомца или Киту, ваша работа может стать первой.",
+  "workshopEmptyMessage": "Работ пока нет — станьте первым, кто поделится своей.",
   "workshopNoMatchTitle": "Ничего не найдено",
-  "workshopNoMatchMessage": "Введите другой запрос или сбросьте фильтры.",
+  "workshopNoMatchMessage": "Попробуйте другой запрос или сбросьте фильтры.",
   "workshopUnavailableTitle": "Мастерская сейчас недоступна",
   "workshopNotOpenTitle": "Мастерская ещё не открыта",
   "workshopNotOpenMessage": "Эта версия не подключена к сервису Мастерской.",
-  "workshopShowingOlder": "Обновить не удалось. Показаны данные, полученные {when}.",
-  "@workshopShowingOlder": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "workshopLocalUnknown": "Не удалось прочитать, что установлено на телефоне, поэтому метки «Установлено» могут быть неверными.",
+  "workshopShowingOlder": "Не удалось обновить — показан кэш от {when}.",
+  "workshopLocalUnknown": "Не удалось проверить локальные установки — отметки «Установлено» могут быть неточными.",
   "workshopStatVersion": "Версия",
   "workshopStatSize": "Размер",
   "workshopStatLicense": "Лицензия",
   "workshopStatUpdated": "Обновлено",
   "workshopAbout": "Описание",
-  "workshopNoDescription": "Автор не написал описание.",
+  "workshopNoDescription": "Автор не добавил описание.",
   "workshopSource": "Источник",
-  "workshopMinApp": "Нужен DSH Go {version} или новее.",
-  "@workshopMinApp": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "workshopInstalledVersion": "Установлено {version}",
-  "@workshopInstalledVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
+  "workshopMinApp": "Требуется DSH Go {version} или новее.",
+  "workshopInstalledVersion": "Установлена {version}",
   "workshopUpdateTo": "Обновить до {version}",
-  "@workshopUpdateTo": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "workshopInstalledWithdrawn": "Установленная версия отозвана. Она работает; обновитесь, если есть версия новее, иначе лучше её удалить.",
+  "workshopInstalledWithdrawn": "Установленная версия отозвана. Она продолжает работать; если доступна более новая, обновитесь, иначе рекомендуем удалить её.",
   "workshopPhasePreparing": "Подготовка…",
   "workshopPhaseDownloading": "Загрузка",
   "workshopPhaseVerifying": "Проверка…",
   "workshopPhaseCancelling": "Отмена…",
   "workshopProgressBytes": "{received} / {total}",
-  "@workshopProgressBytes": {
-    "placeholders": {
-      "received": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
   "workshopInstallDone": "Установлено",
-  "workshopInstallDonePet": "Установлено. Выберите его на странице питомцев.",
-  "workshopInstallDoneCompanion": "Установлено. Она в комнате Киты.",
-  "workshopInstallDoneTheme": "Тема установлена. Выберите её в разделе «Внешний вид».",
-  "workshopThemePreviewAction": "Предпросмотр темы",
+  "workshopInstallDonePet": "Установлено! Переключиться можно в разделе «Питомцы».",
+  "workshopInstallDoneCompanion": "Установлено! Познакомьтесь с ней в «Комнате компаньона».",
+  "workshopInstallDoneTheme": "Установлено! Переключиться можно в разделе «Оформление».",
+  "workshopThemePreviewAction": "Предпросмотр",
   "workshopThemePreviewTitle": "Предпросмотр темы",
-  "workshopThemePreviewLoading": "Готовим предпросмотр…",
+  "workshopThemePreviewLoading": "Подготовка предпросмотра…",
   "workshopThemePreviewTabChat": "Чат",
   "workshopThemePreviewTabNew": "Новый чат",
   "workshopThemePreviewLight": "Светлая",
   "workshopThemePreviewDark": "Тёмная",
-  "workshopThemePreviewApplyApp": "Примерить во всём приложении",
-  "workshopThemePreviewApplyHint": "Изменение временное. После выхода вернётся текущая тема.",
-  "workshopThemePreviewStop": "Выйти из предпросмотра",
-  "workshopThemePreviewInstall": "Установить тему",
-  "workshopThemePreviewActiveBanner": "Предпросмотр во всём приложении. После выхода вернётся текущая тема.",
-  "workshopInstallDoneRefreshIssue": "Установлено, но список не обновился. Откройте эту страницу снова, чтобы его увидеть.",
-  "workshopInstallCancelled": "Отменено. На телефоне ничего не изменено.",
-  "workshopInstallBusy": "Другая установка или удаление ещё идёт. Повторите, когда оно завершится.",
-  "workshopReplaceTitle": "Заменить то, что есть на телефоне?",
-  "workshopReplaceMessage": "На телефоне уже есть ресурс с тем же именем, установленный не из этой записи Мастерской. Если продолжить, он будет заменён на «{title}», и вернуть старый не получится.",
-  "@workshopReplaceMessage": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
+  "workshopThemePreviewApplyApp": "Примерить ко всему приложению",
+  "workshopThemePreviewApplyHint": "Только временный просмотр в памяти — при закрытии вернётся текущая тема.",
+  "workshopThemePreviewStop": "Завершить просмотр",
+  "workshopThemePreviewInstall": "Установить",
+  "workshopThemePreviewActiveBanner": "Идёт предпросмотр во всём приложении — при закрытии всё вернётся",
+  "workshopInstallDoneRefreshIssue": "Установлено, но список не обновился. Откройте этот экран заново.",
+  "workshopInstallCancelled": "Отменено. На устройстве ничего не изменилось.",
+  "workshopInstallBusy": "Другая установка или удаление ещё выполняется. Подождите завершения.",
+  "workshopReplaceTitle": "Заменить существующий элемент?",
+  "workshopReplaceMessage": "На устройстве уже есть одноимённый элемент, установленный вне этой записи Мастерской.\n\nПродолжение заменит его на «{title}» без возможности отката.",
   "workshopReplaceConfirm": "Заменить",
   "workshopReport": "Пожаловаться",
-  "workshopErrorNetwork": "Нет соединения. Повторите позже.",
-  "workshopErrorTimeout": "Ответа долго нет. Повторите позже.",
-  "workshopErrorServer": "У сервиса Мастерской сейчас проблема. Повторите позже.",
-  "workshopErrorRateLimited": "Слишком много запросов. Повторите чуть позже.",
-  "workshopErrorBadData": "Мастерская вернула неожиданные данные, они не использованы. Повторите позже.",
-  "workshopErrorCatalogChanged": "Этот элемент только что изменился. Обновите и посмотрите снова.",
-  "workshopErrorNotFound": "Этот элемент не найден. Возможно, его сняли с публикации.",
-  "workshopErrorWithdrawn": "Эта версия отозвана, установить её нельзя.",
-  "workshopErrorMinApp": "Приложение слишком старое. Обновите его, чтобы это установить.",
-  "workshopErrorUnsupported": "Эта версия приложения не знает такой тип элементов.",
-  "workshopErrorCompanionOff": "Киты сейчас отключены.",
+  "workshopErrorNetwork": "Нет соединения. Попробуйте позже.",
+  "workshopErrorTimeout": "Время ожидания истекло. Попробуйте позже.",
+  "workshopErrorServer": "Ошибка сервиса Мастерской. Попробуйте позже.",
+  "workshopErrorRateLimited": "Слишком много запросов. Попробуйте чуть позже.",
+  "workshopErrorBadData": "Мастерская вернула некорректные данные (проигнорированы). Попробуйте позже.",
+  "workshopErrorCatalogChanged": "Эта работа только что изменилась. Обновите страницу.",
+  "workshopErrorNotFound": "Работа не найдена — возможно, она снята с публикации.",
+  "workshopErrorWithdrawn": "Эта версия отозвана и не может быть установлена.",
+  "workshopErrorMinApp": "Сначала обновите приложение, чтобы установить эту работу.",
+  "workshopErrorUnsupported": "Текущая версия приложения не поддерживает этот тип работ.",
+  "workshopErrorCompanionOff": "Работы с компаньонами временно отключены.",
   "workshopErrorUploadOff": "Мастерская сейчас не принимает публикации.",
-  "workshopErrorNoSpace": "На телефоне не хватает места. Освободите немного и повторите.",
-  "workshopErrorStorage": "Не удалось прочитать или записать файлы на телефоне.",
-  "workshopErrorIntegrity": "Загруженное не совпало с зарегистрированным, поэтому было отброшено. Повторите.",
-  "workshopErrorDowngrade": "Версия на телефоне новее, её не заменят на старую.",
-  "workshopErrorRuntimeMissing": "Сначала пригласите персонажа в комнату Киты. После этого можно установить других персонажей.",
-  "workshopErrorReadersBusy": "Она сейчас используется. Выйдите из комнаты Киты или закройте плавающее окно и повторите.",
-  "workshopErrorInstallRecord": "Запись об установке на телефоне не совпадает, поэтому ничего не изменено.",
-  "workshopErrorOtherOrigin": "Это установлено из другой мастерской.",
+  "workshopErrorNoSpace": "На устройстве недостаточно места. Освободите память и попробуйте снова.",
+  "workshopErrorStorage": "Не удалось прочитать или записать файлы на устройстве.",
+  "workshopErrorIntegrity": "Файл не прошёл проверку целостности и был удалён. Попробуйте снова.",
+  "workshopErrorDowngrade": "Уже установлена более новая версия — откат не поддерживается.",
+  "workshopErrorRuntimeMissing": "Сначала пригласите персонажа в «Комнате компаньона», прежде чем устанавливать других компаньонов.",
+  "workshopErrorReadersBusy": "Она сейчас используется. Выйдите из «Комнаты компаньона» или закройте плавающее окно и попробуйте снова.",
+  "workshopErrorInstallRecord": "Запись об установке на устройстве не совпадает — изменений не внесено.",
+  "workshopErrorOtherOrigin": "Это установлено из другой Мастерской.",
   "workshopErrorSignIn": "Сначала войдите через GitHub.",
-  "workshopErrorConsent": "Сначала согласитесь, чтобы Мастерская проверила данные вашего входа.",
-  "workshopErrorAccountMismatch": "Аккаунт, через который вы вошли, не того типа, что использует эта Мастерская. Войдите снова.",
-  "workshopErrorAccountDown": "Сейчас не удалось подтвердить вашу личность через GitHub. Повторите позже.",
-  "workshopErrorPreferences": "Не удалось сохранить запись на телефоне, поэтому этот шаг не продолжился.",
-  "workshopErrorBusy": "Предыдущий шаг ещё выполняется. Минутку.",
+  "workshopErrorConsent": "Сначала разрешите Мастерской подтвердить ваш вход.",
+  "workshopErrorAccountMismatch": "Тип аккаунта не подходит для этой Мастерской. Войдите заново.",
+  "workshopErrorAccountDown": "Не удалось подтвердить личность через GitHub. Попробуйте позже.",
+  "workshopErrorPreferences": "Не удалось сохранить локальную запись — шаг прерван.",
+  "workshopErrorBusy": "Предыдущее действие ещё выполняется. Подождите.",
   "workshopErrorCancelled": "Отменено.",
-  "workshopErrorUnknownResult": "Непонятно, прошло ли это. Обновите и проверьте, прежде чем повторять.",
-  "workshopErrorGeneric": "Не получилось. Повторите позже.",
-  "workshopErrorWithCode": "Не получилось. Повторите позже. ({code})",
-  "@workshopErrorWithCode": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "workshopErrorPackage": "Файл в этом пакете не соответствует требованиям, поэтому загрузить его нельзя ({code}).",
-  "@workshopErrorPackage": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "workshopDisclosureTitle": "Разрешить Мастерской подтвердить вашу личность в GitHub",
-  "workshopDisclosureLead": "Для публикации, управления публикациями и жалоб Мастерской нужно знать, кто вы. Для этого данные входа в GitHub отправляются в сервис Мастерской, указанный ниже, и он спрашивает у GitHub, какому аккаунту они принадлежат.",
-  "workshopDisclosureWorker": "Мастерская, которая получает данные входа",
-  "workshopDisclosureAccount": "Сервис аккаунта, подтверждающий вашу личность",
-  "workshopDisclosureUse": "Данные входа отправляются при публикации, просмотре или отзыве своих публикаций и при жалобах. Мастерская использует их только для подтверждения личности через GitHub и не хранит.",
-  "workshopDisclosureKept": "Данные входа остаются на телефоне; он также запоминает, что вы согласились на эти два адреса. Если один из них изменится, вас спросят снова.",
-  "workshopDisclosureStale": "Адреса только что изменились. Подтвердите те, что показаны сейчас.",
-  "workshopDisclosureAccept": "Принять и продолжить",
+  "workshopErrorUnknownResult": "Неясно, сработало ли действие. Обновите экран перед повтором.",
+  "workshopErrorGeneric": "Не удалось выполнить. Попробуйте позже.",
+  "workshopErrorWithCode": "Не удалось выполнить. Попробуйте позже. ({code})",
+  "workshopErrorPackage": "В пакете есть недопустимые файлы — загрузка невозможна ({code}).",
+  "workshopDisclosureTitle": "Подтверждение аккаунта GitHub в Мастерской",
+  "workshopDisclosureLead": "Для публикации, управления работами и жалоб нужно подтвердить аккаунт. Ваши данные входа GitHub будут отправлены указанному ниже сервису Мастерской для проверки в GitHub.",
+  "workshopDisclosureWorker": "Мастерская, получающая данные",
+  "workshopDisclosureAccount": "Сервис проверки аккаунта",
+  "workshopDisclosureUse": "Передаётся только при публикации, управлении работами и жалобах исключительно для проверки в GitHub — не сохраняется.",
+  "workshopDisclosureKept": "Учётные данные хранятся только на устройстве вместе с вашим согласием для обоих адресов. При изменении любого адреса запрос появится снова.",
+  "workshopDisclosureStale": "Адреса только что изменились. Подтвердите указанные сейчас.",
+  "workshopDisclosureAccept": "Согласиться и продолжить",
   "workshopDisclosureDecline": "Не сейчас",
-  "workshopDisclosureUnsaved": "Согласие действует сейчас, но его не удалось сохранить на этом телефоне. Вас могут спросить снова.",
+  "workshopDisclosureUnsaved": "Согласие действует сейчас, но не сохранилось на устройстве. В следующий раз запрос может повториться.",
   "workshopSignInTitle": "Вход через GitHub",
-  "workshopSignInLead": "Мастерская узнаёт авторов по аккаунту GitHub. Этот вход может только читать ваш открытый профиль (имя пользователя и номер аккаунта), но не ваши репозитории.",
-  "workshopSignInPreparing": "Получаем код от GitHub…",
-  "workshopSignInSteps": "Введите этот код на странице проверки GitHub, подтвердите доступ и вернитесь сюда.",
+  "workshopSignInLead": "Мастерская определяет авторов через GitHub. Запрашивается доступ только к публичному профилю (имя пользователя и ID), без доступа к репозиториям.",
+  "workshopSignInPreparing": "Получение кода от GitHub…",
+  "workshopSignInSteps": "Введите этот код на странице подтверждения GitHub, разрешите доступ и вернитесь сюда.",
   "workshopSignInOpen": "Скопировать и открыть GitHub",
   "workshopSignInCopied": "Код скопирован",
-  "workshopSignInWaiting": "Ждём подтверждения доступа на GitHub…",
+  "workshopSignInWaiting": "Ожидание подтверждения в GitHub…",
   "workshopSignInExpired": "Срок действия кода истёк.",
-  "workshopSignInDenied": "Вы отменили авторизацию на GitHub.",
-  "workshopSignInNetwork": "Не удаётся связаться с GitHub. Проверьте подключение и повторите попытку.",
-  "workshopSignInUnconfigured": "В этой мастерской вход через GitHub ещё не настроен.",
+  "workshopSignInDenied": "Вы отменили авторизацию в GitHub.",
+  "workshopSignInNetwork": "Не удалось связаться с GitHub. Проверьте сеть и попробуйте снова.",
+  "workshopSignInUnconfigured": "В этой Мастерской вход через GitHub ещё не настроен.",
   "workshopSignInAgain": "Получить новый код",
-  "workshopAccountLine": "Аккаунт GitHub {login}",
+  "workshopAccountLine": "Аккаунт GitHub: {login}",
   "workshopAccountSignOut": "Выйти",
-  "workshopAccountSignedOut": "Вы вышли. Чтобы полностью отозвать доступ, сделайте это в разделе Applications в настройках GitHub.",
-  "workshopAccountSignOutFailed": "Не удалось выйти. Повторите попытку позже.",
-  "@workshopAccountLine": {
-    "placeholders": {
-      "login": {
-        "type": "String"
-      }
-    }
-  },
+  "workshopAccountSignedOut": "Выход выполнен. Чтобы полностью отозвать доступ, удалите приложение в разделе «Applications» настроек GitHub.",
+  "workshopAccountSignOutFailed": "Не удалось выйти. Попробуйте позже.",
   "workshopCopySignInCode": "Скопировать код для входа: {code}",
   "@workshopCopySignInCode": {
     "placeholders": {

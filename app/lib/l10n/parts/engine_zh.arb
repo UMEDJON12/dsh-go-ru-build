@@ -193,7 +193,6 @@
   "engineFieldProxy": "代理",
   "engineFieldAuto": "自动",
   "engineFieldEnabled": "开启",
-  "engineFieldDisabled": "关闭",
   "engineFieldOn": "开",
   "engineFieldOff": "关",
   "engineFieldLow": "低",
@@ -732,5 +731,6 @@
   "enginePersonaSuffix": "人设后缀",
   "enginePersonaFooter": "加在系统提示词的最前和最后，下一轮对话生效。可以用双花括号引用变量，变量名写错这一轮会失败。",
   "engineActionCards": "个性化推荐",
-  "engineActionCardsHint": "回答下方给出推荐卡片"
+  "engineActionCardsHint": "回答下方给出推荐卡片",
+  "engineFieldDisabled": "关闭"
 }

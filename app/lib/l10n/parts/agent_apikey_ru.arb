@@ -1,65 +1,30 @@
 {
-  "agentApiKeyUseAccount": "Войти в аккаунт",
-  "agentApiKeyAccountSignedIn": "Вход выполнен",
-  "agentApiKeyAccountBrowser": "Войти в ChatGPT в браузере",
-  "agentApiKeyUse": "Использовать ключ API",
-  "agentApiKeyClaudeHint": "Anthropic или совместимый провайдер, например DeepSeek, Kimi или Zhipu",
-  "agentApiKeyCodexHint": "OpenAI или сервис, совместимый с Responses API",
-  "agentApiKeyUseGemini": "Использовать ключ Gemini API",
+  "agentApiKeyUseAccount": "Войти через аккаунт",
+  "agentApiKeyAccountSignedIn": "Выполнен вход",
+  "agentApiKeyAccountBrowser": "Войти в ChatGPT через браузер",
+  "agentApiKeyUse": "Использовать API-ключ",
+  "agentApiKeyClaudeHint": "Официальный Anthropic или совместимый провайдер: DeepSeek, Kimi, Zhipu и др.",
+  "agentApiKeyCodexHint": "Официальный OpenAI или сервис с поддержкой Responses API",
+  "agentApiKeyUseGemini": "Использовать API-ключ Gemini",
   "agentApiKeyGeminiHint": "Ключ, созданный в Google AI Studio",
-  "agentApiKeyGeminiHelper": "Создаётся в Google AI Studio. Хранится только на хосте и больше не показывается",
-  "agentApiKeyNewChatsOnly": "Изменения применяются только к новым чатам. В открытых чатах настройки не меняются.",
-  "agentApiKeySwitched": "Новые чаты будут использовать ключ API {name}",
-  "@agentApiKeySwitched": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "agentApiKeyGeminiHelper": "Создаётся в Google AI Studio; хранится только на хосте и больше не отображается",
+  "agentApiKeyNewChatsOnly": "Изменения применятся к новым чатам; уже открытые чаты останутся без изменений.",
+  "agentApiKeySwitched": "Новые чаты будут использовать API-ключ {name}",
   "agentApiKeySwitchFailed": "Не удалось переключить: {reason}",
-  "@agentApiKeySwitchFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "agentApiKeyRemoveTitle": "Удалить ключ API {name}?",
-  "@agentApiKeyRemoveTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "agentApiKeyRemoveBody": "Ключ также будет удалён с хоста. Открытые чаты не изменятся.",
+  "agentApiKeyRemoveTitle": "Удалить API-ключ {name}?",
+  "agentApiKeyRemoveBody": "Ключ, сохранённый на хосте, тоже будет удалён. Уже открытые чаты это не затронет.",
   "agentApiKeyProvider": "Провайдер",
   "agentApiKeyOfficial": "Официальный",
-  "agentApiKeyCustom": "Пользовательский",
-  "agentApiKeyCustomClaudeHint": "Адрес API, совместимого с Anthropic",
-  "agentApiKeyCustomCodexHint": "Адрес API, совместимого с OpenAI Responses API",
-  "agentApiKeyUrlInvalid": "Введите адрес https:// без данных для входа, параметров запроса и ключа",
-  "agentApiKeyMissing": "Введите ключ API",
-  "agentApiKeyInvalid": "В ключе не должно быть пробелов или символов вне ASCII",
-  "agentApiKeyStaysOnHost": "Хранится только на хосте и больше не показывается",
+  "agentApiKeyCustom": "Свой",
+  "agentApiKeyCustomClaudeHint": "Адрес, совместимый с API Anthropic",
+  "agentApiKeyCustomCodexHint": "Адрес, совместимый с OpenAI Responses API",
+  "agentApiKeyUrlInvalid": "Адрес должен начинаться с https:// и не содержать логин, параметры запроса или ключ",
+  "agentApiKeyMissing": "Введите API-ключ",
+  "agentApiKeyInvalid": "Ключ не должен содержать пробелов или не-ASCII символов",
+  "agentApiKeyStaysOnHost": "Хранится только на хосте и больше не отображается",
   "agentApiKeyReplaces": "Заменит сохранённый ключ ({tail})",
-  "@agentApiKeyReplaces": {
-    "placeholders": {
-      "tail": {
-        "type": "String"
-      }
-    }
-  },
   "agentApiKeyModel": "Модель (необязательно)",
-  "agentApiKeyModelHint": "Оставьте пустым, чтобы использовать модель провайдера по умолчанию",
+  "agentApiKeyModelHint": "Оставьте пустым для модели провайдера по умолчанию",
   "agentApiKeySaving": "Сохранение…",
-  "agentApiKeySaveFailed": "Не удалось сохранить: {reason}",
-  "@agentApiKeySaveFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  }
+  "agentApiKeySaveFailed": "Не удалось сохранить: {reason}"
 }

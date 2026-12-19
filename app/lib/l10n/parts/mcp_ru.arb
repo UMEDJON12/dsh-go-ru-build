@@ -1,220 +1,129 @@
 {
   "mcpAddTitle": "Добавить сервер MCP",
-  "mcpImport": "Импорт из Codex или Claude Code",
-  "mcpOff": "Выключен",
-  "mcpUnrecognized": "Неизвестная конфигурация. Измените её на хосте",
-  "mcpNotEditable": "Сервер предоставлен коннектором, поэтому здесь его нельзя изменить",
+  "mcpImport": "Импорт из Codex / Claude Code",
+  "mcpOff": "Отключён",
+  "mcpUnrecognized": "Неизвестный формат записи; измените на хосте",
+  "mcpNotEditable": "Этот сервер предоставлен коннектором и не редактируется здесь",
   "mcpEnableFailed": "Не удалось включить плагин коннекторов",
-  "mcpUnsupported": "На этом хосте DSH не поддерживает управление серверами MCP из приложения",
-  "mcpChangedElsewhere": "Сервер только что изменили в другом месте. Закройте и снова откройте его",
-  "mcpConflict": "Список серверов только что изменился. Попробуйте снова",
+  "mcpUnsupported": "Версия DSH на этом хосте не поддерживает управление серверами MCP здесь",
+  "mcpChangedElsewhere": "Этот сервер только что изменили в другом месте. Закройте и откройте снова",
+  "mcpConflict": "Список серверов только что обновился. Попробуйте снова",
   "mcpSignIn": "Вход",
-  "mcpNameHint": "Латинские буквы, цифры, дефис и подчёркивание. До 32 символов",
-  "mcpNameFixed": "После сохранения имя нельзя изменить",
-  "mcpNameRequired": "Введите имя",
-  "mcpTransport": "Подключение",
-  "mcpTransportHttp": "Адрес удалённого сервера",
+  "mcpNameHint": "Латинские буквы, цифры, - или _, до 32 символов",
+  "mcpNameFixed": "Название нельзя изменить после сохранения",
+  "mcpNameRequired": "Введите название",
+  "mcpTransport": "Способ подключения",
+  "mcpTransportHttp": "Удалённый URL",
   "mcpTransportStdio": "Локальная команда",
   "mcpCommandHelp": "Команда выполняется на хосте с вашими правами, вне песочницы",
   "mcpUrl": "URL",
-  "mcpUrlRequired": "Введите адрес сервера",
+  "mcpUrlRequired": "Введите URL сервера",
   "mcpHeaders": "Заголовки",
   "mcpHeaderAdd": "Добавить заголовок",
   "mcpCommand": "Команда",
   "mcpCommandRequired": "Введите команду",
   "mcpArg": "Аргумент {index}",
-  "@mcpArg": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
   "mcpArgAdd": "Добавить аргумент",
-  "mcpEnv": "Переменные среды",
+  "mcpEnv": "Переменные окружения",
   "mcpEnvAdd": "Добавить переменную",
   "mcpCwd": "Рабочая папка",
-  "mcpCwdHint": "Если оставить пустым, используется папка хоста по умолчанию",
+  "mcpCwdHint": "Пусто — папка хоста по умолчанию",
   "mcpRowValue": "Значение",
   "mcpRowSecret": "Секрет",
-  "mcpRowSecretHelp": "Секреты хранятся в хранилище учётных данных хоста. В настройках остаются только ссылки на них",
-  "mcpSecretKept": "Сохранено. Оставьте поле пустым, чтобы не менять значение",
-  "mcpAuth": "Аутентификация",
+  "mcpRowSecretHelp": "Значения с пометкой «Секрет» хранятся в учётных данных хоста; в конфигурации остаётся только ссылка",
+  "mcpSecretKept": "Сохранено. Оставьте пустым, чтобы не менять",
+  "mcpAuth": "Авторизация",
   "mcpAuthNone": "Нет",
   "mcpAuthToken": "Токен",
-  "mcpToken": "Токен Bearer",
+  "mcpToken": "Bearer-токен",
   "mcpTokenRequired": "Введите токен",
-  "mcpClientId": "Идентификатор клиента (необязательно)",
-  "mcpScope": "Область доступа (необязательно)",
-  "mcpOAuthHelp": "Сохраните и включите сервер, затем войдите прямо на этой странице",
-  "mcpInheritedNote": "Сервер добавлен плагином. Его можно изменить или отключить, но нельзя удалить",
+  "mcpClientId": "Client ID (необязательно)",
+  "mcpScope": "Scope (необязательно)",
+  "mcpOAuthHelp": "После сохранения и включения войдите прямо на этой странице",
+  "mcpInheritedNote": "Этот сервер добавлен плагином: его можно изменить или отключить, но нельзя удалить",
   "mcpDelete": "Удалить сервер",
   "mcpDeleteTitle": "Удалить «{name}»?",
-  "@mcpDeleteTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "mcpDeleteBody": "Также будут удалены сохранённые секреты и разрешение OAuth",
-  "mcpProblemNameInvalid": "Используйте не более 32 символов: только латинские буквы, цифры, дефис и подчёркивание",
-  "mcpProblemNameTaken": "Сервер с таким именем уже существует. Регистр не учитывается, а дефис и подчёркивание считаются одинаковыми",
-  "mcpProblemUrlInvalid": "Адрес должен начинаться с http:// или https://",
+  "mcpDeleteBody": "Сохранённые секреты и авторизация OAuth также будут удалены",
+  "mcpProblemNameInvalid": "Допустимы только латинские буквы, цифры, - и _, до 32 символов",
+  "mcpProblemNameTaken": "Сервер с таким именем уже существует (регистр, - и _ не различаются)",
+  "mcpProblemUrlInvalid": "URL должен начинаться с http:// или https://",
   "mcpProblemRowKeyMissing": "У каждой строки должно быть имя",
-  "mcpProblemRowKeyReserved": "Нельзя назвать строку __jsExpr",
-  "mcpProblemRowKeyDuplicate": "Две строки имеют одинаковые имена. Регистр, дефисы и подчёркивания не учитываются",
-  "mcpProblemRowSecretMissing": "Для строки, отмеченной как секрет, нужно указать значение",
+  "mcpProblemRowKeyReserved": "Имя строки не может быть __jsExpr",
+  "mcpProblemRowKeyDuplicate": "Найдены строки с одинаковым именем (регистр, - и _ не различаются)",
+  "mcpProblemRowSecretMissing": "Для строки с пометкой «Секрет» нужно указать значение",
   "mcpProblemAuthorizationHeader": "При использовании токена или OAuth не добавляйте заголовок Authorization",
-  "mcpProblemNameOAuth": "Для OAuth начните имя со строчной латинской буквы. Далее допустимы строчные латинские буквы, цифры и дефисы",
+  "mcpProblemNameOAuth": "Для OAuth имя должно начинаться с буквы и содержать только строчные латинские буквы, цифры и -",
   "mcpImportTitle": "Импорт серверов MCP",
-  "mcpImportNote": "Импортируются только имя и адрес или команда. Заголовки, токены, OAuth и переменные среды настройте после импорта",
+  "mcpImportNote": "Переносятся только название и URL или команда; заголовки, токены, OAuth и переменные окружения настройте позже",
   "mcpImportMissing": "Файл не найден: {path}",
-  "@mcpImportMissing": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "mcpImportUnreadable": "Не удалось прочитать {path}",
-  "@mcpImportUnreadable": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
+  "mcpImportUnreadable": "Не удалось прочитать файл: {path}",
   "mcpImportEmpty": "В файле нет серверов MCP",
-  "mcpImportAction": "{count, plural, =0{Импортировать} one{Импортировать ({count})} few{Импортировать ({count})} many{Импортировать ({count})} other{Импортировать ({count})}}",
-  "@mcpImportAction": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "mcpImportAction": "{count, plural, =0{Импортировать} one{Импортировать {count}} few{Импортировать {count}} many{Импортировать {count}} other{Импортировать {count}}}",
   "mcpImportDone": "{count, plural, one{Импортирован {count} сервер} few{Импортировано {count} сервера} many{Импортировано {count} серверов} other{Импортировано {count} сервера}}",
-  "@mcpImportDone": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "mcpImportDisabled": "Отключён в исходной конфигурации",
-  "mcpImportProject": "Только для проекта {project}",
-  "@mcpImportProject": {
-    "placeholders": {
-      "project": {
-        "type": "String"
-      }
-    }
-  },
-  "mcpImportImported": "Импортировано",
-  "mcpImportSkipped": "Не импортировано: конфигурация изменилась после чтения",
+  "mcpImportDisabled": "Отключён в источнике",
+  "mcpImportProject": "Только проект {project}",
+  "mcpImportImported": "Импортирован",
+  "mcpImportSkipped": "Пропущено: конфигурация изменилась после чтения",
   "mcpImportFailedItem": "Не завершено: {message}",
-  "@mcpImportFailedItem": {
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
-  },
-  "mcpBlockedAppEntry": "Предоставляется приложением Codex и работает только в нём",
+  "mcpBlockedAppEntry": "Предоставляется приложением Codex и работает только в Codex",
   "mcpBlockedTemplate": "Содержит выражение ${…}, которое DSH не может сохранить",
   "mcpBlockedDirectory": "Папка проекта больше не существует",
-  "mcpBlockedTransport": "Тип подключения {detail} не поддерживается",
-  "@mcpBlockedTransport": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
+  "mcpBlockedTransport": "Способ подключения {detail} не поддерживается",
   "mcpBlockedEnvironment": "Работает в среде Codex {detail}, а не на этом хосте",
-  "@mcpBlockedEnvironment": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "mcpBlockedEntry": "Параметр {detail} отсутствует или не подходит",
-  "@mcpBlockedEntry": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "mcpBlockedNameTaken": "Имя совпадает с именем сервера «{detail}»",
-  "@mcpBlockedNameTaken": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "mcpBlockedDraft": "DSH не поддерживает эту конфигурацию:",
+  "mcpBlockedEntry": "Параметр {detail} отсутствует или недоступен",
+  "mcpBlockedNameTaken": "Имя совпадает с существующим сервером «{detail}»",
+  "mcpBlockedDraft": "DSH не принимает эту конфигурацию:",
   "connectorsOfficial": "Официальные коннекторы",
   "connectorFeishu": "Feishu",
   "connectorWecom": "WeCom",
   "connectorDingtalk": "DingTalk",
   "connectorTencentMeeting": "Tencent Meeting",
   "connectorTencentDocs": "Tencent Docs",
-  "connectorFeishuHint": "Используйте в чатах документы, сообщения и другие доступные функции Feishu",
-  "connectorWecomHint": "Используйте в чатах документы, календарь, встречи, задачи и сообщения WeCom",
-  "connectorDingtalkHint": "Используйте в чатах календарь, задачи, документы, таблицы с ИИ, групповые чаты и контакты DingTalk",
-  "connectorTencentMeetingHint": "Используйте в чатах встречи, записи, протоколы и отчёты Tencent Meeting",
-  "connectorNotionHint": "Используйте в чатах страницы, базы данных и другие материалы Notion, к которым предоставлен доступ",
-  "connectorTencentDocsHint": "Используйте в чатах доступные вам материалы Tencent Docs",
-  "connectorLinearHint": "Используйте в чатах задачи, проекты и комментарии Linear",
-  "connectorStillRemoving": "Удаление {title} ещё не завершилось. Дождитесь его окончания перед установкой",
-  "@connectorStillRemoving": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
+  "connectorFeishuHint": "Используйте документы, сообщения и другие доступные функции Feishu в чатах",
+  "connectorWecomHint": "Используйте документы, календарь, встречи, задачи и сообщения WeCom в чатах",
+  "connectorDingtalkHint": "Используйте календарь, задачи, документы, ИИ-таблицы, групповые чаты и контакты DingTalk в чатах",
+  "connectorTencentMeetingHint": "Используйте встречи, записи, протоколы и отчёты Tencent Meeting в чатах",
+  "connectorNotionHint": "Используйте страницы, базы данных и другой доступный контент Notion в чатах",
+  "connectorTencentDocsHint": "Используйте доступные вам материалы Tencent Docs в чатах",
+  "connectorLinearHint": "Используйте задачи, проекты и комментарии Linear в чатах",
+  "connectorStillRemoving": "«{title}» ещё удаляется. Установите после завершения удаления",
   "mcpHostAdd": "Добавить в настройки хоста",
-  "mcpHostAddHint": "Настройте загрузку инструментов, тайм-ауты и переподключение",
-  "mcpHostHint": "Сервер MCP из настроек хоста. Изменения применяются сразу.",
-  "mcpHostPlainValues": "Заголовки и переменные среды сохраняются как есть в настройках хоста, а не в хранилище учётных данных. Для токенов используйте «Добавить сервер MCP».",
-  "mcpHeaderLines": "По одному на строку в формате Имя: значение",
+  "mcpHostAddHint": "Настройка загрузки инструментов, таймаутов и переподключения",
+  "mcpHostHint": "Сервер MCP из настроек хоста — изменения применяются сразу.",
+  "mcpHostPlainValues": "Заголовки и переменные окружения сохраняются в настройках хоста в открытом виде, а не в хранилище учётных данных. Для токенов используйте «Добавить сервер MCP».",
+  "mcpHeaderLines": "По одному на строку: Имя: значение",
   "mcpArgs": "Аргументы",
   "mcpArgLines": "По одному аргументу на строку",
-  "mcpEnvLines": "По одной на строку в формате ИМЯ=значение",
+  "mcpEnvLines": "По одной на строку: NAME=value",
   "mcpToolLoading": "Загрузка инструментов",
   "mcpToolLoadingEager": "Все при запуске",
-  "mcpToolLoadingOnDemand": "По необходимости",
-  "mcpToolLoadingHint": "Если у сервера много инструментов, загружайте их по необходимости. Модель сначала видит список и загружает инструмент, когда он нужен.",
-  "mcpTimeouts": "Тайм-ауты (секунды)",
-  "mcpDefaultsHint": "Если оставить поле пустым, используется значение, показанное в подсказке.",
-  "mcpTimeoutToolCall": "Вызов инструмента (секунды)",
-  "mcpTimeoutStartup": "Запуск (секунды)",
-  "mcpTimeoutClose": "Завершение работы (секунды)",
+  "mcpToolLoadingOnDemand": "По требованию",
+  "mcpToolLoadingHint": "Для серверов с большим числом инструментов лучше загружать по требованию: модель видит каталог и подгружает инструмент при вызове.",
+  "mcpTimeouts": "Таймауты (секунды)",
+  "mcpDefaultsHint": "Оставьте поле пустым, чтобы использовать подсказку по умолчанию.",
+  "mcpTimeoutToolCall": "Вызов инструмента",
+  "mcpTimeoutStartup": "Запуск",
+  "mcpTimeoutClose": "Остановка",
   "mcpReconnect": "Переподключение",
-  "mcpReconnectOn": "Переподключаться при потере связи",
+  "mcpReconnectOn": "Переподключаться при обрыве связи",
   "mcpReconnectAttempts": "Максимум попыток",
-  "mcpReconnectFirst": "Перед первой попыткой (секунды)",
-  "mcpReconnectLongest": "Максимальная пауза (секунды)",
-  "mcpUseOAuth": "Войти через OAuth",
-  "mcpHostOAuthHelp": "Здесь настраиваются только параметры OAuth. Чтобы войти из приложения, воспользуйтесь пунктом «Добавить сервер MCP».",
-  "mcpOAuthRequestTimeout": "Тайм-аут запроса (секунды)",
-  "mcpOAuthWait": "Ожидание авторизации (секунды)",
+  "mcpReconnectFirst": "Первая пауза (сек.)",
+  "mcpReconnectLongest": "Макс. пауза (сек.)",
+  "mcpUseOAuth": "Вход через OAuth",
+  "mcpHostOAuthHelp": "Здесь задаются только параметры OAuth. Чтобы войти из приложения, добавьте сервер через «Добавить сервер MCP»",
+  "mcpOAuthRequestTimeout": "Таймаут запроса (сек.)",
+  "mcpOAuthWait": "Ожидание авторизации (сек.)",
   "mcpOpenAuthorization": "Открыть страницу авторизации",
-  "mcpHostInherited": "Этот сервер есть в настройках хоста по умолчанию. Его можно изменить или отключить, но нельзя удалить",
-  "mcpHostDeleteBody": "Сервер будет удалён из настроек хоста. Сохранённая авторизация OAuth останется",
-  "mcpWholeNumber": "Число попыток должно быть целым и больше нуля",
-  "mcpPositiveSeconds": "Укажите время в секундах, больше нуля",
-  "mcpSecondsTooLong": "Слишком долго: максимум около 24 дней",
+  "mcpHostInherited": "Этот сервер задан в настройках хоста по умолчанию: его можно изменить или отключить, но нельзя удалить",
+  "mcpHostDeleteBody": "Сервер будет удалён из настроек хоста; сохранённая авторизация OAuth останется",
+  "mcpWholeNumber": "Число попыток должно быть целым больше 0",
+  "mcpPositiveSeconds": "Время в секундах должно быть больше 0",
+  "mcpSecondsTooLong": "Слишком большое значение: максимум около 24 дней",
   "mcpAdvanced": "Дополнительно",
-  "mcpAdvancedHint": "Загрузка инструментов, тайм-ауты и переподключение",
-  "mcpAdvancedUnavailable": "Сейчас нельзя изменить эти настройки: сервер не работает или хост пока их не поддерживает.",
-  "mcpAdvancedReadOnly": "На этом хосте настройки доступны для просмотра, но изменить их из приложения нельзя.",
-  "mcpReconnectOrder": "Первая пауза не может быть длиннее максимальной",
+  "mcpAdvancedHint": "Загрузка инструментов, таймауты и переподключение",
+  "mcpAdvancedUnavailable": "Сейчас эти настройки недоступны: сервер не запущен или этот хост их ещё не поддерживает.",
+  "mcpAdvancedReadOnly": "На этом хосте эти настройки доступны только для просмотра, но не для изменения из приложения.",
+  "mcpReconnectOrder": "Первая пауза не может быть дольше максимальной",
   "mcpIndexedName": "{section}, строка {number}: имя",
   "@mcpIndexedName": {
     "placeholders": {

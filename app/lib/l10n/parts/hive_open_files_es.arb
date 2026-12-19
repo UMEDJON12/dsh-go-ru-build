@@ -1,0 +1,7 @@
+{
+  "hiveOpenFilesConfirm": "Send attachments to the group?",
+  "hiveOpenFilesDisclosure": "The first task and these attachments: {files}. Recipients: {members}.",
+  "hiveOpenFilesUnsupported": "This device does not support sending attachments with the first task.",
+  "hiveOpenFilesAdd": "Attach a photo or file",
+  "hiveOpenFilesDeviceScope": "The files stay on the device where the group is created. Members on other devices receive their names, not copies."
+}

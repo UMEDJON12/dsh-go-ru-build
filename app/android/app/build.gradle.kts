@@ -30,9 +30,6 @@ val hasWholeReleaseKey = listOf("storeFile", "keyAlias").all { !keyProps.getProp
     listOf("storePassword", "keyPassword").all { !keyProps.getProperty(it).isNullOrEmpty() } &&
     file(keyProps.getProperty("storeFile")).exists()
 
-// Private CI may only produce a temporary unsigned input for offline release signing.
-val unsignedCi = providers.environmentVariable("DSH_CI_UNSIGNED").orNull == "1" &&
-    providers.environmentVariable("GITHUB_ACTIONS").orNull == "true" && keyProps.isEmpty
 // Side-by-side builds:
 // - `--side` (DSH_SIDE_BUILD=1): local dev/test build (.test, "DSH Go 测试").
 // - `--run`  (DSH_RUN_BUILD=1): public preview track (.run, "DSH Run", own icon tint & update feed).
@@ -235,9 +232,7 @@ android {
             if (hasWholeReleaseKey) signingConfig = signingConfigs.getByName("release")
         }
         release {
-            // Use the release key when configured; local builds without key.properties fall back to debug.
             if (hasWholeReleaseKey) signingConfig = signingConfigs.getByName("release")
-            // Never ship a fork release signed by a debug key. Signing is required by the build entry point below.
             // Ours on top of Flutter's: phone control's privileged process and
             // its TLS libraries are reached by class name (see the file).
             proguardFiles("proguard-rules.pro")
@@ -245,10 +240,9 @@ android {
     }
 }
 
-// Release tasks are fail-closed; debug, tests and IDE sync still work without private material.
 gradle.taskGraph.whenReady {
-    check(hasWholeReleaseKey || unsignedCi || allTasks.none { it.project == project && (it.name.startsWith("package") || it.name.startsWith("bundle")) && it.name.endsWith("Release") }) {
-        "Release signing is not configured. Use tooling/build-ru-arm64.sh with your private release key."
+    check(hasWholeReleaseKey || allTasks.none { it.project == project && (it.name.startsWith("package") || it.name.startsWith("bundle")) && it.name.endsWith("Release") }) {
+        "Release signing key required"
     }
 }
 
@@ -279,8 +273,8 @@ dependencies {
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.27.0")
     testImplementation("com.microsoft.onnxruntime:onnxruntime:1.27.0")
     // Bundled Chinese OCR. SDK statistics disclosed separately; initialization is opt-in per use.
-    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     implementation("com.google.mlkit:translate:17.0.3")
+    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     testImplementation("junit:junit:4.13.2")
     // Android stubs do not implement JSONObject in local JVM upgrade tests.
     testImplementation("org.json:json:20240303")
@@ -307,7 +301,7 @@ if (variantSuffix.isNotEmpty()) {
         sourceShortcuts.set(file("src/main/res/xml/shortcuts.xml"))
         suffix.set(variantSuffix)
         generateRunIconBackground.set(runBuild)
-        outputDir.set(layout.buildDirectory.dir("generated/variant${variantSuffix.replace('.', '-')}"))
+        outputDir.set(layout.buildDirectory.dir(if (runBuild) "generated/run-res" else "generated/side-res"))
     }
     // Generated resources sit above main's for every side/run variant.
     androidComponents.onVariants(androidComponents.selector().all()) { variant ->

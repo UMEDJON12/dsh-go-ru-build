@@ -1,52 +1,28 @@
 {
-  "agentSendSteer": "Уточнение отправляется",
+  "agentSendSteer": "Направление",
   "agentQueued": "В очереди",
-  "agentCompactedTokens": "Контекст сжат. Токены: было {before}, стало {after}",
-  "@agentCompactedTokens": {
-    "placeholders": {
-      "before": {
-        "type": "int"
-      },
-      "after": {
-        "type": "int"
-      }
-    }
-  },
+  "agentCompactedTokens": "Сжато: {before} → {after} ток.",
   "agentPlansTitle": "Планы",
-  "agentPlanOpen": "Ожидает одобрения",
+  "agentPlanOpen": "Ожидает подтверждения",
   "agentRelaysTitle": "Сообщения между агентами",
   "agentRelayMain": "Основной агент",
   "agentRelaySent": "Отправлено",
   "agentRelayDelivered": "Доставлено",
-  "agentRelayHeld": "Приостановлено",
+  "agentRelayHeld": "Удерживается",
   "agentRelayRefused": "Отклонено",
-  "agentRelayExpired": "Срок истёк",
+  "agentRelayExpired": "Истекло",
   "agentGoalPause": "Пауза",
   "agentLaneEarlier": "Ранее",
-  "agentMcpReconnect": "Подключить заново",
+  "agentMcpReconnect": "Переподключить",
   "agentMcpEnable": "Включить",
-  "agentMcpDisable": "Выключить",
-  "agentMcpActionFailed": "Не удалось выполнить действие: {reason}",
-  "@agentMcpActionFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
+  "agentMcpDisable": "Отключить",
+  "agentMcpActionFailed": "Не удалось выполнить: {reason}",
   "agentContextTools": "Инструменты",
-  "agentContextDetail": "Подробности",
+  "agentContextDetail": "Подробнее",
   "agentContextMore": "Ещё {count}",
-  "@agentContextMore": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "agentRunningHintQueue": "Агент работает. Сообщение встанет в очередь",
-  "agentRunningHintInterrupt": "Агент работает. Отправка прервёт текущую задачу",
-  "agentRunningHintBusy": "Агент работает. Удерживайте кнопку отправки, чтобы прервать задачу",
+  "agentRunningHintQueue": "В работе · сообщение встанет в очередь",
+  "agentRunningHintInterrupt": "В работе · отправка прервёт ответ",
+  "agentRunningHintBusy": "В работе · удерживайте «Отправить», чтобы прервать",
   "agentPlanReviewTitle": "План готов к проверке",
   "agentPlanReviewExpand": "Показать весь план",
   "agentPlanReviewCollapse": "Свернуть",
@@ -57,81 +33,41 @@
   "agentAuthInputHint": "Вставьте сюда",
   "agentAuthSubmit": "Отправить",
   "agentLaneTitle": "Субагент",
-  "agentLaneRunning": "Работает",
+  "agentLaneRunning": "Выполняется",
   "agentLaneDone": "Готово",
   "agentLaneFailed": "Ошибка",
   "agentLaneCancelled": "Остановлено",
-  "agentLaneUnknown": "Не запущен",
-  "agentLaneTools": "Вызовы инструментов: {count}",
-  "@agentLaneTools": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "agentLaneTokens": "Токены: {count}",
-  "@agentLaneTokens": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "agentSlashNewHint": "Начать новый чат. Текущий останется на хосте",
+  "agentLaneUnknown": "Не запущено",
+  "agentLaneTools": "Инструментов: {count}",
+  "agentLaneTokens": "{count} ток.",
+  "agentSlashNewHint": "Начать новый чат; текущий останется на хосте",
   "agentSlashLoginHint": "Войти в аккаунт этого агента",
   "agentSlashClearLabel": "Очистить",
   "agentSlashLoginLabel": "Войти",
-  "agentSlashModeHint": "Переключить режим работы агента",
+  "agentSlashModeHint": "Переключить режим работы этого агента",
   "agentSlashInitLabel": "Инициализация",
-  "agentSlashInitHint": "Поручить агенту изучить проект и записать инструкции для себя",
+  "agentSlashInitHint": "Попросить агента изучить проект и записать заметки для себя",
   "agentSlashContextLabel": "Контекст",
-  "agentSlashContextHint": "Посмотреть, сколько контекста занято",
-  "agentHandoffTitle": "Продолжить с другим агентом",
-  "agentHandoffIntro": "Выберите агента, которому хотите передать задачу. Вы увидите, что будет передано. До подтверждения ничего не отправится.",
-  "agentHandoffNone": "На этом хосте пока нет другого готового агента.",
-  "agentHandoffTo": "Передать агенту {name}",
-  "@agentHandoffTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "agentHandoffPreview": "Этот текст появится в поле ввода нового чата. Его можно отредактировать перед отправкой.",
-  "agentHandoffStart": "Начать чат с {name}",
-  "@agentHandoffStart": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "agentSlashContextHint": "Посмотреть, сколько контекста использовано",
+  "agentHandoffTitle": "Продолжить в другом агенте",
+  "agentHandoffIntro": "Выберите агента, который продолжит работу. Сначала вы увидите передаваемый контекст — ничего не отправится без вашего подтверждения.",
+  "agentHandoffNone": "На этом хосте пока нет других готовых агентов.",
+  "agentHandoffTo": "Передать в {name}",
+  "agentHandoffPreview": "Это станет первым сообщением в поле ввода нового чата — перед отправкой его можно отредактировать.",
+  "agentHandoffStart": "Начать в {name}",
   "agentHandoffBack": "Выбрать другого",
-  "agentHandoffFailed": "Не удалось прочитать журнал сеанса. Попробуйте чуть позже.",
-  "agentHandoffLead": "Часть задачи уже выполнена в {source}. Продолжи работу. Вот записи того сеанса без изменений:",
-  "@agentHandoffLead": {
-    "placeholders": {
-      "source": {
-        "type": "String"
-      }
-    }
-  },
+  "agentHandoffFailed": "Не удалось получить журнал этой сессии. Попробуйте чуть позже.",
+  "agentHandoffLead": "Мы начали эту задачу в {source}, пожалуйста, продолжи. Вот что записано в той сессии без изменений:",
   "agentHandoffGoal": "Цель: ",
-  "agentHandoffAsked": "Что я просил:",
-  "agentHandoffDone": "Сделано:",
-  "agentHandoffTodo": "Осталось:",
+  "agentHandoffAsked": "Мои требования:",
+  "agentHandoffDone": "Выполнено:",
+  "agentHandoffTodo": "Осталось сделать:",
   "agentHandoffFiles": "Изменённые файлы:",
   "agentHandoffChecks": "Выполненные команды:",
-  "agentHandoffExit": "код выхода: {code}",
-  "@agentHandoffExit": {
-    "placeholders": {
-      "code": {
-        "type": "int"
-      }
-    }
-  },
-  "agentHandoffAsk": "Сначала разберись, на чём остановилась работа, затем расскажи, как планируешь её продолжить.",
+  "agentHandoffExit": "код выхода {code}",
+  "agentHandoffAsk": "Сначала оцени текущее состояние, а затем расскажи, как планируешь продолжить.",
+  "agentAlreadyAllowed": "Уже разрешено на другом устройстве",
+  "agentAlreadyRefused": "Уже отклонено на другом устройстве",
   "agentPermissionAlways": "Всегда разрешать",
   "agentPermissionAlwaysConfirmTitle": "Сохранить это разрешение?",
   "agentPermissionAlwaysConfirmBody": "Агент может в дальнейшем выполнять подобные действия без запроса. Область разрешения определяет сам агент.",
@@ -156,7 +92,5 @@
         "type": "String"
       }
     }
-  },
-  "agentAlreadyAllowed": "Уже разрешено на другом устройстве",
-  "agentAlreadyRefused": "Уже отклонено на другом устройстве"
+  }
 }

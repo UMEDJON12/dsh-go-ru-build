@@ -1,0 +1,18 @@
+{
+  "hiveAccessImageFailed": "Could not load the image",
+  "hiveAccessChooseRecipient": "Choose a recipient",
+  "hiveAccessImageLoading": "Loading image",
+  "hiveAccessPermission": "Permission request",
+  "hiveAccessReviewConfirm": "Ask for a second opinion?",
+  "hiveAccessReviewDisclosure": "Your current agent may send relevant conversation details or results to {agents} on the connected host.",
+  "hiveAccessCopyMessage": "Copy message",
+  "hiveAccessAcrossConfirm": "Start a room across devices?",
+  "hiveAccessAcrossDisclosure": "The task and relevant shared messages or files may be sent to these members and their devices: {members}.",
+  "hiveAccessNotFound": "This item is no longer available",
+  "hiveAccessAttachmentLimit": "The attachments exceed the size or count limit",
+  "hiveAccessUnsupported": "This host does not support that action",
+  "hiveAccessDisconnected": "Connection lost. Reconnect and try again.",
+  "hiveAccessBusy": "The agent is busy or the host has reached its session limit",
+  "hiveAccessInvalidInput": "Check the request and try again",
+  "hiveAccessActionFailed": "The host could not complete the request"
+}

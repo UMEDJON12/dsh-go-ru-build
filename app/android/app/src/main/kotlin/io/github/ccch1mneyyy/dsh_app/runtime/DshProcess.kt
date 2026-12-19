@@ -114,8 +114,6 @@ class DshProcess(
         val pidFile = File(rootfs, "tmp/dsh-web.pid")
         pidFile.delete() // also removes a stale/dangling symlink; never reuse a previous run's PID
         check(!java.nio.file.Files.exists(pidFile.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) { "cannot remove stale runtime pid file" }
-        // Legacy DSH configs are not consent. Only the app's deliberately
-        // separate preference can allow the uploader; safe mode never does.
         val sessionLogAllowed = !safe && runCatching {
             context.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
                 .getBoolean(PrivacyGuest.CONSENT_KEY, false)

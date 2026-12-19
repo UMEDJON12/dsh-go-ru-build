@@ -1,6 +1,9 @@
 {
+  "desktopWindowTrayHardwareRender": "Вернуть аппаратный рендеринг и перезапустить",
   "desktopWindowTrayOpen": "Открыть",
-  "desktopWindowTrayPair": "Подключить телефон",
+  "desktopWindowTrayPair": "Сопрячь телефон",
   "desktopWindowTrayQuit": "Выйти",
-  "desktopWindowTrayTip": "DSH Go RU"
+  "desktopWindowTraySoftwareRender": "Перезапустить с программным рендерингом",
+  "desktopWindowTrayTip": "DSH Go",
+  "desktopWindowTrayCheckUpdate": "Проверить обновления"
 }

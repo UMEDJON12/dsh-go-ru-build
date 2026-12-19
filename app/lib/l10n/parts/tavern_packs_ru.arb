@@ -1,198 +1,98 @@
 {
-  "tavernPacks": "Игровые наборы",
-  "tavernPacksSubtitle": "Набор действует, когда добавлен глобально, к персонажу или к чату.",
-  "tavernPacksEmpty": "Пока нет наборов",
-  "tavernPacksEmptyNote": "Импортируйте файл .dshpack. Импорт только сохраняет его: ничего не включается и персонаж не создаётся.",
-  "tavernPackImport": "Импортировать набор",
-  "tavernPackInstalled": "Импорт: {title} {version}",
-  "@tavernPackInstalled": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPackAlreadyInstalled": "{title} {version} уже есть с тем же содержимым",
-  "@tavernPackAlreadyInstalled": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "version": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernPacks": "Игровые пакеты",
+  "tavernPacksSubtitle": "Пакет начнёт действовать после добавления глобально, к персонажу или к чату.",
+  "tavernPacksEmpty": "Игровых пакетов пока нет",
+  "tavernPacksEmptyNote": "Импортируйте файл .dshpack. Импорт только сохраняет пакет — ничего не включается и персонажи не создаются автоматически.",
+  "tavernPackImport": "Импортировать пакет",
+  "tavernPackInstalled": "Импортирован «{title}» {version}",
+  "tavernPackAlreadyInstalled": "«{title}» {version} уже установлен с тем же содержимым",
   "tavernPackVersionCount": "Версий: {n}",
-  "@tavernPackVersionCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernPackWithdrawnShort": "{version} (отозвана)",
-  "@tavernPackWithdrawnShort": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPackWithdrawnLabel": "Отозвана",
+  "tavernPackWithdrawnShort": "{version} (отозван)",
+  "tavernPackWithdrawnLabel": "Отозван",
   "tavernPackShowWithdrawn": "Показывать отозванные версии",
-  "tavernPackScopeGlobal": "Включён везде",
-  "tavernPackScopeCharacter": "Наборы этого персонажа",
-  "tavernPackScopeChat": "Наборы этого чата",
+  "tavernPackScopeGlobal": "Включено везде",
+  "tavernPackScopeCharacter": "Пакеты этого персонажа",
+  "tavernPackScopeChat": "Пакеты этого чата",
   "tavernPackForCardSubtitle": "Используется во всех чатах с этой карточкой",
-  "tavernPackBindingsSubtitle": "Изменения вступят в силу после сохранения; предпросмотр покажет, что получится",
-  "tavernPackOrderNote": "Сборка идёт сверху вниз; в предпросмотре видно, чей набор побеждает в каждом поле. Нажмите строку, чтобы сменить версию, порядок или персонажей.",
-  "tavernPackAdd": "Добавить набор",
+  "tavernPackBindingsSubtitle": "Изменения вступят в силу после сохранения; предпросмотр покажет итоговую сборку",
+  "tavernPackOrderNote": "Применяются сверху вниз — предпросмотр показывает, какой пакет побеждает при конфликтах. Нажмите на строку, чтобы сменить версию, порядок или привязку.",
+  "tavernPackAdd": "Добавить пакет",
   "tavernPackUnsaved": "Не сохранено",
   "tavernPackResetPending": "Одноразовое состояние сбросится при сохранении",
   "tavernPackCastMappedCount": "Связано персонажей: {n}",
-  "@tavernPackCastMappedCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "tavernPackRemovedBindings": "Удалено",
   "tavernPackPickVersion": "Сменить версию",
-  "tavernPackMoveUp": "Вверх",
-  "tavernPackMoveDown": "Вниз",
+  "tavernPackMoveUp": "Выше",
+  "tavernPackMoveDown": "Ниже",
   "tavernPackResetOnce": "Сбросить одноразовое состояние",
   "tavernPackRestore": "Восстановить",
-  "tavernPackRemoveBinding": "Удалить",
+  "tavernPackRemoveBinding": "Убрать",
   "tavernPackSaved": "Сохранено",
-  "tavernPackUnanswered": "Нет ответа: {reason}. Повторное сохранение повторит ту же операцию",
-  "@tavernPackUnanswered": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernPackUnanswered": "Нет ответа: {reason}. Повторное сохранение повторит эту же операцию",
   "tavernPackVersion": "Версия",
   "tavernPackAddGlobal": "Включить везде",
-  "tavernPackAddNote": "Для одного персонажа или чата: добавьте на странице персонажа или в панели сцены",
+  "tavernPackAddNote": "Для одного персонажа или чата: добавьте на странице персонажа или на панели сцены",
   "tavernPackCast": "Персонажи",
-  "tavernPackCastNote": "Импорт создаёт нового персонажа; исходная карточка не меняется.",
+  "tavernPackCastNote": "Импорт создаст нового персонажа; исходная карточка не изменится.",
   "tavernPackCastFromCard": "Полная карточка персонажа",
   "tavernPackCastImportAction": "Импортировать как персонажа",
-  "tavernPackCastImportTitle": "Импортировать {name} как нового персонажа?",
-  "@tavernPackCastImportTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPackCastImportNote": "Новый персонаж появится в библиотеке. Смена версии этого набора позже его не заменит.",
-  "tavernPackCastImported": "Импорт: {name}",
-  "@tavernPackCastImported": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPackCastNotAdopted": "В этот раз персонаж не создан",
-  "tavernPackCastUnknown": "Результат ещё не подтверждён ({state}); загляните в библиотеку чуть позже",
-  "@tavernPackCastUnknown": {
-    "placeholders": {
-      "state": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernPackCastImportTitle": "Импортировать «{name}» как нового персонажа?",
+  "tavernPackCastImportNote": "Создаст нового персонажа в библиотеке; смена версий пакета позже его не перезапишет.",
+  "tavernPackCastImported": "Импортирован «{name}»",
+  "tavernPackCastNotAdopted": "На этот раз персонаж не был создан",
+  "tavernPackCastUnknown": "Результат ещё не подтверждён ({state}); проверьте библиотеку чуть позже",
   "tavernPackCastMapping": "Связанные персонажи",
   "tavernPackCastMapped": "Связано",
   "tavernPackResources": "Ресурсы",
-  "tavernPackIssueCount": "Замечаний: {n}",
-  "@tavernPackIssueCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernPackDeclaration": "Проверка объявлений",
-  "tavernPackDeclarationNote": "Что нашёл импорт. Установлено — не значит, что все блоки работают; части conditional и opaque зависят от ситуации.",
+  "tavernPackIssueCount": "Заметок: {n}",
+  "tavernPackDeclaration": "Проверка декларации",
+  "tavernPackDeclarationNote": "Итог проверки импорта: не все установленные блоки обязательно запускаются; части с меткой conditional и opaque зависят от контекста выполнения.",
   "tavernPackNothingNoted": "Замечаний нет",
   "tavernPackExportOriginal": "Экспортировать исходный файл",
   "tavernPackWithdraw": "Отозвать эту версию",
   "tavernPackWithdrawTitle": "Отозвать {version}?",
-  "@tavernPackWithdrawTitle": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPackWithdrawNote": "Заново её выбрать нельзя; там, где она уже используется, всё останется как есть. Файл и история сохраняются, экспорт остаётся доступным.",
-  "tavernPackPreview": "Предпросмотр",
-  "tavernPackPreviewSubtitle": "Сборка с текущими изменениями; ничего не сохраняется и не запускается",
+  "tavernPackWithdrawNote": "Новые привязки к этой версии будут закрыты, существующие продолжат работать; файлы и история останутся доступны для экспорта.",
+  "tavernPackPreview": "Предпросмотр сборки",
+  "tavernPackPreviewSubtitle": "Собрано с текущими правками; ничего не сохраняется и не запускается",
   "tavernPackPreviewSources": "Источники",
   "tavernPackPreviewDefinitions": "Определения",
   "tavernPackPreviewConflicts": "Конфликты",
   "tavernPackPreviewFields": "Источники полей",
   "tavernPackPreviewState": "Текущее значение",
-  "tavernPackPreviewNote": "Только чтение: привязки не сохраняются, переменные не создаются, запрос к модели не идёт.",
-  "tavernPackStateUnavailable": "В этом чате пока нет состояния для проверки",
+  "tavernPackPreviewNote": "Только чтение: привязки не сохраняются, переменные не инициализируются, запросы к модели не отправляются.",
+  "tavernPackStateUnavailable": "У этого чата пока нет состояния для проверки",
   "tavernPackStateNotValidated": "Текущее значение в этот раз не проверялось; смотрите определения и конфликты",
-  "tavernPackStateValid": "Текущее значение соответствует собранному определению",
-  "tavernPackStateInvalid": "Текущее значение не соответствует собранному определению",
+  "tavernPackStateValid": "Текущее значение соответствует итоговому определению",
+  "tavernPackStateInvalid": "Текущее значение не соответствует итоговому определению",
   "tavernPackStateMissing": "В этом чате нет такого значения",
-  "tavernPackCardExport": "Экспорт с наборами",
-  "tavernPackCardExportMenuSubtitle": "Вложить ресурсы выбранных наборов в карточку",
-  "tavernPackCardExportSubtitle": "Сначала предпросмотр; экспортируйте, когда ничего не мешает",
+  "tavernPackCardExport": "Экспорт с пакетами",
+  "tavernPackCardExportMenuSubtitle": "Объединить выбранные ресурсы пакетов в карточку",
+  "tavernPackCardExportSubtitle": "Сначала предпросмотр; экспорт доступен, если нет блокировок",
   "tavernPackExportFormat": "Формат",
-  "tavernPackExportCopyMedia": "Включить изображения из карточки",
-  "tavernPackExportFlattenNote": "Внутри одной карточки область действия, порядок, бюджет и тайминги могут вести себя иначе, чем здесь",
-  "tavernPackExportNoResources": "В наборах для этой карточки нет ресурсов, которые можно вложить в карточку",
+  "tavernPackExportCopyMedia": "Включить изображения карточки",
+  "tavernPackExportFlattenNote": "Объединение в одну карточку может слегка изменить область действия, порядок, бюджет и тайминги.",
+  "tavernPackExportNoResources": "В активных пакетах этой карточки нет ресурсов, которые можно встроить в карточку",
   "tavernPackExportFindings": "Предпросмотр",
-  "tavernPackExportMappings": "Идентификаторов переписано: {ids}, ресурсов: {resources}",
-  "@tavernPackExportMappings": {
-    "placeholders": {
-      "ids": {
-        "type": "int"
-      },
-      "resources": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernPackExportGo": "Экспортировать",
+  "tavernPackExportMappings": "Переписано: ID — {ids}, ресурсов — {resources}",
+  "tavernPackExportGo": "Экспорт",
   "tavernPackExportPreviewFirst": "Сначала предпросмотр",
-  "tavernPackExportBlocked": "Что-то мешает экспорту",
-  "tavernPackDraftExport": "Экспортировать как набор",
-  "tavernPackDraftExportSubtitle": "Новый .dshpack из определения персонажа этого черновика и всех {n} изменений",
-  "@tavernPackDraftExportSubtitle": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernPackDraftId": "ID набора",
+  "tavernPackExportBlocked": "Есть блокирующие ошибки — экспорт невозможен",
+  "tavernPackDraftExport": "Экспортировать как пакет",
+  "tavernPackDraftExportSubtitle": "Новый .dshpack из определения персонажа и всех правок ({n}) этого черновика",
+  "tavernPackDraftId": "ID пакета",
   "tavernPackDraftRoots": "Пути состояния для включения",
-  "tavernPackDraftRootsHint": "напр. /hp /items; пусто — всё целиком",
-  "tavernPackInstallMade": "Установить сюда",
-  "tavernPackCommitted": "Изменение вступило в силу, но последующее уведомление не прошло",
-  "tavernPackVersionConflict": "Такой ID набора и версия уже есть с другим содержимым; укажите новое имя версии",
-  "tavernPackRevisionConflict": "Изменено в другом месте. Обновлено: повторите это изменение",
-  "tavernPackOperationConflict": "ID этой операции уже использован; повторите операцию",
+  "tavernPackDraftRootsHint": "Напр.: /hp /items; пусто — включить всё",
+  "tavernPackInstallMade": "Установить на это устройство",
+  "tavernPackCommitted": "Изменение применено, но последующее уведомление не прошло",
+  "tavernPackVersionConflict": "Пакет с этим ID и версией уже существует с другим содержимым — укажите новое имя версии",
+  "tavernPackRevisionConflict": "Настройки изменились в другом месте. Данные обновлены — повторите изменение",
+  "tavernPackOperationConflict": "ID этой операции уже использовался; выполните её ещё раз",
   "tavernPackVersionNotFound": "Версия не найдена",
-  "tavernPackVersionRemoved": "Эта версия отозвана, заново её выбрать нельзя",
-  "tavernPackTimerConflict": "Это обновление меняет настройки залипания или перезарядки: сбросьте вместе с ним одноразовое состояние или добавьте новый экземпляр",
-  "tavernPackTargetGone": "Персонажа, чата или привязки больше нет",
-  "tavernPackAuthorityConflict": "Источник персонажа изменился; обновите и подтвердите ещё раз",
-  "tavernPackCastUnproven": "Не удаётся подтвердить, что персонаж импортирован из этого пака",
-  "tavernPackCastOtherVersion": "Связанный персонаж относится к другой версии этого пака",
-  "tavernPackExportChanged": "Источники или параметры экспорта изменились; повторите предпросмотр"
+  "tavernPackVersionRemoved": "Эта версия отозвана и больше не доступна для выбора",
+  "tavernPackTimerConflict": "Обновление изменило параметры закрепления или задержки: сбросьте одноразовое состояние или добавьте новый экземпляр.",
+  "tavernPackTargetGone": "Выбранный персонаж, чат или привязка уже удалены",
+  "tavernPackAuthorityConflict": "Источник персонажа изменился; обновите и подтвердите заново",
+  "tavernPackCastUnproven": "Не удаётся подтвердить, что этот персонаж импортирован из данного пакета",
+  "tavernPackCastOtherVersion": "Связанный персонаж относится к другой версии этого пакета",
+  "tavernPackExportChanged": "Источники или параметры экспорта изменились; выполните предпросмотр заново"
 }

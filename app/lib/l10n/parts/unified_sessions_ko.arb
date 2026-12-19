@@ -1,0 +1,10 @@
+{
+  "unifiedSessionsPinned": "Pinned chats",
+  "unifiedSessionsOrganizer": "DSH folders and filters",
+  "unifiedSessionsReturn": "Return to the shared chat list",
+  "unifiedSessionsHistory": "All chats",
+  "unifiedSessionsMoreActions": "Actions for {title}",
+  "unifiedSessionsLoadFailed": "Some chat histories could not be loaded",
+  "unifiedSessionsOpenFailed": "This chat is not available on the current host",
+  "unifiedSessionsUnpinned": "Other chats"
+}

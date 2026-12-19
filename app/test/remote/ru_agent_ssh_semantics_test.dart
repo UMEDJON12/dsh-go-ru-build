@@ -194,7 +194,7 @@ void main() {
   });
 
   testWidgets('channel invariant: API key is editable by label, but masked in semantics', (tester) async {
-    await tester.pumpWidget(_app(const ModelChannelPage(targets: [])));
+    await tester.pumpWidget(_app(const ModelChannelPage(all: ModelChannels())));
     await tester.pumpAndSettle();
     final widget = find.byWidgetPredicate((w) => w is TextField && w.controller is MaskedTextController);
     expect(widget, findsOneWidget);

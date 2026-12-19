@@ -193,7 +193,6 @@
   "engineFieldProxy": "Proxy",
   "engineFieldAuto": "Auto",
   "engineFieldEnabled": "Enabled",
-  "engineFieldDisabled": "Disabled",
   "engineFieldOn": "On",
   "engineFieldOff": "Off",
   "engineFieldLow": "Low",
@@ -387,5 +386,6 @@
   "enginePersonaSuffix": "Persona suffix",
   "enginePersonaFooter": "Added at the very start and end of the system prompt, from the next turn. Double braces reference a variable; a misspelt one fails the turn.",
   "engineActionCards": "Personalized recommendations",
-  "engineActionCardsHint": "Cards below answers"
+  "engineActionCardsHint": "Cards below answers",
+  "engineFieldDisabled": "Disabled"
 }

@@ -96,6 +96,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
 
   Future<void> _importZip() async {
     if (_busy) return;
+    final english = AppLocale.usesEnglishFallback;
     File? zip;
     setState(() => _busy = true);
     try {
@@ -135,6 +136,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
 
   Future<void> _exportZip(ThemePack pack) async {
     if (_busy) return;
+    final english = AppLocale.usesEnglishFallback;
     setState(() => _busy = true);
     Directory? tempDir;
     try {
@@ -175,6 +177,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
   }
 
   Future<void> _removePack(ThemePack pack) async {
+    final english = AppLocale.usesEnglishFallback;
     final activeId = ref.read(appearanceProvider).themePackId;
     await ref.read(themeLibraryProvider).remove(pack.id);
     ref.invalidate(userThemesProvider);
@@ -210,17 +213,14 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
     if (!mounted) return;
     showBriefNotice(
       context,
-      AppLocale.inline(
-        '已保存并启用「${saved.displayName('zh')}」。',
-        'Saved and applied "${saved.displayName('en')}".',
-        'Тема «${saved.displayName('ru')}» сохранена и применена.',
-      ),
+      AppLocale.usesEnglishFallback ? 'Saved and applied "${saved.displayName('en')}".' : '已保存并启用「${saved.displayName('zh')}」。',
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final lang = AppLocale.current.languageCode;
+    final english = AppLocale.usesEnglishFallback;
+    final lang = english ? 'en' : 'zh';
     final activeId = ref.watch(appearanceProvider.select((s) => s.themePackId));
     final userThemes = ref.watch(userThemesProvider).value ?? const <ThemePack>[];
     final workshopAvailable = ref.watch(workshopAvailableProvider);
@@ -382,6 +382,7 @@ class _ThemePackRow extends StatelessWidget {
             if (pack.typography.readingFont != 'system') pack.typography.readingFont,
             ...pack.tags,
           ].join(' · ');
+    final english = !languageCode.startsWith('zh');
 
     return ListPageRow(
       leading: SizedBox(

@@ -1,9 +1,4 @@
 {
-  "readerAvatarAnimate": "播放头像动画",
-  "readerSelectionMenu": "文本选择菜单",
-  "readerWorking": "正在处理",
-  "readerSaving": "正在保存…",
-  "readerLoading": "正在加载…",
   "commonCancel": "取消",
   "commonRetry": "重试",
   "commonClose": "关闭",
@@ -97,5 +92,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "readerAvatarAnimate": "播放头像动画",
+  "readerSelectionMenu": "文本选择菜单",
+  "readerWorking": "正在处理",
+  "readerSaving": "正在保存…",
+  "readerLoading": "正在加载…"
 }

@@ -30,6 +30,7 @@ import 'hive_doing.dart';
 import 'hive_files.dart';
 import 'hive_map.dart' show hiveCellState;
 import 'hive_mode_badge.dart';
+import 'room_actions.dart';
 import 'hive_participant_models.dart';
 import 'room_chronicle.dart';
 import 'room_live.dart' show roomSpan;
@@ -121,13 +122,17 @@ class RoomSideSheetState extends State<RoomSideSheet> with SingleTickerProviderS
             if (_shown) ...[
               // The page steps back; a tap on it puts the side away.
               Positioned.fill(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: close,
-                  child: FadeTransition(
-                    opacity: _side,
-                    child: ColoredBox(
-                      color: Colors.black.withValues(alpha: theme.brightness == Brightness.dark ? 0.5 : 0.28),
+                child: Semantics(
+                  button: true,
+                  label: context.l10n.commonClose,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: close,
+                    child: FadeTransition(
+                      opacity: _side,
+                      child: ColoredBox(
+                        color: Colors.black.withValues(alpha: theme.brightness == Brightness.dark ? 0.5 : 0.28),
+                      ),
                     ),
                   ),
                 ),
@@ -203,6 +208,8 @@ class RoomSide extends StatelessWidget {
     required this.now,
     required this.onEnter,
     required this.onSayTo,
+    this.onSeatRemoved,
+    this.onDeleted,
   });
 
   final HiveRoom room;
@@ -214,6 +221,12 @@ class RoomSide extends StatelessWidget {
 
   /// The next words are for this seat.
   final ValueChanged<String> onSayTo;
+
+  /// Called after a seat is removed from the room.
+  final ValueChanged<String>? onSeatRemoved;
+
+  /// Called after the person confirms deleting this room.
+  final VoidCallback? onDeleted;
 
   @override
   Widget build(BuildContext context) {
@@ -284,6 +297,7 @@ class RoomSide extends StatelessWidget {
               RoomMemberRow(
                 settings: hiveRoomParticipantModels(room, seat, cell),
                 cell: cell,
+                name: hiveSeatName(seat),
                 place: room.places[seat.id],
                 now: now,
                 mode: hiveSeatEffectiveMode(room, seat, cell),
@@ -299,11 +313,18 @@ class RoomSide extends StatelessWidget {
                         showHiveSeatModeSheet(
                           context,
                           agentId: seat.agent,
-                          name: cell.name,
+                          name: hiveSeatName(seat),
                           currentMode: hiveSeatEffectiveMode(room, seat, cell),
                           syntheticBypass: hiveSeatSyntheticBypass(room, cell),
                           onApply: (next) => setHiveSeatMode(room, seat.id, next),
                         ),
+                      ),
+                onManage: watch == null || cell.isYou
+                    ? null
+                    : () => unawaited(
+                        showHiveSeatActionsSheet(context, room: room, model: model, seat: seat, cell: cell).then((removed) {
+                          if (removed) onSeatRemoved?.call(seat.id);
+                        }),
                       ),
               ),
           // What the tasks came to: what was said of each, and the files it named.
@@ -368,6 +389,19 @@ class RoomSide extends StatelessWidget {
                 ),
               ),
             ),
+          if (watch != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: RoomDeleteButton(
+                key: const ValueKey('room-delete-button'),
+                label: l10n.roomDelete,
+                onTap: () => unawaited(
+                  confirmDeleteHiveRoom(context, room).then((deleted) {
+                    if (deleted) onDeleted?.call();
+                  }),
+                ),
+              ),
+            ),
           // Its hours read back, the latest first.
           if (model.events.any((event) => event.room == room.id)) ...[
             title(l10n.roomChronicleTitle),
@@ -418,6 +452,7 @@ class RoomMemberRow extends StatelessWidget {
   const RoomMemberRow({
     super.key,
     required this.cell,
+    this.name,
     required this.place,
     required this.now,
     this.mode,
@@ -427,10 +462,14 @@ class RoomMemberRow extends StatelessWidget {
     this.onTap,
     this.onSayTo,
     this.onModeTap,
+    this.onManage,
     this.settings,
   });
 
   final HiveCell cell;
+
+  /// Display name for this room seat (falls back to [cell.name]).
+  final String? name;
 
   /// The device it is on, as the person calls it; null while that is out of reach.
   final String? place;
@@ -440,6 +479,7 @@ class RoomMemberRow extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onSayTo;
   final VoidCallback? onModeTap;
+  final VoidCallback? onManage;
   final Widget? settings;
 
   /// Tasks it finished and times it spoke in the room; shown when there are any.
@@ -449,6 +489,7 @@ class RoomMemberRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n, theme = Theme.of(context), faint = DshColors.of(context).textTertiary;
+    final label = name ?? cell.name;
     Widget count(IconData icon, int n) => Row(
       mainAxisSize: MainAxisSize.min,
       spacing: 3,
@@ -464,7 +505,7 @@ class RoomMemberRow extends StatelessWidget {
         child: Row(
           spacing: 12,
           children: [
-            HiveMark.of(cell, size: 34),
+            HiveMark(cell.agent, name: label, size: 34),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -475,11 +516,11 @@ class RoomMemberRow extends StatelessWidget {
                     spacing: 6,
                     runSpacing: 4,
                     children: [
-                      Text(cell.name, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+                      Text(label, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
                       if (!cell.isYou)
                         HiveModeBadge(
                           mode: mode ?? cell.mode,
-                          memberName: cell.name,
+                          memberName: label,
                           syntheticBypass: syntheticBypass || cell.syntheticBypass,
                           compact: true,
                           onTap: onModeTap,
@@ -504,17 +545,27 @@ class RoomMemberRow extends StatelessWidget {
             if (said > 0) count(AppIcons.conversations, said),
             if (onSayTo != null && !cell.isYou)
               IconButton(
-                tooltip: l10n.roomSideSayTo(cell.name),
+                tooltip: l10n.roomSideSayTo(label),
                 iconSize: 16,
                 visualDensity: VisualDensity.compact,
                 color: theme.colorScheme.onSurfaceVariant,
                 onPressed: feelTap(onSayTo!),
                 icon: const Icon(AppIcons.reply),
               )
-            else if (onTap != null)
+            else if (onTap != null && onManage == null)
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),
                 child: Icon(AppIcons.disclosure, size: 14, color: DshColors.of(context).textTertiary),
+              ),
+            if (onManage != null && !cell.isYou)
+              IconButton(
+                key: ValueKey('room-seat-manage-${cell.id}'),
+                tooltip: l10n.roomSeatActions(label),
+                iconSize: 16,
+                visualDensity: VisualDensity.compact,
+                color: theme.colorScheme.onSurfaceVariant,
+                onPressed: feelTap(onManage!),
+                icon: const Icon(AppIcons.more),
               ),
           ],
         ),

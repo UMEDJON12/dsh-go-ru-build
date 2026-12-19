@@ -110,8 +110,8 @@ String? _imageAsset(Object? value, String path) {
   return value as String;
 }
 
-/// Short copy a pack supplies itself. Packs only carry zh and en, so every
-/// other locale reads zh first.
+/// Short copy a pack supplies itself. Packs only carry zh and en: Chinese
+/// reads zh first and every other locale reads en first.
 @immutable
 class ThemeLocalizedText {
   const ThemeLocalizedText({this.zh, this.en});
@@ -119,11 +119,8 @@ class ThemeLocalizedText {
   final String? zh;
   final String? en;
 
-  /// Theme packs carry Chinese and English copy; Russian prefers English.
-  String? resolve(String? languageCode) => switch (languageCode) {
-    'en' || 'ru' => en ?? zh,
-    _ => zh ?? en,
-  };
+  String? resolve(String? languageCode) =>
+      languageCode == null || languageCode.startsWith('zh') ? (zh ?? en) : (en ?? zh);
 
   static ThemeLocalizedText? parse(Object? raw, String path, int maxRunes) {
     if (raw == null) return null;
@@ -1610,19 +1607,10 @@ class ThemePack {
   String get publicId => folderPath != null ? publicThemeIdFor(id) : id;
 
   String displayName([String? languageCode]) {
-    if (languageCode == 'ru') {
-      // These are built-in UI labels, not user-authored package metadata.
-      final russian = switch (id) {
-        'paper' => 'Бумага и чернила',
-        'bamboo-celadon' => 'Бамбуковый селадон',
-        'terminal-noir' => 'Нуарный терминал',
-        'sakura-card' => 'Дневник сакуры',
-        'amber-cafe' => 'Янтарное кафе',
-        _ => null,
-      };
-      if (russian != null && identical(this, builtInById(id))) return russian;
+    if (languageCode != null && !languageCode.startsWith('zh') && titleEn != null && titleEn!.trim().isNotEmpty) {
+      return titleEn!.trim();
     }
-    if (languageCode == 'zh' && titleZh != null && titleZh!.trim().isNotEmpty) {
+    if (languageCode != null && languageCode.startsWith('zh') && titleZh != null && titleZh!.trim().isNotEmpty) {
       return titleZh!.trim();
     }
     if (titleEn != null && titleEn!.trim().isNotEmpty) {

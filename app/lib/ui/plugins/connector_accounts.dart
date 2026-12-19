@@ -31,9 +31,6 @@ final connectorAccountsProvider = StreamProvider.autoDispose<List<ConnectorAccou
 /// The account DSH keeps an MCP server's OAuth grant under.
 String mcpAccountKey(String server) => 'mcp:$server';
 
-/// Prefer a connector's exact Russian copy, including regional variants.
-/// Old hosts sending just the shipped Chinese/English MCP phrases get RU
-/// fallbacks; third-party text, account names and operation IDs stay intact.
 String connectorDisplayText(Object? json) {
   final localized = json is LocalizedText ? json : LocalizedText.fromJson(json);
   if (localized == null) return '';
@@ -291,7 +288,7 @@ class ConnectorAccountTile extends ConsumerWidget {
     final line = hint ? _text(account.copy['hint']) : '';
     final detail = _text(display['detail']);
     final failure = display['failure'] is Map ? _text((display['failure'] as Map)['text']) : '';
-    final notice = _text(account.resultNotice);
+    final notice = connectorDisplayText(account.resultNotice);
     bool usable(Map<String, Object?> button) {
       final command = button['command'];
       if (command is! Map || _text(button['label']).trim().isEmpty) return false;

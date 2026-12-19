@@ -13,7 +13,7 @@ import '../../common/expand_reveal.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 
-String studioText(String zh, String en, String ru) => AppLocale.inline(zh, en, ru);
+String studioText(String zh, String en, [String? ru]) => AppLocale.inline(zh, en, ru ?? en);
 
 /// One titled group: [basics] always show, [more] sits behind a fold at the bottom.
 class StudioGroup extends StatelessWidget {

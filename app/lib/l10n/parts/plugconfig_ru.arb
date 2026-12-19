@@ -3,64 +3,47 @@
   "pluginConfigSecretSet": "Задано",
   "pluginConfigAdvanced": "Дополнительно",
   "pluginConfigSearchHint": "Поиск настроек",
-  "pluginConfigNoMatch": "Нет подходящих настроек",
+  "pluginConfigNoMatch": "Подходящие настройки не найдены",
   "pluginConfigOpenWeb": "Настроить в веб-версии",
-  "pluginConfigOpenWebHint": "Собственная страница плагина",
+  "pluginConfigOpenWebHint": "Собственная страница настроек плагина",
   "pluginConfigResetAll": "Сбросить всё по умолчанию",
   "pluginConfigResetAllTitle": "Сбросить всё по умолчанию?",
   "pluginConfigReset": "Сбросить",
   "pluginConfigChanges": "{count, plural, one{{count} изменение} few{{count} изменения} many{{count} изменений} other{{count} изменения}}",
-  "@pluginConfigChanges": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "pluginConfigAppliesOnReload": "Сохранение перезагрузит плагин",
   "pluginConfigSaving": "Сохранение…",
   "pluginConfigReloading": "Перезагрузка…",
   "pluginConfigApplied": "Применено",
-  "pluginConfigFailed": "Не применено",
+  "pluginConfigFailed": "Не удалось применить",
   "pluginConfigRestored": "Прежние настройки восстановлены",
-  "pluginConfigStopped": "Не применено, прежние настройки восстановить не удалось",
+  "pluginConfigStopped": "Не удалось применить, и прежние настройки восстановить не удалось",
   "pluginConfigRestore": "Восстановить",
-  "pluginConfigDiscard": "Отменить",
+  "pluginConfigDiscard": "Сбросить",
   "pluginConfigNotStarted": "Плагин не запустился",
-  "pluginConfigNone": "Нечего настраивать",
-  "pluginConfigInvalidOperation": "Это изменение нельзя применить",
-  "pluginConfigGone": "Плагин больше не работает. Обновлено.",
-  "pluginConfigUnknown": "Соединение прервано. Настройки перечитаны.",
+  "pluginConfigNone": "Нет доступных параметров",
+  "pluginConfigInvalidOperation": "Это изменение невозможно применить",
+  "pluginConfigGone": "Плагин больше не работает. Список обновлён.",
+  "pluginConfigUnknown": "Соединение потеряно. Настройки перезагружены.",
   "pluginConfigUnsupported": "Здесь пока нельзя настроить",
-  "pluginConfigSecretUnbound": "Нужна поддержка плагина",
-  "pluginConfigListFailed": "Не удалось прочитать список плагинов. Повторите позже.",
-  "pluginConfigListUpdating": "Список плагинов обновляется. Повторите чуть позже.",
-  "pluginConfigFixed": "Задано файлом конфигурации",
-  "pluginConfigFixedNote": "Задано файлом конфигурации. Здесь только просмотр.",
+  "pluginConfigSecretUnbound": "Требуется поддержка со стороны плагина",
+  "pluginConfigListFailed": "Не удалось загрузить список плагинов. Попробуйте позже.",
+  "pluginConfigListUpdating": "Список плагинов обновляется. Попробуйте через мгновение.",
+  "pluginConfigFixed": "Задано в файле конфигурации",
+  "pluginConfigFixedNote": "Задано в файле конфигурации. Здесь доступно только чтение.",
   "pluginConfigReadOnly": "Только чтение",
   "pluginConfigEntryTitle": "{bundle} · {entry}",
-  "@pluginConfigEntryTitle": {
-    "placeholders": {
-      "bundle": {
-        "type": "String"
-      },
-      "entry": {
-        "type": "String"
-      }
-    }
-  },
   "pluginConfigNameSpeechToText": "Распознавание речи",
   "pluginConfigNameSenseVoice": "Распознавание SenseVoice",
-  "pluginConfigNameSpeechApi": "API транскрипции",
-  "pluginConfigNameTranslator": "Сервис перевода",
+  "pluginConfigNameSpeechApi": "API транскрибации",
+  "pluginConfigNameTranslator": "Служба перевода",
   "pluginConfigNameSessionIndex": "Индекс сессий",
-  "pluginConfigNameSessionSearchTool": "Инструмент поиска по сессиям",
-  "pluginConfigNameTerminalService": "Сервис терминала",
+  "pluginConfigNameSessionSearchTool": "Поиск по сессиям",
+  "pluginConfigNameTerminalService": "Служба терминала",
   "pluginConfigNameTerminalBash": "Терминал Bash",
   "pluginConfigNameTerminalPwsh": "Терминал PowerShell",
   "pluginConfigNameTerminalTools": "Инструменты терминала",
-  "pluginConfigNameWorktree": "Менеджер рабочих деревьев",
-  "pluginConfigNameWorktreeTools": "Инструменты рабочих деревьев",
-  "pluginConfigNameRalphWorkflow": "Движок рабочих процессов",
+  "pluginConfigNameWorktree": "Менеджер worktree",
+  "pluginConfigNameWorktreeTools": "Инструменты worktree",
+  "pluginConfigNameRalphWorkflow": "Движок сценариев",
   "pluginConfigNameRalphTools": "Инструменты Ralph"
 }

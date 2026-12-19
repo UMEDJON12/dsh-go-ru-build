@@ -36,6 +36,8 @@ import '../../common/segmented_pill.dart';
 import '../../common/sheet_title_bar.dart';
 import '../../common/smooth_size.dart';
 import '../../remote/agent_settings_page.dart';
+import '../../remote/channels/agent_route_chip.dart';
+import '../../remote/channels/channel_bits.dart' show agentHasChannels;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../composer.dart' show Composer;
@@ -281,6 +283,11 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
           ),
         ) ??
         _backendDisplayName(view.backendId);
+    final routes = ref.watch(
+      agentBackendsProvider.select(
+        (s) => agentHasChannels(s.value?.backends.where((b) => b.id == view.backendId).firstOrNull),
+      ),
+    );
     // An agent that picks its model itself still shows which one it runs.
     final choices = [
       for (final model in caps.models)
@@ -322,6 +329,21 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             SheetTitleBar(l10n.viewModelSelect),
+            // What the models below come from; a tap switches it.
+            if (routes)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(inset, 0, inset, 8),
+                child: Row(
+                  spacing: 8,
+                  children: [
+                    Text(
+                      l10n.channelCurrent,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: DshColors.of(context).textTertiary),
+                    ),
+                    Flexible(child: AgentRouteChip(backendId: view.backendId, height: 28)),
+                  ],
+                ),
+              ),
             AgentSwitchLink(external: true, enabled: _current() && !_busy),
             // Nothing to pick from: no session of this agent seen yet, or one
             // that offers no choice.

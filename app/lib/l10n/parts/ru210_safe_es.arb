@@ -1,0 +1,7 @@
+{
+  "ru210CompanionServiceUrl": "Service address (URL)",
+  "ru210CompanionApiKey": "API key",
+  "ru210CompanionModelsUnavailable": "Could not load the models. Check the service address and its key, then try again.",
+  "ru210CompanionTestFailed": "Could not verify the connection. Check the service address and model, then try again.",
+  "ru210ComputerDshStartFailed": "Could not start DSH on the computer. Check DSH on the computer and try again."
+}

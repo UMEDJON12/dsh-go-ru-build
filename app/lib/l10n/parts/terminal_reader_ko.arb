@@ -1,0 +1,7 @@
+{
+  "terminalReaderTitle": "Accessible terminal",
+  "terminalReaderCommand": "Terminal command",
+  "terminalReaderSend": "Send command",
+  "terminalReaderCopy": "Copy recent terminal output",
+  "terminalReaderClose": "Return to the visual terminal"
+}

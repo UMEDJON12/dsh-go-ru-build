@@ -68,16 +68,34 @@ jobs:
           echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
           echo "BT=$SDK_ROOT/build-tools/36.0.0" >> "$GITHUB_ENV"
 
-      - name: Download runtime asset from build-assets release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Extract v2.1.2 runtime bundle from official APK
         run: |
           set -euo pipefail
-          mkdir -p runtime/out/arm64-v8a/assets/runtime
-          gh release download build-assets -p "runtime-arm64-meta.tar.gz" -D /tmp --clobber
-          tar -xzf /tmp/runtime-arm64-meta.tar.gz -C .
-          rm -f /tmp/runtime-arm64-meta.tar.gz
-          gh release download build-assets -p "rootfs-arm64-v8a.tar.xz" -D runtime/out/arm64-v8a/assets/runtime --clobber
+          mkdir -p runtime/out/arm64-v8a/assets/runtime runtime/out/arm64-v8a/jniLibs/arm64-v8a
+          curl -fsSL --retry 3 https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.2/dsh-go-2.1.2-arm64.apk -o /tmp/dsh-go-2.1.2-arm64.apk
+          python3 - <<'PY'
+          import zipfile, shutil
+          from pathlib import Path
+          out = Path("runtime/out/arm64-v8a")
+          jni_names = {"libproot.so", "libproot-loader.so", "libtalloc.so", "libandroid-shmem.so"}
+          with zipfile.ZipFile("/tmp/dsh-go-2.1.2-arm64.apk") as zf:
+              for info in zf.infolist():
+                  if info.is_dir(): continue
+                  if info.filename.startswith("assets/runtime/"):
+                      rel = info.filename[len("assets/runtime/"):]
+                      dest = out / "assets" / "runtime" / rel
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      with zf.open(info) as src, dest.open("wb") as dst:
+                          shutil.copyfileobj(src, dst)
+                  elif info.filename.startswith("lib/arm64-v8a/"):
+                      name = Path(info.filename).name
+                      if name in jni_names:
+                          dest = out / "jniLibs" / "arm64-v8a" / name
+                          dest.parent.mkdir(parents=True, exist_ok=True)
+                          with zf.open(info) as src, dest.open("wb") as dst:
+                              shutil.copyfileobj(src, dst)
+          PY
+          rm -f /tmp/dsh-go-2.1.2-arm64.apk
           python3 -I tooling/check_runtime_bundle.py arm64
 
       - name: Restore signing keys from Secrets
@@ -98,7 +116,7 @@ jobs:
           set -euo pipefail
           export GRADLE_OPTS="-Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
           (cd app && flutter pub get)
-          bash tooling/build-apk.sh -f arm64 --ru --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation
+          bash tooling/build-apk.sh -f arm64 --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation
 
       - name: Verify APK (apksigner, aapt2)
         run: |

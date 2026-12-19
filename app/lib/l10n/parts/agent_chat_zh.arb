@@ -132,6 +132,8 @@
     }
   },
   "agentHandoffAsk": "先看看现在的状态，再告诉我你打算怎么继续。",
+  "agentAlreadyAllowed": "已经在另一台设备上允许了",
+  "agentAlreadyRefused": "已经在另一台设备上拒绝了",
   "agentPermissionAlways": "始终允许",
   "agentPermissionAlwaysConfirmTitle": "记住此权限？",
   "agentPermissionAlwaysConfirmBody": "代理以后可能无需询问即可执行类似操作。权限范围由代理决定。",
@@ -156,7 +158,5 @@
         "type": "String"
       }
     }
-  },
-  "agentAlreadyAllowed": "已经在另一台设备上允许了",
-  "agentAlreadyRefused": "已经在另一台设备上拒绝了"
+  }
 }

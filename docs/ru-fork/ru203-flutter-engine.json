@@ -1,8 +1,0 @@
-{
-  "sdk_engine_revision": "deb287481e3ce9468f3434937ced4240a70539ca",
-  "sdk_release_jar_sha256": "dbbdf25d64e41b1d311e4cdc8ca995f0969d2fad95abcb3616296fc208402989",
-  "sdk_arm64_release_gen_snapshot_sha256": "194a92be9a5cfb0a2d93977ef55aed815ce16c4d0fd10a83153901304ce654f8",
-  "sdk_unstripped_arm64_vm_sha256": "31f11027580a8eb4fb2e24bbb1fc9c740110418eaad39fb12b5a01c49748c558",
-  "sdk_vm_after_llvm_strip_unneeded_sha256": "34f4113ae93b2c7069030f0bcfede18e7c83ed548b71a75c9ebb749403d3a060",
-  "apk_arm64_vm_sha256": "34f4113ae93b2c7069030f0bcfede18e7c83ed548b71a75c9ebb749403d3a060"
-}

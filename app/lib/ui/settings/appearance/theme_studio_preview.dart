@@ -83,9 +83,7 @@ class ThemeStudioPreview extends StatefulWidget {
 
 class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
   final _idle = TextEditingController();
-  late final _draft = TextEditingController(
-    text: AppLocale.inline('帮我整理一下这个文件夹', 'Tidy up this folder', 'Наведи порядок в этой папке'),
-  );
+  late final _draft = TextEditingController(text: AppLocale.usesEnglishFallback ? 'Tidy up this folder' : '帮我整理一下这个文件夹');
 
   /// Built once per theme and page: the studio around it rebuilds on every slider tick.
   Widget? _built;
@@ -128,7 +126,7 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Header(title: chat ? studioPreviewTitle : (AppLocale.inline('新对话', 'New chat', 'Новый чат'))),
+                _Header(title: chat ? studioPreviewTitle : (AppLocale.usesEnglishFallback ? 'New chat' : '新对话')),
                 Expanded(
                   // Large type or wide gaps: the middle shrinks rather than run under the composer.
                   child: FittedBox(
@@ -177,7 +175,7 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
           aspectRatio: ThemeStudioPreview.canvas.aspectRatio,
           child: Semantics(
             image: true,
-            label: AppLocale.inline('主题预览', 'Theme preview', 'Предпросмотр темы'),
+            label: AppLocale.usesEnglishFallback ? 'Theme preview' : '主题预览',
             child: DecoratedBox(
               position: DecorationPosition.foreground,
               decoration: BoxDecoration(
@@ -207,7 +205,7 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
   }
 }
 
-String get studioPreviewTitle => AppLocale.inline('实时预览', 'Live preview', 'Предпросмотр в реальном времени');
+String get studioPreviewTitle => AppLocale.usesEnglishFallback ? 'Live preview' : '实时预览';
 
 /// The end of one turn and the start of the next, with the pack's mark between them.
 class _Conversation extends StatelessWidget {
@@ -215,6 +213,7 @@ class _Conversation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final english = AppLocale.usesEnglishFallback;
     final style = DshThemeStyle.of(context);
     final shapes = style.shapes;
     final gutter = shapes.gutter;

@@ -1,0 +1,11 @@
+{
+  "agentSwitchTitle": "Switch agent",
+  "agentSwitchDisclosure": "Open a new chat with {name}? If you send the previewed context, it will go to this other provider. Nothing is sent now; you can review or edit the draft before sending it.",
+  "agentSwitchCopyPin": "Pin the new chat too",
+  "agentSwitchFailed": "Could not switch agents. Check the connection and try again.",
+  "agentSwitchWait": "Wait until the current chat has finished loading or answering.",
+  "agentSwitchUntitled": "Untitled chat",
+  "agentSwitchOpened": "Switched to {name}. Choose a model and thinking level.",
+  "agentSwitchDraftReady": "Opened a chat with {name}. The context is in the draft, not sent.",
+  "agentSwitchMetadataFailed": "The title or pin could not be carried over."
+}

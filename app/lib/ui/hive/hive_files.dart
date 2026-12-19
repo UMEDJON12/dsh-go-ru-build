@@ -20,6 +20,36 @@ import '../theme/theme.dart';
 String hiveFileSize(int bytes) =>
     bytes >= 1 << 20 ? '${(bytes / (1 << 20)).toStringAsFixed(1)} MB' : '${(bytes / 1024).ceil()} KB';
 
+/// Admits [picked] into a Hive room tray already holding [held] under [limits],
+/// returning what fits and the first problem message for anything rejected.
+({List<DraftAttachment> ok, String? problem}) admitHiveDrafts(
+  HiveAttachmentLimits limits,
+  List<DraftAttachment> held,
+  Iterable<DraftAttachment> picked, {
+  String? problem,
+}) {
+  final room = limits.maxFiles - held.length;
+  var total = totalAttachmentBytes(held);
+  final ok = <DraftAttachment>[];
+  for (final file in picked) {
+    if (file.size == 0) {
+      problem ??= appL10n.stateAttachmentEmpty(file.name);
+      continue;
+    }
+    if (file.size > limits.maxFileBytes || total + file.size > limits.maxMessageBytes) {
+      problem ??= appL10n.hiveFilesTooBig(hiveFileSize(limits.maxFileBytes));
+      continue;
+    }
+    if (ok.length < room) {
+      total += file.size;
+      ok.add(file);
+    } else {
+      problem ??= appL10n.hiveFilesTooMany(limits.maxFiles);
+    }
+  }
+  return (ok: ok, problem: problem);
+}
+
 /// The + key: asks for pictures or files and hands over what fits [limits]; what does not
 /// is said in a line.
 class HiveAttachKey extends ConsumerWidget {
@@ -79,40 +109,29 @@ class HiveAttachKey extends ConsumerWidget {
         ],
       ),
     );
-    if (images == null || !context.mounted) return;
+    if (!context.mounted || images == null) return;
     final picker = ref.read(attachmentPickerProvider);
     final List<DraftAttachment> picked;
-    String? problem;
+    String? pickProblem;
     try {
       if (images) {
         picked = await picker.pickImages(limit: room);
       } else {
         final selection = await picker.pickFiles(limit: room, heldBytes: totalAttachmentBytes(held));
         picked = selection.attachments;
-        problem = selection.problem;
+        pickProblem = selection.problem;
       }
     } catch (_) {
-      if (context.mounted) messenger?.showSnackBar(SnackBar(content: Text(l10n.hiveFilesFailed)));
+      if (!context.mounted) return;
+      messenger?.showSnackBar(SnackBar(content: Text(l10n.hiveFilesFailed)));
       return;
     }
     if (!context.mounted) return;
-    if (problem != null) messenger?.showSnackBar(SnackBar(content: Text(problem)));
-    // What the Host would refuse stays out, and is said.
-    var total = totalAttachmentBytes(held);
-    final taken = <DraftAttachment>[];
-    var left = 0;
-    for (final file in picked.take(room)) {
-      if (file.size > limits.maxFileBytes || total + file.size > limits.maxMessageBytes) {
-        left++;
-        continue;
-      }
-      total += file.size;
-      taken.add(file);
+    final (:ok, :problem) = admitHiveDrafts(limits, held, picked, problem: pickProblem);
+    if (problem != null) {
+      messenger?.showSnackBar(SnackBar(content: Text(problem)));
     }
-    if (left > 0) {
-      messenger?.showSnackBar(SnackBar(content: Text(l10n.hiveFilesTooBig(hiveFileSize(limits.maxFileBytes)))));
-    }
-    if (taken.isNotEmpty && context.mounted) onPicked(taken);
+    if (ok.isNotEmpty) onPicked(ok);
   }
 
   @override
@@ -292,10 +311,12 @@ class HiveSaidFiles extends ConsumerWidget {
                 onTap: () => unawaited(
                   showDialog<void>(
                     context: context,
-                    builder: (context) => Dialog.fullscreen(
-                      child: Scaffold(
-                        appBar: AppBar(leading: const CloseButton(), title: Text(file.name)),
-                        body: InteractiveViewer(child: Center(child: Image.memory(value, excludeFromSemantics: true))),
+                    builder: (context) => Semantics(
+                      button: true,
+                      label: context.l10n.commonClose,
+                      child: GestureDetector(
+                        onTap: () => Navigator.of(context).pop(),
+                        child: InteractiveViewer(child: Center(child: Image.memory(value))),
                       ),
                     ),
                   ),

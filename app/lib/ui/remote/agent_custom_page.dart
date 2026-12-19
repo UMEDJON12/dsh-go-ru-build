@@ -34,7 +34,7 @@ const _presets = [('Goose', 'goose acp')];
 
 /// The active Host's custom agents; null without a connection.
 final _customAgentsProvider = FutureProvider.autoDispose<List<AgentCustomAgent>?>((ref) async {
-  final connection = ref.watch(activeConnectionProvider.select((connection) => connection.value));
+  final connection = ref.watch(agentBackendsConnectionProvider);
   if (connection == null) return null;
   return _withChannel(connection, (channel) => channel.customAgents());
 }, retry: (_, _) => null);
@@ -103,15 +103,18 @@ class _AgentCustomAgentsPageState extends ConsumerState<AgentCustomAgentsPage> {
   }
 
   Future<void> _add() async {
-    final connection = ref.read(activeConnectionProvider).value;
+    final connection = ref.read(agentBackendsConnectionProvider);
     if (connection == null) return;
-    final added = await showAppSheet<bool>(
+    final added = await showAppSheet<AgentCustomAgent>(
       context,
       dismissal: SheetDismissal.button,
       isScrollControlled: true,
       builder: (_) => _AddAgentSheet(connection: connection),
     );
-    if (added == true && mounted) _changed();
+    if (added != null && mounted) {
+      ref.read(agentBackendsScanProvider.notifier).recordCustomAgent(added);
+      _changed();
+    }
   }
 
   void _copy(AgentCustomAgent agent) {
@@ -122,7 +125,7 @@ class _AgentCustomAgentsPageState extends ConsumerState<AgentCustomAgentsPage> {
 
   Future<void> _remove(AgentCustomAgent agent) async {
     final l10n = context.l10n;
-    final connection = ref.read(activeConnectionProvider).value;
+    final connection = ref.read(agentBackendsConnectionProvider);
     if (connection == null) return;
     final sure = await confirmDelete(
       context,
@@ -194,7 +197,7 @@ class _AgentCustomAgentsPageState extends ConsumerState<AgentCustomAgentsPage> {
           AsyncError(:final error) => FeatureMessage(
             icon: AppIcons.error,
             title: l10n.agentCustomLoadFailed,
-            body: safeAgentErrorText(l10n, error),
+            body: agentDetectErrorReason(l10n, error),
             action: (l10n.commonRetry, () => ref.invalidate(_customAgentsProvider)),
           ),
           AsyncData() => const FeatureOffline(),
@@ -313,12 +316,12 @@ class _AddAgentSheetState extends State<_AddAgentSheet> {
       _error = null;
     });
     try {
-      await _withChannel(
+      final created = await _withChannel(
         widget.connection,
         (channel) => channel.addCustomAgent(label: _name.text.trim(), command: words.first, args: words.sublist(1)),
       );
       Feel.finished();
-      if (mounted) Navigator.of(context).pop(true);
+      if (mounted) Navigator.of(context).pop(created);
     } catch (error) {
       if (!mounted) return;
       setState(() {

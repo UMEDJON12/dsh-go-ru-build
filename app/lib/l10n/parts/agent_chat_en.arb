@@ -132,6 +132,8 @@
     }
   },
   "agentHandoffAsk": "First look at where things stand, then tell me how you plan to continue.",
+  "agentAlreadyAllowed": "Already allowed on another device",
+  "agentAlreadyRefused": "Already declined on another device",
   "agentPermissionAlways": "Always allow",
   "agentPermissionAlwaysConfirmTitle": "Remember this permission?",
   "agentPermissionAlwaysConfirmBody": "The agent may perform similar actions later without asking. The agent determines the scope.",
@@ -156,7 +158,5 @@
         "type": "String"
       }
     }
-  },
-  "agentAlreadyAllowed": "Already allowed on another device",
-  "agentAlreadyRefused": "Already declined on another device"
+  }
 }

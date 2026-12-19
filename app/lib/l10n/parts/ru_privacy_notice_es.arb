@@ -1,0 +1,3 @@
+{
+  "shellUsagePrivacyAndroidNoReports": "This DSH Go RU build does not send anonymous usage statistics or daily activity reports. When recognizing text and scanning QR codes, Google ML Kit may independently send its own statistics to Google."
+}

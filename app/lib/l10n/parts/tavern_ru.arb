@@ -1,320 +1,164 @@
 {
   "tavernTitle": "Таверна",
-  "tavernImport": "Импортировать",
+  "tavernImport": "Импорт",
   "tavernEmptyTitle": "Персонажей пока нет",
-  "tavernEmptyMessage": "Перенесите чат из DeepSeek или импортируйте карточку персонажа",
+  "tavernEmptyMessage": "Импортируйте карточку персонажа или перенесите чат из DeepSeek",
   "tavernContinue": "Продолжить",
   "tavernCharacters": "Персонажи",
-  "tavernImported": "Импортировано: «{name}»",
-  "@tavernImported": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernImportLorebook": "Это книга знаний, а не карточка персонажа",
-  "tavernImportFailed": "Не удалось прочитать эту карточку",
-  "tavernCharacterGone": "Этого персонажа больше нет",
+  "tavernImported": "Импортирован «{name}»",
+  "tavernImportLorebook": "Это книга мира, а не карточка персонажа",
+  "tavernImportFailed": "Не удалось прочитать карточку",
+  "tavernCharacterGone": "Этот персонаж удалён",
   "tavernDeleteCharacter": "Удалить персонажа",
   "tavernDeleteCharacterTitle": "Удалить «{name}»?",
-  "@tavernDeleteCharacterTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDeleteCharacterMessage": "Его чаты тоже удалятся.",
+  "tavernDeleteCharacterMessage": "Его чаты тоже будут удалены.",
   "tavernGreeting": "Приветствие",
   "tavernGreetingOf": "Приветствие {index}/{count}",
-  "@tavernGreetingOf": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernStart": "Начать",
-  "tavernContinueLast": "Продолжить с того же места",
+  "tavernContinueLast": "Продолжить с прошлого места",
   "tavernStartNew": "Новый чат с этим приветствием",
   "tavernChats": "Чаты",
   "tavernMessageCount": "{count, plural, one{{count} сообщение} few{{count} сообщения} many{{count} сообщений} other{{count} сообщения}}",
-  "@tavernMessageCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernCreatorNotes": "Заметки автора",
   "tavernDefinition": "Описание",
-  "tavernComposerHint": "Сообщение для {name}…",
-  "@tavernComposerHint": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernComposerHint": "Написать {name}…",
   "tavernReplying": "Отвечает…",
   "tavernReady": "Готово",
   "tavernPreviewStatus": "Предпросмотр · примеры ответов",
-  "tavernRegenerate": "Сгенерировать заново",
+  "tavernRegenerate": "Перегенерировать",
   "tavernContinueReply": "Дописать",
   "tavernDeleteFrom": "Удалить это и всё после",
   "tavernPrevious": "Предыдущий ответ",
   "tavernNext": "Следующий ответ",
-  "tavernErrorNoKey": "Сначала настройте модель в «Таверне»: добавьте ключ API DeepSeek или выберите свой канал",
-  "tavernKeyMissing": "Модель не настроена. Добавьте ключ API DeepSeek или выберите канал.",
-  "tavernKeyMissingAction": "Настроить модель",
-  "tavernErrorBadKey": "Ключ API отклонён; проверьте его в настройках",
-  "tavernErrorBusy": "Модель занята; повторите попытку чуть позже",
-  "tavernErrorNetwork": "Не удаётся подключиться; проверьте сеть и повторите",
-  "tavernErrorTooLong": "Чат длиннее контекста модели",
-  "tavernCutShort": "Ответ достиг лимита длины. Можно дописать его или увеличить лимит в пресете этого чата.",
-  "tavernFiltered": "Часть ответа отсечена фильтром контента.",
-  "tavernErrorBalance": "На балансе DeepSeek слишком мало средств. Пополните счёт и повторите",
+  "tavernErrorNoKey": "Сначала настройте модель в настройках Таверны: добавьте API-ключ DeepSeek или свой канал",
+  "tavernKeyMissing": "Модель ещё не настроена: добавьте ключ DeepSeek или канал",
+  "tavernKeyMissingAction": "Настроить",
+  "tavernErrorBadKey": "API-ключ отклонён — проверьте его в настройках",
+  "tavernErrorBusy": "Модель сейчас занята — попробуйте чуть позже",
+  "tavernErrorNetwork": "Нет соединения — проверьте сеть и повторите",
+  "tavernErrorTooLong": "Чат превысил длину контекста модели",
+  "tavernCutShort": "Достигнут лимит длины ответа. Нажмите «Дописать» или увеличьте лимит в пресете этого чата.",
+  "tavernFiltered": "Часть ответа была остановлена фильтром контента.",
+  "tavernErrorBalance": "Недостаточно средств на счёте DeepSeek. Пополните баланс и повторите",
   "tavernErrorParameters": "Модель не приняла параметры этого запроса",
-  "tavernErrorParametersDetail": "Модель не приняла параметры этого запроса: {detail}",
-  "@tavernErrorParametersDetail": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernErrorDetail": "Что-то пошло не так: {detail}",
-  "@tavernErrorDetail": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernSettings": "Настройки таверны",
+  "tavernErrorParametersDetail": "Модель не приняла параметры запроса: {detail}",
+  "tavernErrorDetail": "Ошибка: {detail}",
+  "tavernSettings": "Настройки Таверны",
   "tavernSettingsModel": "Модель",
   "tavernModelFlash": "Flash",
   "tavernModelPro": "V4 Pro",
   "tavernThinking": "Размышления",
   "tavernThinkingSubtitle": "Думать перед ответом",
-  "tavernApiKey": "Ключ API DeepSeek",
+  "tavernApiKey": "API-ключ DeepSeek",
   "tavernApiKeySet": "Задан",
   "tavernApiKeyMissing": "Не задан",
   "tavernDeleteChat": "Удалить чат",
   "tavernDeleteChatTitle": "Удалить этот чат?",
-  "tavernDeleteChatMessage": "Восстановить его не получится.",
+  "tavernDeleteChatMessage": "Восстановить его будет нельзя.",
   "tavernDeleteFromTitle": "{count, plural, one{Удалить {count} сообщение?} few{Удалить {count} сообщения?} many{Удалить {count} сообщений?} other{Удалить {count} сообщения?}}",
-  "@tavernDeleteFromTitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernDeleteFromMessage": "С этого и до последнего, вместе с альтернативными ответами и ветками. Восстановить их не получится.",
+  "tavernDeleteFromMessage": "Удалит это сообщение и все последующие, включая варианты и ветки. Действие необратимо.",
   "tavernSwitchedBranch": "Переключено на другую ветку",
   "tavernUndo": "Отменить",
-  "tavernSettingsDisplay": "Отображение",
+  "tavernSettingsDisplay": "Оформление",
   "tavernPresets": "Пресеты",
-  "tavernPresetImport": "Импортировать пресет",
-  "tavernPresetStDefault": "Пресет SillyTavern по умолчанию",
+  "tavernPresetImport": "Импорт пресета",
+  "tavernPresetStDefault": "Стандартный SillyTavern",
   "tavernPresetStDefaultNote": "Используется, если пресет не выбран",
   "tavernPresetDefault": "По умолчанию",
   "tavernPresetSetDefault": "Сделать по умолчанию",
-  "tavernPresetUnsetDefault": "Не использовать по умолчанию",
-  "tavernPresetExport": "Экспортировать пресет",
+  "tavernPresetUnsetDefault": "Снять по умолчанию",
+  "tavernPresetExport": "Экспорт пресета",
   "tavernPresetDelete": "Удалить пресет",
   "tavernPresetDeleteTitle": "Удалить пресет «{name}»?",
-  "@tavernPresetDeleteTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPresetDeleteMessage": "Чаты, которые его используют, перейдут на пресет по умолчанию. Восстановить его не получится.",
-  "tavernPresetImported": "Импортировано: «{name}»",
-  "@tavernPresetImported": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPresetImportedWithIssues": "Импортировано: «{name}», замечаний: {count}",
-  "@tavernPresetImportedWithIssues": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernPresetDeleteMessage": "Чаты с ним переключатся на пресет по умолчанию. Восстановить его нельзя.",
+  "tavernPresetImported": "Импортирован «{name}»",
+  "tavernPresetImportedWithIssues": "Импортирован «{name}», замечаний: {count}",
   "tavernPresetImportFailed": "Не удалось импортировать: {reason}",
-  "@tavernPresetImportFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPresetNotText": "Это не текстовый файл",
-  "tavernPresetsEmptyMessage": "Импортировать можно пресеты, экспортированные из SillyTavern в JSON, и пакеты dsh-preset-enhance.",
-  "tavernPresetEnvelope": "Пакет",
+  "tavernPresetNotText": "Этот файл не текстовый",
+  "tavernPresetsEmptyMessage": "Поддерживается импорт JSON-пресетов SillyTavern или пакетов dsh-preset-enhance.",
+  "tavernPresetEnvelope": "Пакет обмена",
   "tavernPresetCount": "{count}",
-  "tavernRegex": "Регулярные выражения",
-  "tavernRegexImport": "Импорт регулярного выражения",
-  "tavernRegexOn": "Вкл.",
-  "tavernRegexOff": "Выкл.",
+  "tavernRegex": "Регулярки",
+  "tavernRegexImport": "Импорт регулярок",
+  "tavernRegexOn": "Вкл",
+  "tavernRegexOff": "Выкл",
   "tavernRegexEnable": "Включить",
-  "tavernRegexDisable": "Выключить",
-  "tavernRegexExport": "Экспорт регулярного выражения",
-  "tavernRegexDelete": "Удалить регулярное выражение",
-  "tavernRegexDeleteTitle": "Удалить регулярное выражение «{name}»?",
-  "@tavernRegexDeleteTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernRegexImported": "Импортировано {count} регулярных выражений",
-  "@tavernRegexImported": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernRegexIncompatible": "Здесь не запускается; пропущено",
-  "tavernRegexEmpty": "Глобальных регулярных выражений ещё нет",
-  "tavernRegexEmptyMessage": "Можно импортировать JSON регулярных выражений из SillyTavern — один скрипт или список.",
+  "tavernRegexDisable": "Отключить",
+  "tavernRegexExport": "Экспорт регулярок",
+  "tavernRegexDelete": "Удалить правило",
+  "tavernRegexDeleteTitle": "Удалить правило «{name}»?",
+  "tavernRegexImported": "Импортировано правил: {count}",
+  "tavernRegexIncompatible": "Нельзя выполнить здесь; пропущено",
+  "tavernRegexEmpty": "Глобальных регулярок пока нет",
+  "tavernRegexEmptyMessage": "Можно импортировать JSON-регулярки из SillyTavern — по одной или списком.",
   "tavernRegexUnnamed": "Без названия",
   "tavernRegexCount": "{count}",
-  "tavernLorebooks": "Книги знаний",
-  "tavernLorebookImport": "Импортировать книгу знаний",
+  "tavernLorebooks": "Книги мира",
+  "tavernLorebookImport": "Импорт книги мира",
   "tavernLorebookGlobal": "Глобальная",
   "tavernLorebookBindGlobal": "Использовать во всех чатах",
   "tavernLorebookUnbindGlobal": "Не использовать во всех чатах",
-  "tavernLorebookExport": "Экспортировать книгу знаний",
-  "tavernLorebookDelete": "Удалить книгу знаний",
-  "tavernLorebookDeleteTitle": "Удалить книгу знаний «{name}»?",
-  "@tavernLorebookDeleteTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernLorebookDeleteMessage": "Везде, где она привязана, её будут пропускать. Вернуть её не получится.",
+  "tavernLorebookExport": "Экспорт книги мира",
+  "tavernLorebookDelete": "Удалить книгу мира",
+  "tavernLorebookDeleteTitle": "Удалить книгу мира «{name}»?",
+  "tavernLorebookDeleteMessage": "В местах привязки она будет пропускаться. Восстановить её нельзя.",
   "tavernLorebookImported": "Импортирована «{name}», записей: {count}",
-  "@tavernLorebookImported": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernLorebooksEmpty": "Отдельных книг знаний ещё нет",
-  "tavernLorebooksEmptyMessage": "Можно импортировать JSON книги знаний, экспортированный из SillyTavern.",
+  "tavernLorebooksEmpty": "Отдельных книг мира пока нет",
+  "tavernLorebooksEmptyMessage": "Можно импортировать JSON книг мира из SillyTavern.",
   "tavernLorebookCount": "{count}",
-  "@tavernLorebookCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@tavernRegexCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernPresetEdit": "Изменить пресет",
+  "tavernPresetEdit": "Редактировать пресет",
   "tavernPresetParams": "Параметры",
-  "tavernPresetPrompts": "Промпты в порядке отправки",
-  "tavernPresetMarker": "Заглушка",
-  "tavernPresetPromptsEmpty": "В пресете нет порядка промптов; используется порядок SillyTavern по умолчанию.",
+  "tavernPresetPrompts": "Промпты (в порядке отправки)",
+  "tavernPresetMarker": "Маркер",
+  "tavernPresetPromptsEmpty": "В пресете не задан порядок промптов; используется порядок SillyTavern по умолчанию.",
   "tavernReport": "Проверка импорта",
   "tavernVerdictUsable": "Работает",
-  "tavernVerdictPartial": "Работает частично",
-  "tavernVerdictPreserve": "Сохранено, не выполняется",
+  "tavernVerdictPartial": "Частично работает",
+  "tavernVerdictPreserve": "Сохранено, не запускается",
   "tavernReportChecked": "Проверено {time}",
-  "@tavernReportChecked": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernReportStale": "Данные изменились после проверки",
+  "tavernReportStale": "Изменено после проверки",
   "tavernReportRecheck": "Проверить снова",
-  "tavernReportNone": "Проверки ещё не было",
-  "tavernReportNoneMessage": "Это импортировано до появления проверок; запустите проверку.",
-  "tavernReportCheckNow": "Проверить сейчас",
-  "tavernReportRender0": "Рекомендуемый вид: нативный",
-  "tavernReportRender1": "Рекомендуемый вид: веб-страница в сообщении",
-  "tavernReportRender2": "Рекомендуемый вид: холст на всю страницу",
+  "tavernReportNone": "Ещё не проверялось",
+  "tavernReportNoneMessage": "Импортировано до появления проверок; проверьте сейчас.",
+  "tavernReportCheckNow": "Проверить",
+  "tavernReportRender0": "Рекомендуемый показ: нативный",
+  "tavernReportRender1": "Рекомендуемый показ: веб-блок в сообщении",
+  "tavernReportRender2": "Рекомендуемый показ: полностраничный холст",
   "tavernReportCounts": "Содержит",
-  "tavernReportFindings": "Не выполнено или стоит внимания",
+  "tavernReportFindings": "Не запущено или требует внимания",
   "tavernReportNoFindings": "Замечаний нет",
   "tavernPresetForChat": "Пресет этого чата",
   "tavernPresetFollow": "По умолчанию",
   "tavernPresetFollowDefault": "По умолчанию ({name})",
-  "@tavernPresetFollowDefault": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPresetPickerEmpty": "Импортируйте пресеты в разделе «Библиотека › Пресеты», чтобы выбрать другой для этого чата.",
-  "@tavernPresetCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernPresetPickerEmpty": "Импортируйте пресеты в Библиотеке › Пресеты, чтобы выбрать другой для этого чата.",
   "tavernSectionShelf": "Полка",
   "tavernSectionChats": "Чаты",
   "tavernSectionLibrary": "Библиотека",
-  "tavernSectionMe": "Я",
-  "tavernNoChats": "Чатов ещё нет",
-  "tavernNoChatsMessage": "Откройте персонажа на полке, чтобы начать первый чат.",
+  "tavernSectionMe": "Профиль",
+  "tavernNoChats": "Чатов пока нет",
+  "tavernNoChatsMessage": "Выберите персонажа на полке, чтобы начать первую историю.",
   "tavernSettingsGeneration": "Генерация",
   "tavernMaxContext": "Лимит контекста",
   "tavernMaxReply": "Лимит ответа",
   "tavernTemperature": "Температура",
-  "tavernGenerationNote": "Чем длиннее контекст, тем больше персона помнит и тем дороже каждый ход; числа — токены. Здесь меняется пресет по умолчанию; чат со своим пресетом сохраняет его.",
-  "tavernLayout": "Оформление",
+  "tavernGenerationNote": "Длиннее контекст — лучше память, но выше расход за ход (в токенах). Меняет пресет по умолчанию; чаты со своим пресетом не затронутся.",
+  "tavernLayout": "Макет",
   "tavernLayoutBubble": "Пузыри",
   "tavernLayoutNovel": "Роман",
   "tavernYou": "Вы",
   "tavernSearchHint": "Поиск персонажей, авторов, тегов",
   "tavernAllTags": "Все",
   "tavernNoMatch": "Подходящих персонажей нет",
-  "tavernLayoutVisualNovel": "Визуальный роман",
-  "tavernCharacterDetails": "Детали персонажа",
-  "tavernChatLayout": "Оформление этого чата",
-  "tavernFollowSettings": "Следовать настройкам таверны",
-  "tavernLog": "Журнал",
+  "tavernLayoutVisualNovel": "Визуальная новелла",
+  "tavernCharacterDetails": "О персонаже",
+  "tavernChatLayout": "Макет этого чата",
+  "tavernFollowSettings": "Как в настройках Таверны",
+  "tavernLog": "История",
   "tavernEditCharacter": "Изменить персонажа",
-  "tavernNameNeeded": "Нужно имя",
+  "tavernNameNeeded": "Нужно указать имя",
   "tavernFieldsBasics": "Основное",
   "tavernFieldNickname": "Прозвище",
-  "tavernFieldNicknameHelp": "Если задано, в чатах персонажа называют так",
+  "tavernFieldNicknameHelp": "Если задано, используется в чатах как имя персонажа",
   "tavernFieldTags": "Теги",
   "tavernFieldTagsHelp": "Через запятую",
   "tavernFieldCreator": "Автор",
@@ -323,69 +167,41 @@
   "tavernFieldPersonality": "Характер",
   "tavernFieldScenario": "Сценарий",
   "tavernGreetingNumber": "Приветствие {n}",
-  "@tavernGreetingNumber": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernFieldGreetingsNote": "Новый чат можно начать с любого из них.",
+  "tavernFieldGreetingsNote": "Новый чат можно начать с любого из этих приветствий.",
   "tavernAddGreeting": "Добавить приветствие",
-  "tavernMoreFields": "Другие поля",
-  "tavernMoreFieldsSubtitle": "Пример диалога, системный промпт, инструкции после истории",
-  "tavernFieldExamples": "Пример диалога",
-  "tavernFieldExamplesHelp": "Начинайте каждый пример строкой <START>",
+  "tavernMoreFields": "Ещё поля",
+  "tavernMoreFieldsSubtitle": "Примеры диалогов, системный промпт, инструкции после истории",
+  "tavernFieldExamples": "Примеры диалогов",
+  "tavernFieldExamplesHelp": "Начинайте каждый пример со строки <START>",
   "tavernFieldPrompts": "Промпты",
-  "tavernFieldPromptsNote": "Если заданы, заменяют соответствующий блок пресета; пусто — берётся из пресета.",
+  "tavernFieldPromptsNote": "Если заполнено, заменяет соответствующую часть пресета; пусто — используется из пресета.",
   "tavernFieldSystemPrompt": "Системный промпт",
   "tavernFieldPostHistory": "Инструкции после истории",
-  "tavernFieldNotesNote": "Для тех, кто читает карточку; модели не отправляется.",
-  "tavernEditKeeps": "{count, plural, one{В карточке есть ещё {count} элемент, который здесь не изменить (книга знаний, расширения…). При сохранении он останется как есть, и существующие чаты не изменятся.} few{В карточке есть ещё {count} элемента, которые здесь не изменить (книга знаний, расширения…). При сохранении они останутся как есть, и существующие чаты не изменятся.} many{В карточке есть ещё {count} элементов, которые здесь не изменить (книга знаний, расширения…). При сохранении они останутся как есть, и существующие чаты не изменятся.} other{В карточке есть ещё {count} элемента, которые здесь не изменить (книга знаний, расширения…). При сохранении они останутся как есть, и существующие чаты не изменятся.}}",
-  "@tavernEditKeeps": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernEditKeepsChats": "Сохранение не меняет существующие чаты.",
+  "tavernFieldNotesNote": "Для читателей карточки; модели не отправляется.",
+  "tavernEditKeeps": "{count, plural, one{{count} дополнительный элемент (книга мира, расширения…) нельзя править здесь — он сохранится без изменений; существующие чаты не затронутся.} few{{count} дополнительных элемента (книга мира, расширения…) нельзя править здесь — они сохранятся без изменений; существующие чаты не затронутся.} many{{count} дополнительных элементов (книга мира, расширения…) нельзя править здесь — они сохранятся без изменений; существующие чаты не затронутся.} other{{count} дополнительных элемента (книга мира, расширения…) нельзя править здесь — они сохранятся без изменений; существующие чаты не затронутся.}}",
+  "tavernEditKeepsChats": "Сохранение не изменяет существующие чаты.",
   "tavernPersonas": "Персоны",
   "tavernPersona": "Персона",
   "tavernPersonaNew": "Новая персона",
   "tavernPersonasEmpty": "Персон пока нет",
-  "tavernPersonasEmptyMessage": "Персона — это ваша роль в чатах: имя и пара строк, чтобы персонажи знали, кто вы.",
-  "tavernPersonasNote": "Удерживайте, чтобы сделать персону по умолчанию или удалить.",
-  "tavernPersonaUnsetDefault": "Не использовать по умолчанию",
-  "tavernPersonaSetDefault": "Использовать по умолчанию",
+  "tavernPersonasEmptyMessage": "Персона — это ваш образ в истории: задайте имя и краткое описание, чтобы персонажи вас знали.",
+  "tavernPersonasNote": "Удерживайте, чтобы сделать по умолчанию или удалить.",
+  "tavernPersonaUnsetDefault": "Снять по умолчанию",
+  "tavernPersonaSetDefault": "Сделать по умолчанию",
   "tavernPersonaDeleteTitle": "Удалить «{name}»?",
-  "@tavernPersonaDeleteTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPersonaDeleteMessage": "Чаты, которые её используют, перейдут на персону по умолчанию; написанное останется.",
-  "tavernPersonaEdit": "Изменить персону",
-  "tavernPersonaPickAvatar": "Сменить фото",
-  "tavernPersonaRemoveAvatar": "Убрать фото",
-  "tavernPersonaAvatarFailed": "Не удалось использовать это фото",
-  "tavernPersonaNameHint": "Как персонажи к вам обращаются",
-  "tavernPersonaDescriptionHelp": "Кто вы, какой вы и как знакомы с персонажем",
-  "tavernPersonaDescriptionHint": "напр.: новый врач в городе — неразговорчивый, всегда со старым кожаным чемоданом.",
-  "tavernPersonaDefaultSubtitle": "Чаты без своей персоны используют её",
+  "tavernPersonaDeleteMessage": "Чаты с ней переключатся на персону по умолчанию; уже написанный текст останется.",
+  "tavernPersonaEdit": "Редактировать персону",
+  "tavernPersonaPickAvatar": "Сменить аватар",
+  "tavernPersonaRemoveAvatar": "Убрать аватар",
+  "tavernPersonaAvatarFailed": "Не удалось использовать это изображение",
+  "tavernPersonaNameHint": "Как к вам обращаются персонажи",
+  "tavernPersonaDescriptionHelp": "Кто вы, как выглядите и как связаны с персонажем",
+  "tavernPersonaDescriptionHint": "Напр.: новый врач в городке, немногословный, всегда носит старый кожаный саквояж.",
+  "tavernPersonaDefaultSubtitle": "Используется в чатах без выбранной персоны",
   "tavernPersonaDelete": "Удалить персону",
   "tavernPersonaNone": "Без персоны",
-  "tavernPersonaAs": "В образе {name}",
-  "@tavernPersonaAs": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernPersonaForChat": "В этом чате вы —",
+  "tavernPersonaAs": "В роли «{name}»",
+  "tavernPersonaForChat": "Ваша роль в этом чате",
   "tavernPersonaFollowDefault": "По умолчанию",
   "tavernPersonasManage": "Управление персонами",
   "tavernSettingsYou": "Вы",
@@ -393,20 +209,20 @@
   "tavernPersonaNotSet": "Не задана",
   "tavernLibraryNone": "Нет",
   "tavernFieldName": "Имя",
-  "tavernOpenFailed": "Таверна не открылась",
-  "tavernOpenFailedMessage": "Не удалось открыть данные персонажей и чатов. Повторите попытку; если не поможет — перезапустите приложение.",
+  "tavernOpenFailed": "Не удалось открыть Таверну",
+  "tavernOpenFailedMessage": "Не удалось открыть данные Таверны. Повторите или перезапустите приложение.",
   "tavernExportPng": "Экспорт карточки (PNG)",
-  "tavernExportPngSubtitle": "SillyTavern и другие таверны смогут её импортировать",
+  "tavernExportPngSubtitle": "Совместимо с SillyTavern и другими тавернами",
   "tavernExportJson": "Экспорт в JSON",
   "tavernExportFailed": "Не удалось экспортировать карточку",
   "tavernInspectTitle": "Что отправлено в этом ходе",
-  "tavernInspectMenu": "Посмотреть, что отправлено",
+  "tavernInspectMenu": "Что было отправлено",
   "tavernInspectLatest": "Что отправлено в прошлом ходе",
-  "tavernInspectNone": "Записей нет",
-  "tavernInspectNoneMessage": "Для приветствий, сообщений до подключения движка и примеров ответов записей нет.",
+  "tavernInspectNone": "Записи нет",
+  "tavernInspectNoneMessage": "Для приветствий, старых сообщений до движка и примеров ответов записи нет.",
   "tavernInspectSummary": "Сводка",
   "tavernInspectKind": "Тип",
-  "tavernTurnSend": "Отправить",
+  "tavernTurnSend": "Отправка",
   "tavernTurnImpersonate": "Написать за меня",
   "tavernInspectStatus": "Результат",
   "tavernInspectPreparing": "Подготовка",
@@ -415,172 +231,75 @@
   "tavernInspectFailed": "Ошибка",
   "tavernInspectPrompt": "Промпт",
   "tavernTokens": "{count} токенов",
-  "@tavernTokens": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernTokensAbout": "около {count} токенов",
-  "@tavernTokensAbout": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernInspectBudget": "Остаток бюджета контекста",
   "tavernInspectUsage": "Расход по данным модели",
-  "tavernInspectNoUsage": "Модель не сообщила",
-  "tavernInspectUsageValue": "Вход {prompt} (из кэша {hit}) · выход {completion}",
-  "@tavernInspectUsageValue": {
-    "placeholders": {
-      "prompt": {
-        "type": "int"
-      },
-      "hit": {
-        "type": "int"
-      },
-      "completion": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernInspectNoUsage": "Не сообщён",
+  "tavernInspectUsageValue": "Вход {prompt} (кэш {hit}) · выход {completion}",
   "tavernInspectCost": "Примерная стоимость",
-  "tavernInspectCostPeak": "По официальным ценам DeepSeek, часы пик",
-  "tavernInspectCostOffPeak": "По официальным ценам DeepSeek, непиковые часы (полцены)",
-  "tavernInspectSegments": "{count, plural, one{{count} часть отправлена} few{{count} части отправлено} many{{count} частей отправлено} other{{count} части отправлено}}",
-  "@tavernInspectSegments": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernInspectSegmentsNote": "В порядке отправки. Нажмите, чтобы увидеть весь текст; удерживайте, чтобы скопировать.",
-  "tavernInspectWorld": "{count, plural, one{Сработала {count} запись книги знаний} few{Сработало {count} записи книги знаний} many{Сработало {count} записей книги знаний} other{Сработало {count} записи книги знаний}}",
-  "@tavernInspectWorld": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernInspectCostPeak": "По прайсу DeepSeek, часы пик",
+  "tavernInspectCostOffPeak": "По прайсу DeepSeek, ночной тариф (50%)",
+  "tavernInspectSegments": "{count, plural, one{Отправлен {count} блок} few{Отправлены {count} блока} many{Отправлено {count} блоков} other{Отправлено {count} блока}}",
+  "tavernInspectSegmentsNote": "В порядке отправки. Нажмите для полного текста, удерживайте для копирования.",
+  "tavernInspectWorld": "{count, plural, one{Совпала {count} запись книги мира} few{Совпали {count} записи книги мира} many{Совпало {count} записей книги мира} other{Совпало {count} записи книги мира}}",
   "tavernInspectWorldKey": "ключ «{key}»",
-  "@tavernInspectWorldKey": {
-    "placeholders": {
-      "key": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernInspectExcluded": "{count, plural, one{{count} часть не отправлена} few{{count} части не отправлены} many{{count} частей не отправлено} other{{count} части не отправлено}}",
-  "@tavernInspectExcluded": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernExcludeDisabled": "Выключено",
+  "tavernInspectExcluded": "{count, plural, one{Не отправлен {count} блок} few{Не отправлены {count} блока} many{Не отправлено {count} блоков} other{Не отправлено {count} блока}}",
+  "tavernExcludeDisabled": "Отключено",
   "tavernExcludeTrigger": "Не для этого типа хода",
   "tavernExcludeHidden": "Скрыто от модели",
   "tavernExcludeSystem": "Системное сообщение",
-  "tavernExcludeHistoryBudget": "Превышает бюджет контекста",
+  "tavernExcludeHistoryBudget": "Превышен бюджет контекста",
   "tavernExcludeExampleBudget": "Примеры превысили бюджет",
   "tavernRoleSystem": "Система",
   "tavernRoleUser": "Вы",
   "tavernRoleCharacter": "Персонаж",
   "tavernSourcePreset": "Пресет",
   "tavernSourceCard": "Карточка",
-  "tavernSourceWorld": "Книга знаний",
+  "tavernSourceWorld": "Книга мира",
   "tavernSourcePersona": "Персона",
   "tavernSourceHistory": "Чат",
   "tavernSourceControl": "Управление",
   "tavernWriteForMe": "Написать за меня",
   "tavernHide": "Скрыть от модели",
   "tavernUnhide": "Показать модели",
-  "tavernHiddenFromModel": "Модель этого не видит",
+  "tavernHiddenFromModel": "Модель не видит это сообщение",
   "tavernTrySample": "Попробовать пример карточки",
-  "tavernImportChats": "Импортировать чаты",
+  "tavernImportChats": "Импорт чатов",
   "tavernImportChatsSubtitle": "Файлы .jsonl из SillyTavern, один или несколько",
-  "tavernOnlyJsonl": "Импортировать можно только чаты в формате .jsonl",
+  "tavernOnlyJsonl": "Можно импортировать только чаты .jsonl",
   "tavernImportChatsFailed": "Не удалось импортировать: {detail}",
-  "@tavernImportChatsFailed": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernImportedChats": "{count, plural, one{Импортирован {count} чат} few{Импортировано {count} чата} many{Импортировано {count} чатов} other{Импортировано {count} чата}}",
-  "@tavernImportedChats": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernImportedChats": "{count, plural, one{Импортирован {count} чат} few{Импортированы {count} чата} many{Импортировано {count} чатов} other{Импортировано {count} чата}}",
   "tavernImportNoticesTitle": "Заметки при импорте",
   "tavernExportChat": "Экспорт чата",
-  "tavernExportChatFailed": "Не удалось экспортировать этот чат",
-  "tavernLorebook": "Книга знаний",
-  "tavernLorebookSubtitle": "Записи самой карточки",
+  "tavernExportChatFailed": "Не удалось экспортировать чат",
+  "tavernLorebook": "Книга мира",
+  "tavernLorebookSubtitle": "Собственные записи карточки",
   "tavernLorebookEntries": "{count, plural, one{{count} запись} few{{count} записи} many{{count} записей} other{{count} записи}}",
-  "@tavernLorebookEntries": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernLorebookNote": "Когда в чате встречается ключ, его запись попадает в промпт; записи «Всегда» добавляются каждый раз.",
+  "tavernLorebookNote": "Когда в чате встречается ключевое слово, запись добавляется в промпт; записи «Всегда» добавляются в каждый ход.",
   "tavernLorebookKeys": "Ключи: {keys}",
-  "@tavernLorebookKeys": {
-    "placeholders": {
-      "keys": {
-        "type": "String"
-      }
-    }
-  },
   "tavernLorebookConstant": "Всегда",
-  "tavernLorebookOff": "Выкл.",
-  "tavernLorebookEmpty": "У этой карточки нет книги знаний",
+  "tavernLorebookOff": "Выкл",
+  "tavernLorebookEmpty": "У этой карточки нет книги мира",
   "tavernImportFromFile": "Из файла",
-  "tavernImportFromFileSubtitle": "Карточки, пресеты, книги знаний и другое — распознаём автоматически",
+  "tavernImportFromFileSubtitle": "Карточки, пресеты, книги мира и др. — определяются автоматически",
   "tavernImportFromLink": "По ссылке",
-  "tavernImportFromLinkSubtitle": "Chub, RisuRealm или ссылка на файл карточки",
+  "tavernImportFromLinkSubtitle": "Chub, RisuRealm или прямая ссылка на файл карточки",
   "tavernLinkInvalid": "Это не веб-адрес",
-  "tavernLinkFailed": "Не удалось скачать; проверьте соединение или ссылку",
-  "tavernLinkStatus": "Не удалось скачать (HTTP {status})",
-  "@tavernLinkStatus": {
-    "placeholders": {
-      "status": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernLinkIsPage": "Это веб-страница, а не файл карточки. Страницы персонажей на Chub и RisuRealm подходят как есть; в других местах найдите ссылку на скачивание .png или .json и попробуйте её.",
-  "tavernLinkSiteMissing": "На сайте нет такого персонажа: возможно, он удалён или скрыт",
+  "tavernLinkFailed": "Не удалось скачать — проверьте сеть или ссылку",
+  "tavernLinkStatus": "Ошибка загрузки (HTTP {status})",
+  "tavernLinkIsPage": "Это веб-страница, а не файл карточки. Страницы Chub и RisuRealm работают напрямую; с других сайтов вставьте прямую ссылку на .png или .json.",
+  "tavernLinkSiteMissing": "Персонаж не найден на сайте — возможно, он удалён или скрыт",
   "tavernQuickReplies": "Быстрые ответы",
   "tavernQuickRepliesEmpty": "Быстрых ответов пока нет",
-  "tavernQuickRepliesNote": "В любом чате они над полем ввода: нажмите, чтобы отправить, или удерживайте, чтобы вставить в поле.",
+  "tavernQuickRepliesNote": "Показываются над полем ввода: нажатие отправляет сразу, удержание подставляет в поле для правки.",
   "tavernQuickReplyAdd": "Добавить",
-  "tavernQuickReplyHint": "напр. *оглядывается, нет ли кого-то ещё*",
+  "tavernQuickReplyHint": "Напр.: *оглядывается, нет ли кого рядом*",
   "tavernQuickReplyCount": "{count, plural, one{{count} строка} few{{count} строки} many{{count} строк} other{{count} строки}}",
-  "@tavernQuickReplyCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernEditMessage": "Изменить сообщение",
+  "tavernEditMessage": "Редактировать сообщение",
   "tavernBackground": "Фоновое изображение",
   "tavernBackgroundNone": "Нет",
-  "tavernBackgroundChange": "Заменить",
-  "tavernBackgroundRemove": "Убрать изображение",
+  "tavernBackgroundChange": "Сменить",
+  "tavernBackgroundRemove": "Убрать фон",
   "tavernDice": "Бросить кости",
   "tavernDiceCount": "Кости",
   "tavernDiceModifier": "Модификатор",
@@ -589,111 +308,39 @@
   "tavernDiceModifierDown": "Модификатор −1",
   "tavernDiceModifierUp": "Модификатор +1",
   "tavernDiceRoll": "Бросить",
-  "tavernDiceAgain": "Бросить ещё",
-  "tavernDiceUse": "Вставить в поле",
-  "tavernDiceLine": "🎲 {notation}: выпало {total}{working}",
-  "@tavernDiceLine": {
-    "placeholders": {
-      "notation": {
-        "type": "String"
-      },
-      "total": {
-        "type": "int"
-      },
-      "working": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernDiceAgain": "Бросить снова",
+  "tavernDiceUse": "Вставить в поле ввода",
+  "tavernDiceLine": "🎲 {notation} выпало {total}{working}",
   "tavernDiceWorking": " ({working})",
-  "@tavernDiceWorking": {
-    "placeholders": {
-      "working": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernStorybook": "Книга",
+  "tavernStorybook": "Книга историй",
   "tavernStorybookMenu": "Экспорт в книгу",
   "tavernStorybookTitle": "Название",
   "tavernStorybookDefaultTitle": "История с {name}",
-  "@tavernStorybookDefaultTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "tavernStorybookByline": "{character} и {you}",
-  "@tavernStorybookByline": {
-    "placeholders": {
-      "character": {
-        "type": "String"
-      },
-      "you": {
-        "type": "String"
-      }
-    }
-  },
   "tavernStorybookWhole": "Вся история",
-  "tavernStorybookWholeNote": "{count, plural, one{{count} строка} few{{count} строки} many{{count} строк} other{{count} строки}}; скрытые сообщения не включаются.",
-  "@tavernStorybookWholeNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernStorybookWholeNote": "{count, plural, one{{count} реплика} few{{count} реплики} many{{count} реплик} other{{count} реплики}}; скрытые сообщения не включаются.",
   "tavernStorybookEpub": "Электронная книга (EPUB)",
-  "tavernStorybookText": "Простой текст (TXT)",
+  "tavernStorybookText": "Обычный текст (TXT)",
   "tavernStorybookImage": "Длинное изображение",
   "tavernStorybookLatest": "Последние",
-  "tavernStorybookLines": "{count, plural, one{{count} строка} few{{count} строки} many{{count} строк} other{{count} строки}}",
-  "@tavernStorybookLines": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernStorybookLines": "{count, plural, one{{count} реплика} few{{count} реплики} many{{count} реплик} other{{count} реплики}}",
   "tavernStorybookSave": "Сохранить в галерею",
-  "tavernStorybookShare": "Поделиться изображением",
-  "tavernStorybookEarlier": "{count, plural, one{{count} ранняя строка не попала} few{{count} ранние строки не попали} many{{count} ранних строк не попало} other{{count} строки не попало}} в изображение; экспортируйте электронную книгу, чтобы получить всё.",
-  "@tavernStorybookEarlier": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernStorybookEarlierShort": "… {count, plural, one{{count} строка} few{{count} строки} many{{count} строк} other{{count} строки}} до этого …",
-  "@tavernStorybookEarlierShort": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernStorybookMadeWith": "Написано в таверне DSH Go",
+  "tavernStorybookShare": "Поделиться картинкой",
+  "tavernStorybookEarlier": "{count, plural, one{{count} более ранняя реплика не вошла} few{{count} более ранние реплики не вошли} many{{count} более ранних реплик не вошло} other{{count} более ранние реплики не вошли}} в изображение; для всей истории экспортируйте EPUB.",
+  "tavernStorybookEarlierShort": "… ещё {count, plural, one{{count} реплика} few{{count} реплики} many{{count} реплик} other{{count} реплики}} до этого …",
+  "tavernStorybookMadeWith": "Написано в Таверне DSH Go",
   "tavernStorybookContents": "Содержание",
   "tavernStorybookChapter": "Глава {n}",
-  "@tavernStorybookChapter": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "tavernStorybookSaved": "Сохранено в галерею",
-  "tavernStorybookFailed": "Не удалось экспортировать, попробуйте ещё раз",
+  "tavernStorybookFailed": "Не удалось экспортировать; попробуйте снова",
   "tavernLive2d": "Модель Live2D",
   "tavernLive2dSubtitle": "Заменяет картинку карточки в режиме визуальной новеллы",
   "tavernLive2dNone": "Нет",
-  "tavernLive2dSet": "Импортировано",
-  "tavernLive2dImported": "Импортировано. Переключите чат в режим визуальной новеллы, чтобы её увидеть.",
+  "tavernLive2dSet": "Импортирована",
+  "tavernLive2dImported": "Импортировано. Переключите макет чата на визуальную новеллу, чтобы увидеть её.",
   "tavernLive2dReplace": "Заменить",
-  "tavernLive2dRemove": "Удалить модель",
-  "tavernLive2dNoRuntime": "На этом телефоне пока нет среды выполнения Live2D: сначала настройте её в комнате Киты или импортируйте полный пакет.",
+  "tavernLive2dRemove": "Убрать модель Live2D",
+  "tavernLive2dNoRuntime": "Среда Live2D ещё не установлена — сначала настройте персонажа в Комнате компаньона или импортируйте полный пакет.",
   "tavernTextSize": "Размер текста",
   "tavernTextSmall": "S",
   "tavernTextMedium": "M",
@@ -701,723 +348,327 @@
   "tavernTextHuge": "XL",
   "tavernLineHeight": "Межстрочный интервал",
   "tavernLineTight": "Плотный",
-  "tavernLineNormal": "Обычный",
+  "tavernLineNormal": "Средний",
   "tavernLineLoose": "Свободный",
-  "tavernReadingSample": "*Она пододвигает к вам глиняную чашку; в её глазах вспыхивает отблеск огня.*\n\n«Так поздно, а вы всё ещё в пути? Снег сегодня не кончится. Если едете дальше, дождитесь рассвета.»",
-  "tavernPalette": "Цвета",
-  "tavernPalettePlain": "Простой",
-  "tavernPaletteEmber": "Тёплый",
-  "tavernPaletteOcean": "Холодный",
-  "tavernPaletteRose": "Розовый",
+  "tavernReadingSample": "*Она пододвигает к тебе глиняную кружку; отблеск очага дрожит в её глазах.*\n\n«Всё ещё в пути в такой час? Снегопад сегодня не утихнет. Если спешишь в дорогу — лучше дождись рассвета».",
+  "tavernPalette": "Палитра",
+  "tavernPalettePlain": "Простая",
+  "tavernPaletteEmber": "Тёплая",
+  "tavernPaletteOcean": "Холодная",
+  "tavernPaletteRose": "Розовая",
   "tavernTextSpeed": "Скорость текста",
   "tavernTextSlow": "Медленно",
   "tavernTextNormal": "Средне",
   "tavernTextFast": "Быстро",
-  "tavernTextInstant": "Сразу",
+  "tavernTextInstant": "Мгновенно",
   "tavernVnAuto": "Авто",
-  "tavernVnSkip": "Пропустить",
+  "tavernVnSkip": "Пропуск",
   "tavernStage": "Сцена",
   "tavernStageSession": "Этот чат",
   "tavernSessionUsing": "Используется",
-  "tavernSessionLook": "Вид",
+  "tavernSessionLook": "Внешний вид",
   "tavernSessionMore": "Ещё",
-  "tavernAudio": "Музыка и звук",
-  "tavernAudioBgm": "Музыка",
-  "tavernAudioAmbient": "Звуки",
-  "tavernAudioNothing": "Ничего не играет",
+  "tavernAudio": "Музыка и звуки",
+  "tavernAudioBgm": "Фоновая музыка",
+  "tavernAudioAmbient": "Звуковые эффекты",
+  "tavernAudioNothing": "Не играет",
   "tavernAudioPlay": "Играть",
   "tavernAudioPause": "Пауза",
   "tavernAudioMode": "Режим воспроизведения",
-  "tavernAudioModeOne": "Повтор одной",
-  "tavernAudioModeAll": "Все",
-  "tavernAudioModeShuffle": "Перемешать",
+  "tavernAudioModeOne": "Повтор трека",
+  "tavernAudioModeAll": "Весь список",
+  "tavernAudioModeShuffle": "Случайно",
   "tavernAudioModeOnce": "Один раз",
   "tavernAudioVolume": "Громкость",
-  "tavernAudioAllow": "Разрешить карточке играть",
-  "tavernAudioAdd": "Добавить музыку",
+  "tavernAudioAllow": "Разрешить карточке включать звук",
+  "tavernAudioAdd": "Добавить фоновую музыку",
   "tavernAudioAddTitle": "Ссылка на музыку",
-  "tavernAudioAddNote": "Адрес аудиофайла (mp3, ogg…). Он добавится в список музыки этого чата, вместе с музыкой карточки.",
+  "tavernAudioAddNote": "Вставьте прямую ссылку на аудио (mp3, ogg…), чтобы добавить её в список BGM этого чата.",
   "tavernAudioAddConfirm": "Добавить",
-  "tavernAudioAddInvalid": "Должен начинаться с http:// или https://",
+  "tavernAudioAddInvalid": "Должно начинаться с http:// или https://",
   "tavernStageState": "Состояние",
   "tavernStageDirector": "Режиссёр",
   "tavernStageTurn": "Этот ход",
-  "tavernStageStateEmpty": "У этой карточки пока нет состояния",
-  "tavernStageStateNote": "Если в карточке задано состояние, здесь появятся отношения, характеристики и вещи.",
-  "tavernStageDirectorEmpty": "Режиссёра пока нет",
-  "tavernStageDirectorNote": "Режиссёр читает историю, оставляет подсказку на следующий ход и предлагает три варианта над полем ввода.",
+  "tavernStageStateEmpty": "Эта карточка не хранит состояние",
+  "tavernStageStateNote": "Когда карточка задаёт состояние, отношения, характеристики и инвентарь отображаются здесь.",
+  "tavernStageDirectorEmpty": "Режиссёр ещё не запускался",
+  "tavernStageDirectorNote": "Режиссёр читает сюжет, оставляет подсказку следующему ходу и предлагает три варианта над полем ввода.",
   "tavernStageTurnNone": "Пока нет ходов для просмотра",
-  "tavernStageTokensIn": "Запрос",
+  "tavernStageTokensIn": "Промпт",
   "tavernStageCache": "Попадание в кэш",
   "tavernStageTokensOut": "Ответ",
-  "tavernStageWorld": "Записи книги знаний за этот ход",
-  "tavernStageWorldNone": "За этот ход ни одна запись не сработала",
-  "tavernStageInspect": "Посмотреть всю проверку",
+  "tavernStageWorld": "Записи книги мира в этом ходе",
+  "tavernStageWorldNone": "В этом ходе записи не сработали",
+  "tavernStageInspect": "Полная инспекция",
   "tavernLorebookNone": "Нет",
-  "tavernLorebooksBound": "Привязанные книги знаний",
-  "tavernLorebooksBoundCharacter": "В каждом чате с этим персонажем",
-  "tavernLorebooksBoundPersona": "В каждом чате, где вы в образе этой персоны",
-  "tavernLorebookForChat": "Книги знаний для этого чата",
-  "tavernLorebookForCharacter": "Книги знаний для {name}",
-  "@tavernLorebookForCharacter": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernLorebookForPersona": "Книги знаний для персоны {name}",
-  "@tavernLorebookForPersona": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernLorebookChatNote": "Только для этого чата. Глобальные работают во всех чатах.",
-  "tavernLorebookCharacterNote": "Используются в каждом чате с этим персонажем, вместе с книгой знаний карточки.",
-  "tavernLorebookPersonaNote": "Используются в каждом чате, где вы в образе этой персоны.",
-  "tavernLorebookPickEmpty": "В библиотеке пока нет книг знаний",
-  "tavernLorebookOpenLibrary": "Импортируйте в библиотеке",
-  "tavernLorebookMissing": "Удалённая книга знаний",
-  "tavernLorebookMissingSubtitle": "Ещё привязана, при ответе пропускается; отключите, чтобы отвязать",
+  "tavernLorebooksBound": "Привязанные книги мира",
+  "tavernLorebooksBoundCharacter": "Используется во всех чатах с этим персонажем",
+  "tavernLorebooksBoundPersona": "Используется во всех чатах с этой персоной",
+  "tavernLorebookForChat": "Книги мира для этого чата",
+  "tavernLorebookForCharacter": "Книги мира для «{name}»",
+  "tavernLorebookForPersona": "Книги мира в роли «{name}»",
+  "tavernLorebookChatNote": "Только для этого чата. Глобальные действуют во всех чатах.",
+  "tavernLorebookCharacterNote": "Действуют во всех чатах с этим персонажем наряду со встроенной книгой мира карточки.",
+  "tavernLorebookPersonaNote": "Действуют во всех чатах, где выбрана эта персона.",
+  "tavernLorebookPickEmpty": "В библиотеке пока нет книг мира",
+  "tavernLorebookOpenLibrary": "Импортировать в библиотеке",
+  "tavernLorebookMissing": "Удалённая книга мира",
+  "tavernLorebookMissingSubtitle": "Всё ещё привязана, но пропускается при генерации; выключите, чтобы отвязать",
   "tavernPresetOrder": "Изменить порядок",
-  "tavernPresetOrderNote": "Перетаскивайте за ручку справа. Запросы уходят в модель в этом порядке; выключенные остаются на своём месте.",
-  "tavernPresetPromptOff": "Выкл.",
+  "tavernPresetOrderNote": "Перетаскивайте маркеры справа. Промпты отправляются сверху вниз; выключенные остаются на месте.",
+  "tavernPresetPromptOff": "Выкл",
   "tavernPrefill": "Предзаполнение",
-  "tavernPrefillOn": "Начинать ответ с этого",
-  "tavernPrefillOnSubtitle": "Модель продолжает с этого места",
+  "tavernPrefillOn": "Начинать ответ с этого текста",
+  "tavernPrefillOnSubtitle": "Модель продолжает писать прямо после него",
   "tavernPrefillText": "Начальный текст",
-  "tavernPrefillTextEmpty": "Пока не написан",
-  "tavernPrefillTarget": "Куда",
+  "tavernPrefillTextEmpty": "Не задано",
+  "tavernPrefillTarget": "Куда вставлять",
   "tavernPrefillContent": "Ответ",
   "tavernPrefillReasoning": "Размышления",
-  "tavernPrefillNote": "В «Размышлениях» работает только при включённом размышлении; иначе текст идёт в ответ. При продолжении ответа не используется.",
+  "tavernPrefillNote": "«Размышления» работают только при включённом режиме размышлений (иначе идёт в ответ). При «Дописать» не применяется.",
   "tavernPresetPromptEmpty": "Пусто",
   "tavernThinkingSeconds": "{seconds} с",
-  "@tavernThinkingSeconds": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "tavernDeletedCount": "{count, plural, one{Удалено {count} сообщение} few{Удалено {count} сообщения} many{Удалено {count} сообщений} other{Удалено {count} сообщения}}",
-  "@tavernDeletedCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernDeleteFromUndoable": "С этого сообщения до последнего, вместе с их альтернативами и ветками. Несколько секунд после этого можно отменить.",
+  "tavernDeleteFromUndoable": "От этого сообщения до последнего, включая варианты и ветки. В течение нескольких секунд можно отменить.",
   "tavernUndoFailed": "Не удалось отменить",
-  "tavernShowUsage": "Показывать расход и стоимость под каждым ответом",
-  "tavernShowUsageSubtitle": "Входные и выходные токены, как их сообщает модель; для моделей DeepSeek — ещё и стоимость по официальным ценам, отдельно для пиковых и непиковых часов",
+  "tavernShowUsage": "Показывать расход и цену под ответом",
+  "tavernShowUsageSubtitle": "Показывает входные/выходные токены и оценку стоимости по тарифам DeepSeek",
   "tavernUsageLine": "Вход {input} · выход {output}",
-  "@tavernUsageLine": {
-    "placeholders": {
-      "input": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "output": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "tavernUsageLineCached": "Вход {input} (из кэша {cached}) · выход {output}",
-  "@tavernUsageLineCached": {
-    "placeholders": {
-      "input": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "cached": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "output": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "tavernUsageCost": "около {usd}",
-  "@tavernUsageCost": {
-    "placeholders": {
-      "usd": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernUsageCostUnder": "менее {usd}",
-  "@tavernUsageCostUnder": {
-    "placeholders": {
-      "usd": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernCostAlert": "Напоминание о стоимости хода",
-  "tavernCostAlertSubtitle": "Если ход по официальным ценам DeepSeek стоит больше этой суммы, об этом скажут над полем ввода; другие модели не оцениваются",
-  "tavernCostAlertOff": "Выкл.",
-  "tavernCostAlertNotice": "Этот ход стоил {cost}, это больше вашей линии напоминания {line}",
-  "@tavernCostAlertNotice": {
-    "placeholders": {
-      "cost": {
-        "type": "String"
-      },
-      "line": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernSearchChat": "Поиск по этому чату",
-  "tavernSearchChatHint": "Строка, слово",
-  "tavernSearchChatIdle": "Ищет во всех ветках этого чата, включая скрытые сообщения, но не в размышлениях. Нажмите на находку, чтобы прочитать её целиком.",
+  "tavernUsageLineCached": "Вход {input} (кэш {cached}) · выход {output}",
+  "tavernUsageCost": "около {usd}",
+  "tavernUsageCostUnder": "меньше {usd}",
+  "tavernCostAlert": "Порог цены за ход",
+  "tavernCostAlertSubtitle": "Предупреждает над полем ввода, если оценка хода DeepSeek превышает лимит (другие модели не оцениваются)",
+  "tavernCostAlertOff": "Выкл",
+  "tavernCostAlertNotice": "Этот ход стоил {cost} — выше порога {line}",
+  "tavernSearchChat": "Поиск по чату",
+  "tavernSearchChatHint": "Фраза или слово",
+  "tavernSearchChatIdle": "Ищет по всем веткам и скрытым сообщениям (без размышлений). Нажмите на результат, чтобы прочитать.",
   "tavernSearchChatNone": "По запросу «{query}» ничего не найдено",
-  "@tavernSearchChatNone": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
   "tavernSearchChatFound": "{count, plural, one{Найдено {count}, сначала новые} few{Найдено {count}, сначала новые} many{Найдено {count}, сначала новые} other{Найдено {count}, сначала новые}}",
-  "@tavernSearchChatFound": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernDeleteOne": "Удалить только это",
   "tavernDeleteOneTitle": "Удалить только это сообщение?",
-  "tavernDeleteOneMessage": "Сообщения после него останутся и присоединятся к предыдущему. Это нельзя отменить.",
+  "tavernDeleteOneMessage": "Последующие сообщения останутся и соединятся с предыдущим. Отменить это нельзя.",
   "tavernLorebookAdd": "Добавить запись",
-  "tavernLorebookStart": "У этой карточки нет своей книги знаний. Добавьте запись: когда в чате упомянут один из её ключей, текст попадёт в промпт.",
+  "tavernLorebookStart": "Книги мира пока нет. Добавьте запись, чтобы подставлять лор при появлении ключевых слов.",
   "tavernLorebookEntryNew": "Новая запись",
-  "tavernLorebookEntryEdit": "Изменить запись",
+  "tavernLorebookEntryEdit": "Редактировать запись",
   "tavernLorebookFieldName": "Название записи",
-  "tavernLorebookFieldNameHelp": "Только для вас, чтобы найти её; модели не отправляется.",
-  "tavernLorebookFieldKeys": "Ключи",
-  "tavernLorebookFieldKeysHelp": "Если в чате упомянут любой из них, текст попадёт в промпт. Разделяйте запятыми.",
-  "tavernLorebookFieldSecondary": "Вторичные ключи",
-  "tavernLorebookFieldSecondaryHelp": "Если заполнены, запись дополнительно проверяется и по ним, как указано ниже.",
+  "tavernLorebookFieldNameHelp": "Только для вас, чтобы легче искать; модели не отправляется.",
+  "tavernLorebookFieldKeys": "Ключевые слова",
+  "tavernLorebookFieldKeysHelp": "Если в чате встретится любое из них, текст добавится в промпт. Разделяйте запятыми.",
+  "tavernLorebookFieldSecondary": "Дополнительные ключи",
+  "tavernLorebookFieldSecondaryHelp": "Если заданы, запись дополнительно проверяется по правилу ниже.",
   "tavernLorebookFieldContent": "Текст",
   "tavernLorebookFieldConstantSubtitle": "Добавляется всегда, независимо от ключей",
   "tavernLorebookFieldEnabled": "Включено",
-  "tavernLorebookFieldPosition": "Размещение",
-  "tavernLorebookBeforeChar": "Перед персонажем",
-  "tavernLorebookAfterChar": "После персонажа",
+  "tavernLorebookFieldPosition": "Позиция",
+  "tavernLorebookBeforeChar": "До описания персонажа",
+  "tavernLorebookAfterChar": "После описания персонажа",
   "tavernLorebookFieldOrder": "Порядок",
-  "tavernLorebookFieldOrderHelp": "Чем больше число, тем выше и тем раньше попадает.",
-  "tavernLorebookEntryDelete": "Удалить эту запись",
+  "tavernLorebookFieldOrderHelp": "Большие числа идут выше и добавляются раньше.",
+  "tavernLorebookEntryDelete": "Удалить запись",
   "tavernLorebookEntryDeleteTitle": "Удалить запись «{name}»?",
-  "@tavernLorebookEntryDeleteTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernLorebookEntryDeleteMessage": "Запись навсегда исчезнет из карточки.",
+  "tavernLorebookEntryDeleteMessage": "Она будет навсегда удалена из карточки.",
   "tavernNarrator": "Рассказчик",
   "tavernSendOptions": "Другие способы отправки",
   "tavernSendOnly": "Отправить без ответа",
   "tavernNarrate": "Отправить от рассказчика",
   "tavernSendFailed": "Не удалось отправить",
   "tavernStateVariables": "Переменные",
-  "tavernStateVariablesNote": "Переменные, сохранённые макросами вроде {{setvar}}, на момент этого сообщения. Нажмите, чтобы посмотреть или изменить.",
+  "tavernStateVariablesNote": "Переменные, сохранённые макросами вроде {{setvar}} на момент этого сообщения. Нажмите, чтобы посмотреть или изменить.",
   "tavernData": "Данные",
-  "tavernBackup": "Резервная копия всей таверны",
-  "tavernBackupSubtitle": "Карточки, чаты, пресеты, книги знаний, персоны и настройки — одним zip-архивом",
+  "tavernBackup": "Резервная копия Таверны",
+  "tavernBackupSubtitle": "Карточки, чаты, пресеты, книги мира, персоны и настройки в одном zip",
   "tavernBackingUp": "Создание копии…",
-  "tavernBackedUp": "Копия готова: файлов — {count}, {size}",
-  "@tavernBackedUp": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "size": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernBackedUp": "Сохранено: файлов — {count}, размер — {size}",
   "tavernBackupFailed": "Не удалось создать копию: {error}",
-  "@tavernBackupFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "tavernRestore": "Восстановить из копии",
-  "tavernRestoreSubtitle": "Заменить эту таверну резервной копией",
-  "tavernRestoreTitle": "Заменить эту таверну этой копией?",
-  "tavernRestoreMessage": "Карточки, чаты, пресеты и настройки здесь будут заменены данными из копии. Чтобы сохранить текущие, сначала сделайте копию. Неверная или повреждённая копия ничего не изменит.",
+  "tavernRestoreSubtitle": "Заменить текущую Таверну резервной копией",
+  "tavernRestoreTitle": "Заменить Таверну этой резервной копией?",
+  "tavernRestoreMessage": "Заменит все текущие карточки, чаты, пресеты и настройки (при необходимости сначала сделайте копию). Повреждённый архив не тронет текущие данные.",
   "tavernRestoreAction": "Восстановить",
   "tavernRestoring": "Восстановление…",
-  "tavernRestored": "Восстановлено: файлов — {count}",
-  "@tavernRestored": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernRestoreFailed": "Не удалось восстановить, ничего не изменено: {error}",
-  "@tavernRestoreFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernRestored": "Восстановлено файлов: {count}",
+  "tavernRestoreFailed": "Не удалось восстановить, данные не изменены: {error}",
   "tavernLoreTest": "Проверить",
-  "tavernLoreTestTitle": "Проверка книги знаний",
-  "tavernLoreTestInput": "Скажите что-нибудь",
-  "tavernLoreTestHint": "Фраза, которая, по-вашему, должна вызвать запись",
-  "tavernLoreTestNote": "Учитываются только эта фраза и постоянные записи; прошлые сообщения, закрепление и перезарядка не считаются. Модель не вызывается.",
+  "tavernLoreTestTitle": "Проверка книги мира",
+  "tavernLoreTestInput": "Введите фразу",
+  "tavernLoreTestHint": "Фраза, которая должна вызвать нужную запись",
+  "tavernLoreTestNote": "Проверяет только эту фразу и постоянные записи (без истории, залипания и задержки). Модель не вызывается.",
   "tavernLoreTestHits": "Попадёт в промпт ({count})",
-  "@tavernLoreTestHits": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernLoreTestNone": "Эта фраза не вызывает ни одной записи.",
-  "tavernLoreTestOverflow": "Превышен лимит книги знаний; последние записи не добавлены.",
+  "tavernLoreTestNone": "Эта фраза не вызвала ни одной записи.",
+  "tavernLoreTestOverflow": "Превышен бюджет книги мира — более поздние записи не вошли.",
   "tavernLoreTestFailed": "Не удалось проверить: {error}",
-  "@tavernLoreTestFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "tavernLoreReasonKeys": "Ключ {keys}",
-  "@tavernLoreReasonKeys": {
-    "placeholders": {
-      "keys": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernLoreReasonSticky": "Закрепление, ещё действует",
+  "tavernLoreReasonSticky": "Залипание, ещё действует",
   "tavernLoreReasonDecorator": "Декоратор",
   "tavernLoreAtDepth": "На глубине {depth}",
-  "@tavernLoreAtDepth": {
-    "placeholders": {
-      "depth": {
-        "type": "int"
-      }
-    }
-  },
   "tavernLoreNearNote": "Рядом с заметкой автора",
-  "tavernLoreNearExamples": "Рядом с примером диалога",
+  "tavernLoreNearExamples": "Рядом с примерами диалогов",
   "tavernLoreOutlet": "Выход",
   "tavernLoreOrder": "Порядок {order}",
-  "@tavernLoreOrder": {
-    "placeholders": {
-      "order": {
-        "type": "String"
-      }
-    }
-  },
   "tavernBranches": "Ветки",
-  "tavernBranchesNote": "Каждая строка — отрезок без развилки. С отступом — другой путь из конца строки выше. Нажмите строку, чтобы перейти на неё или дать имя; ветку, по которой история не идёт, можно удалить.",
+  "tavernBranchesNote": "Каждая строка — ветка; строки с отступом ответвляются от конца предыдущей. Нажмите для перехода или переименования; неактивные ветки можно удалить.",
   "tavernBranchesEmpty": "В этом чате пока нет сообщений.",
   "tavernBranchCount": "Сообщений: {count}",
-  "@tavernBranchCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernBranchUntil": "до «{text}»",
-  "@tavernBranchUntil": {
-    "placeholders": {
-      "text": {
-        "type": "String"
-      }
-    }
-  },
   "tavernBranchCurrent": "Текущая",
-  "tavernBranchSwitch": "Перейти на эту ветку",
-  "tavernBranchSwitchSubtitle": "Продолжится с места, где остановилась",
-  "tavernBranchName": "Назвать эту ветку",
+  "tavernBranchSwitch": "Перейти на ветку",
+  "tavernBranchSwitchSubtitle": "Продолжить с места, где она остановилась",
+  "tavernBranchName": "Назвать ветку",
   "tavernBranchRename": "Переименовать",
-  "tavernBranchNameHint": "например, путь через подвал",
-  "tavernBranchNameCaption": "Только для вас, чтобы найти её снова; оставьте пустым, чтобы убрать.",
+  "tavernBranchNameHint": "Напр.: линия с подвалом",
+  "tavernBranchNameCaption": "Только для вас, чтобы легче ориентироваться; оставьте пустым, чтобы убрать имя.",
   "tavernBranchSwitched": "Переключено на эту ветку",
-  "tavernBranchFailed": "Не удалось: {error}",
-  "@tavernBranchFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernCardTheme": "Использовать оформление карточки",
-  "tavernCardThemeSubtitle": "Акцент, цвета имён, вёрстка и фон, которые задаёт карточка; если выключено, всё задаёт эта страница",
+  "tavernBranchFailed": "Не удалось выполнить: {error}",
+  "tavernCardTheme": "Стиль карточки",
+  "tavernCardThemeSubtitle": "Акцент, цвета имён, макет и фон из карточки; если выключено, действуют настройки этой страницы",
   "tavernShelfSort": "Сортировка",
   "tavernShelfOrderRecent": "Недавние",
   "tavernShelfOrderName": "По имени",
   "tavernShelfOrderImported": "Недавно импортированные",
   "tavernFavorite": "В избранное",
   "tavernUnfavorite": "Убрать из избранного",
-  "tavernFavorited": "В избранном",
-  "tavernChatSearchHint": "Поиск чатов: кто, название, последняя строка",
-  "tavernNoChatMatch": "Нет подходящих чатов",
+  "tavernFavorited": "Избранное",
+  "tavernChatSearchHint": "Поиск чатов: персонаж, название, последняя строка",
+  "tavernNoChatMatch": "Подходящих чатов нет",
   "tavernCharacterTabChats": "Чаты",
   "tavernCharacterTabCard": "Карточка",
   "tavernCharacterTabSetup": "Настройка",
-  "tavernCharacterNoDefinition": "В этой карточке нет описания и заметок.",
-  "tavernNovelIndent": "Отступы абзацев в новелле",
-  "tavernNovelIndentSubtitle": "Каждый абзац начинается с отступа в два знака, как в книге",
+  "tavernCharacterNoDefinition": "У этой карточки нет описания и заметок.",
+  "tavernNovelIndent": "Красная строка в режиме «Роман»",
+  "tavernNovelIndentSubtitle": "Отступ в начале каждого абзаца, как в книге",
   "tavernShelfSelect": "Выбрать",
   "tavernShelfPicked": "Выбрано: {count}",
-  "@tavernShelfPicked": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernShelfExport": "Экспортировать выбранные карты",
-  "tavernDeleteCharactersTitle": "Удалить эти {count} персонажей?",
-  "@tavernDeleteCharactersTitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernShelfExport": "Экспортировать выбранные карточки",
+  "tavernDeleteCharactersTitle": "Удалить выбранных персонажей ({count})?",
   "tavernQuickRepliesAll": "Все",
-  "tavernQuickRepliesManage": "Настроить быстрые ответы",
-  "tavernSpeakNext": "Пусть {name} продолжит",
-  "@tavernSpeakNext": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernQuickRepliesManage": "Управление быстрыми ответами",
+  "tavernSpeakNext": "Дать {name} продолжить",
   "tavernSettingsConnection": "Модель и подключение",
   "tavernDefaultPreset": "Пресет по умолчанию",
-  "tavernDefaultPresetPick": "Пресет новых чатов",
+  "tavernDefaultPresetPick": "Пресет для новых чатов",
   "tavernGenerationInPreset": "Изменить параметры «{name}»",
-  "@tavernGenerationInPreset": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernGenerationPresetNote": "Новые чаты используют «{name}»: контекст, длину ответа и температуру меняйте в этом пресете. Чат со своим пресетом остаётся на нём.",
-  "@tavernGenerationPresetNote": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernStorage": "Хранилище",
-  "tavernStorageCounting": "Считаем…",
-  "tavernStorageCharacters": "Карты персонажей",
+  "tavernGenerationPresetNote": "Новые чаты используют «{name}» — контекст, длину ответа и температуру меняйте там. Чаты со своим пресетом не затронутся.",
+  "tavernStorage": "Память",
+  "tavernStorageCounting": "Подсчёт…",
+  "tavernStorageCharacters": "Карточки персонажей",
   "tavernStorageChats": "Чаты, пресеты и персоны",
-  "tavernStorageLive2d": "Образы Live2D",
-  "tavernStorageOther": "Фоны, книги знаний, регулярные выражения и настройки",
-  "tavernStorageNote": "Всё это только на этом устройстве; перед сменой телефона или удалением приложения сделайте резервную копию всей таверны.",
-  "tavernDefaultPresetEmpty": "Импортируйте пресеты в разделе «Библиотека › Пресеты», чтобы выбрать другой.",
-  "tavernQuickRepliesAdded": "{count, plural, one{Добавлен {count} быстрый ответ} few{Добавлено {count} быстрых ответа} many{Добавлено {count} быстрых ответов} other{Добавлено {count} быстрого ответа}}",
-  "@tavernQuickRepliesAdded": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernQuickRepliesAddedSkipped": "Добавлено {count} быстрых ответов; {skipped} слэш-команд ST пропущено",
-  "@tavernQuickRepliesAddedSkipped": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "skipped": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernImportChatNoName": "В этом чате не указано, чей он; импортируйте его со страницы персонажа",
-  "tavernImportChatNoCharacter": "На полке нет единственного «{name}»; импортируйте этот чат со страницы персонажа",
-  "@tavernImportChatNoCharacter": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernImportedChatsTo": "{count, plural, one{Импортирован {count} чат в «{name}»} few{Импортировано {count} чата в «{name}»} many{Импортировано {count} чатов в «{name}»} other{Импортировано {count} чата в «{name}»}}",
-  "@tavernImportedChatsTo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernImportUnknown": "Не удалось определить, что за файл {name}",
-  "@tavernImportUnknown": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernStorageLive2d": "Модели Live2D",
+  "tavernStorageOther": "Фоны, книги мира, регулярки и настройки",
+  "tavernStorageNote": "Все данные хранятся только на этом устройстве — сделайте резервную копию Таверны перед сменой телефона или удалением приложения.",
+  "tavernDefaultPresetEmpty": "Импортируйте пресеты в Библиотеке › Пресеты, чтобы выбрать другой.",
+  "tavernQuickRepliesAdded": "{count, plural, one{Добавлен {count} быстрый ответ} few{Добавлены {count} быстрых ответа} many{Добавлено {count} быстрых ответов} other{Добавлено {count} быстрых ответа}}",
+  "tavernQuickRepliesAddedSkipped": "Добавлено быстрых ответов: {count}; пропущено слэш-команд ST: {skipped}",
+  "tavernImportChatNoName": "В этом чате не указан персонаж; импортируйте его со страницы персонажа",
+  "tavernImportChatNoCharacter": "На полке нет единственного персонажа «{name}»; импортируйте чат со страницы персонажа",
+  "tavernImportedChatsTo": "{count, plural, one{Импортирован {count} чат для «{name}»} few{Импортированы {count} чата для «{name}»} many{Импортировано {count} чатов для «{name}»} other{Импортировано {count} чата для «{name}»}}",
+  "tavernImportUnknown": "Не удалось определить тип файла {name}",
   "tavernImportFileFailed": "Не удалось импортировать {name}: {reason}",
-  "@tavernImportFileFailed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernIslands": "Веб-страницы в сообщениях",
-  "tavernIslandsSubtitle": "HTML и стили, которые карта пишет в сообщениях (статус-бары, панели), показываются отдельной веб-страницей; выключено — как текст",
+  "tavernIslands": "Веб-блоки в сообщениях",
+  "tavernIslandsSubtitle": "Отображает HTML/CSS карточки (статус-бары, панели) в изолированном веб-блоке; если выключено — обычный текст",
   "tavernSettingsSafety": "Безопасность",
-  "tavernIslandNoScripts": "Без скриптов карты в этих страницах",
-  "tavernSPresetExternal": "Пресеты загружают свой SPreset",
-  "tavernSPresetExternalSubtitle": "По умолчанию работает встроенный SPreset, и ничего не загружается с сайта автора пресета; включите, чтобы пресет загружал свой",
-  "tavernIslandNoScriptsSubtitle": "Собственный JavaScript карты не выполняется; статус-бары, которым он нужен, замирают",
-  "tavernIslandOffline": "Держать эти страницы без сети",
-  "tavernIslandOfflineSubtitle": "Только картинки и шрифты из самой карты; ничего не загружается из интернета",
+  "tavernIslandNoScripts": "Отключить скрипты карточек на страницах",
+  "tavernSPresetExternal": "Разрешить пресетам загружать свой SPreset",
+  "tavernSPresetExternalSubtitle": "По умолчанию используется встроенный SPreset без внешних скриптов; включите, чтобы загружать источник пресета",
+  "tavernIslandNoScriptsSubtitle": "Собственный JavaScript карточек не запускается; зависящие от него статус-бары не обновляются",
+  "tavernIslandOffline": "Без доступа в сеть для веб-страниц",
+  "tavernIslandOfflineSubtitle": "Только встроенные картинки и шрифты карточки; из интернета ничего не загружается",
   "tavernSessionUsage": "Расход этого чата",
-  "tavernSessionUsageNote": "{count, plural, one{{count} ответ в этой ветке} few{{count} ответа в этой ветке} many{{count} ответов в этой ветке} other{{count} ответа в этой ветке}}, суммарно; заменённые варианты не считаются",
-  "@tavernSessionUsageNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernSessionUsageNone": "Модель ещё не сообщала о расходе",
-  "tavernSessionUsageCost": "Около {usd} по официальным ценам DeepSeek с учётом часов пик и непиковых; в праздники Китая непиковый тариф весь день, поэтому в такие дни здесь выйдет немного выше",
-  "@tavernSessionUsageCost": {
-    "placeholders": {
-      "usd": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernStageCost": "Около {usd} по официальным ценам DeepSeek",
-  "@tavernStageCost": {
-    "placeholders": {
-      "usd": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernSessionUsageUnpriced": "{count, plural, one{{count} ответ использовал модель не из прайса и не вошёл в стоимость} few{{count} ответа использовали модель не из прайса и не вошли в стоимость} many{{count} ответов использовали модель не из прайса и не вошли в стоимость} other{{count} ответа использовали модель не из прайса и не вошли в стоимость}}",
-  "@tavernSessionUsageUnpriced": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernSessionUsageNote": "{count, plural, one{{count} ответ в этой ветке} few{{count} ответа в этой ветке} many{{count} ответов в этой ветке} other{{count} ответа в этой ветке}} в сумме; заменённые варианты не учитываются",
+  "tavernSessionUsageNone": "Модель ещё не сообщала данные о расходе",
+  "tavernSessionUsageCost": "≈ {usd} по тарифам DeepSeek (в праздничные дни с круглосуточным ночным тарифом оценка может быть чуть выше)",
+  "tavernStageCost": "Около {usd} по прайсу DeepSeek",
+  "tavernSessionUsageUnpriced": "{count, plural, one{Для {count} ответа использовалась модель вне прайса — не учтено в стоимости} few{Для {count} ответов использовались модели вне прайса — не учтено в стоимости} many{Для {count} ответов использовались модели вне прайса — не учтено в стоимости} other{Для {count} ответов использовались модели вне прайса — не учтено в стоимости}}",
   "tavernComposerNoKey": "Настройте модель, чтобы начать",
-  "tavernWriteOwn": "Написать своего персонажа",
-  "tavernWriteOwnSubtitle": "Начать с пустой карты",
+  "tavernWriteOwn": "Создать своего персонажа",
+  "tavernWriteOwnSubtitle": "Начать с пустой карточки",
   "tavernNewCharacterName": "Новый персонаж",
-  "tavernSearchGoTo": "Перейти к нему в чате",
+  "tavernSearchGoTo": "Перейти к сообщению в чате",
   "tavernBookmarks": "Закладки",
-  "tavernBookmarkAdd": "Добавить закладку",
+  "tavernBookmarkAdd": "В закладки",
   "tavernBookmarkRemove": "Убрать закладку",
-  "tavernBookmarkAdded": "Добавлено в закладки; ищите в «Сцена › Этот чат › Закладки»",
-  "tavernBookmarkRemoved": "Закладка убрана",
+  "tavernBookmarkAdded": "Добавлено в закладки; ищите в Сцена › Этот чат › Закладки",
+  "tavernBookmarkRemoved": "Закладка удалена",
   "tavernBookmarksEmpty": "Закладок пока нет",
-  "tavernBookmarksEmptyMessage": "Нажмите и удерживайте сообщение, затем выберите «Добавить закладку»",
-  "tavernBookmarkGone": "Этой строки больше нет; закладка убрана",
-  "tavernUsageStats": "Расход",
-  "tavernUsageStatsSubtitle": "Сколько токенов потратил каждый чат и сколько это примерно стоило",
-  "tavernUsageAllNote": "Сумма ответов на текущей линии каждого чата; заменённые варианты не считаются",
-  "tavernUsageChatReplies": "{count} ответов · {completion} на выходе",
-  "@tavernUsageChatReplies": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "completion": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernSlashNoReply": "Пока нет ответа, к которому это применить",
+  "tavernBookmarksEmptyMessage": "Удерживайте сообщение и выберите «В закладки»",
+  "tavernBookmarkGone": "Это сообщение удалено; закладка убрана",
+  "tavernUsageStats": "Статистика расхода",
+  "tavernUsageStatsSubtitle": "Сколько токенов и примерно сколько средств потрачено в каждом чате",
+  "tavernUsageAllNote": "Сумма ответов в текущей ветке всех чатов; заменённые варианты не учитываются",
+  "tavernUsageChatReplies": "Ответов: {count} · выход {completion}",
+  "tavernSlashNoReply": "Пока нет ответа для этого действия",
   "tavernRegexTest": "Проверить",
   "tavernRegexTestFind": "Найти",
   "tavernRegexTestReplace": "Заменить на",
-  "tavernRegexTestInput": "Текст",
-  "tavernRegexTestHint": "Вставьте ответ, чтобы проверить",
-  "tavernRegexTestNote": "Только это правило, на этом устройстве, без обращения к модели; здесь оно срабатывает независимо от того, к чему применяется и включено ли оно.",
-  "tavernRegexTestMacros": "Макросы вроде {{char}} здесь не подставляются, они берутся как есть.",
-  "tavernRegexTestNone": "Совпадений нет; текст остаётся как есть",
-  "tavernRegexTestResult": "После ({count} заменено)",
-  "@tavernRegexTestResult": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernRegexTestInput": "Текст для проверки",
+  "tavernRegexTestHint": "Вставьте фрагмент ответа для проверки",
+  "tavernRegexTestNote": "Проверяет правило локально без учёта области и переключателя. Модель не вызывается.",
+  "tavernRegexTestMacros": "Макросы вроде {{char}} здесь не подставляются и обрабатываются буквально.",
+  "tavernRegexTestNone": "Совпадений нет; текст не изменился",
+  "tavernRegexTestResult": "После замены (совпадений: {count})",
   "tavernRegexTestFailed": "Не удалось проверить: {reason}",
-  "@tavernRegexTestFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernStateNote": "По состоянию на текущее сообщение. Нажмите на пункт, чтобы посмотреть или изменить; изменения откатываются вместе с этим сообщением.",
-  "tavernStatePreview": "Пока ничего не сохранено; это начальные значения.",
+  "tavernStateNote": "На момент этого сообщения. Нажмите, чтобы посмотреть или изменить; правки откатываются вместе с этим сообщением.",
+  "tavernStatePreview": "Записей пока нет; показаны начальные значения.",
   "tavernStateChanged": "изменено",
-  "tavernStateHidden": "Спойлер · нажмите, чтобы увидеть",
+  "tavernStateHidden": "Спойлер · нажмите, чтобы открыть",
   "tavernStateWhole": "Целиком",
   "tavernStateEdit": "Изменить",
-  "tavernStateEditText": "Текст сохраняется как есть",
-  "tavernStateEditJson": "Введите JSON: число, true / false, \"текст в кавычках\", […], {…}",
-  "tavernStateEditBad": "Это не корректный JSON; ничего не изменено",
+  "tavernStateEditText": "Текст сохраняется без изменений",
+  "tavernStateEditJson": "Введите JSON: число, true / false, \"строка в кавычках\", […], {…}",
+  "tavernStateEditBad": "Некорректный JSON; ничего не изменено",
   "tavernStateEditSaved": "Изменено",
-  "tavernStateEditSame": "Значение уже такое",
+  "tavernStateEditSame": "Значение не изменилось",
   "tavernStateEditRefused": "Не изменено: {reason}",
-  "@tavernStateEditRefused": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDirectorAuto": "Режиссёр работает сам",
-  "tavernDirectorAutoNote": "Только для этого чата. Каждые несколько ходов модель запрашивается ещё раз, на это уходит немного больше.",
+  "tavernDirectorAuto": "Автоматический режиссёр",
+  "tavernDirectorAutoNote": "Только для этого чата. Каждые несколько ходов делается доп. запрос к модели, что немного увеличивает расход.",
   "tavernDirectorRun": "Спросить режиссёра сейчас",
   "tavernDirectorRunning": "Режиссёр думает…",
   "tavernDirectorBeat": "Следующий поворот",
-  "tavernDirectorSuggestions": "Можно так…",
-  "tavernDirectorSuggestionsNote": "Нажмите на вариант, чтобы вставить в поле",
+  "tavernDirectorSuggestions": "Можно сделать так…",
+  "tavernDirectorSuggestionsNote": "Нажмите, чтобы вставить в поле ввода",
   "tavernDirectorNotes": "Заметки режиссёра",
-  "tavernDirectorStale": "Продумано для более раннего момента; оставлено для чтения.",
-  "tavernDirectorFailed": "Последняя попытка не удалась: {reason}",
-  "@tavernDirectorFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDirectorRunFailed": "Не удалось это сделать: {reason}",
-  "@tavernDirectorRunFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernDirectorStale": "Составлено для более раннего момента; сохранено для чтения.",
+  "tavernDirectorFailed": "Прошлая попытка не удалась: {reason}",
+  "tavernDirectorRunFailed": "Не удалось выполнить: {reason}",
   "tavernBranchHere": "Ответвить отсюда",
-  "tavernBranchedHere": "Возврат к этому сообщению; всё после него осталось в «Ветках»",
+  "tavernBranchedHere": "Возврат к этому сообщению; продолжение сохранено в «Ветках»",
   "tavernBranchHereFailed": "Не удалось вернуться к этому сообщению",
-  "tavernStateItems": "Значений: {count}",
-  "@tavernStateItems": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernStateSearch": "Поиск по значениям",
-  "tavernStateNoMatch": "Нет совпадений",
+  "tavernStateItems": "Элементов: {count}",
+  "tavernStateSearch": "Поиск переменных",
+  "tavernStateNoMatch": "Ничего не найдено",
   "tavernRuns": "Фоновый журнал",
-  "tavernRunsNote": "Каждое изменение состояния — ваше, модели или правил карты — и каждый запуск режиссёра, событий карты и сюжета: всё здесь, новое сверху, до 100 записей. Нажмите запись, чтобы увидеть исходные данные.",
-  "tavernRunsEmpty": "Пока пусто",
+  "tavernRunsNote": "Записывает правки состояния, работу режиссёра, события карточек и шаги сюжета (сначала новые, до 100). Нажмите для подробностей.",
+  "tavernRunsEmpty": "Записей пока нет",
   "tavernRunsEmptyMessage": "Изменения состояния и запуски режиссёра появятся здесь.",
   "tavernRunUser": "Вы",
   "tavernRunModel": "Модель",
-  "tavernRunRules": "Правила карты",
+  "tavernRunRules": "Правила карточки",
   "tavernRunStopped": "Ход прерван",
   "tavernRunDirector": "Режиссёр",
-  "tavernRunDirectorFailed": "Режиссёр не справился",
-  "tavernRunEvent": "Событие карты",
+  "tavernRunDirectorFailed": "Сбой режиссёра",
+  "tavernRunEvent": "Событие карточки",
   "tavernRunStory": "Сюжет",
   "tavernRunSecret": "Секрет",
   "tavernRunNotKept": "Не сохранено",
   "tavernRunGone": "Сообщение удалено",
   "tavernRunMore": "и ещё {count}",
-  "@tavernRunMore": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernInspectCache": "Кэш",
   "tavernInspectCacheKept": "Тот же префикс, что в прошлом ходе",
-  "tavernInspectCacheBroken": "Изменения с части {index}",
-  "@tavernInspectCacheBroken": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernInspectCacheMiss": "Эта часть и ещё около {tokens} токенов после неё не попадут в кэш; всё до неё совпадает с прошлым ходом. Обычно причина — изменившаяся в этом ходе запись книги знаний ближе к началу.",
-  "@tavernInspectCacheMiss": {
-    "placeholders": {
-      "tokens": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernInspectCacheBroken": "Изменилось начиная с блока {index}",
+  "tavernInspectCacheMiss": "Промах кэша отсюда (~{tokens} токенов; предыдущие блоки совпали). Обычно из-за изменения верхней записи книги мира.",
   "tavernInspectCacheBreak": "Кэш обрывается здесь",
   "tavernPaletteSt": "ST",
   "tavernStTheme": "Тема ST: {name}",
-  "@tavernStTheme": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernStThemeNote": "Если в палитре выбран «ST», реплики в кавычках и *действия* берут его цвета; слишком бледный цвет подправляется, пока не станет читаемым.",
-  "tavernStThemeImport": "Импортировать тему ST",
-  "tavernStThemeImportNote": "Берёт цвета кавычек и курсива и собственный CSS из файла темы, экспортированного из SillyTavern.",
-  "tavernStThemeCss": "Использовать CSS темы",
-  "tavernStThemeCssSubtitle": "С палитрой «ST» он добавляется на холст всей истории и перекрывает оформление по умолчанию, как в ST. Если вёрстка развалится, отключите — цвета останутся.",
-  "tavernStThemeRemove": "Убрать",
-  "tavernStThemeImported": "Теперь используются цвета темы ST «{name}»",
-  "@tavernStThemeImported": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernStThemeNoColors": "В «{name}» нет ни цветов кавычек и курсива, ни своего CSS",
-  "@tavernStThemeNoColors": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernStThemeNote": "В палитре «ST» цитаты и *действия* используют её цвета (контраст подстраивается автоматически).",
+  "tavernStThemeImport": "Импорт темы ST",
+  "tavernStThemeImportNote": "Берёт цвета цитат и курсива, а также пользовательский CSS из файла темы SillyTavern.",
+  "tavernStThemeCss": "Использовать её CSS",
+  "tavernStThemeCssSubtitle": "Применяется к полностраничному холсту в палитре «ST». Если вёрстка сломается, выключите — цвета останутся.",
+  "tavernStThemeRemove": "Удалить",
+  "tavernStThemeImported": "Применены цвета темы ST «{name}»",
+  "tavernStThemeNoColors": "В «{name}» нет подходящих цветов цитат/курсива или пользовательского CSS",
   "tavernPromptContent": "Содержимое",
   "tavernPromptRole": "От чьего лица",
   "tavernPromptRoleSystem": "Система",
@@ -1427,819 +678,368 @@
   "tavernPromptRelative": "По порядку",
   "tavernPromptInChat": "В чате",
   "tavernPromptDepth": "Глубина",
-  "tavernPromptDepthNote": "Вставляется в историю чата на {depth} сообщений от конца (0 — самый конец), как «В чате» в ST.",
-  "@tavernPromptDepthNote": {
-    "placeholders": {
-      "depth": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernPromptRelativeNote": "Уходит туда, куда её ставит порядок пресета, — как «Относительно» в ST.",
+  "tavernPromptDepthNote": "Вставляется за {depth} сообщений от конца (0 — в самый конец), как In-Chat в ST.",
+  "tavernPromptRelativeNote": "Отправляется на месте, заданном порядком пресета, как Relative в ST.",
   "tavernPromptPlace": "В чате · глубина {depth}",
-  "@tavernPromptPlace": {
-    "placeholders": {
-      "depth": {
-        "type": "int"
-      }
-    }
-  },
   "tavernPromptOrder": "Порядок на этой глубине",
-  "tavernPromptOrderNote": "Если на одной глубине несколько записей, первой идёт с меньшим числом (по умолчанию 100).",
-  "tavernPromptForbid": "Не давать карте заменять",
-  "tavernPromptForbidMain": "Собственный системный промпт карты не заменит эту запись.",
-  "tavernPromptForbidJailbreak": "Собственные инструкции карты после истории не заменят эту запись.",
-  "tavernLoreCommon": "Частые",
+  "tavernPromptOrderNote": "Если на одной глубине несколько записей, меньшее число идёт первым (по умолчанию 100).",
+  "tavernPromptForbid": "Запретить замену карточкой",
+  "tavernPromptForbidMain": "Системный промпт карточки не сможет заменить этот блок.",
+  "tavernPromptForbidJailbreak": "Инструкции после истории карточки не смогут заменить этот блок.",
+  "tavernLoreCommon": "Основные",
   "tavernLoreMore": "Ещё",
-  "tavernLorePosAnTop": "Перед заметкой автора",
+  "tavernLorePosAnTop": "До заметки автора",
   "tavernLorePosAnBottom": "После заметки автора",
-  "tavernLorePosExampleTop": "Перед примерами",
+  "tavernLorePosExampleTop": "До примеров",
   "tavernLorePosExampleBottom": "После примеров",
   "tavernLorePosOutlet": "Выход",
-  "tavernLoreLogic": "Как учитывать вторичные ключи",
+  "tavernLoreLogic": "Логика доп. ключей",
   "tavernLoreLogicAndAny": "Любой",
   "tavernLoreLogicAndAll": "Все",
-  "tavernLoreLogicNotAny": "Ни один",
+  "tavernLoreLogicNotAny": "Ни одного",
   "tavernLoreLogicNotAll": "Не все",
-  "tavernLoreProbability": "Шанс",
-  "tavernLoreCase": "С учётом регистра",
+  "tavernLoreProbability": "Вероятность",
+  "tavernLoreCase": "Учитывать регистр",
   "tavernLoreWhole": "Целые слова",
   "tavernLoreDefault": "По умолчанию",
   "tavernLoreYes": "Да",
   "tavernLoreNo": "Нет",
-  "tavernLorePosDepth": "По глубине",
+  "tavernLorePosDepth": "На глубине",
   "tavernLibraryBookOpen": "Записи",
-  "tavernLibraryBookNote": "Изменения записываются обратно в эту книгу; везде, где она привязана, они вступят в силу со следующего хода.",
-  "tavernBranchDelete": "Удалить эту ветку",
+  "tavernLibraryBookNote": "Изменения сохраняются в эту книгу; везде, где она привязана, они заработают со следующего хода.",
+  "tavernBranchDelete": "Удалить ветку",
   "tavernBranchDeleteTitle": "Удалить эту ветку?",
-  "tavernBranchDeleteMessage": "Сообщений в ветке: {count} — они исчезнут вместе с ответвлениями от неё; отменить можно в первые секунды. Текущая линия сюжета не тронется.",
-  "@tavernBranchDeleteMessage": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernBranchDeleteMessage": "Удалит сообщения этой ветки и её ответвлений (всего {count}; короткое время можно отменить). Текущая ветка не затронется.",
   "tavernLetterFrom": "Письмо от {from}",
-  "@tavernLetterFrom": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      }
-    }
-  },
   "tavernLetter": "Письмо",
-  "tavernComponentMore": "Показать все",
+  "tavernComponentMore": "Показать всё",
   "tavernComponentLess": "Свернуть",
   "tavernItemTaken": "Получено",
   "tavernClue": "Улика",
   "tavernPhoneFrom": "Сообщение от {from}",
-  "@tavernPhoneFrom": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      }
-    }
-  },
   "tavernPhoneMessage": "Сообщение",
   "tavernRollCheck": "Проверка: {skill}",
-  "@tavernRollCheck": {
-    "placeholders": {
-      "skill": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernRoll": "Бросок",
+  "tavernRoll": "Бросить",
   "tavernRollSuccess": "Успех",
   "tavernRollFailure": "Провал",
-  "tavernGameHere": "Здесь мини-игра; пока в неё не поиграть.",
+  "tavernGameHere": "Здесь мини-игра; пока её нельзя запустить здесь",
   "tavernCanvasReplied": "{name} ответил(а)",
-  "@tavernCanvasReplied": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernMvuIssues": "С переменными этой карты проблема",
+  "tavernMvuIssues": "Сбой обновления переменных этой карточки",
   "tavernMvuUnfinished": "Переменные этого сообщения обновились не полностью; текст сохранён",
-  "tavernRegexEdit": "Изменить правило",
+  "tavernRegexEdit": "Редактировать правило",
   "tavernRegexFieldName": "Название",
-  "tavernRegexFieldFindHelp": "Пишется как /шаблон/флаги, например /(hi|bye)/gi",
+  "tavernRegexFieldFindHelp": "Формат /шаблон/флаги, напр. /(привет|пока)/gi",
   "tavernRegexFieldReplaceHelp": "$1 — первая группа; {{match}} — всё совпадение",
-  "tavernRegexFieldTrim": "Сначала убрать",
-  "tavernRegexFieldTrimHelp": "По одному в строке; вырезается из совпадения до замены",
+  "tavernRegexFieldTrim": "Сначала вырезать",
+  "tavernRegexFieldTrimHelp": "По одному на строку — удаляется из совпадения перед заменой",
   "tavernRegexPlacement": "Применять к",
-  "tavernRegexPlaceUser": "Ваши сообщения",
-  "tavernRegexPlaceAi": "Ответы",
-  "tavernRegexPlaceSlash": "Слеш-команды",
-  "tavernRegexPlaceWorld": "Книга знаний",
-  "tavernRegexPlaceReasoning": "Рассуждения",
+  "tavernRegexPlaceUser": "Вашим сообщениям",
+  "tavernRegexPlaceAi": "Ответам",
+  "tavernRegexPlaceSlash": "Слэш-командам",
+  "tavernRegexPlaceWorld": "Книге мира",
+  "tavernRegexPlaceReasoning": "Размышлениям",
   "tavernRegexPhase": "Что менять",
-  "tavernRegexPhaseWrite": "Текст",
-  "tavernRegexPhaseDisplay": "Отображение",
-  "tavernRegexPhasePrompt": "Промпт",
-  "tavernRegexPhaseBoth": "Оба",
-  "tavernRegexPhaseNote": "Текст: переписывает сохранённое сообщение. Отображение: только то, что видите вы. Промпт: только то, что уходит модели.",
+  "tavernRegexPhaseWrite": "Исходный текст",
+  "tavernRegexPhaseDisplay": "Только показ",
+  "tavernRegexPhasePrompt": "Только промпт",
+  "tavernRegexPhaseBoth": "Показ и промпт",
+  "tavernRegexPhaseNote": "Исходный текст: перезаписывает сохранённое сообщение. Только показ: меняет отображение. Только промпт: меняет только текст для модели.",
   "tavernRegexMinDepth": "От глубины",
   "tavernRegexMaxDepth": "До глубины",
-  "tavernRegexDepthHelp": "Пусто — любая; 0 — самое новое сообщение",
+  "tavernRegexDepthHelp": "Пусто — без ограничений; 0 — самое новое сообщение",
   "tavernRegexSubstitute": "Макросы в шаблоне",
-  "tavernRegexSubstituteNone": "Не трогать",
-  "tavernRegexSubstituteRaw": "Развернуть",
-  "tavernRegexSubstituteEscaped": "Развернуть с экранированием",
-  "tavernRegexRunOnEdit": "И при изменении сообщения",
-  "tavernRegexFieldEnabled": "Использовать правило",
-  "tavernRegexSavedIncompatible": "Сохранено. Здесь это правило не запустить, оно пропускается",
-  "tavernRegexGone": "Правила больше нет; вернитесь к списку",
-  "tavernRegexDeferred": "Использует макросы; сработает ли — видно только при запуске",
-  "tavernRegexTryDraft": "Проверить как заполнено",
+  "tavernRegexSubstituteNone": "Не раскрывать",
+  "tavernRegexSubstituteRaw": "Раскрыть как есть",
+  "tavernRegexSubstituteEscaped": "Раскрыть с экранированием",
+  "tavernRegexRunOnEdit": "Также при редактировании сообщения",
+  "tavernRegexFieldEnabled": "Включить это правило",
+  "tavernRegexSavedIncompatible": "Сохранено. Это правило не может выполняться здесь и будет пропускаться",
+  "tavernRegexGone": "Это правило удалено; вернитесь к списку",
+  "tavernRegexDeferred": "Использует макросы; возможность запуска станет ясна при выполнении",
+  "tavernRegexTryDraft": "Проверить текущую версию",
   "tavernRegexDepthAny": "Любая",
-  "tavernCanvas": "Холст на всю страницу (пробно)",
-  "tavernCardScriptsHint": "{count, plural, one{{count} скрипту карты нужен холст на всю страницу} few{{count} скриптам карты нужен холст на всю страницу} many{{count} скриптам карты нужен холст на всю страницу} other{{count} скриптам карты нужен холст на всю страницу}}",
-  "@tavernCardScriptsHint": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernCanvas": "Полностраничный холст (бета)",
+  "tavernCardScriptsHint": "{count, plural, one{{count} скрипт карточки требует полностраничного холста} few{{count} скрипта карточки требуют полностраничного холста} many{{count} скриптов карточки требуют полностраничного холста} other{{count} скрипта карточки требуют полностраничного холста}}",
   "tavernCardScriptsHintAction": "Включить",
-  "tavernRender": "Как показывать",
-  "tavernRenderSubtitle": "Только для личных чатов этого персонажа. Статус-бары и оформление требуют страниц или холста; скрипты идут только на холсте",
+  "tavernRender": "Способ отображения",
+  "tavernRenderSubtitle": "Только для личных чатов с этим персонажем. Стили требуют веб-блока или холста; скрипты работают только на холсте",
   "tavernRenderText": "Текст",
-  "tavernRenderIslands": "Страницы",
+  "tavernRenderIslands": "Веб-блоки",
   "tavernRenderCanvas": "Холст",
-  "tavernCanvasSubtitle": "Весь чат на одной веб-странице, свёрстанной как в SillyTavern, поэтому стили ST с карты действуют на все сообщения. Здесь запускаются скрипты карты; чтобы их остановить, включите «В страницах не запускать скрипты карты». Не для визуальной новеллы.",
+  "tavernCanvasSubtitle": "Отображает весь чат как единую страницу в стиле ST, чтобы стили охватывали все сообщения и работали скрипты карточек (отключить скрипты можно выше). Не используется в визуальной новелле.",
   "tavernCanvasReloaded": "Страница перезагружена",
-  "tavernLowPower": "Энергосберегающие страницы",
-  "tavernLowPowerSubtitle": "Без размытия и зацикленных анимаций на веб-страницах карт — телефон работает плавнее",
+  "tavernLowPower": "Экономичный рендер",
+  "tavernLowPowerSubtitle": "Отключает размытие и бесконечные анимации на страницах карточек для плавной работы",
   "tavernGroupSpeaking": "Говорит {name}",
-  "@tavernGroupSpeaking": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "tavernGroupThen": "затем {names}",
-  "@tavernGroupThen": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernGroupNoSpeakers": "В этот ход никто не отозвался. Нажмите имя выше, чтобы персонаж заговорил.",
-  "tavernGroupSpeakNext": "Пусть продолжают",
+  "tavernGroupNoSpeakers": "В этом ходе никто не ответил. Нажмите на имя выше, чтобы передать слово.",
+  "tavernGroupSpeakNext": "Дать им продолжить",
   "tavernGroupNew": "Новый групповой чат",
-  "tavernGroupMembers": "Кто в группе",
-  "tavernGroupMembersNote": "В порядке выбора; первый — ведущий.",
+  "tavernGroupMembers": "Участники",
+  "tavernGroupMembersNote": "В порядке выбора; первый становится ведущим.",
   "tavernGroupHost": "Ведущий",
   "tavernGroupTitle": "Название",
-  "tavernGroupActivation": "Очерёдность",
-  "tavernGroupNatural": "Естественно",
+  "tavernGroupActivation": "Очерёдность реплик",
+  "tavernGroupNatural": "Естественная",
   "tavernGroupListOrder": "По порядку",
   "tavernGroupRandom": "Случайно",
   "tavernGroupManual": "Вручную",
   "tavernGroupDirector": "Режиссёр",
-  "tavernGroupNaturalNote": "Как в SillyTavern: первым говорит тот, кого назвали, остальные — по своей разговорчивости.",
-  "tavernGroupListOrderNote": "Каждый ход список идёт сверху вниз (заглушённые пропускаются).",
-  "tavernGroupRandomNote": "Каждый ход выбирается один из тех, кто не говорил с вашего последнего сообщения.",
-  "tavernGroupManualNote": "Никто не говорит сам; нажмите имя над полем ввода, чтобы персонаж заговорил.",
-  "tavernGroupDirectorNote": "Режиссёр по ходу истории выбирает, кто говорит следующим.",
-  "tavernGroupPickTwo": "Выберите минимум двух",
+  "tavernGroupNaturalNote": "Как в SillyTavern: упомянутые говорят первыми, остальные — с учётом разговорчивости.",
+  "tavernGroupListOrderNote": "Каждый ход идёт по списку сверху вниз (приглушённые пропускаются).",
+  "tavernGroupRandomNote": "Каждый ход выбирается случайный участник, ещё не говоривший после вашей реплики.",
+  "tavernGroupManualNote": "Никто не говорит сам; нажимайте на имена над полем ввода, чтобы передать слово.",
+  "tavernGroupDirectorNote": "Режиссёр сам выбирает следующего говорящего по сюжету.",
+  "tavernGroupPickTwo": "Выберите хотя бы двух персонажей",
   "tavernGroupCreate": "Создать ({count})",
-  "@tavernGroupCreate": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernGroupCreateFailed": "Не удалось создать группу: {reason}",
-  "@tavernGroupCreateFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "tavernGroupTag": "Группа",
   "tavernGroupMemberCount": "Участников: {count}",
-  "@tavernGroupMemberCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernGroupSettings": "Настройки группы",
-  "tavernGroupMaxSpeakers": "Максимум за ход",
-  "tavernGroupSelfResponses": "Может отвечать сам",
-  "tavernGroupSelfResponsesNote": "Кто говорил последним, может говорить и в этом ходе.",
-  "tavernGroupHostNote": "Ведущий — {name}: общее состояние истории хранится на его карте.",
-  "@tavernGroupHostNote": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernGroupMuted": "Заглушён",
-  "tavernGroupMutedNote": "Сам не говорит, но ответит, если назвать.",
+  "tavernGroupMaxSpeakers": "Макс. реплик за ход",
+  "tavernGroupSelfResponses": "Могут отвечать сами себе",
+  "tavernGroupSelfResponsesNote": "Последний говоривший может высказаться снова в этом же ходе.",
+  "tavernGroupHostNote": "Ведущий — «{name}»: общее состояние истории хранится в этой карточке.",
+  "tavernGroupMuted": "Без звука",
+  "tavernGroupMutedNote": "Не заговаривает сам, но отвечает, если выбрать его вручную.",
   "tavernGroupTalkativeness": "Разговорчивость",
-  "tavernGroupTalkativenessNote": "При естественной очерёдности чем выше, тем чаще говорит.",
+  "tavernGroupTalkativenessNote": "При естественной очереди чем выше значение, тем чаще персонаж говорит.",
   "tavernGroupHelperModel": "Вспомогательная модель",
-  "tavernGroupHelperModelNote": "Говорит вспомогательной моделью (авто: flash без размышлений на DeepSeek, основная модель в остальных случаях) — для второстепенных персонажей.",
+  "tavernGroupHelperModelNote": "Отлично для второстепенных ролей: в авторежиме используется DeepSeek Flash (без размышлений) или основная модель в других каналах.",
   "tavernGroupMoveUp": "Выше",
   "tavernGroupMoveDown": "Ниже",
   "tavernGroupRemove": "Убрать из группы",
   "tavernGroupAdd": "Добавить персонажа",
-  "tavernGroupNoOthers": "Все с полки уже в чате",
-  "tavernGroupUnavailable": "Карточки нет",
+  "tavernGroupNoOthers": "Все персонажи с полки уже в группе",
+  "tavernGroupUnavailable": "Карточка отсутствует",
   "tavernGroupSaveFailed": "Не удалось сохранить: {reason}",
-  "tavernGroupErrorNotGroup": "Это уже не групповой чат",
-  "tavernGroupErrorCharacterNotFound": "Карточка этого персонажа исчезла",
-  "tavernGroupErrorMemberExists": "Этот персонаж уже в группе",
-  "tavernGroupErrorMemberNotFound": "Этого персонажа уже нет в группе",
-  "tavernGroupErrorInvalidMembers": "Участники не должны повторяться, и в группе нужен хотя бы один персонаж",
-  "tavernGroupErrorInvalidTalkativeness": "Разговорчивость — от 0 до 1",
-  "tavernGroupErrorInvalidLimit": "В каждом раунде говорит хотя бы один участник",
-  "tavernGroupErrorInvalidOrder": "Порядок не совпадает с участниками; откройте заново и переставьте",
-  "tavernGroupErrorHostInUse": "Этот персонаж ведёт групповой чат; сначала удалите тот чат",
-  "tavernGroupErrorInvalidTitle": "Имя группового чата не может быть пустым",
+  "tavernGroupErrorNotGroup": "Это больше не групповой чат",
+  "tavernGroupErrorCharacterNotFound": "Карточка этого персонажа отсутствует",
+  "tavernGroupErrorMemberExists": "Этот персонаж уже есть в группе",
+  "tavernGroupErrorMemberNotFound": "Этого персонажа больше нет в группе",
+  "tavernGroupErrorInvalidMembers": "Участники не могут повторяться, и в группе нужен хотя бы один персонаж",
+  "tavernGroupErrorInvalidTalkativeness": "Разговорчивость задаётся от 0 до 1",
+  "tavernGroupErrorInvalidLimit": "В каждом раунде должен говорить хотя бы один участник",
+  "tavernGroupErrorInvalidOrder": "Порядок не совпадает со списком участников; откройте снова и переставьте",
+  "tavernGroupErrorHostInUse": "Этот персонаж — ведущий группового чата; сначала удалите тот чат",
+  "tavernGroupErrorInvalidTitle": "Название группового чата не может быть пустым",
   "tavernToolRollUnsettled": "🎲 {dice}: результат ещё не подтверждён",
-  "@tavernToolRollUnsettled": {
-    "placeholders": {
-      "dice": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernToolRollNotDone": "🎲 {dice}: бросок не сделан",
-  "@tavernToolRollNotDone": {
-    "placeholders": {
-      "dice": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernToolRollNotDone": "🎲 {dice}: бросок не выполнен",
   "tavernToolRollPass": "цель {target}, успех",
-  "@tavernToolRollPass": {
-    "placeholders": {
-      "target": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernToolRollFail": "цель {target}, провал",
-  "@tavernToolRollFail": {
-    "placeholders": {
-      "target": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernToolRollFail": "цель {target}, промах",
   "tavernToolMemory": "Хочет запомнить: «{text}»",
-  "@tavernToolMemory": {
-    "placeholders": {
-      "text": {
-        "type": "String"
-      }
-    }
-  },
   "tavernToolMemoryAccept": "Запомнить",
   "tavernToolMemoryReject": "Нет",
-  "tavernToolMemoryStaged": "Решим, когда ход будет дописан",
+  "tavernToolMemoryStaged": "Решится, когда завершится этот ход",
   "tavernToolMemoryIneligible": "Сейчас нельзя решить: {reason}",
-  "@tavernToolMemoryIneligible": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "tavernToolMemoryAccepted": "Запомнено",
-  "tavernToolMemoryAuto": "Запомнено по автоматической настройке",
+  "tavernToolMemoryAuto": "Запомнено автоматически",
   "tavernToolMemoryRejected": "Не запомнено",
-  "tavernToolMemoryInactive": "Ход не завершился нормально; не запомнено",
-  "tavernToolMemoryWaiting": "Прошлое решение ещё не применилось",
+  "tavernToolMemoryInactive": "Ход не завершился штатно; не запомнено",
+  "tavernToolMemoryWaiting": "Прошлое решение ещё не подтверждено",
   "tavernToolMemoryNotApplied": "Не запомнено: {reason}",
-  "@tavernToolMemoryNotApplied": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernToolMemoryFailed": "Не применилось: {detail}",
-  "@tavernToolMemoryFailed": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernToolReasonRevision": "уже изменилось; обновите и решите заново",
+  "tavernToolMemoryFailed": "Не удалось подтвердить: {detail}",
+  "tavernToolReasonRevision": "запись изменилась; обновите и решите снова",
   "tavernToolReasonResolved": "уже решено",
   "tavernToolReasonContext": "чат изменился",
   "tavernToolReasonDeleted": "тот ответ удалён",
-  "tavernToolReasonChanged": "тот ответ изменён",
+  "tavernToolReasonChanged": "тот ответ отредактирован",
   "tavernToolReasonBranch": "не в текущей ветке",
-  "tavernToolReasonInactive": "больше не действует",
-  "tavernToolReasonUnknown": "причина неизвестна",
+  "tavernToolReasonInactive": "больше не активно",
+  "tavernToolReasonUnknown": "неизвестная причина",
   "tavernToolPolicy": "Инструменты",
   "tavernToolPolicyRoll": "Разрешить персонажам бросать кости",
-  "tavernToolPolicyRollSubtitle": "Если в ответе нужен бросок, таверна бросает и сохраняет результат",
-  "tavernToolPolicyRemember": "Разрешить персонажам вести заметки",
-  "tavernToolPolicyRememberSubtitle": "Что персонаж сочтёт нужным запомнить, попадёт в память так, как задано ниже",
-  "tavernToolPolicyMode": "Заметки",
-  "tavernToolPolicyModeAsk": "Сначала спросить меня",
+  "tavernToolPolicyRollSubtitle": "Когда в ответе нужен бросок, Таверна сама бросает кости и записывает результат",
+  "tavernToolPolicyRemember": "Разрешить персонажам делать заметки",
+  "tavernToolPolicyRememberSubtitle": "То, что персонаж сочтёт важным, сохраняется в память по правилу ниже",
+  "tavernToolPolicyMode": "Сохранение заметок",
+  "tavernToolPolicyModeAsk": "Спрашивать меня",
   "tavernToolPolicyModeAuto": "Автоматически",
-  "tavernToolPolicyDiagnostics": "Часть этой настройки не читается; её инструмент пока выключен",
-  "tavernToolPolicyNote": "В ответах они работают только с DeepSeek без размышления; изменения вступят в силу со следующего хода, а карточка персонажа может их отключить",
+  "tavernToolPolicyDiagnostics": "Часть настроек не прочиталась; связанный инструмент пока отключён",
+  "tavernToolPolicyNote": "Работает только с DeepSeek при выключенных размышлениях. Вступает в силу со следующего хода; карточка может переопределить.",
   "tavernToolPolicyFailed": "Не изменилось: {detail}",
-  "@tavernToolPolicyFailed": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
   "tavernChatTools": "Инструменты в этом чате",
-  "tavernChatToolFollow": "Как в настройках",
-  "tavernChatToolOn": "Вкл.",
-  "tavernChatToolOff": "Выкл.",
-  "tavernChatToolNow": "В этом чате: кости {roll}, память {remember}",
-  "@tavernChatToolNow": {
-    "placeholders": {
-      "roll": {
-        "type": "String"
-      },
-      "remember": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernChatToolHeld": "Что выключено в настройках таверны, остаётся выключенным, даже если включить здесь",
+  "tavernChatToolFollow": "По настройкам",
+  "tavernChatToolOn": "Вкл",
+  "tavernChatToolOff": "Выкл",
+  "tavernChatToolNow": "В этом чате: кости — {roll}, заметки — {remember}",
+  "tavernChatToolHeld": "Отключённое в настройках Таверны остаётся выключенным, даже если включено здесь",
   "tavernInspectRequests": "Запросов: {count}",
-  "@tavernInspectRequests": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernInspectUsageTotals": "Вход {prompt} (кеш {hit}) · выход {completion}",
-  "@tavernInspectUsageTotals": {
-    "placeholders": {
-      "prompt": {
-        "type": "String"
-      },
-      "hit": {
-        "type": "String"
-      },
-      "completion": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernInspectUsageTotals": "Вход {prompt} (кэш {hit}) · выход {completion}",
   "tavernReqUsagePrompt": "Вход",
-  "tavernReqUsageCache": "Кеш",
+  "tavernReqUsageCache": "Кэш",
   "tavernReqUsageCompletion": "Выход",
   "tavernReqUsageLine": "{field}: {parts}",
-  "@tavernReqUsageLine": {
-    "placeholders": {
-      "field": {
-        "type": "String"
-      },
-      "parts": {
-        "type": "String"
-      }
-    }
-  },
   "tavernReqUsageJoin": ", ",
-  "tavernReqUsageKnown": "Известно: {known}",
-  "@tavernReqUsageKnown": {
-    "placeholders": {
-      "known": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernReqUsageUnknown": "Неизвестно: {count}",
-  "@tavernReqUsageUnknown": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernReqUsageMissing": "Без отчёта: {count}",
-  "@tavernReqUsageMissing": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernReqUsageInvalid": "Неверные числа: {count}",
-  "@tavernReqUsageInvalid": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernToolFailBudget": "В этом ходе закончились запросы к инструментам, он остановлен здесь; уже брошенные кости всё равно считаются",
-  "tavernToolFailBatch": "Модель запросила слишком много инструментов сразу; этот набор не выполнен",
-  "tavernToolFailProtocol": "Вызов инструмента от модели был некорректным и не выполнен",
-  "tavernToolFailSnapshot": "Ответ этой модели нельзя продолжить с инструментами, он остановлен здесь",
-  "tavernToolFailReceipt": "Результат инструмента не сохранился; проверьте этот ход чуть позже",
-  "tavernToolFailAnchor": "Чат изменился во время этого хода, поэтому он не был продолжен",
-  "tavernToolFail": "С инструментом что-то пошло не так",
-  "tavernToolFailDetail": "С инструментом что-то пошло не так: {detail}",
-  "@tavernToolFailDetail": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDiceUnsettled": "Результат ещё не подтверждён; проверьте ещё раз",
+  "tavernReqUsageKnown": "известно: {known}",
+  "tavernReqUsageUnknown": "неизвестно запросов: {count}",
+  "tavernReqUsageMissing": "не сообщили запросов: {count}",
+  "tavernReqUsageInvalid": "ошибочных данных запросов: {count}",
+  "tavernToolFailBudget": "Достигнут лимит вызовов инструментов за ход — остановка; уже сделанные броски засчитаны.",
+  "tavernToolFailBatch": "Модель запросила слишком много инструментов за раз; пакет не выполнен",
+  "tavernToolFailProtocol": "Некорректный формат вызова инструмента от модели; не выполнено",
+  "tavernToolFailSnapshot": "Ответ этой модели нельзя продолжить с инструментами — остановка",
+  "tavernToolFailReceipt": "Не удалось сохранить результат инструмента; проверьте этот ход чуть позже",
+  "tavernToolFailAnchor": "Чат изменился во время хода — генерация остановлена",
+  "tavernToolFail": "Ошибка при работе инструмента",
+  "tavernToolFailDetail": "Ошибка инструмента: {detail}",
+  "tavernDiceUnsettled": "Результат ещё не подтверждён; проверьте снова",
   "tavernDicePending": "Прошлый бросок ещё не подтверждён",
-  "tavernDiceRecheck": "Проверить ещё раз",
-  "tavernDiceForget": "Отменить",
-  "tavernDiceBusy": "Сейчас занято; бросайте, когда ход будет дописан",
-  "tavernDiceOff": "В настройках таверны кости отключены",
-  "tavernDiceFailed": "Не удалось бросить: {detail}",
-  "@tavernDiceFailed": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDiceNotSaved": "Не применилось: {detail}",
-  "@tavernDiceNotSaved": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "@tavernGroupSaveFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernDiceRecheck": "Проверить снова",
+  "tavernDiceForget": "Отменить этот бросок",
+  "tavernDiceBusy": "Сейчас занято; бросьте после завершения этого хода",
+  "tavernDiceOff": "Кости отключены в настройках Таверны",
+  "tavernDiceFailed": "Бросок не удался: {detail}",
+  "tavernDiceNotSaved": "Не удалось подтвердить: {detail}",
   "tavernChannel": "Канал",
   "tavernChannelDeepSeek": "DeepSeek",
-  "tavernChannelDeepSeekNote": "Использует ключ DeepSeek из приложения",
+  "tavernChannelDeepSeekNote": "Использует API-ключ DeepSeek из приложения",
   "tavernChannelAdd": "Добавить канал",
   "tavernChannelEdit": "Изменить канал",
-  "tavernChannelsNote": "Подойдёт любой сервис с API, совместимым с OpenAI: прокси-сервер, OpenRouter, модель на вашем компьютере. Ключи хранятся только в защищённом хранилище этого телефона. Оценка стоимости знает только цены DeepSeek; для других каналов показывается только число токенов.",
+  "tavernChannelsNote": "Поддерживается любой OpenAI-совместимый адрес (прокси, OpenRouter, локальные модели). Ключи хранятся в защищённом хранилище телефона. Оценка цены работает только для DeepSeek; для остальных считаются токены.",
   "tavernChannelName": "Название",
-  "tavernChannelNameHint": "Оставьте пустым, чтобы использовать адрес",
-  "tavernChannelBaseUrlInvalid": "Начинается с http:// или https://",
-  "tavernChannelKeyOptional": "Локальный сервер без ключа — можно оставить пустым",
+  "tavernChannelNameHint": "Если пусто — используется адрес",
+  "tavernChannelBaseUrlInvalid": "Должно начинаться с http:// или https://",
+  "tavernChannelKeyOptional": "Для локального сервера без ключа оставьте пустым",
   "tavernChannelKeyKept": "Ключ сохранён; оставьте пустым, чтобы не менять",
   "tavernChannelFetchModels": "Получить список",
-  "tavernChannelFetching": "Получение…",
-  "tavernChannelFetchFailed": "Не удалось получить список моделей ({detail}). Можно вписать имя модели.",
-  "@tavernChannelFetchFailed": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernChannelNoModels": "Сервис не выдал список моделей. Впишите имя модели.",
-  "tavernChannelModelHint": "Имя модели, которое даёт провайдер",
+  "tavernChannelFetching": "Загрузка…",
+  "tavernChannelFetchFailed": "Не удалось получить список моделей ({detail}). Можно ввести имя модели вручную.",
+  "tavernChannelNoModels": "Сервис не вернул список моделей. Введите имя модели вручную.",
+  "tavernChannelModelHint": "Имя модели от вашего провайдера",
   "tavernChannelModelMissing": "Введите имя модели",
-  "tavernChannelPickModel": "Выберите модель",
+  "tavernChannelPickModel": "Выбрать модель",
   "tavernChannelSearchModels": "Поиск моделей",
-  "tavernChannelDeepSeekApi": "Отправлять как API DeepSeek",
-  "tavernChannelDeepSeekApiNote": "Использует продолжение DeepSeek и переключатель «Размышление». Включайте только для самого DeepSeek или прокси, который передаёт его как есть.",
+  "tavernChannelDeepSeekApi": "Отправлять как DeepSeek API",
+  "tavernChannelDeepSeekApiNote": "Включает дописывание и размышления DeepSeek — включайте только для DeepSeek или прозрачных прокси.",
   "tavernChannelDelete": "Удалить канал",
   "tavernChannelDeleteTitle": "Удалить «{name}»?",
-  "@tavernChannelDeleteTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernChannelDeleteMessage": "Ключ тоже удалится. Если канал используется, запросы пойдут через DeepSeek.",
+  "tavernChannelDeleteMessage": "Его ключ тоже будет удалён. Если канал активен, переключится обратно на DeepSeek.",
   "tavernChannelCopyFromApp": "Скопировать из каналов приложения",
-  "tavernSetupDeepSeek": "Добавить ключ API DeepSeek",
-  "tavernSetupChannelNote": "Сторонняя модель, прокси или локальный запуск",
-  "tavernChannelFromApp": "«Таверна» теперь использует «{name}» из приложения",
-  "@tavernChannelFromApp": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernSetupDeepSeek": "Добавить API-ключ DeepSeek",
+  "tavernSetupChannelNote": "Сторонняя, прокси или локальная модель",
+  "tavernChannelFromApp": "Таверна теперь использует «{name}» из приложения",
   "tavernModelName": "Имя модели",
   "tavernNumberCustom": "Своё",
   "tavernNumberType": "Введите число",
   "tavernNumberRange": "Введите число от {min} до {max}",
-  "@tavernNumberRange": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
   "tavernNumberRangeWhole": "Введите целое число от {min} до {max}",
-  "@tavernNumberRangeWhole": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
   "tavernTopP": "Top P",
-  "tavernPresencePenalty": "Штраф за присутствие",
-  "tavernFrequencyPenalty": "Штраф за частоту",
-  "tavernPresetSampling": "Сэмплирование",
+  "tavernPresencePenalty": "Штраф присутствия",
+  "tavernFrequencyPenalty": "Штраф частоты",
+  "tavernPresetSampling": "Сэмплинг",
   "tavernChannelHeaders": "Заголовки запроса (необязательно)",
-  "tavernChannelHeadersNote": "По одному в строке, в виде «Имя: значение». Хранятся в защищённом хранилище этого телефона, как и ключ.",
-  "tavernChannelHeadersInvalid": "Каждая строка — в виде «Имя: значение»",
+  "tavernChannelHeadersNote": "По одному на строку в формате «Имя: значение». Хранятся в защищённом хранилище телефона, как и ключ.",
+  "tavernChannelHeadersInvalid": "Пишите каждую строку как «Имя: значение»",
   "tavernAuxiliary": "Вспомогательная модель",
-  "tavernAuxiliaryNote": "Для режиссёра, выбора говорящего в группе и секретов",
+  "tavernAuxiliaryNote": "Используется для режиссёра, выбора говорящего в группе и секретов",
   "tavernAuxiliaryAuto": "Автоматически",
-  "tavernAuxiliaryAutoNote": "Как у основного канала: Flash в DeepSeek, та же модель в остальных",
+  "tavernAuxiliaryAutoNote": "Следует за основным каналом: Flash для DeepSeek, та же модель для остальных",
   "tavernAuxiliaryDeepSeek": "DeepSeek Flash",
   "tavernChannelKeyClear": "Очистить",
-  "tavernChannelKeyCleared": "Ключ будет очищен при сохранении",
+  "tavernChannelKeyCleared": "Ключ очистится при сохранении",
   "tavernDrafts": "Черновики",
-  "tavernDraftsSubtitle": "Изменения ждут в черновике, пока вы не выберете, что применить к настоящей карточке",
+  "tavernDraftsSubtitle": "Правки ждут в черновике, пока вы не выберете, что перенести в настоящую карточку",
   "tavernDraftsForCard": "Изменить карточку с помощью ИИ",
   "tavernDraftsEmpty": "Черновиков пока нет",
-  "tavernDraftsEmptyOwn": "Создайте черновик и расскажите ИИ, как изменить карточку.",
-  "tavernDraftsEmptyAll": "Начните со страницы персонажа или из файла: он останется черновиком, ничего не импортируется.",
+  "tavernDraftsEmptyOwn": "Создайте черновик и объясните ИИ, как изменить эту карточку.",
+  "tavernDraftsEmptyAll": "Создайте черновик со страницы персонажа или из файла: файл останется черновиком без прямого импорта.",
   "tavernDraftNew": "Новый черновик",
   "tavernDraftFromFile": "Черновик из файла",
-  "tavernDraftSeedUnsupported": "{name} — не карточка и не книга знаний",
-  "@tavernDraftSeedUnsupported": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernDraftSeedUnsupported": "{name} — не карточка и не книга мира",
   "tavernDraft": "Черновик",
-  "tavernDraftSubtitle": "Пока ничего из этого не попало в настоящую карточку",
-  "tavernDraftGone": "Этого черновика больше нет",
+  "tavernDraftSubtitle": "Правки ещё не применены к настоящей карточке",
+  "tavernDraftGone": "Этот черновик удалён",
   "tavernDraftKindCharacter": "Карточка",
   "tavernDraftKindPreset": "Пресет",
   "tavernDraftNewSource": "{name} (ещё не сохранено)",
-  "@tavernDraftNewSource": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "tavernDraftGreetings": "Другие приветствия",
   "tavernDraftEntry": "Запись {n}",
-  "@tavernDraftEntry": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernDraftNoChanges": "Изменений пока нет",
-  "tavernDraftNoChangesHint": "Ниже напишите ИИ, что изменить",
+  "tavernDraftNoChanges": "Правок пока нет",
+  "tavernDraftNoChangesHint": "Напишите ниже, что нужно изменить ИИ",
   "tavernDraftBefore": "Было",
-  "tavernDraftAfter": "Станет",
-  "tavernDraftAbsent": "(нет)",
+  "tavernDraftAfter": "Стало",
+  "tavernDraftAbsent": "(пусто)",
   "tavernDraftRemoved": "Удалено",
   "tavernDraftAppliedChange": "Применено",
-  "tavernDraftDependsOn": "Идёт вместе с более ранними изменениями ({n})",
-  "@tavernDraftDependsOn": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernDraftRemoveChange": "Убрать это из черновика",
-  "tavernDraftApply": "Применить {n}",
-  "@tavernDraftApply": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernDraftSaveNew": "Сохранить как новый",
-  "tavernDraftSavedNew": "Сохранено как новый",
-  "tavernDraftChecked": "Проверено: ничего не найдено",
-  "tavernDraftCannotApply": "Черновики регулярных выражений и пресетов пока можно только просмотреть, применить нельзя",
+  "tavernDraftDependsOn": "Идёт вместе с предыдущими правками ({n})",
+  "tavernDraftRemoveChange": "Убрать правку из черновика",
+  "tavernDraftApply": "Применить ({n})",
+  "tavernDraftSaveNew": "Сохранить как новую",
+  "tavernDraftSavedNew": "Сохранено как новая",
+  "tavernDraftChecked": "Проверено: проблем не найдено",
+  "tavernDraftCannotApply": "Черновики регулярок и пресетов пока можно только просматривать",
   "tavernDraftApplied": "Применено к «{name}»",
-  "@tavernDraftApplied": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDraftNoChange": "Так же, как сейчас: менять нечего",
+  "tavernDraftNoChange": "Всё уже совпадает — менять нечего",
   "tavernDraftNotApplied": "Не применено: {reason}",
-  "@tavernDraftNotApplied": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDraftUnconfirmed": "Запись ещё не подтверждена. Не повторяйте её; через некоторое время проверьте историю.",
-  "tavernDraftApplyUnknown": "Ответа нет ({reason}); повторное нажатие продолжит ту же операцию",
-  "@tavernDraftApplyUnknown": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDraftBehind": "«{name}» изменился после начала черновика (возможно, только что — при применении). Продолжите с текущей версии и снова просмотрите изменения.",
-  "@tavernDraftBehind": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDraftCatchUp": "Продолжить с текущей версии",
+  "tavernDraftUnconfirmed": "Запись ещё не подтверждена. Не нажимайте повторно — проверьте историю версий чуть позже.",
+  "tavernDraftApplyUnknown": "Нет ответа ({reason}); повторное нажатие продолжит ту же операцию",
+  "tavernDraftBehind": "«{name}» изменилась после создания черновика. Продолжите от последней версии и перепроверьте правки.",
+  "tavernDraftCatchUp": "Продолжить от текущей версии",
   "tavernDraftChangedMeanwhile": "Черновик только что изменился; обновлено",
-  "tavernDraftPending": "Последняя запись не подтверждена; повторить применение пока нельзя",
+  "tavernDraftPending": "Прошлая запись ещё не подтверждена — повторное применение пока недоступно",
   "tavernDraftDelete": "Удалить черновик",
   "tavernDraftDeleteTitle": "Удалить этот черновик?",
-  "tavernDraftDeleteBody": "Удалится только черновик; применённое останется.",
-  "tavernDraftAskHint": "Что изменить? Например, более холодное приветствие",
-  "tavernDraftAiSend": "Спросить ИИ",
-  "tavernDraftAiStop": "Остановить",
+  "tavernDraftDeleteBody": "Удалится только черновик; уже применённые правки останутся.",
+  "tavernDraftAskHint": "Что изменить? Напр.: сделай приветствие сдержаннее",
+  "tavernDraftAiSend": "Попросить ИИ",
+  "tavernDraftAiStop": "Стоп",
   "tavernDraftAiTitle": "ИИ",
-  "tavernDraftAiRunning": "Работаю…",
-  "tavernDraftAiDone": "Готово: изменения выше, выберите и примените",
+  "tavernDraftAiRunning": "Работает…",
+  "tavernDraftAiDone": "Готово: правки выше — выберите нужные и примените",
   "tavernDraftAiStopped": "Остановлено",
-  "tavernDraftAiConflict": "Черновик изменился за это время, ИИ остановился",
-  "tavernDraftAiBudget": "Израсходованы четыре запроса — работа остановлена",
-  "tavernDraftAiFailed": "Что-то пошло не так",
+  "tavernDraftAiConflict": "Черновик изменился по ходу работы — ИИ остановился",
+  "tavernDraftAiBudget": "Исчерпан лимит в четыре запроса — остановка",
+  "tavernDraftAiFailed": "Произошла ошибка",
   "tavernDraftAiInterrupted": "Прервано (приложение закрылось)",
-  "tavernDraftEarlier": "Спрашивали раньше",
-  "tavernDraftRunReceipts": "{changes} правок · {requests} запросов",
-  "@tavernDraftRunReceipts": {
-    "placeholders": {
-      "changes": {
-        "type": "int"
-      },
-      "requests": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernDraftEarlier": "Предыдущие запросы",
+  "tavernDraftRunReceipts": "Правок: {changes} · запросов: {requests}",
   "tavernDraftHistory": "Версии",
   "tavernDraftHistoryEmpty": "Сохранённых версий пока нет",
-  "tavernDraftHistoryNote": "При возврате создаётся новая версия; поздние остаются. Изображения и чаты не затрагиваются.",
+  "tavernDraftHistoryNote": "Откат сохраняется как новая версия; последующие версии, картинки и чаты сохраняются.",
   "tavernDraftVersion": "Версия {n}",
-  "@tavernDraftVersion": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "tavernDraftVersionCurrent": "Текущая",
-  "tavernDraftRestore": "Вернуться к ней",
+  "tavernDraftRestore": "Вернуться к этой версии",
   "tavernDraftRestoreTitle": "Вернуться к версии {n}?",
-  "@tavernDraftRestoreTitle": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernDraftRestoreBody": "Сохранится как новая версия.",
+  "tavernDraftRestoreBody": "Она будет сохранена как новая версия.",
   "tavernDraftRestored": "Возврат к версии {n}",
-  "@tavernDraftRestored": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernDraftRestoreMoved": "За это время её изменили; попробуйте ещё раз",
-  "tavernDraftPrompt": "Промпт по черновику",
-  "tavernDraftPromptSubtitle": "Что отправит следующий ход с отмеченными изменениями; ничего не отправляется",
+  "tavernDraftRestoreMoved": "За это время карточка изменилась; попробуйте снова",
+  "tavernDraftPrompt": "Промпт с черновиком",
+  "tavernDraftPromptSubtitle": "Показывает, что уйдёт в следующем ходе с отмеченными правками; ничего не отправляется",
   "tavernDraftPromptFrom": "После какого чата",
   "tavernDraftPromptFirst": "Новый чат",
   "tavernDraftPromptText": "Следующая реплика (необязательно)",
-  "tavernDraftPromptTextHint": "Что вы скажете",
+  "tavernDraftPromptTextHint": "Что бы вы написали",
   "tavernDraftPromptShow": "Показать промпт",
   "tavernDraftPromptComplete": "Промпт",
-  "tavernDraftPromptUnsupported": "Часть карточки нельзя достоверно собрать в предпросмотре",
-  "tavernDraftPromptNote": "Скрипты карточки в предпросмотре не выполняются.",
-  "tavernDraftUsagePartial": "По отчёту: вход {prompt} · выход {completion} (часть запросов без данных)",
-  "@tavernDraftUsagePartial": {
-    "placeholders": {
-      "prompt": {
-        "type": "String"
-      },
-      "completion": {
-        "type": "String"
-      }
-    }
-  },
-  "tavernDraftTrial": "Попробовать",
-  "tavernDraftTrialSubtitle": "Несколько реплик с черновиком в отдельном чате; реальные чаты не затрагиваются",
-  "tavernDraftTrialNote": "Модель действительно вызывается и оплачивается по расходу; не больше четырёх реплик.",
+  "tavernDraftPromptUnsupported": "Часть этой карточки нельзя точно собрать в предпросмотре",
+  "tavernDraftPromptNote": "Скрипты карточки в предпросмотре не запускаются.",
+  "tavernDraftUsagePartial": "По данным модели: вход {prompt} · выход {completion} (часть запросов не вернула расход)",
+  "tavernDraftTrial": "Пробный запуск",
+  "tavernDraftTrialSubtitle": "Несколько реплик с черновиком в отдельном чате; настоящие чаты не затрагиваются",
+  "tavernDraftTrialNote": "Модель вызывается по-настоящему и оплачивается по расходу; максимум четыре реплики.",
   "tavernDraftTrialLine": "Реплика {n}",
-  "@tavernDraftTrialLine": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "tavernDraftTrialMore": "Добавить реплику",
   "tavernDraftTrialPlay": "Начать",
-  "tavernDraftTrialRunning": "Пробуем…",
+  "tavernDraftTrialRunning": "Идёт проба…",
   "tavernDraftTrialDone": "Готово",
   "tavernDraftTrialUnsupported": "Этот черновик пока нельзя опробовать",
   "tavernImportFromDeepSeek": "Перенести из DeepSeek",
   "tavernImportFromDeepSeekSubtitle": "Выберите ZIP, экспортированный в настройках DeepSeek",
-  "tavernDeepSeekTitle": "Перенести чаты из DeepSeek",
-  "tavernDeepSeekFound": "Найдено чатов: {count}. Отметьте нужные.",
-  "@tavernDeepSeekFound": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "tavernDeepSeekTitle": "Перенос чатов из DeepSeek",
+  "tavernDeepSeekFound": "Найдено чатов: {count}. Отметьте те, что нужно перенести.",
   "tavernDeepSeekMessages": "Сообщений: {count}",
-  "@tavernDeepSeekMessages": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernDeepSeekUntitled": "Чат без названия",
+  "tavernDeepSeekUntitled": "Безымянный чат",
   "tavernDeepSeekAlready": "Уже перенесён; нажмите, чтобы открыть",
   "tavernDeepSeekMore": "Показать ещё (осталось {count})",
-  "@tavernDeepSeekMore": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernDeepSeekTake": "Перенести ({count})",
-  "@tavernDeepSeekTake": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernDeepSeekTaking": "Переносим…",
-  "tavernDeepSeekNotExport": "Это не экспорт чатов из DeepSeek",
-  "tavernDeepSeekNotExportMessage": "Выберите ZIP, который DeepSeek выдаёт при экспорте всех чатов",
-  "tavernDeepSeekFailed": "Не удалось перенести; попробуйте ещё раз",
-  "tavernDeepSeekTaken": "Перенесено чатов: {count}; остальные — в списке чатов",
-  "@tavernDeepSeekTaken": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tavernIslandStoryWaiting": "Загружаем данные этого сообщения…",
-  "tavernIslandStoryFailed": "Не удалось прочитать данные этого сообщения: {reason}",
-  "@tavernIslandStoryFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
+  "tavernDeepSeekTaking": "Перенос…",
+  "tavernDeepSeekNotExport": "Это не экспорт чатов DeepSeek",
+  "tavernDeepSeekNotExportMessage": "Выберите ZIP-архив, который DeepSeek выдаёт при экспорте всех чатов",
+  "tavernDeepSeekFailed": "Не удалось перенести; попробуйте снова",
+  "tavernDeepSeekTaken": "Перенесено чатов: {count}; остальные в списке чатов",
+  "tavernIslandStoryWaiting": "Загрузка данных этого сообщения…",
+  "tavernIslandStoryFailed": "Не удалось загрузить данные сообщения: {reason}",
   "tavernMessageActions": "Действия с сообщением",
   "tavernChatActions": "Действия с чатом",
   "tavernDraftSelectChange": "Включить изменение: {field}",

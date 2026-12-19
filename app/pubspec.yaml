@@ -1,5 +1,5 @@
 name: dsh_app
-description: "DSH Go RU. Optional offline thought translation by Google Translate via ML Kit. https://cloud.google.com/translate"
+description: "DSH — DeepSeek Harness on your phone"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -20,7 +20,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # dsh-go: only the version name is kept here. `+1` is a placeholder: the
 # versionCode is the build minute, stamped by tooling/build-apk.sh (see
 # docs/release.md「构建号」). Don't bump it by hand.
-version: 2.1.0-ru.6+12140051
+version: 2.1.2-ru.1+12192045
 
 environment:
   sdk: ^3.13.4
@@ -178,11 +178,11 @@ flutter:
           style: italic
 
   assets:
+    - assets/translate/google-translate.png
     - android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
     - android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_night_foreground.png
     - android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_frost_foreground.png
     - android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_ink_foreground.png
-    - assets/translate/google-translate.png
     - assets/licenses/streaming-asr-model-APACHE-2.0.txt
     # Full upstream WebRTC Android release notices, shown by LicenseRegistry.
     - assets/licenses/webrtc-150.7871.04.md
