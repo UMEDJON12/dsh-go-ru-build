@@ -150,9 +150,10 @@ class _UnifiedSessionListState extends ConsumerState<UnifiedSessionList> {
     final organization = ref.watch(drawerOrganizationProvider);
     final current = ref.watch(currentSessionProvider);
     final versions = ref.watch(drawerReplyVersionsProvider);
-    final shown = TickerMode.valuesOf(context).enabled && ModalRoute.isCurrentOf(context) != false;
+    final visible = TickerMode.valuesOf(context).enabled;
+    final shown = visible && ModalRoute.isCurrentOf(context) != false;
     final waitingForWorkspace = !prefs.loaded || (prefs.selected != null && workspace == null);
-    final detection = shown ? ref.watch(unifiedAgentBackendsProvider) : null;
+    final detection = visible ? ref.watch(unifiedAgentBackendsProvider) : null;
     final detected = detection?.asData?.value;
     final activeEngines = <String>{if (backend != null) backend};
     if (detected == null) {
@@ -232,7 +233,7 @@ class _UnifiedSessionListState extends ConsumerState<UnifiedSessionList> {
           current: backend == null && s.sessionId == current,
         ),
       for (final arg in args)
-        for (final row in ref.watch(agentSessionRowsByEngineProvider((arg, shown))))
+        for (final row in ref.watch(agentSessionRowsByEngineProvider((arg, visible))))
           externalUnifiedDrawerRow(
             host,
             arg.backend!,
