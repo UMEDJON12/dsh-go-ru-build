@@ -175,12 +175,22 @@ class _UnifiedSessionListState extends ConsumerState<UnifiedSessionList> {
     final fetchChanged = fetchScope != _lastFetch;
     if (interactionScope != _lastScope) _scopeToken = Object();
     final token = _scopeToken;
+    final externalStates = {for (final arg in args) arg: ref.watch(agentSessionsProvider(arg))};
+    final needsInitialLoad = [
+      for (final arg in refreshable)
+        if (connection != null &&
+            !externalStates[arg]!.loaded &&
+            !externalStates[arg]!.refreshing &&
+            !externalStates[arg]!.failed)
+          arg,
+    ];
     if (shown) {
       ref.watch(sessionListRefreshProvider(SessionArchiveFilter.active));
-      if (!_shown || fetchChanged) {
+      if (!_shown || fetchChanged || needsInitialLoad.isNotEmpty) {
+        final targets = (!_shown || fetchChanged) ? refreshable : needsInitialLoad;
         scheduleMicrotask(() {
           if (!mounted || !_shown || _lastFetch != fetchScope || !identical(_scopeToken, token)) return;
-          for (final arg in refreshable) {
+          for (final arg in targets) {
             ref.read(agentSessionsProvider(arg).notifier).refreshIfStale();
           }
         });
@@ -204,7 +214,6 @@ class _UnifiedSessionListState extends ConsumerState<UnifiedSessionList> {
       if (cwd != null) ref.read(agentSessionsProvider((backend: next.engine, cwd: null)).notifier).markStale();
     });
 
-    final externalStates = {for (final arg in args) arg: ref.watch(agentSessionsProvider(arg))};
     final dsh = scope?.sessions ?? const <SessionSummary>[];
     final seen = <UnifiedChatKey>{};
     final groups =
