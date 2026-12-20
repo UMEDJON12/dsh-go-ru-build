@@ -1,4 +1,4 @@
-name: Build and Release DSH Go RU (Private)
+name: Build and Release DSH Go RU
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
         default: 'v2.1.0-ru.2-ci-check'
         type: string
       publish_private_release:
-        description: 'Publish artifacts to private GitHub Release'
+        description: 'Publish signed APK and source for review'
         required: true
         default: true
         type: boolean
@@ -31,6 +31,8 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up JDK 17
         uses: actions/setup-java@v6
@@ -105,6 +107,8 @@ jobs:
           DSH_CERT_DER_B64: ${{ secrets.DSH_CERT_DER_B64 }}
           DSH_RELEASE_PASSWORD_B64: ${{ secrets.DSH_RELEASE_PASSWORD_B64 }}
         run: |
+          set -euo pipefail
+          umask 077
           mkdir -p signing-private
           echo "$DSH_KEYSTORE_P12_B64" | base64 -d > signing-private/DSH-Go-RU-release.p12
           echo "$DSH_CERT_SHA256_B64" | base64 -d > signing-private/certificate.sha256
@@ -131,36 +135,88 @@ jobs:
           "$BT/apksigner" verify --print-certs "$APK_PATH"
           "$BT/aapt2" dump badging "$APK_PATH" | grep -E "^(package:|application-label:)"
 
-      - name: Package _for_review.zip
+      - name: Package public release from tracked sources and verified APK
+        id: verify
+        env:
+          TAG: ${{ inputs.release_tag }}
         run: |
-          VER="${{ inputs.release_tag }}"
-          VER="${VER#v}"
+          set -euo pipefail
+          [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
           mkdir -p release_artifacts
           cp "$APK_PATH" release_artifacts/
+          git archive --format=zip -o "release_artifacts/DSH-Go-RU-${TAG#v}_for_review.zip" "$GITHUB_SHA" -- . \
+            ':(exclude)*.jks' ':(exclude)*.keystore' ':(exclude)*.p12' ':(exclude)*.pem' ':(exclude)*.key' \
+            ':(exclude)*key.properties' ':(exclude)*keystore.properties' ':(exclude)*local.properties' \
+            ':(exclude)*google-services.json' ':(exclude)*.env*' ':(exclude)*.aab' ':(exclude)*.dex' \
+            ':(exclude)signing-private' ':(exclude)*.png' ':(exclude)*.webp' ':(exclude)*.jar' \
+            ':(exclude)*.zip' ':(exclude)*.apk' ':(exclude)*.so' ':(exclude)*.tar.xz'
+          VERSION_NAME=$(awk '/^version:/ {split($2,v,"+"); print v[1]; exit}' app/pubspec.yaml)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION_NAME" >> "$GITHUB_OUTPUT"
 
-          zip -rq "release_artifacts/DSH-Go-RU-${VER}_for_review.zip" . \
-            -x ".git/*" "signing-private/*" "*.jks" "*.keystore" "*.p12" "*.pem" "*.key" \
-               "key.properties" "keystore.properties" "local.properties" "google-services.json" ".env*" \
-               "*/build/*" "build/*" ".dart_tool/*" "node_modules/*" ".gradle/*" ".cxx/*" "release_artifacts/*" \
-               "*.apk" "*.aab" "*.zip" "*.tar.xz" "*.so" "*.jar" "*.dex" "*.png" "*.webp"
+      - name: Prepare private source and signing backup
+        if: ${{ inputs.publish_private_release }}
+        env:
+          VERSION: ${{ steps.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ ]]
+          dir="$RUNNER_TEMP/private-backup"
+          mkdir -m 700 "$dir"
+          archive="$dir/DSH-Go-RU-$VERSION-Full-Source-PRIVATE.zip"
+          # Only committed source at the build SHA plus explicitly listed signing files.
+          git archive --format=zip -o "$archive" "$GITHUB_SHA" -- . \
+            ':(exclude,glob)**/build/**' ':(exclude,glob)**/.gradle/**' \
+            ':(exclude,glob)**/.dart_tool/**' ':(exclude,glob)**/.cache/**'
+          python3 -I - "$archive" <<'PY'
+          import os, sys, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(sys.argv[1], "a") as backup:
+              for path in map(Path, ['signing-private/DSH-Go-RU-release.p12', 'signing-private/certificate.sha256', 'signing-private/release-certificate.der', 'signing-private/release-password.txt']):
+                  if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+                      raise SystemExit("Missing or invalid signing file")
+                  backup.write(path)
+          PY
 
-          ls -lh release_artifacts/
+      - name: Upload only to the private backup repository
+        if: ${{ inputs.publish_private_release }}
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_BACKUP_TOKEN }}
+          TAG: ${{ steps.verify.outputs.tag }}
+          VERSION: ${{ steps.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Missing backup token}"
+          vault=UMEDJON12/umedjon-private-backups
+          [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
+          ref="dsh-go-ru-$TAG"
+          archive="$RUNNER_TEMP/private-backup/DSH-Go-RU-$VERSION-Full-Source-PRIVATE.zip"
+          test -s "$archive"
+          # Reject a renamed, replaced or non-private destination.
+          [[ "$(gh api "repos/$vault" --jq '.id == 1504704130 and .private and .visibility == "private" and .full_name == "UMEDJON12/umedjon-private-backups"')" == true ]]
+          if gh release view "$ref" -R "$vault" >/dev/null 2>&1; then
+            gh release upload "$ref" "$archive" -R "$vault" --clobber
+          else
+            gh release create "$ref" "$archive" -R "$vault" --title "$ref" --notes "$GITHUB_REPOSITORY@$GITHUB_SHA"
+          fi
+          echo "https://github.com/$vault/releases/tag/$ref" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Publish to private GitHub Release
+      - name: Remove signing files and private backup
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/private-backup" signing-private
+
+      - name: Publish signed APK and review archive
         if: ${{ inputs.publish_private_release }}
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.verify.outputs.tag }}
         run: |
-          TAG="${{ inputs.release_tag }}"
+          set -euo pipefail
+          files=(release_artifacts/*.apk "release_artifacts/DSH-Go-RU-${TAG#v}_for_review.zip")
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" release_artifacts/* --clobber
+            gh release upload "$TAG" "${files[@]}" --clobber
           else
-            gh release create "$TAG" release_artifacts/* \
-              --title "DSH Go RU $TAG (Private)" \
-              --notes "Automated private CI build for $TAG"
+            gh release create "$TAG" "${files[@]}" --target "$GITHUB_SHA" \
+              --title "DSH Go RU $TAG" --notes "Signed release APK"
           fi
-
-      - name: Cleanup restored secrets
-        if: always()
-        run: |
-          rm -rf signing-private
