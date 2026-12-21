@@ -27,36 +27,56 @@ function catalog({ code, stdout, stderr }) {
     const planner = declared ? declared.includes('planner') : /^(gemini-(\d+-)?(neon|carbon)|claude-opus-[\d.-]+)$/.test(base)
     const executor = declared ? declared.includes('executor') : /^(gemini-(\d+-)?(neon|helium|hydrogen)|claude-sonnet-[\d.-]+)$/.test(base)
     const name = label.replace(/\s*\((low|medium|high|xhigh)\)$/i, '').trim()
-    if (!(planner || executor) || !/^[\p{L}\p{N} ._()+-]{1,90}$/u.test(name)) continue
-    rows.push({ slug, name: label === slug ? base : name, planner, executor })
+    if (!(planner || executor) || !/^[\p{L}\p{N} ._()+-]{1,120}$/u.test(label) || !/^[\p{L}\p{N} ._()+-]{1,90}$/u.test(name)) continue
+    rows.push({ slug, label, name: label === slug ? base : name, planner, executor })
   }
   if (!roles.every(role => rows.some(row => row[role]))) throw new Issue('catalog')
   return rows
 }
 
 export async function orchestrator(root, output, request, signal) {
-  const rows = catalog(output)
+  const entries = catalog(output)
+  const rows = entries.map(({ slug, name, planner, executor }) => ({ slug, name, planner, executor }))
   const file = join(await safeDir(root, '.gemini/antigravity-cli'), 'settings.json')
   const before = await readSmall(file)
   let settings
   try { settings = JSON.parse(before ?? '{}') } catch { throw new Issue('settings') }
   if (!settings || typeof settings !== 'object' || Array.isArray(settings)) throw new Issue('settings')
+  if (settings.orchestrator != null && (typeof settings.orchestrator !== 'object' || Array.isArray(settings.orchestrator))) {
+    throw new Issue('settings')
+  }
   const previous = settings.orchestrator ?? {}
   const response = { state: 'connected', rows }
+  const saved = {}
   for (const role of roles) {
-    const slug = request === undefined ? previous[role] ?? defaults[role] : request?.[role]
-    const options = rows.filter(row => row[role])
-    if (options.some(row => row.slug === slug)) response[role] = slug
-    else {
-      if (request !== undefined) throw new Issue('input')
-      response.unavailable = true
-      response[role] = options.find(row => row.slug === defaults[role])?.slug ??
-        options.find(row => row.slug.endsWith('-medium'))?.slug ?? options[0].slug
+    const options = entries.filter(row => row[role])
+    if (request === undefined) {
+      const raw = previous[role]
+      const target = raw === undefined || raw === '' ? defaults[role] : raw
+      // Accept both exact labels (required by agy v1.6.1) and legacy slugs.
+      const matched = typeof target === 'string'
+        ? options.find(row => row.label === target || row.slug === target)
+        : undefined
+      if (matched) response[role] = matched.slug
+      else {
+        response.unavailable = true
+        response[role] = (options.find(row => row.slug === defaults[role]) ??
+          options.find(row => row.slug.endsWith('-medium')) ?? options[0]).slug
+      }
+    } else {
+      const target = request?.[role]
+      const matched = typeof target === 'string'
+        ? options.find(row => row.slug === target || row.label === target)
+        : undefined
+      if (!matched) throw new Issue('input')
+      // Return slugs on the wire for protocol validation; save exact labels for agy.
+      response[role] = matched.slug
+      saved[role] = matched.label
     }
   }
   if (Buffer.byteLength(JSON.stringify(response)) > 16000) throw new Issue('catalog')
   if (request !== undefined) {
-    settings.orchestrator = { ...previous, planner: response.planner, executor: response.executor }
+    settings.orchestrator = { ...previous, planner: saved.planner, executor: saved.executor }
     const after = JSON.stringify(settings, null, 2) + '\n'
     if (Buffer.byteLength(after) > 262144) throw new Issue('settings')
     signal?.throwIfAborted()

@@ -6,7 +6,7 @@ on:
       release_tag:
         description: 'Release tag (e.g. v2.1.0-ru.2)'
         required: true
-        default: 'v2.1.2-ru.2'
+        default: 'v2.1.2-ru.3'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'

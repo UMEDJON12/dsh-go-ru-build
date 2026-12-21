@@ -31,6 +31,8 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel(RegExp('Главный.*Gemini Neon.*Сверхвысокий')), findsOneWidget);
+    expect(find.textContaining('agy CLI'), findsOneWidget);
+    expect(find.textContaining('agy acp v1.6.1'), findsOneWidget);
     Future<void> tap(String label) async {
       final item = find.text(label);
       await tester.ensureVisible(item);

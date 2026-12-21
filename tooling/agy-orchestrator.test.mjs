@@ -32,7 +32,7 @@ async function fixture(t) {
 
 const pair = { planner:'gemini-4-carbon-medium', executor:'claude-sonnet-5-5-low' }
 
-test('get defaults without writing, save only the pair, preserve all other settings', async t => {
+test('get defaults without writing, save exact labels, preserve all other settings', async t => {
   const {dir, file, get, post} = await fixture(t)
   const result = await get()
   assert.equal(result.planner, 'gemini-4-neon-medium')
@@ -43,9 +43,41 @@ test('get defaults without writing, save only the pair, preserve all other setti
   await writeFile(file, JSON.stringify(settings))
   const saved = await post(pair)
   assert.equal(JSON.stringify(saved).includes('/example'), false)
-  assert.deepEqual(JSON.parse(await readFile(file)), {...settings, orchestrator:{extra:12,...pair}})
+  assert.equal(saved.planner, 'gemini-4-carbon-medium')
+  assert.equal(saved.executor, 'claude-sonnet-5-5-low')
+  for (const row of saved.rows) {
+    assert.deepEqual(Object.keys(row), ['slug', 'name', 'planner', 'executor'])
+  }
+  assert.deepEqual(JSON.parse(await readFile(file)), {
+    ...settings,
+    orchestrator: { extra: 12, planner: 'Gemini Carbon (Medium)', executor: 'Claude Sonnet 5.5 (Low)' },
+  })
   assert.deepEqual(await get(), saved)
   assert.deepEqual(await readdir(dir), ['settings.json'])
+})
+
+test('read legacy slugs without rewriting, save XHigh exact label, treat empty strings as defaults', async t => {
+  const { file, get, post } = await fixture(t)
+  const legacyText = JSON.stringify({
+    orchestrator: { planner: 'gemini-4-neon-xhigh', executor: 'claude-sonnet-5-5-low' },
+  })
+  await writeFile(file, legacyText)
+  const loaded = await get()
+  assert.equal(loaded.planner, 'gemini-4-neon-xhigh')
+  assert.equal(loaded.executor, 'claude-sonnet-5-5-low')
+  assert.equal(loaded.unavailable, undefined)
+  assert.equal(await readFile(file, 'utf8'), legacyText)
+
+  await post({ planner: 'gemini-4-neon-xhigh', executor: 'claude-sonnet-5-5-low' })
+  assert.deepEqual(JSON.parse(await readFile(file)), {
+    orchestrator: { planner: 'Gemini Neon (XHigh)', executor: 'Claude Sonnet 5.5 (Low)' },
+  })
+
+  await writeFile(file, JSON.stringify({ orchestrator: { planner: '', executor: '' } }))
+  const defaults = await get()
+  assert.equal(defaults.planner, 'gemini-4-neon-medium')
+  assert.equal(defaults.executor, 'gemini-helium-high')
+  assert.equal(defaults.unavailable, undefined)
 })
 
 test('reject wrong roles, missing levels, incomplete requests and stale catalog', async t => {
@@ -70,7 +102,7 @@ test('malformed settings are never overwritten', async t => {
 })
 
 test('explicit future planner, no invented efforts', async t => {
-  const {models, post} = await fixture(t)
+  const {file, models, post} = await fixture(t)
   models.splice(0, models.length, JSON.stringify({models:[
     {slug:'future-v2-low', label:'Future (Low)', roles:['planner']},
     {slug:pair.executor, label:'Sonnet (Low)', roles:['executor']},
@@ -78,4 +110,7 @@ test('explicit future planner, no invented efforts', async t => {
   const saved = await post({...pair, planner:'future-v2-low'})
   assert.equal(saved.planner, 'future-v2-low')
   assert.equal(saved.rows[0].executor, false)
+  assert.deepEqual(JSON.parse(await readFile(file)), {
+    orchestrator: { planner: 'Future (Low)', executor: 'Sonnet (Low)' },
+  })
 })

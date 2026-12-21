@@ -8,6 +8,9 @@ bool isAgyOrchestrator(String? id) => id?.toLowerCase().contains('orchestrator')
 
 const _levels = {'low': 'Низкий', 'medium': 'Средний', 'high': 'Высокий', 'xhigh': 'Сверхвысокий'};
 const _title = 'Настройки оркестратора';
+const _acpNote =
+    'Сохранённая пара уже применяется в agy CLI. В чатах ACP (agy acp v1.6.1) пока работает '
+    'встроенный пресет Google (Neon или Carbon + быстрый исполнитель) до обновления agy.';
 
 class _Option {
   _Option(Map row) : slug = row['slug'] as String, name = row['name'] as String;
@@ -108,12 +111,24 @@ class AgyOrchestrator extends ConsumerWidget {
                 const Text('Сохранённая модель недоступна. Выберите новую пару и сохраните её.'),
               if (compact) ...[
                 if (!data.unavailable) Text(data.summary),
+                const SizedBox(height: 6),
+                Semantics(
+                  container: true,
+                  child: Text(_acpNote, style: Theme.of(context).textTheme.bodySmall),
+                ),
+                const SizedBox(height: 8),
                 OutlinedButton(
                   onPressed: () => openAgyOrchestrator(context),
                   child: const Text('Настроить Планировщика и Исполнителя', textAlign: TextAlign.center),
                 ),
-              ] else
+              ] else ...[
+                Semantics(
+                  container: true,
+                  child: Text(_acpNote, style: Theme.of(context).textTheme.bodySmall),
+                ),
+                const SizedBox(height: 8),
                 _Editor(key: ObjectKey(data), data: data),
+              ],
             ]),
           ),
         ]),
