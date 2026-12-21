@@ -37,6 +37,7 @@ import '../bots/bots_page.dart' show BotTag;
 import '../chat/agent/agent_mark.dart';
 import '../chat/agent/agent_mode_sheet.dart' show agentModeSubtitle;
 import '../chat/agent/agent_model_sheet.dart' show agentShortModel;
+import '../providers/agy_orchestrator.dart';
 import '../chat/model_sheet.dart' show effortLabel;
 import '../common/list_page_row.dart';
 import '../common/page_hero.dart';
@@ -380,6 +381,7 @@ class _AgentSettingsPageState extends ConsumerState<AgentSettingsPage> {
                 ],
               ),
               gap,
+              if (_id == 'acp:agy') const AgyOrchestrator(),
               _NewChatDefaults(backendId: _id, label: backend.label),
               AgentInventoryCard(backendId: _id),
               ListPageCard(
@@ -518,7 +520,7 @@ class _NewChatDefaults extends ConsumerWidget {
                     ),
                   ),
                 ),
-              if (defaults.efforts.isNotEmpty)
+              if (defaults.efforts.isNotEmpty && !(backendId == 'acp:agy' && isAgyOrchestrator(defaults.model)))
                 choiceRow(
                   ListPageRow(
                     leading: ThinkGlyph(size: 20, color: iconColor),

@@ -7,10 +7,10 @@ import java.net.URLDecoder
 
 /** Strict projection, not string redaction. No untrusted message is ever sent to the Flutter UI. */
 internal object AntigravityProtocol {
-    val actions = setOf("status", "connect", "reconnect", "manual", "quota", "disconnect")
+    val actions = setOf("status", "connect", "reconnect", "manual", "quota", "disconnect", "orchestratorGet", "orchestratorPost")
     private val phases = setOf("install", "config", "browser", "manual", "verifying", "invalid")
     private val errors = setOf(
-        "failed", "storage", "settings", "timeout", "unavailable", "network", "auth",
+        "failed", "catalog", "storage", "settings", "timeout", "unavailable", "network", "auth",
         "cancelled", "format", "quotaFormat", "input", "url", "unverified", "install",
         "existing", "port", "logout", "engine", "browser",
     )
@@ -71,6 +71,26 @@ internal object AntigravityProtocol {
         if (action == "disconnect" && state != "off" || action !in setOf("status", "disconnect") && state != "connected") return error("format")
         val result = mutableMapOf<String, Any>("state" to state)
         data.optString("notice").takeIf { it in setOf("ready", "disconnected", "old") }?.let { result["notice"] = it }
+        if (action == "orchestratorGet" || action == "orchestratorPost") {
+            val rows = data.optJSONArray("rows") ?: return error("format")
+            val slugPattern = Regex("[a-z0-9][a-z0-9._-]{1,118}-(low|medium|high|xhigh)")
+            val namePattern = Regex("""[\p{L}\p{N} ._()+-]{1,90}""")
+            val models = (0 until rows.length()).map { i ->
+                val row = rows.optJSONObject(i) ?: return error("format")
+                val slug = row.optString("slug")
+                val name = row.optString("name")
+                if (!slugPattern.matches(slug) || !namePattern.matches(name)) return error("format")
+                mapOf<String, Any>("slug" to slug, "name" to name,
+                    "planner" to row.optBoolean("planner"), "executor" to row.optBoolean("executor"))
+            }
+            for (role in listOf("planner", "executor")) {
+                val slug = data.optString(role)
+                if (models.none { it["slug"] == slug && it[role] == true }) return error("format")
+                result[role] = slug
+            }
+            result["rows"] = models
+            result["unavailable"] = data.optBoolean("unavailable")
+        }
         if (action == "quota") {
             val rows = data.optJSONArray("rows") ?: return error("quotaFormat")
             if (rows.length() !in 1..2) return error("quotaFormat")

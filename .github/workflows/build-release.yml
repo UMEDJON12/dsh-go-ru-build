@@ -6,10 +6,10 @@ on:
       release_tag:
         description: 'Release tag (e.g. v2.1.0-ru.2)'
         required: true
-        default: 'v2.1.0-ru.2-ci-check'
+        default: 'v2.1.2-ru.2'
         type: string
       publish_private_release:
-        description: 'Publish signed APK and source for review'
+        description: 'Save APK and full source privately and prepare a draft'
         required: true
         default: true
         type: boolean
@@ -39,6 +39,11 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -100,6 +105,13 @@ jobs:
           rm -f /tmp/dsh-go-2.1.2-arm64.apk
           python3 -I tooling/check_runtime_bundle.py arm64
 
+      - name: Check orchestrator controls
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings lib/ui/providers/agy_orchestrator.dart lib/ui/chat/agent/agent_model_sheet.dart lib/ui/chat/model_sheet.dart lib/ui/remote/agent_settings_page.dart lib/ui/providers/antigravity_page.dart
+          flutter test --no-pub test/providers/agy_orchestrator_test.dart
+
       - name: Restore signing keys from Secrets
         env:
           DSH_KEYSTORE_P12_B64: ${{ secrets.DSH_KEYSTORE_P12_B64 }}
@@ -115,11 +127,11 @@ jobs:
           echo "$DSH_CERT_DER_B64" | base64 -d > signing-private/release-certificate.der
           echo "$DSH_RELEASE_PASSWORD_B64" | base64 -d > signing-private/release-password.txt
 
-      - name: Get Flutter packages and build release APK
+      - name: Build release APK
         run: |
           set -euo pipefail
-          export GRADLE_OPTS="-Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
-          (cd app && flutter pub get)
+          # Flutter forwards Gradle system properties, including the equivalent of --build-cache.
+          export GRADLE_OPTS="-Dorg.gradle.caching=true -Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
           bash tooling/build-apk.sh -f arm64 --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation
 
       - name: Verify APK (apksigner, aapt2)
@@ -195,10 +207,12 @@ jobs:
           test -s "$archive"
           # Reject a renamed, replaced or non-private destination.
           [[ "$(gh api "repos/$vault" --jq '.id == 1504704130 and .private and .visibility == "private" and .full_name == "UMEDJON12/umedjon-private-backups"')" == true ]]
+          apk="release_artifacts/DSH-Go-RU-$VERSION-arm64.apk"
+          mv release_artifacts/*.apk "$apk"
           if gh release view "$ref" -R "$vault" >/dev/null 2>&1; then
-            gh release upload "$ref" "$archive" -R "$vault" --clobber
+            gh release upload "$ref" "$archive" "$apk" -R "$vault" --clobber
           else
-            gh release create "$ref" "$archive" -R "$vault" --title "$ref" --notes "$GITHUB_REPOSITORY@$GITHUB_SHA"
+            gh release create "$ref" "$archive" "$apk" -R "$vault" --title "$ref" --notes "$GITHUB_REPOSITORY@$GITHUB_SHA"
           fi
           echo "https://github.com/$vault/releases/tag/$ref" | tee -a "$GITHUB_STEP_SUMMARY"
 
@@ -206,7 +220,7 @@ jobs:
         if: always()
         run: rm -rf -- "$RUNNER_TEMP/private-backup" signing-private
 
-      - name: Publish signed APK and review archive
+      - name: Prepare unpublished APK and review draft
         if: ${{ inputs.publish_private_release }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -215,8 +229,9 @@ jobs:
           set -euo pipefail
           files=(release_artifacts/*.apk "release_artifacts/DSH-Go-RU-${TAG#v}_for_review.zip")
           if gh release view "$TAG" >/dev/null 2>&1; then
+            [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == true ]]
             gh release upload "$TAG" "${files[@]}" --clobber
           else
-            gh release create "$TAG" "${files[@]}" --target "$GITHUB_SHA" \
+            gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
               --title "DSH Go RU $TAG" --notes "Signed release APK"
           fi

@@ -46,7 +46,7 @@ export async function safeDir(base, suffix) {
   return dir
 }
 
-async function readSmall(file, max = 262144) {
+export async function readSmall(file, max = 262144) {
   const meta = await info(file)
   if (!meta) return null
   if (!meta.isFile() || meta.size > max || meta.nlink !== 1) fail('settings')
@@ -59,7 +59,7 @@ async function readSmall(file, max = 262144) {
   } finally { await f.close() }
 }
 
-async function atomicUpdate(file, before, after) {
+export async function atomicUpdate(file, before, after) {
   if (before === after) return
   const next = join(dirname(file), '.write-' + randomUUID())
   try {

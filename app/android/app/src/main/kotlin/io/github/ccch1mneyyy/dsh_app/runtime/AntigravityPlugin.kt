@@ -74,7 +74,10 @@ class AntigravityPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCall
                         val lease = RuntimeController.get(context).captureCliLease()
                         if (lease == null) result.success(wire.error("engine"))
                         else {
-                            val next = Session(id, action, lease, result)
+                            val request = if (action == "orchestratorPost") JSONObject()
+                                .put("planner", call.argument<String>("planner"))
+                                .put("executor", call.argument<String>("executor")) else null
+                            val next = Session(id, action, lease, result, request)
                             current = next
                             next.start()
                         }
@@ -99,6 +102,7 @@ class AntigravityPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCall
         val action: String,
         val lease: RuntimeController.CliLease,
         val callback: MethodChannel.Result,
+        val request: JSONObject?,
     ) {
         @Volatile private var child: Process? = null
         @Volatile private var pendingUrl: String? = null
@@ -106,7 +110,7 @@ class AntigravityPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCall
         private val stopped = AtomicReference<String?>()
         private val deadline = SystemClock.elapsedRealtime() + when (action) {
             "status" -> 60000L
-            "disconnect", "quota" -> 140000L
+            "disconnect", "quota", "orchestratorGet", "orchestratorPost" -> 140000L
             else -> 720000L
         }
         private fun valid() = current === this && stopped.get() == null && lease.current()
@@ -209,6 +213,7 @@ class AntigravityPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCall
                 ?: return wire.error("cancelled")
             child = process
             if (!valid()) { process.destroyForcibly(); return wire.error("cancelled") }
+            request?.let { send(process.outputStream, it) }
             process.inputStream.bufferedReader(Charsets.UTF_8).use { reader ->
                 while (valid()) {
                     val line = wire.readFrame(reader) ?: break
@@ -223,7 +228,7 @@ class AntigravityPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCall
 
 internal object AntigravityAssets {
     val modules = listOf(
-        "agy-core.mjs", "agy-fetch.mjs", "agy-control.mjs", "agy-quota.mjs",
+        "agy-core.mjs", "agy-fetch.mjs", "agy-control.mjs", "agy-quota.mjs", "agy-orchestrator.mjs",
         "dsh-agy-link.mjs", "agy-diagnostic.mjs", "agy-mcp.mjs", "agy-acp.mjs", "agy-adapter.mjs", "agy-profile.mjs",
     )
     fun verify(app: Context, root: File): Boolean {

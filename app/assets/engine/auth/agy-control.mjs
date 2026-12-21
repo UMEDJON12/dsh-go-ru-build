@@ -4,6 +4,7 @@ import { createInterface } from 'node:readline'
 import { pathToFileURL } from 'node:url'
 import { cliRoutes, configure, enable, failureType, install, invoke, isAgy, Issue,
   live, normalizeAnswer, parseLogin, publicFailure, selected, baseEnv } from './agy-core.mjs'
+import { orchestrator } from './agy-orchestrator.mjs'
 import { usageRows } from './agy-quota.mjs'
 
 export class CliSession {
@@ -92,11 +93,18 @@ export class CliSession {
     }
     throw new Issue('auth')
   }
-  async start(action) {
-    if (!['status','connect','reconnect','manual','disconnect','quota'].includes(action)) throw new Issue('failed')
+  async start(action, request) {
+    if (!['status','connect','reconnect','manual','disconnect','quota','orchestratorGet','orchestratorPost'].includes(action)) throw new Issue('failed')
     const prior = await selected(this.root, true)
     let { index, status } = await this.locate()
     this.signal.throwIfAborted()
+    if (action === 'orchestratorGet' || action === 'orchestratorPost') {
+      if (status !== 'connected') throw new Issue('auth')
+      const output = await this.run(this.routes[index], ['models'], {
+        signal: this.signal, env: baseEnv(this.root), ms: 25000,
+      })
+      return orchestrator(this.root, output, action === 'orchestratorPost' ? request ?? null : undefined, this.signal)
+    }
     if (action === 'status') {
       if (status === 'connected') {
         await configure(this.root)
@@ -158,7 +166,19 @@ async function main() {
   control.on('close', () => session.cancel.abort())
   process.on('SIGTERM', () => session.cancel.abort())
   process.on('SIGHUP', () => session.cancel.abort())
-  try { emit({ done: true, ...await session.start(process.argv[2]) }) }
+  try {
+    const action = process.argv[2]
+    let request
+    if (action === 'orchestratorPost') {
+      request = await new Promise(resolve => {
+        control.once('line', line => {
+          try { resolve(line.length <= 512 ? JSON.parse(line) : null) } catch { resolve(null) }
+        })
+        control.once('close', () => resolve(null))
+      })
+    }
+    emit({ done: true, ...await session.start(action, request) })
+  }
   catch (error) { emit({ done: true, error: session.signal.aborted ? 'cancelled' : publicFailure(error) }) }
   finally { control.close(); process.stdin.destroy() }
 }
