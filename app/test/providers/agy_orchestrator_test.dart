@@ -9,8 +9,6 @@ void main() {
   testWidgets('model changes preserve the other role and clamp unsupported depth', (tester) async {
     const channel = MethodChannel('dsh/antigravity');
     final messenger = tester.binding.defaultBinaryMessenger;
-    final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
     addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
     Map? posted;
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -48,5 +46,5 @@ void main() {
     expect(posted?['planner'], 'gemini-4-carbon-medium');
     expect(posted?['executor'], 'gemini-helium-high');
     expect(find.textContaining('Оркестратор сохранён'), findsOneWidget);
-  });
+  }, semanticsEnabled: true);
 }
