@@ -144,7 +144,8 @@ class _EditorState extends ConsumerState<_Editor> {
       final saved = await ref.read(_catalog.notifier).save(pair);
       if (mounted) messenger.showSnackBar(SnackBar(content: Text('Оркестратор сохранён: ${saved.summary}')));
     } catch (error) {
-      if (mounted) setState(() {
+      if (!mounted) return;
+      setState(() {
         failure = _message(error);
         saving = false;
       });

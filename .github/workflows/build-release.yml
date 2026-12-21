@@ -110,6 +110,9 @@ jobs:
         run: |
           flutter pub get
           flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings lib/ui/providers/agy_orchestrator.dart lib/ui/chat/agent/agent_model_sheet.dart lib/ui/chat/model_sheet.dart lib/ui/remote/agent_settings_page.dart lib/ui/providers/antigravity_page.dart
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-cjk-extra
+          export DSH_TEST_FONT_DIR=/usr/share/fonts/opentype/noto
           flutter test --no-pub test/providers/agy_orchestrator_test.dart
 
       - name: Restore signing keys from Secrets
