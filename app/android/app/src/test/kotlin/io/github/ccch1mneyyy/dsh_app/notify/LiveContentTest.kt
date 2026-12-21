@@ -31,6 +31,15 @@ class LiveContentTest {
         assertNull(LiveContent.fromMap(running + ("locale" to "other"))!!.locale)
     }
 
+    @Test fun liveRouteDistinguishesEnginesWithTheSameSessionId() {
+        val native = LiveContent.fromMap(running)!!
+        val agy = LiveContent.fromMap(running + ("backendId" to "acp:agy"))!!
+        assertNull(native.backendId)
+        assertEquals("acp:agy", agy.backendId)
+        assertNotEquals(native, agy)
+        assertNotEquals(agy, LiveContent.fromMap(running + ("backendId" to "codex")))
+    }
+
     @Test fun readsTheAgentsActivity() {
         val c = LiveContent.fromMap(running)!!
         assertEquals(LiveContent.Kind.RUNNING, c.kind)

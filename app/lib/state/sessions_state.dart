@@ -1026,6 +1026,10 @@ class CurrentSessionController extends Notifier<String?> {
   /// from a share or a launcher shortcut on a cold start): that choice stands.
   bool _touched = false;
 
+  /// A notification selected an external agent. A late DSH restore would
+  /// make HomeShell switch back to DSH. Leave its saved selection intact.
+  void cancelRestore() => _touched = true;
+
   @override
   String? build() {
     _restore();

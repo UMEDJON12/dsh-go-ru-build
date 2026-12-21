@@ -12,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../providers/agy_orchestrator.dart';
 import '../common/active_transition.dart';
 import '../../l10n/l10n.dart';
 import '../../state/models_state.dart';
@@ -693,9 +692,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
   Widget _picker(List<ProviderGroup> groups, ModelInfo? selected, {required bool readOnly}) {
     final shownId = _channel ?? selected?.provider;
     final shown = groups.firstWhere((g) => g.id == shownId, orElse: () => groups.first);
-    const agyProviders = {'google-antigravity-ru', 'antigravity'};
-    final separate = agyProviders.contains(selected?.provider) && isAgyOrchestrator(selected?.id);
-    final efforts = separate ? const <ReasoningEffort>[] : selected?.efforts ?? const <ReasoningEffort>[];
+    final efforts = selected?.efforts ?? const <ReasoningEffort>[];
     final quick = AppMotion.of(context, AppMotion.quick);
     const inset = SheetTitleBar.inset;
 
@@ -739,11 +736,6 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
             ),
           ),
         ),
-        if (agyProviders.contains(shown.id) && shown.models.any((m) => isAgyOrchestrator(m.id)))
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: inset),
-            child: AgyOrchestrator(compact: true),
-          ),
         // Fades out first, then the height folds away (and the reverse on the
         // way in), so nothing below jumps.
         SmoothSize(

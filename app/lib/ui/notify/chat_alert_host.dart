@@ -97,7 +97,7 @@ class _ChatAlertHostState extends ConsumerState<ChatAlertHost> {
     // A Bot or group chat notification opens that chat.
     if (openDsBotTap(context, tap)) return;
     Navigator.of(context, rootNavigator: true).popUntil((route) => route.isFirst);
-    ref.read(chatAlertsProvider.notifier).open(tap.host, tap.sessionId);
+    ref.read(chatAlertsProvider.notifier).open(tap.host, tap.sessionId, backendId: tap.backendId);
   }
 
   @override

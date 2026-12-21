@@ -388,6 +388,7 @@ class ChatNotifier(private val app: Context) {
         val tap = mapOf(
             "sessionId" to intent.getStringExtra(EXTRA_SESSION),
             "host" to intent.getStringExtra(EXTRA_HOST),
+            "backendId" to intent.getStringExtra(EXTRA_BACKEND),
             "kind" to intent.getStringExtra(EXTRA_KIND),
             "eventId" to intent.getStringExtra(EXTRA_EVENT),
         )
@@ -494,19 +495,28 @@ class ChatNotifier(private val app: Context) {
      * secret [takeTap] checks). Full route data distinguishes PendingIntents even when their
      * [requestCode] hashes collide; extras alone do not participate in identity.
      */
-    fun sessionIntent(sessionId: String, host: String, kind: String, eventId: String?, requestCode: Int): PendingIntent {
+    fun sessionIntent(
+        sessionId: String,
+        host: String,
+        kind: String,
+        eventId: String?,
+        requestCode: Int,
+        backendId: String? = null,
+    ): PendingIntent {
         val intent = Intent(app, MainActivity::class.java)
             .setAction(ACTION_OPEN)
             .setData(Uri.Builder().scheme("dsh-notify").authority("open")
                 .appendQueryParameter("host", host)
                 .appendQueryParameter("session", sessionId)
                 .appendQueryParameter("kind", kind)
+                .apply { if (backendId != null) appendQueryParameter("backend", backendId) }
                 .apply { if (eventId != null) appendQueryParameter("event", eventId) }
                 .build())
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(EXTRA_TOKEN, token())
             .putExtra(EXTRA_SESSION, sessionId)
             .putExtra(EXTRA_HOST, host)
+            .putExtra(EXTRA_BACKEND, backendId)
             .putExtra(EXTRA_KIND, kind)
             .putExtra(EXTRA_EVENT, eventId)
         return PendingIntent.getActivity(app, requestCode, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -664,6 +674,7 @@ class ChatNotifier(private val app: Context) {
         private const val EXTRA_TOKEN = "dsh.notify.token"
         private const val EXTRA_SESSION = "dsh.notify.session"
         private const val EXTRA_HOST = "dsh.notify.host"
+        private const val EXTRA_BACKEND = "dsh.notify.backend"
         private const val EXTRA_KIND = "dsh.notify.kind"
         private const val EXTRA_EVENT = "dsh.notify.event"
         private const val PREFS = "dsh_notify"

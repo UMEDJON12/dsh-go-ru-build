@@ -127,7 +127,7 @@ class NotifyPost {
 
 /// A tapped notification: open [sessionId] on [host].
 class NotifyTap {
-  const NotifyTap({required this.host, required this.sessionId, this.kind, this.eventId});
+  const NotifyTap({required this.host, required this.sessionId, this.kind, this.eventId, this.backendId});
 
   /// Null for anything that isn't a well-formed tap of ours.
   static NotifyTap? fromMap(Object? raw) {
@@ -137,11 +137,13 @@ class NotifyTap {
     final host = raw['host'];
     final kind = raw['kind'];
     final event = raw['eventId'];
+    final backend = raw['backendId'];
     return NotifyTap(
       host: HostRef.decode(host is String ? host : null),
       sessionId: session,
       kind: kind is String ? kind : null,
       eventId: event is String ? event : null,
+      backendId: kind == 'live' && backend is String && backend.isNotEmpty ? backend : null,
     );
   }
 
@@ -149,17 +151,19 @@ class NotifyTap {
   final String sessionId;
   final String? kind;
   final String? eventId;
+  final String? backendId;
 
   @override
   bool operator ==(Object other) =>
       other is NotifyTap &&
+      other.backendId == backendId &&
       other.host == host &&
       other.sessionId == sessionId &&
       other.kind == kind &&
       other.eventId == eventId;
 
   @override
-  int get hashCode => Object.hash(host, sessionId, kind, eventId);
+  int get hashCode => Object.hash(host, sessionId, kind, eventId, backendId);
 }
 
 /// How answering a [NotifyAction] went; the notification shows it.

@@ -13,6 +13,7 @@ import '../phone/phone_channel.dart';
 import '../phone/phone_approval.dart';
 import '../companion/companion_state.dart';
 import '../pets/pet_signals.dart' show petHearAlert, petOnScreenProvider, petEventBusProvider;
+import 'agent_backend_state.dart';
 import 'app_info.dart';
 import 'android_features.dart';
 import 'bots_state.dart';
@@ -1001,11 +1002,19 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
   }
 
   /// Opens [sessionId] on [host] (a tapped notification or banner).
-  void open(HostRef host, String sessionId) {
+  void open(HostRef host, String sessionId, {String? backendId}) {
     // Always select: it also stops a still-pending restore of the last host
     // from switching away again on a cold start.
     ref.read(activeHostProvider.notifier).select(host);
-    ref.read(currentSessionProvider.notifier).select(sessionId);
+    final sessions = ref.read(currentSessionProvider.notifier);
+    if (backendId != null) sessions.cancelRestore();
+    // select updates the engine synchronously and invalidates pending startup preferences.
+    unawaited(ref.read(agentBackendChoiceProvider.notifier).select(backendId));
+    if (backendId == null) {
+      sessions.select(sessionId);
+    } else if (ref.read(activeAgentBackendProvider) == backendId) {
+      ref.read(agentChatProvider.notifier).openFromNotification(sessionId);
+    }
   }
 }
 

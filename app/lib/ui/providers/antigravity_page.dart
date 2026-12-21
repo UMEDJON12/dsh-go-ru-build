@@ -11,7 +11,6 @@ import '../../state/models_state.dart';
 import '../common/app_dialog.dart';
 import '../common/list_page_row.dart';
 import '../shell/page_frame.dart';
-import 'agy_orchestrator.dart';
 import 'antigravity_controller.dart';
 import 'provider_widgets.dart' show Monogram;
 
@@ -431,7 +430,6 @@ class _AntigravityPageState extends ConsumerState<AntigravityPage> {
             ], key: const ValueKey('ag-code-card')),
           if (connected && (!state.busy || state.action == 'quota')) ...[
             _card(_limits(state)),
-            _action('Настройки оркестратора', state.busy ? null : () => openAgyOrchestrator(context)),
             _models(),
             _card([
               _line('Доступ с экранным диктором', heading: true),

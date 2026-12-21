@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (e.g. v2.1.0-ru.2)'
+        description: 'Release tag (e.g. v2.1.2-ru.4)'
         required: true
-        default: 'v2.1.2-ru.3'
+        default: 'v2.1.2-ru.4'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -105,15 +105,15 @@ jobs:
           rm -f /tmp/dsh-go-2.1.2-arm64.apk
           python3 -I tooling/check_runtime_bundle.py arm64
 
-      - name: Check orchestrator controls
+      - name: Check model pickers and live notification routing
         working-directory: app
         run: |
           flutter pub get
-          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings lib/ui/providers/agy_orchestrator.dart lib/ui/chat/agent/agent_model_sheet.dart lib/ui/chat/model_sheet.dart lib/ui/remote/agent_settings_page.dart lib/ui/providers/antigravity_page.dart
+          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings lib/notify/live_activity.dart lib/notify/notify_channel.dart lib/state/live_activity_state.dart lib/state/agent_backend_state.dart lib/state/notify_state.dart lib/state/sessions_state.dart lib/ui/notify/chat_alert_host.dart lib/ui/chat/agent/agent_model_sheet.dart lib/ui/chat/model_sheet.dart lib/ui/remote/agent_settings_page.dart lib/ui/providers/antigravity_page.dart
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-cjk-extra
           export DSH_TEST_FONT_DIR=/usr/share/fonts/opentype/noto
-          flutter test --no-pub test/providers/agy_orchestrator_test.dart
+          flutter test --no-pub test/notify/alert_host_test.dart test/agents/agent_effort_existing_chat_test.dart --plain-name 'live tap'
 
       - name: Restore signing keys from Secrets
         env:
@@ -135,7 +135,8 @@ jobs:
           set -euo pipefail
           # Flutter forwards Gradle system properties, including the equivalent of --build-cache.
           export GRADLE_OPTS="-Dorg.gradle.caching=true -Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
-          bash tooling/build-apk.sh -f arm64 --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation
+          version=$(awk '/^version:/ {print $2; exit}' app/pubspec.yaml)
+          bash tooling/build-apk.sh -f arm64 --build-number "${version##*+}" --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation
 
       - name: Verify APK (apksigner, aapt2)
         run: |

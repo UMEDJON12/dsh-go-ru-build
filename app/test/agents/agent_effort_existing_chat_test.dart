@@ -254,6 +254,7 @@ Future<ProviderContainer> _mount(
   _HostSocket host, {
   bool saved = true,
   bool composer = false,
+  Provider<bool>? ready,
 }) async {
   final backend = host.backend;
   SharedPreferences.setMockInitialValues({
@@ -284,6 +285,10 @@ Future<ProviderContainer> _mount(
   final container = ProviderContainer(
     overrides: [
       activeAgentBackendProvider.overrideWithValue(backend),
+      if (ready != null)
+        agentBackendsConnectionProvider.overrideWith(
+          (ref) => ref.watch(ready) ? ref.watch(activeConnectionProvider).value : null,
+        ),
       activeHostProvider.overrideWith(() => _TestHost(host.hostRef)),
       activeConnectionProvider.overrideWithValue(
         AsyncData(HostConnection(client: DshClient(connection), isLocal: true)),
@@ -341,6 +346,26 @@ Future<void> _defaultStill(_HostSocket host, String value) async =>
 void main() {
   setUp(() => AppLocale.use(AppLocale.ru));
   tearDown(() => AppLocale.use(AppLocale.zhCN));
+
+  testWidgets('live tap before connection attaches the latest target once and keeps its model accessible', (tester) async {
+    final host = _HostSocket(backend: 'acp:agy', live: true);
+    var connected = false;
+    final ready = Provider<bool>((ref) => connected);
+    final c = await _mount(tester, host, saved: false, ready: ready);
+    final controller = c.read(agentChatProvider.notifier);
+    controller.openFromNotification('superseded');
+    controller.openFromNotification('saved');
+    expect(host.calls, isEmpty);
+    connected = true;
+    c.invalidate(ready);
+    await tester.pumpAndSettle();
+    expect(c.read(agentChatProvider).session?.key, host.key);
+    expect(nodes(tester).any((n) => n.label.contains('Gemini 4 Hydrogen')), isTrue);
+    controller.openFromNotification('saved');
+    await tester.pumpAndSettle();
+    expect(host.of('attach'), hasLength(1));
+    expect(host.of('open'), isEmpty);
+  });
 
   testWidgets('suspended Antigravity: chooser wakes the same saved chat and really saves the selected level', (
     tester,

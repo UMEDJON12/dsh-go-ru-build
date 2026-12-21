@@ -484,6 +484,7 @@ class AgentChatController extends Notifier<AgentChatView> {
   static const _streamBatchWindow = Duration(milliseconds: 32);
 
   AgentChannel? _channel;
+  ({HostRef host, String backend, String sessionId})? _pendingNotification;
   StreamSubscription<AgentChannelPush>? _pushes;
   PendingPrompt? _pending;
   Timer? _retryTimer;
@@ -546,7 +547,9 @@ class AgentChatController extends Notifier<AgentChatView> {
     _parked = false;
     _attaching = null;
     _blank();
-    if (backend == null || connection == null) return _fresh();
+    final tap = _pendingNotification;
+    if (tap != null && (tap.host != _host || tap.backend != backend)) _pendingNotification = null;
+    if (backend == null || connection == null) return _fresh(loading: _pendingNotification != null);
 
     final channel = connection.client.openAgentChannel();
     _channel = channel;
@@ -562,6 +565,14 @@ class AgentChatController extends Notifier<AgentChatView> {
       unawaited(channel.dispose());
       if (identical(_channel, channel)) _channel = null;
     });
+    final pending = _pendingNotification;
+    if (pending != null) {
+      // Wait until Riverpod has installed this build's state. A newer tap wins.
+      scheduleMicrotask(() {
+        if (ref.mounted && generation == _generation) openFromNotification(pending.sessionId);
+      });
+      return _fresh(loading: true);
+    }
     final name = _keyPref(_host, backend);
     final handoff = ref.read(agentDraftProvider);
     if (agentDraftTargets(handoff, host: _host, backend: backend)) {
@@ -1723,6 +1734,7 @@ class AgentChatController extends Notifier<AgentChatView> {
   /// Model picks for a known agent do not need a disposable empty session.
   /// Hold the intended folder only for this new composer until the first send.
   Future<void> newChatInDirectory(String? cwd) async {
+    _pendingNotification = null;
     final key = state.session?.key;
     final channel = _channel;
     _generation++;
@@ -1734,6 +1746,19 @@ class AgentChatController extends Notifier<AgentChatView> {
     state = _fresh(connected: state.connected);
     await _remember(null);
     if (key != null && channel != null) await channel.detach(key).catchError((_) {});
+  }
+
+  /// A live tap can arrive before the Host connection on a cold start.
+  void openFromNotification(String sessionId) {
+    if (_channel == null) {
+      _pendingNotification = (host: _host, backend: _backend, sessionId: sessionId);
+      state = _fresh(loading: true);
+      return;
+    }
+    _pendingNotification = null;
+    final known = _recalled[_keyPref(_host, _backend)];
+    final saved = known?.sessionId == sessionId ? known : null;
+    unawaited(resume(AgentSessionSummary(id: sessionId, cwd: saved?.cwd ?? '', title: saved?.title ?? '')));
   }
 
   /// Opens one of the backend's saved sessions: on screen at once, from what

@@ -53,6 +53,7 @@ data class LiveContent(
     val locale: String? = null,
     /** Whether Dart permits stopping this running session inline (defaults true for legacy callers). */
     val stopAllowed: Boolean = true,
+    val backendId: String? = null,
 ) {
     enum class Kind(val wire: String) {
         PHONE("phone"),
@@ -123,6 +124,7 @@ data class LiveContent(
                 mood = str("mood", 32) ?: "idle",
                 sessionId = str("sessionId", 200),
                 host = str("host", 400),
+                backendId = (m["backendId"] as? String)?.takeIf { it.isNotBlank() },
                 eventId = str("eventId", 200),
                 focusChip = trimmed("focusChip", FOCUS_CHIP_MAX),
                 requestId = if (kind == Kind.WAITING) trimmed("requestId", 200) else null,

@@ -1,7 +1,10 @@
 // The in-app half: banner over any page, tap routing (notification or banner),
 // and the "is the chat on screen" signal (lib/ui/notify/chat_alert_host.dart).
 
+import 'package:dsh_app/notify/live_activity.dart';
+import 'package:dsh_app/pets/pet_state.dart';
 import 'package:dsh_app/runtime/runtime_state.dart';
+import 'package:dsh_app/state/agent_backend_state.dart';
 import 'package:dsh_app/state/bots_state.dart';
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
@@ -64,6 +67,7 @@ void main() {
     NotifySystemStatus? system,
     Widget? page,
     bool drawer = false,
+    bool connecting = false,
   }) async {
     if (system != null) channel.system = system;
     final conn = fakeHostConnection();
@@ -92,6 +96,7 @@ void main() {
           localRuntimeProvider.overrideWith(StaticRuntime.new),
           settingsProvider.overrideWith(() => shell.FakeSettings(const AppSettings(loaded: true))),
           sessionsProvider.overrideWith(_Sessions.new),
+          if (connecting) agentBackendsConnectionProvider.overrideWithValue(null),
           workspacesProvider.overrideWith(_Workspaces.new),
           dsBotApiFactoryProvider.overrideWithValue((_) => null),
           notifyChannelProvider.overrideWithValue(channel),
@@ -131,6 +136,34 @@ void main() {
     expect(find.text('设置页'), findsNothing);
     expect(container.read(currentSessionProvider), 's2');
     expect(container.read(activeHostProvider), HostRef.local);
+  });
+
+  testWidgets('live taps distinguish agent and DSH sessions with the same ID', (tester) async {
+    final container = await pumpHome(tester, connecting: true);
+    container.read(currentSessionProvider.notifier).select('s2');
+    await openPage(tester);
+    final payload = {'host': HostRef.local.encode(), 'sessionId': 's2', 'kind': 'live'};
+    for (final backend in ['acp:agy', 'codex']) {
+      final activity = LiveActivity(
+        kind: LiveKind.running,
+        title: 'Задача',
+        text: 'В работе',
+        chip: 'Чат',
+        publicText: 'В работе',
+        mood: PetStateName.working,
+        target: const PetTarget(HostRef.local, 's2'),
+        backendId: backend,
+      );
+      channel.tapController.add(NotifyTap.fromMap({...activity.toMap(), 'kind': 'live'})!);
+      await tester.pumpAndSettle();
+      expect(find.text('设置页'), findsNothing);
+      expect(container.read(activeAgentBackendProvider), backend);
+      expect(container.read(agentChatProvider).loading, isTrue);
+    }
+    channel.tapController.add(NotifyTap.fromMap(payload)!);
+    await tester.pumpAndSettle();
+    expect(container.read(activeAgentBackendProvider), isNull);
+    expect(container.read(currentSessionProvider), 's2');
   });
 
   testWidgets('the banner shows over a pushed page and opens its conversation', (tester) async {

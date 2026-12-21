@@ -85,6 +85,7 @@ LiveActivity? _externalLiveActivityOf(
       mood: PetStateName.notification,
       since: ext.since,
       target: target,
+      backendId: ext.backendId,
       hasActiveRuns: true,
     );
   }
@@ -98,6 +99,7 @@ LiveActivity? _externalLiveActivityOf(
     mood: PetStateName.working,
     since: ext.since,
     target: target,
+    backendId: ext.backendId,
     hasActiveRuns: true,
   );
 }
@@ -140,7 +142,11 @@ final livePushProvider = Provider<LivePush>((ref) {
       : false;
   final target = activity?.target;
   final extCanStop =
-      ext != null && ext.running && ext.sessionId != null && target != null && target.sessionId == ext.sessionId;
+      ext != null &&
+      ext.running &&
+      activity?.backendId == ext.backendId &&
+      target != null &&
+      target.sessionId == ext.sessionId;
   final canStop = os == 'android'
       ? (extCanStop || ref.watch(petStateProvider.select((s) => s.canStop && target != null && s.target == target)))
       : null;

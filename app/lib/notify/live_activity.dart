@@ -38,6 +38,7 @@ class LiveActivity {
     required this.mood,
     this.since,
     this.target,
+    this.backendId,
     this.eventId,
     this.focusChip,
     this.requestId,
@@ -71,6 +72,9 @@ class LiveActivity {
   /// The conversation a tap opens.
   final PetTarget? target;
 
+  /// Session IDs are scoped to an engine. Null identifies native DSH.
+  final String? backendId;
+
   /// The request it waits on (real host eventId only; never synthetic).
   final String? eventId;
 
@@ -94,6 +98,7 @@ class LiveActivity {
     'mood': mood.name,
     'sinceMs': ?since?.millisecondsSinceEpoch,
     if (target case final target?) ...target.toMap(),
+    'backendId': ?backendId,
     'eventId': ?eventId,
     'focusChip': ?focusChip,
     'requestId': ?requestId,
@@ -115,6 +120,7 @@ class LiveActivity {
       other.mood == mood &&
       other.since == since &&
       other.target == target &&
+      other.backendId == backendId &&
       other.eventId == eventId &&
       other.requestId == requestId &&
       other.approveLabel == approveLabel &&
@@ -133,6 +139,7 @@ class LiveActivity {
     mood,
     since,
     target,
+    backendId,
     eventId,
     requestId,
     approveLabel,

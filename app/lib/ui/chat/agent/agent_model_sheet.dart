@@ -35,7 +35,6 @@ import '../../common/app_sheet.dart';
 import '../../common/segmented_pill.dart';
 import '../../common/sheet_title_bar.dart';
 import '../../common/smooth_size.dart';
-import '../../providers/agy_orchestrator.dart';
 import '../../remote/agent_settings_page.dart';
 import '../../remote/channels/agent_route_chip.dart';
 import '../../remote/channels/channel_bits.dart' show agentHasChannels;
@@ -69,9 +68,6 @@ String _backendDisplayName(String id) => switch (id) {
       _nonEmpty(caps.models.where((o) => o.id == model).firstOrNull?.label) ??
       agentShortModel(model) ??
       (caps.models.isEmpty || !view.started ? l10n.agentModelDefault : l10n.viewModelSelect);
-  if (view.backendId == 'acp:agy' && (isAgyOrchestrator(model) || isAgyOrchestrator(name))) {
-    return (name: name, effort: null);
-  }
   final effort = switch (view.effort) {
     final id? => effortLabel(id, caps.efforts.where((o) => o.id == id).firstOrNull?.label),
     null => null,
@@ -304,9 +300,6 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
               AgentOption(id: id, label: agentShortModel(id) ?? id),
           ];
     final model = _model ?? view.model;
-    final agy = view.backendId == 'acp:agy';
-    bool orchestrator(AgentOption option) => isAgyOrchestrator(option.id) || isAgyOrchestrator(option.label);
-    final separate = agy && (isAgyOrchestrator(model) || models.any((o) => o.id == model && orchestrator(o)));
     final efforts = [
       for (final effort in caps.efforts)
         if (effort.id.trim().isNotEmpty) effort,
@@ -389,12 +382,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                 ),
               ),
             ],
-            if (active && agy && (separate || models.any(orchestrator)))
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: inset),
-                child: AgyOrchestrator(compact: true),
-              ),
-            if (!separate && efforts.isNotEmpty) ...[
+            if (efforts.isNotEmpty) ...[
               if (models.isNotEmpty) const SizedBox(height: 16),
               SheetSectionLabel(l10n.viewModelEffort),
               Padding(
@@ -411,7 +399,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                 ),
               ),
             ],
-            if (!separate && view.asleep && efforts.isEmpty && active)
+            if (view.asleep && efforts.isEmpty && active)
               Center(
                 child: TextButton(
                   onPressed: disabled ? null : () => unawaited(_wakeToReadLevels()),
