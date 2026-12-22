@@ -24,6 +24,9 @@ import 'hosts_state.dart';
 import 'phone_turn_end.dart';
 import 'phone_state.dart' show phoneChannelProvider;
 import 'sessions_state.dart';
+import 'notification_titles.dart';
+import 'unified_chat_metadata.dart';
+import 'agent_live_state.dart';
 
 export '../notify/chat_alerts.dart';
 export '../notify/notify_channel.dart';
@@ -256,11 +259,11 @@ AlertDelivery deliveryFor(
 bool isViewedChat(ChatTarget? viewed, HostRef host, String sessionId) =>
     viewed != null && viewed.host == host && viewed.sessionId == sessionId;
 
-NotifyPost postFor(ChatAlert alert, {bool reAlert = true}) => NotifyPost(
+NotifyPost postFor(ChatAlert alert, {bool reAlert = true, String? title}) => NotifyPost(
   group: notifyGroup(alert.host, alert.sessionId),
   key: alert.key,
   attention: alert.kind.attention,
-  title: alert.title,
+  title: title ?? alert.title,
   text: alert.text,
   publicText: alert.kind.publicText,
   sessionId: alert.sessionId,
@@ -329,6 +332,16 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
   bool _built = false;
   StreamSubscription<NotifyAction>? _actions;
 
+  NotifyPost _systemPost(ChatAlert alert, {bool reAlert = true}) {
+    if (alert.kind != AlertKind.done) return postFor(alert, reAlert: reAlert);
+    final key = UnifiedChatKey(alert.host, null, alert.sessionId);
+    final fallback = alert.host == ref.read(activeHostProvider) && ref.exists(sessionsProvider)
+        ? ref.read(sessionsProvider).asData?.value.where((s) => s.sessionId == alert.sessionId).firstOrNull?.title
+        : null;
+    return postFor(alert, reAlert: reAlert,
+        title: ref.read(notificationTitlesProvider).title(key, alert.title, fallback: fallback));
+  }
+
   NotifyChannel get _channel => ref.read(notifyChannelProvider);
 
   ChatAlert? get _banner => _built ? state : null;
@@ -360,6 +373,8 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
       _trackers.clear();
     });
     if (ref.read(operatingSystemProvider) == 'android') {
+      // Load names before the first completion, even with the drawer closed.
+      ref.listen(notificationTitlesProvider, (_, _) {});
       // Snapshot scalar values. AgentTranscript itself is mutated in place.
       ref.listen(agentChatProvider.select((v) => (
         backend: v.backendId, id: v.sessionId, conversation: v.conversation,
@@ -380,7 +395,15 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
         unawaited(_channel.show(NotifyPost(
           group: notifyGroup(host, '${after.backend}:$id'), key: turnKey,
           host: host, sessionId: id, backendId: after.backend, kind: AlertKind.done.name,
-          attention: false, title: alertTitle(view.title), text: appL10n.stateAlertTurnDone,
+          attention: false,
+          title: ref.read(notificationTitlesProvider).title(
+            UnifiedChatKey(host, after.backend, id), view.title,
+            fallback: ref.exists(agentLiveProvider)
+                ? ref.read(agentLiveProvider).value?.where((s) => s.backendId == after.backend && s.sessionId == id)
+                    .firstOrNull?.title
+                : null,
+          ),
+          text: appL10n.stateAlertTurnDone,
           publicText: AlertKind.done.publicText, reAlert: true,
         )));
       });
@@ -439,7 +462,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
         final seenKeys = <(HostRef, String, String)>{};
         for (final alert in terminal) {
           if (seenKeys.add((alert.host, alert.sessionId, alert.key))) {
-            unawaited(_channel.show(postFor(alert)));
+            unawaited(_channel.show(_systemPost(alert)));
           }
         }
       }
@@ -667,7 +690,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
           petOnScreen: ref.read(petOnScreenProvider),
         ) ==
         AlertDelivery.system) {
-      unawaited(_channel.show(postFor(alert, reAlert: false)));
+      unawaited(_channel.show(_systemPost(alert, reAlert: false)));
     }
   }
 
@@ -951,7 +974,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
         _showBanner(alert);
         alert.kind.feel();
       case AlertDelivery.system:
-        unawaited(_channel.show(postFor(alert)));
+        unawaited(_channel.show(_systemPost(alert)));
     }
   }
 

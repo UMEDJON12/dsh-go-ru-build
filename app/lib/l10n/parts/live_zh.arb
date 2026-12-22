@@ -1,4 +1,6 @@
 {
+  "liveTaskSummary": "{tasks} 个任务 · {chats} 个对话",
+  "@liveTaskSummary": {"placeholders": {"tasks": {"type": "int"}, "chats": {"type": "int"}}},
   "liveThinking": "正在思考",
   "liveWorking": "正在干活",
   "liveJuggling": "子代理在帮忙",

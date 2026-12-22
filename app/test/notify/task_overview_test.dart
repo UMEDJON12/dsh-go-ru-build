@@ -1,0 +1,64 @@
+import 'package:dsh_app/l10n/l10n.dart';
+import 'package:dsh_app/pets/pet_mood.dart';
+import 'package:dsh_app/pets/pet_state.dart';
+import 'package:dsh_app/state/hosts_state.dart';
+import 'package:dsh_app/state/live_activity_state.dart';
+import 'package:dsh_app/state/logical_conversation.dart';
+import 'package:dsh_app/state/notification_titles.dart';
+import 'package:dsh_app/state/notify_state.dart';
+import 'package:dsh_app/state/unified_chat_metadata.dart';
+import 'package:dsh_client/dsh_client.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const host = HostRef.local;
+  const dsh = UnifiedChatKey(host, null, 'one');
+  const codex = UnifiedChatKey(host, 'codex', 'one');
+  const names = NotificationTitles({
+    dsh: UnifiedChatMetadata(customTitle: 'Перевод'),
+    codex: UnifiedChatMetadata(customTitle: 'Проверка'),
+  }, []);
+  const external = AgentLiveSession(
+    key: 'codex/one', backendId: 'codex', sessionId: 'one', cwd: '/', status: 'running',
+  );
+
+  setUp(() => AppLocale.use(AppLocale.ru));
+  tearDown(() => AppLocale.use(AppLocale.zhCN));
+
+  test('completion uses the displayed name even with an empty transcript or another engine selected', () {
+    expect(names.title(dsh, untitledSession), 'Перевод');
+    expect(names.title(codex, null), 'Проверка');
+    expect(names.title(const UnifiedChatKey(HostRef.ssh('other'), 'codex', 'one'), null), untitledSession);
+    expect(names.title(const UnifiedChatKey(host, null, 'two'), '', fallback: 'Список'), 'Список');
+    final switched = NotificationTitles(names.metadata, [
+      LogicalConversation(parts: const [dsh, codex], cwd: '/', title: 'Old', archive: const [],
+          priorContext: '', pinned: false, date: 1),
+    ]);
+    expect(switched.title(codex, 'Current engine title'), 'Перевод');
+  });
+
+  test('one task per running session, one row per root, no duplicate current engine', () {
+    const current = LiveActivity(kind: LiveKind.running, title: 'Codex', text: 'Работает', chip: 'В работе',
+        publicText: 'В работе', mood: PetStateName.working, target: PetTarget(host, 'one'), backendId: 'codex');
+    final summary = taskOverview(
+      primary: current, current: current, host: host, sessions: const [external], names: names,
+      runs: const [PetRun(host, 'one'), PetRun(host, 'child', root: 'one', subagent: true)], remembered: {},
+    )!;
+    expect(summary.text, 'Задач — 3, чатов — 2\nПроверка\nПеревод');
+    expect(summary.title, 'Проверка');
+    expect(summary.publicText, 'В работе');
+    expect(summary.badgeCount, 1);
+    expect(summary.backendId, 'codex');
+  });
+
+  test('leaving the active chat preserves its live target until it finishes', () {
+    LiveActivity? overview(List<AgentLiveSession> sessions) => taskOverview(
+      primary: null, current: null, host: host, sessions: sessions, names: names, runs: const [], remembered: {},
+    );
+    final background = overview(const [external])!;
+    expect(background.title, 'Проверка');
+    expect(background.target, const PetTarget(host, 'one'));
+    expect(background.backendId, 'codex');
+    expect(overview(const []), isNull);
+  });
+}

@@ -1,4 +1,5 @@
 {
+  "liveTaskSummary": "Tasks {tasks} · Chats {chats}",
   "liveThinking": "Thinking",
   "liveWorking": "Working",
   "liveJuggling": "Subagents at work",

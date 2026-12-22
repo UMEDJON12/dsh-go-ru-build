@@ -1,4 +1,5 @@
 {
+  "liveTaskSummary": "작업 {tasks}개 · 채팅 {chats}개",
   "liveThinking": "생각하는 중",
   "liveWorking": "작업하는 중",
   "liveJuggling": "서브 에이전트가 돕는 중",

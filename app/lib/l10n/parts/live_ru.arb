@@ -1,4 +1,5 @@
 {
+  "liveTaskSummary": "Задач — {tasks}, чатов — {chats}",
   "liveThinking": "Думает",
   "liveWorking": "В работе",
   "liveJuggling": "Субагенты помогают",

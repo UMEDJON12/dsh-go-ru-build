@@ -5,7 +5,13 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:dsh_client/dsh_client.dart' show AgentLiveSession;
+
 import '../l10n/l10n.dart';
+import '../pets/pet_mood.dart' show PetRun;
+import 'agent_live_state.dart';
+import 'notification_titles.dart';
+import 'unified_chat_metadata.dart';
 import '../notify/live_activity.dart';
 import '../notify/live_art.dart';
 import '../pets/pet_signals.dart';
@@ -122,10 +128,21 @@ final liveActivityProvider = Provider<LiveActivity?>((ref) {
     showDone: prefs.done,
     showFailed: prefs.failed,
   );
-  if (dsh != null && (dsh.kind == LiveKind.running || dsh.kind == LiveKind.waiting)) return dsh;
   final ext = ref.watch(_externalLiveSnapshotProvider);
   final host = ref.watch(activeHostProvider);
-  return _externalLiveActivityOf(ext, host) ?? dsh;
+  final external = _externalLiveActivityOf(ext, host);
+  final primary = dsh != null && (dsh.kind == LiveKind.running || dsh.kind == LiveKind.waiting) ? dsh : external ?? dsh;
+  if (ref.watch(operatingSystemProvider) != 'android') return primary;
+  final live = ref.watch(agentLiveProvider);
+  return taskOverview(
+    primary: primary,
+    runs: signals.runs,
+    remembered: titles,
+    host: host,
+    current: external,
+    sessions: live.isReloading ? const [] : live.value ?? const [],
+    names: ref.watch(notificationTitlesProvider),
+  );
 });
 
 /// What `dsh/notify` is told: off with notifications or the switch, else the
@@ -148,7 +165,7 @@ final livePushProvider = Provider<LivePush>((ref) {
       target != null &&
       target.sessionId == ext.sessionId;
   final canStop = os == 'android'
-      ? (extCanStop || ref.watch(petStateProvider.select((s) => s.canStop && target != null && s.target == target)))
+      ? (extCanStop || activity?.backendId == null && ref.watch(petStateProvider.select((s) => s.canStop && target != null && s.target == target)))
       : null;
   final accentArgb = os == 'android' ? ref.watch(accentProvider).seed.toARGB32() : null;
   final locale = AppLocale.current.languageCode;
@@ -270,3 +287,71 @@ class _IosLiveSender {
 final liveSystemStatusProvider = FutureProvider<LiveSystemStatus>(
   (ref) => ref.watch(notifyChannelProvider).liveStatus(fresh: true),
 );
+
+/// Count each running session once, but group subagents and handoffs by visible chat.
+LiveActivity? taskOverview({
+  required LiveActivity? primary,
+  required List<PetRun> runs,
+  required Map<PetTarget, String> remembered,
+  required HostRef host,
+  required LiveActivity? current,
+  required List<AgentLiveSession> sessions,
+  required NotificationTitles names,
+}) {
+  final l10n = appL10n;
+  final tasks = <UnifiedChatKey>{};
+  final rows = <UnifiedChatKey, String>{};
+  final waiting = <UnifiedChatKey>{};
+  void add(UnifiedChatKey task, UnifiedChatKey chat, String? title, {bool needsReply = false}) {
+    tasks.add(task);
+    final origin = names.origin(chat);
+    final name = names.title(chat, title, fallback: rows[origin]);
+    rows[origin] = name.replaceAll(RegExp(r'[\r\n]+'), ' ');
+    if (needsReply) waiting.add(origin);
+  }
+
+  for (final run in runs) {
+    final root = PetTarget(run.host, run.root);
+    add(UnifiedChatKey(run.host, null, run.sessionId), UnifiedChatKey(run.host, null, run.root),
+        remembered[root] ?? run.title);
+  }
+  LiveActivity? background;
+  for (final session in sessions) {
+    if (session.status != 'running' && session.status != 'requires-action') continue;
+    final key = UnifiedChatKey(host, session.backendId, session.sessionId);
+    final pending = session.status == 'requires-action';
+    add(key, key, session.title, needsReply: pending);
+    background ??= _externalLiveActivityOf((
+      running: !pending, waitingApproval: pending, waitingQuestion: false,
+      backendId: session.backendId, sessionId: session.sessionId, title: session.title,
+      since: session.lastActive,
+    ), host);
+  }
+  if (current?.target case final target?) {
+    final key = UnifiedChatKey(target.host, current!.backendId, target.sessionId);
+    add(key, key, current.title == _externalEngineLabel(current.backendId!) ? null : current.title,
+        needsReply: current.kind == LiveKind.waiting);
+  }
+  final active = primary?.kind == LiveKind.running || primary?.kind == LiveKind.waiting;
+  final base = active ? primary : background ?? primary;
+  if (base == null || base.target == null) return base;
+  final key = UnifiedChatKey(base.target!.host, base.backendId, base.target!.sessionId);
+  final origin = names.origin(key);
+  if (base.kind == LiveKind.waiting && !rows.containsKey(origin)) add(key, key, base.title, needsReply: true);
+  if (rows.isEmpty || !rows.containsKey(origin)) return base;
+  final summary = l10n.liveTaskSummary(tasks.length, rows.length);
+  final lines = [
+    for (final id in [origin, ...rows.keys.where((k) => k != origin)])
+      if (waiting.contains(id)) '${rows[id]} — ${id == origin ? base.text : l10n.livePublicWaiting}'
+      else rows[id]!,
+  ];
+  return LiveActivity(
+    kind: base.kind,
+    title: rows[origin]!,
+    text: [summary, if (rows.length > 1) ...lines else base.text].join('\n'),
+    chip: base.chip, publicText: base.publicText, mood: base.mood, since: base.since,
+    target: base.target, backendId: base.backendId, eventId: base.eventId, focusChip: base.focusChip,
+    requestId: base.requestId, approveLabel: base.approveLabel, declineLabel: base.declineLabel,
+    hasActiveRuns: true, badgeCount: rows.length - 1,
+  );
+}

@@ -58,7 +58,7 @@ def patch(folder):
                     out.addfile(item, io.BytesIO(files[extra]))
                     delta += item.size
         if seen != (set(files) - {extra}) | {info}:
-            raise ValueError(f'unexpected v2.2.0 bridge layout: {seen}')
+            raise ValueError(f'unexpected v2.3.0 bridge layout: {seen}')
         packed = Path(tmp) / archive.name
         with packed.open('wb') as dest:
             subprocess.run(['xz', '-T2', '-5', '-c', tar] if archive.suffix == '.xz' else

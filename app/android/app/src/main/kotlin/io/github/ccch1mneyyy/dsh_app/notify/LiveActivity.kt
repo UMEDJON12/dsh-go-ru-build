@@ -713,14 +713,14 @@ object LiveActivity {
         } else {
             c
         }
-        val bodyText = displayed.text
+        val bodyText = if (locked) displayed.publicText else displayed.text
         val badgeSubText = if (processingApproval) null else liveBadgeSubText(c.badgeCount, locked)
         val expandedBody = formatLiveExpandedBody(bodyText, c.badgeCount, locked, processingApproval)
         val builder = Notification.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_dsh)
             .setColor(color)
-            .setContentTitle(PhoneNotificationMarker.label(c.title))
-            .setContentText(bodyText.ifEmpty { null })
+            .setContentTitle(PhoneNotificationMarker.label(if (locked) AppStrings.APP_NAME else c.title))
+            .setContentText(bodyText.substringBefore('\n').ifEmpty { null })
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setCategory(if (c.busy) Notification.CATEGORY_PROGRESS else Notification.CATEGORY_STATUS)
@@ -733,7 +733,10 @@ object LiveActivity {
         val since = c.clockSinceMs
         if (since != null) builder.setWhen(since).setShowWhen(true).setUsesChronometer(true) else builder.setShowWhen(false)
         picture?.let(builder::setLargeIcon)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+        if (!locked && c.badgeCount > 0 && bodyText.contains('\n')) {
+            builder.setStyle(Notification.BigTextStyle().bigText(bodyText))
+            if (c.busy) builder.setProgress(0, 0, true)
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
             builder.setStyle(
                 if (c.busy) {
                     Notification.ProgressStyle()

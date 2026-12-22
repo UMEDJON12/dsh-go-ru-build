@@ -116,7 +116,7 @@ data class LiveContent(
             return LiveContent(
                 kind = kind,
                 title = title.take(TITLE_MAX),
-                text = str("text", TEXT_MAX).orEmpty(),
+                text = str("text", if (((raw("badgeCount") as? Number)?.toInt() ?: 0) > 0) 4096 else TEXT_MAX).orEmpty(),
                 chip = str("chip", CHIP_MAX),
                 publicText = str("publicText", TEXT_MAX) ?: title.take(TITLE_MAX),
                 sinceMs = (raw("sinceMs") as? Number)?.toLong()?.takeIf { it > 0 },

@@ -259,3 +259,17 @@ test('renaming a member keeps its reasoning choice and the first task attachment
   assert.deepEqual(member.modelChoice, choice);
   assert.equal(log.all().find(record => record.start).files[0].name, 'notes.txt');
 });
+
+test('two instances of the same backend retain independent choices and opening files', async t => {
+  const f = await fixture(t);
+  const choices = ['medium', 'high'].map(reasoningEffort => ({ model: 'codex-sol', reasoningEffort }));
+  const { room } = await f.commands['room-open']({
+    text: 'Read this note.', cwd: f.root,
+    members: choices.map((modelChoice, i) => ({ agent: 'codex', name: 'Editor ' + i, modelChoice, first: true })),
+    files: [{ name: 'note.txt', mediaType: 'text/plain', data: Buffer.from('test').toString('base64') }],
+  });
+  await until(() => f.history.filter(item => item.who === 'codex').length === 2);
+  assert.deepEqual([...f.log(room).seats().values()].map(s => s.modelChoice), choices);
+  assert.deepEqual(f.history.map(item => item.reasoningEffort).sort(), ['high', 'medium']);
+  assert.equal(f.log(room).all().find(record => record.start).files[0].name, 'note.txt');
+});

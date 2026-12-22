@@ -30,7 +30,8 @@ class _Watch extends HiveWatch {
   @override
   Future<String> openRoom({
     required String text,
-    required List<String> agents,
+    List<String> agents = const [],
+    List<RoomMemberSpec>? members,
     String? title,
     String? cwd,
     Map<String, String> folders = const {},
@@ -40,8 +41,11 @@ class _Watch extends HiveWatch {
     bool each = false,
     List<String> first = const [],
   }) async {
-    sentModels = memberModels;
-    sentAgents = agents;
+    sentModels = members == null ? memberModels : {
+      for (final member in members)
+        if (member.modelChoice case final choice?) member.agent: choice,
+    };
+    sentAgents = members?.map((member) => member.agent).toList() ?? agents;
     return 'fixture-room';
   }
 }

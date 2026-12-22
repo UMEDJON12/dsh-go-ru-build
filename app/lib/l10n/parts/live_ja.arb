@@ -1,4 +1,5 @@
 {
+  "liveTaskSummary": "タスク {tasks} 件 · チャット {chats} 件",
   "liveThinking": "思考中",
   "liveWorking": "作業中",
   "liveJuggling": "サブエージェントが作業中",

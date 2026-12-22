@@ -927,7 +927,7 @@ class HostAlertTracker {
     _pendingIdle.remove(sessionId);
     if (outcome == null) return;
     if (!_turnsSeen.add('$sessionId@${outcome.seq}')) return;
-    final title = alertTitle(outcome.title ?? info?.title);
+    final title = alertTitle(outcome.title?.trim().isNotEmpty == true ? outcome.title : info?.title);
     final reply = outcome.kind == AlertKind.done ? _flatSnippet(outcome.reply) : null;
     final alert = ChatAlert(
       host: host,

@@ -17,7 +17,13 @@ final agentLiveProvider = FutureProvider.autoDispose<List<AgentLiveSession>>((re
   if (connection == null || !connection.client.canReachAgentBackends) return const [];
   // A turn starting or ending here changes a row.
   ref.watch(agentChatProvider.select((v) => (v.session?.key, v.running)));
-  return (await connection.client.agentBackends(only: const [])).live;
+  final live = (await connection.client.agentBackends(only: const [])).live;
+  // A background session may finish without another event on the selected chat.
+  if (ref.mounted && live.any((s) => s.status == 'running' || s.status == 'requires-action')) {
+    final refresh = Timer(const Duration(seconds: 5), () => ref.invalidateSelf());
+    ref.onDispose(refresh.cancel);
+  }
+  return live;
 });
 
 /// The Host's own limits on sessions; null where it has none to set (an

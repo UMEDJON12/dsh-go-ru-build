@@ -144,6 +144,7 @@
     <string name="pet_wheel_settings">Настройки</string>
     <string name="pet_companion_talk">Поговорить с ней</string>
     <string name="pet_companion_hint">Скажите ей что-нибудь</string>
+    <string name="pet_companion_answer">Ответить ей</string>
     <string name="pet_companion_typing">Она печатает</string>
     <string name="pet_companion_room">В её комнату</string>
     <string name="pet_companion_unwatch">Не смотреть на экран</string>
@@ -360,4 +361,19 @@
     <string name="live_focus_chip_phone">Тел.</string>
     <string name="phone_control_paused_title">Управление телефоном приостановлено</string>
     <string name="companion_widget_bond_level">Уровень близости %1$d из 4</string>
+    <string name="skydive_hud_connecting">Подключение</string>
+    <string name="skydive_hud_reconnecting">Повторное подключение</string>
+    <string name="skydive_hud_reconnect_attempt">Повторное подключение, попытка %1$d из %2$d</string>
+    <string name="skydive_hud_paused">Приостановлено для безопасности</string>
+    <string name="skydive_hud_steps">Действий — %1$d</string>
+    <string name="skydive_hud_waiting">Требуется подтверждение</string>
+    <string name="skydive_hud_confirm">Разрешить Skydive продолжить?</string>
+    <string name="skydive_hud_deny">Отклонить</string>
+    <string name="skydive_hud_allow">Разрешить</string>
+    <string name="skydive_hud_mute">Выключить микрофон</string>
+    <string name="skydive_hud_unmute">Включить микрофон</string>
+    <string name="skydive_hud_clear">Удалить пометки</string>
+    <string name="skydive_hud_reply">Добавить указание</string>
+    <string name="skydive_hud_draft">Введите следующее указание…</string>
+    <string name="skydive_hud_failed">Не удалось отправить. Черновик сохранён.</string>
 </resources>
