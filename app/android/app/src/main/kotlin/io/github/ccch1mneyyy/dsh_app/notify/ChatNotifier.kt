@@ -267,6 +267,7 @@ class ChatNotifier(private val app: Context) {
         entry.sessionId = post.sessionId
         entry.host = post.host
         entry.kind = post.kind
+        entry.backendId = post.backendId
         entry.colorArgb = plan.colorArgb
         if (summaryLine != null) {
             entry.lines.remove(id)
@@ -418,7 +419,8 @@ class ChatNotifier(private val app: Context) {
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_DONE, AppStrings.getForLocale(app, localeOverride, R.string.notify_channel_done), importance).apply {
                 // A resource name stays stable across upgrades, unlike an integer resource id.
-                val tone = Uri.parse("android.resource://${app.packageName}/raw/task_done")
+                val name = app.resources.getResourceEntryName(R.raw.task_done)
+                val tone = Uri.parse("android.resource://${app.packageName}/raw/$name")
                 val muted = previous != null && previous.sound == null
                 setSound(if (muted) null else tone, AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_NOTIFICATION)
@@ -483,6 +485,7 @@ class ChatNotifier(private val app: Context) {
                     kind = entry.kind,
                     eventId = null,
                     requestCode = 31 * tag.hashCode() + SUMMARY_ID,
+                    backendId = entry.backendId,
                 ),
             )
         if (!locked) {
@@ -679,6 +682,7 @@ class ChatNotifier(private val app: Context) {
             var host: String,
             var kind: String,
             var colorArgb: Int,
+            var backendId: String? = null,
             val lines: LinkedHashMap<Int, String> = LinkedHashMap(),
         )
 

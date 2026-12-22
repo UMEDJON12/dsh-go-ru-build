@@ -7,7 +7,7 @@ import '../update/update_config.dart' show updateMirrorOrigin, updateRepo;
 /// constant kept in sync with `pubspec.yaml` (checked by tooling tests). Release builds can
 /// override it with `--dart-define=DSH_APP_VERSION=1.2.0+7`.
 abstract final class AppInfo {
-  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '2.2.0-ru.1+12221624');
+  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '2.2.0-ru.1+12221625');
 
   static const upstreamVersion = '2.2.0';
   static const upstreamRevision = 'c6b58d342e640455e6832816eccff18d4b355525';

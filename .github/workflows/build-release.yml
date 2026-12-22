@@ -83,6 +83,8 @@ jobs:
         run: |
           flutter pub get
           python3 tool/l10n_merge.py
+          python3 tool/check_android_russian_resources.py
+          python3 tool/test_ru_localization_audit.py
           cmp assets/sounds/done.wav android/app/src/main/res/raw/task_done.wav
 
       - uses: actions/upload-artifact@v4
@@ -98,7 +100,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-cjk-extra
           export DSH_TEST_FONT_DIR=/usr/share/fonts/opentype/noto
-          flutter test --no-pub --reporter expanded test/notify/notify_state_test.dart test/notify/alert_host_test.dart test/unified_chat_metadata_test.dart test/hive_access_semantics_test.dart test/agents/logical_conversation_test.dart test/hive/hive_open_files_test.dart test/hive/hive_model_routing_test.dart test/chat/ru5_translation_test.dart test/agents/agent_effort_existing_chat_test.dart
+          flutter test --no-pub --reporter expanded test/agents/agent_switch_test.dart test/chat/reader_regression_test.dart test/notify/notify_state_test.dart test/notify/alert_host_test.dart test/unified_chat_metadata_test.dart test/hive_access_semantics_test.dart test/agents/logical_conversation_test.dart test/hive/hive_open_files_test.dart test/hive/hive_model_routing_test.dart test/chat/ru5_translation_test.dart test/agents/agent_effort_existing_chat_test.dart
 
       - name: Restore signing keys from Secrets
         env:
@@ -176,6 +178,16 @@ jobs:
           version_name=${version%+*}
           grep -F "package: name='com.umedjon.dshgo.ru' versionCode='${version_code}' versionName='${version_name}'" /tmp/badging
           grep -Fx "native-code: 'arm64-v8a'" /tmp/badging
+          python3 -I - "$APK_PATH" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as apk:
+              cue = apk.read('assets/flutter_assets/assets/sounds/done.wav')
+              tones = [f.filename for f in apk.infolist() if f.filename.startswith('res/')
+                       and f.file_size == len(cue) and apk.read(f) == cue]
+              if not tones:
+                  raise SystemExit('Missing or changed notification sound after R8')
+              print('Verified Android notification sound matches Cue.done:', tones)
+          PY
           sha256sum "$APK_PATH"
           "$BT/aapt2" dump badging "$APK_PATH" | grep -E "^(package:|application-label:)"
 

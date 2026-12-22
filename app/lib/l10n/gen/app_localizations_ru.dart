@@ -5981,13 +5981,13 @@ class L10nRu extends L10n {
   String get botsPetSettings => 'Настройки питомца';
 
   @override
-  String get botsPetDeepy => 'Китёнок Deepy';
+  String get botsPetDeepy => 'Люмен';
 
   @override
-  String get botsPetWhaleGirl => 'Девушка-кит';
+  String get botsPetWhaleGirl => 'Орбита';
 
   @override
-  String get botsPetPinkFish => 'Розовая рыбка';
+  String get botsPetPinkFish => 'Бит';
 
   @override
   String get botsPetNone => 'Не показывать';
@@ -5996,7 +5996,7 @@ class L10nRu extends L10n {
   String get botsPets => 'Питомцы';
 
   @override
-  String get botsPetSource => 'Из DSH-TUI';
+  String get botsPetSource => 'Персонажи русской сборки';
 
   @override
   String get botsPetImport => 'Импорт';
@@ -19029,13 +19029,13 @@ class L10nRu extends L10n {
   String get localeSystem => 'Как в системе';
 
   @override
-  String get localeZh => '简体中文';
+  String get localeZh => 'Китайский (упрощённый)';
 
   @override
   String get localeEn => 'English';
 
   @override
-  String get localeJa => '日本語';
+  String get localeJa => 'Японский';
 
   @override
   String get localeRu => 'Русский';
@@ -20075,7 +20075,7 @@ class L10nRu extends L10n {
 
   @override
   String mediaPageOf(int index, int count) {
-    return '$index / $count';
+    return '$index из $count';
   }
 
   @override
@@ -26321,7 +26321,7 @@ class L10nRu extends L10n {
 
   @override
   String pullRequestChecksShort(int passed, int total) {
-    return 'CI $passed/$total';
+    return 'Проверки: $passed из $total';
   }
 
   @override

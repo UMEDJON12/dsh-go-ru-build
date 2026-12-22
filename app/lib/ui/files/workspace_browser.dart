@@ -787,13 +787,15 @@ class WorkspaceEntryRow extends StatelessWidget {
       onTap: onTap,
     );
     if (onLongPress == null) return row;
-    return _WorkspaceRowMenu(onOpenMenu: onLongPress!, child: row);
+    return _WorkspaceRowMenu(onOpenMenu: onLongPress!, separateButton: onMenuButton != null, child: row);
   }
 }
 
 /// The screen-reader actions menu must not depend on a physical long press.
 class _WorkspaceRowMenu extends StatelessWidget {
-  const _WorkspaceRowMenu({required this.onOpenMenu, required this.child});
+  const _WorkspaceRowMenu({required this.onOpenMenu, required this.separateButton, required this.child});
+
+  final bool separateButton;
 
   final VoidCallback onOpenMenu;
   final Widget child;
@@ -806,6 +808,11 @@ class _WorkspaceRowMenu extends StatelessWidget {
       onOpenMenu();
     }
 
+    // A plugin action already has its own accessible menu button. Never
+    // merge it into the entry, which has a different primary action.
+    if (separateButton) {
+      return GestureDetector(onLongPress: open, onSecondaryTap: open, excludeFromSemantics: true, child: child);
+    }
     // ListPageRow owns a named button container. Group the menu actions
     // with that node rather than leaving them on an unnamed parent.
     // Workspace entries never carry an independent trailing switch.
@@ -922,6 +929,7 @@ class _SearchSliver extends ConsumerWidget {
             );
             return _WorkspaceRowMenu(
               onOpenMenu: openMenu,
+              separateButton: hasPluginActions,
               child: row,
             );
           },
