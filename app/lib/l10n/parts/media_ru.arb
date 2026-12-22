@@ -20,7 +20,7 @@
   "mediaCount": "{count, plural, one{{count} изображение} few{{count} изображения} many{{count} изображений} other{{count} изображения}}",
   "mediaSeconds": "{seconds} с",
   "mediaImageOf": "Изображение {index} из {count}",
-  "mediaPageOf": "{index} / {count}",
+  "mediaPageOf": "{index} из {count}",
   "mediaErrorPolicyInput": "Описание не прошло проверку контента",
   "mediaErrorPolicyOutput": "Результат не прошёл проверку контента",
   "mediaErrorAuth": "Сервис не авторизован",

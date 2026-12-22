@@ -27,3 +27,5 @@ with zipfile.ZipFile("runtime/out/official-220.apk") as zf:
 PY
 rm -f runtime/out/official-220.apk
 python3 -I tooling/check_runtime_bundle.py arm64
+python3 -I tooling/ru_bridge.py
+python3 -I tooling/check_runtime_bundle.py arm64

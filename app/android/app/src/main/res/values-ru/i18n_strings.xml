@@ -353,4 +353,11 @@
     <string name="background_keep_save_failed">Не удалось сохранить параметр подключения. Проверьте его перед перезапуском приложения.</string>
     <string name="background_viewport_invalid">Неизвестный пресет фоновой области просмотра</string>
     <string name="background_viewport_save_failed">Не удалось сохранить настройки фоновой области просмотра.</string>
+    <string name="pet_ask_mic_start">Начать диктовку</string>
+    <string name="pet_ask_mic_cancel">Отменить диктовку</string>
+    <string name="pet_ask_mic_stop">Завершить диктовку и вставить текст</string>
+    <string name="pet_ask_mic_active">Идёт диктовка. Нажмите ещё раз, чтобы завершить</string>
+    <string name="live_focus_chip_phone">Тел.</string>
+    <string name="phone_control_paused_title">Управление телефоном приостановлено</string>
+    <string name="companion_widget_bond_level">Уровень близости %1$d из 4</string>
 </resources>

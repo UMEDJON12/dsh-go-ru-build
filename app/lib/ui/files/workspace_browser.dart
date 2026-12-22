@@ -764,6 +764,7 @@ class WorkspaceEntryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final dsh = DshColors.of(context);
     final directory = entry.isDirectory;
     final dim = entry.name.startsWith('.') || entry.type == DshWorkspaceEntryType.other;

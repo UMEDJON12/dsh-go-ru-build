@@ -52,17 +52,17 @@ test('an agent asks one on another host, which asks back; the budget goes along 
   const s = await two(t, async ({ host, agent, text, call }) => {
     if (host === 'desk') {
       heard.push(text);
-      const [, id, back] = /^(a\d+) from CLAUDE on \S+ \((claude\/1@\w+)\)/.exec(text);
+      const [, id, back] = /^(a\d+) from CLAUDE on (?:device )?\S+ \((claude\/1@\w+)\)/.exec(text);
       await call('send', { to: back, message: 'which file?' });
-      assert.match(await call('wait'), /CLAUDE on \S+ \(claude\/1@\w+\) answered a\d+:\n\nlogin\.js/);
+      assert.match(await call('wait'), /CLAUDE on (?:device )?\S+ \(claude\/1@\w+\) answered a\d+:\n\nlogin\.js/);
       return `looked at login.js for ${id}`;
     }
     if (/which file/.test(text)) return 'login.js';
-    const who = /- (codex@\w+): CODEX, on \S+: it has its own files/.exec(await call('peers'))[1];
-    assert.match(await call('send', { to: who, message: 'look at the login' }), /a1 is with CODEX on \S+ \(codex@\w+\)/);
+    const who = /- (codex@\w+): CODEX, on (?:device )?\S+: it has its own files/.exec(await call('peers'))[1];
+    assert.match(await call('send', { to: who, message: 'look at the login' }), /a1 is with CODEX on (?:device )?\S+ \(codex@\w+\)/);
     let got = await call('wait');
     if (/which file/.test(got)) { const id = /\n(a\d+) from/.exec(got)[1]; await call('send', { reply_to: id, message: 'login.js' }); got = await call('wait'); }
-    assert.match(got, /CODEX on \S+ \(codex\/1@\w+\) answered a1:\n\nlooked at login\.js/);
+    assert.match(got, /CODEX on (?:device )?\S+ \(codex\/1@\w+\) answered a1:\n\nlooked at login\.js/);
     await assert.rejects(call('read', { from: who }), /on another device; ask it/);
     return `told: ${got.split('\n').at(-1)}`;
   });
@@ -88,7 +88,7 @@ test('a room over two hosts: who is free gets the next task wherever it is, and 
     }
     if (/Every task in/.test(text)) return 'all three are in';
     const id = offered(text); if (!id) return 'PASS';
-    if (host === 'desk') assert.match(text, /on \S+\).*has its own files/);
+    if (host === 'desk') assert.match(text, /on (?:device )?\S+\).*has its own files/);
     if (/"(two|three)"\. Take/.test(text)) assert.match(text, /\n  only [bc]\.js/);
     await call('work', { take: id }); did.push(host);
     return (await call('work', { done: `${agent} did it` })) && 'ok';
@@ -168,7 +168,7 @@ test('a host that comes back as another has forgotten what it was asked', async 
   const again = await stage(t, ['codex'], async () => 'PASS', s.desk.dataRoot, 'n-desk-2');
   join(s.phone, again.node);
   await new Promise(r => setTimeout(r, 400)); await s.settle();
-  assert.match(s.home.sessions.get('claude/1').said.at(-1), /heard: CODEX[^]* could not answer a1: \S+ is out of reach/);
+  assert.match(s.home.sessions.get('claude/1').said.at(-1), /heard: CODEX[^]* could not answer a1: (?:device )?\S+ is out of reach/);
 });
 
 test('room addresses with @node work across send, read, work, and labelOf', async t => {
