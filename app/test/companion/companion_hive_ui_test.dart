@@ -144,7 +144,7 @@ class _RecordingAgentChat extends AgentChatController {
   AgentChatView build() => AgentChatView(backendId: 'claude');
 
   @override
-  Future<void> resume(AgentSessionSummary summary) async {
+  Future<void> resume(AgentSessionSummary summary, {bool prepared = false}) async {
     resumed.add(summary.id);
   }
 }

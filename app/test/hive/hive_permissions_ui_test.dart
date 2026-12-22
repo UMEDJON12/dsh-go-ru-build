@@ -440,7 +440,6 @@ void main() {
             ),
           ),
         ),
-      ),
     );
     await pumpFrames(tester);
 

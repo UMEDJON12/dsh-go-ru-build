@@ -286,9 +286,9 @@ class _TaskRow extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-            if (seat != null) HiveGlyph(seat.agent, name: seat.label, size: 16),
-          ],
+              if (seat != null) HiveGlyph(seat.agent, name: seat.label, size: 16),
+            ],
+          ),
         ),
       ),
     );
