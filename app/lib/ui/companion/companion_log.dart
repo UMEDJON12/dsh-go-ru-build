@@ -1047,7 +1047,7 @@ class _CompanionLogState extends State<CompanionLog> with TickerProviderStateMix
             // Gone before the first words come up through where it was.
             switchOutCurve: Curves.easeInCubic,
             transitionBuilder: companionFade,
-            layoutBuilder: (current, previous) => Stack(fit: StackFit.expand, children: [...previous, ?current]),
+            layoutBuilder: (current, previous) => Stack(fit: StackFit.expand, children: [for (final old in previous) ActiveTransition(active: false, child: old), ?current]),
             child: KeyedSubtree(
               key: ValueKey(rows.isEmpty),
               child: _list(context, rows, padding: EdgeInsets.fromLTRB(edge, 14, edge, widget.bottomInset + 16)),
@@ -1274,6 +1274,7 @@ class _CompanionLogState extends State<CompanionLog> with TickerProviderStateMix
     // can be moved in it (a finger kept down moves her at once).
     final ball = Semantics(
       button: true,
+      excludeSemantics: true,
       label: _framing ? l10n.companionOrbFrameHint : l10n.companionLogCollapse,
       onTap: _framing ? null : widget.onClose,
       onLongPress: widget.onOrbFrame == null || _framing ? null : _startFraming,

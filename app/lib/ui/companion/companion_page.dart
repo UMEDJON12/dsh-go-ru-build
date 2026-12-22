@@ -84,6 +84,7 @@ import '../common/discard_guard.dart';
 import '../common/empty_view.dart';
 import '../common/fade_in.dart';
 import '../common/reader_icon_button.dart';
+import '../common/active_transition.dart';
 import '../common/sheet_title_bar.dart';
 import '../modes/mode_switch.dart';
 import '../settings/appearance/appearance_page.dart' show AccentDot;
@@ -4990,7 +4991,7 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
         AnimatedSwitcher(
           duration: AppMotion.of(context, AppMotion.slow),
           transitionBuilder: companionFade,
-          layoutBuilder: (child, leaving) => Stack(fit: StackFit.expand, children: [...leaving, ?child]),
+          layoutBuilder: (child, leaving) => Stack(fit: StackFit.expand, children: [for (final old in leaving) ActiveTransition(active: false, child: old), ?child]),
           child: (showStage && !_stageReady) || (_phase == _Phase.setup && _arriving)
               ? const CompanionArriving()
               : null,

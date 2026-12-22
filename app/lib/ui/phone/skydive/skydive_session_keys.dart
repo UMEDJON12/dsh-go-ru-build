@@ -89,7 +89,7 @@ class _MainKeyState extends State<_MainKey> {
               decoration: ShapeDecoration(color: _keyFill(context), shape: const StadiumBorder()),
             ),
           ),
-          AnimatedContainer(
+          ExcludeSemantics(child: AnimatedContainer(
             duration: duration,
             curve: AppMotion.std,
             constraints: const BoxConstraints(minHeight: _keyHeight),
@@ -135,13 +135,13 @@ class _MainKeyState extends State<_MainKey> {
                 ),
               ),
             ),
-          ),
+          )),
           Positioned.fill(
             // Keyed by what it does: a press begun as Start can never land as Stop.
             child: Semantics(
               key: ValueKey(name),
               button: true,
-              enabled: onTap != null,
+              enabled: _guarding == null && onTap != null,
               label: label,
               child: Material(
                 type: MaterialType.transparency,

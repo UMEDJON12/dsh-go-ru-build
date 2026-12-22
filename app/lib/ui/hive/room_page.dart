@@ -18,7 +18,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -149,7 +148,7 @@ class _RoomPageState extends ConsumerState<RoomPage> {
             alignment: AlignmentDirectional.centerStart,
             padding: const EdgeInsets.fromLTRB(20, 2, 20, 6),
             child: Text(
-              l10n.roomAway(room.away.map((seat) => hiveSeatName(seat)).join('、')),
+              l10n.roomAway(room.away.map((seat) => hiveSeatName(seat)).join(l10n.localeName.startsWith('zh') ? '、' : ', ')),
               style: theme.textTheme.labelMedium?.copyWith(color: DshColors.of(context).textTertiary),
             ),
           ),

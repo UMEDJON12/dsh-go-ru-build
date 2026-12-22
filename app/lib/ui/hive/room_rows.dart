@@ -35,6 +35,7 @@ import 'package:dsh_client/dsh_client.dart' show RoomFile, headlineOf;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -255,7 +256,11 @@ class _Block extends StatelessWidget {
       alignment: AlignmentDirectional.centerEnd,
       child: Padding(
         padding: const EdgeInsetsDirectional.only(start: 56),
-        child: HoldLift(
+        child: Semantics(
+          customSemanticsActions: {
+            CustomSemanticsAction(label: context.l10n.hiveAccessCopyMessage): () => _copy(context, text),
+          },
+          child: HoldLift(
           onLongPress: () => _copy(context, text),
           child: DecoratedBox(
             decoration: ShapeDecoration(
@@ -265,6 +270,7 @@ class _Block extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(14, 9, 14, 10),
               child: _Lines(text: text, lead: lead),
+            ),
             ),
           ),
         ),
@@ -429,7 +435,7 @@ class _Who extends StatelessWidget {
         : asks
         ? l10n.roomAsks(_speaker, _hearer)
         : l10n.roomTells(_speaker, _hearer);
-    final names = {_speaker: name, _hearer: to.map((id) => roomCellName(room, model.who(id))).join('、')};
+    final names = {_speaker: name, _hearer: to.map((id) => roomCellName(room, model.who(id))).join(l10n.localeName.startsWith('zh') ? '、' : ', ')};
 
     final style = theme.textTheme.labelLarge!.copyWith(fontSize: bubbles ? 14 : 15, fontWeight: FontWeight.w600);
     final between = you
@@ -704,9 +710,14 @@ class _Spoken extends StatelessWidget {
         ],
       );
     }
-    words = HoldLift(
-      onLongPress: () => _copy(context, event.text),
-      child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: words),
+    words = Semantics(
+      customSemanticsActions: {
+        CustomSemanticsAction(label: context.l10n.hiveAccessCopyMessage): () => _copy(context, event.text),
+      },
+      child: HoldLift(
+        onLongPress: () => _copy(context, event.text),
+        child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: words),
+      ),
     );
     final whole = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

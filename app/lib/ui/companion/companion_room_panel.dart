@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
 import '../common/reader_icon_button.dart';
-import '../common/active_transition.dart';
 import '../common/app_sheet.dart';
 import '../common/pressable.dart';
 import '../settings/settings_widgets.dart';

@@ -70,7 +70,6 @@ jobs:
         run: node --test --test-concurrency=3 --test-reporter=spec runtime/tests/{room-models*,room-files,agent-neighbours,agent-rooms,agent-host-history,agent-host-handoff,agent-peers,agent-permissions-hive,agent-peer-hub,agents-rooms-hardening,native-locale-separators,agent-room-members,agent-host-web-hive,agent-host-desktop-hive,agent-host-dsh-history,hive-delivery,hive-edges,room-conformance}.test.mjs tooling/{agent-effort-resume,antigravity*}.test.mjs
 
   flutter-tests:
-    needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
@@ -137,7 +136,7 @@ jobs:
           retention-days: 2
 
   build-release:
-    needs: flutter-tests
+    needs: [preflight, flutter-tests]
     runs-on: ubuntu-latest
     timeout-minutes: 75
 

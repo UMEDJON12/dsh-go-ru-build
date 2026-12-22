@@ -359,6 +359,8 @@ class CompanionSpeech extends StatelessWidget {
       final color = error ? colors.danger : theme.colorScheme.onSurface;
       shown = Semantics(
         key: const ValueKey('words'),
+        button: onPullBack == null ? null : true,
+        hint: onPullBack == null ? null : context.l10n.companionLogExpand,
         liveRegion: true,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -570,7 +572,12 @@ class CompanionPill extends StatelessWidget {
     if (onTap == null) return Padding(padding: const EdgeInsets.fromLTRB(10, 5, 10, 8), child: line);
     return Align(
       alignment: Alignment.centerLeft,
-      child: Pressable(
+      child: Semantics(
+        button: true,
+        onTap: onTap,
+        label: label,
+        excludeSemantics: true,
+        child: Pressable(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.only(bottom: 8),
@@ -581,6 +588,7 @@ class CompanionPill extends StatelessWidget {
             ),
             child: Padding(padding: const EdgeInsets.fromLTRB(12, 7, 11, 7), child: line),
           ),
+        ),
         ),
       ),
     );
@@ -893,12 +901,13 @@ class CompanionWelcome extends StatelessWidget {
           child: AnimatedSwitcher(
             duration: AppMotion.of(context, AppMotion.standard),
             transitionBuilder: companionFade,
+            layoutBuilder: ActiveTransition.stack,
             child: busy
-                ? const SizedBox(
-                    key: ValueKey('busy'),
+                ? SizedBox(
+                    key: const ValueKey('busy'),
                     height: 50,
                     child: Center(
-                      child: SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.2)),
+                      child: SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.2, semanticsLabel: '$action. ${context.l10n.commonInProgress}')),
                     ),
                   )
                 : SizedBox(

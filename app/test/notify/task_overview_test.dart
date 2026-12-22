@@ -14,7 +14,7 @@ void main() {
   const host = HostRef.local;
   const dsh = UnifiedChatKey(host, null, 'one');
   const codex = UnifiedChatKey(host, 'codex', 'one');
-  const names = NotificationTitles({
+  final names = NotificationTitles({
     dsh: UnifiedChatMetadata(customTitle: 'Перевод'),
     codex: UnifiedChatMetadata(customTitle: 'Проверка'),
   }, []);

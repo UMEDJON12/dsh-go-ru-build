@@ -482,7 +482,12 @@ class _Across extends ConsumerWidget {
       unawaited(ref.read(settingsProvider.notifier).setHiveAcross(next));
     }
 
-    return MergeSemantics(
+    return Semantics(
+      label: l10n.hiveAcross,
+      hint: l10n.hiveAcrossAbout,
+      toggled: on,
+      onTap: () => change(!on),
+      excludeSemantics: true,
       child: Material(
         color: theme.colorScheme.onSurface.withValues(alpha: 0.045),
         shape: AppShape.card,

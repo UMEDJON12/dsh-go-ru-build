@@ -13,6 +13,7 @@ import 'package:flutter/scheduler.dart';
 import '../../state/hive_state.dart';
 import '../../state/hosts_state.dart';
 import '../common/smooth_size.dart';
+import '../common/active_transition.dart';
 import '../shell/page_frame.dart';
 import '../theme/theme.dart';
 import 'hive_bits.dart';
@@ -161,7 +162,7 @@ class _HivePanelState extends State<HivePanel> with TickerProviderStateMixin {
       bottom: foot,
       child: IgnorePointer(
         ignoring: !_open,
-        child: AnimatedBuilder(
+        child: ActiveTransition(active: _open, child: AnimatedBuilder(
           animation: Listenable.merge([_here, _down]),
           builder: (context, child) {
             final here = _here.value;
@@ -203,7 +204,7 @@ class _HivePanelState extends State<HivePanel> with TickerProviderStateMixin {
                       // As tall as what it is about now; what it was about only fades.
                       layoutBuilder: (current, previous) => Stack(
                         children: [
-                          for (final each in previous) Positioned(left: 0, right: 0, top: 0, child: each),
+                          for (final each in previous) Positioned(left: 0, right: 0, top: 0, child: ActiveTransition(active: false, child: each)),
                           ?current,
                         ],
                       ),
@@ -214,7 +215,7 @@ class _HivePanelState extends State<HivePanel> with TickerProviderStateMixin {
               ),
             ),
           ),
-        ),
+        )),
       ),
     );
   }
