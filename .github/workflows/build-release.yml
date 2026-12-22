@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (e.g. v2.1.2-ru.4)'
+        description: 'Release tag (e.g. v2.2.0-ru.1)'
         required: true
-        default: 'v2.1.2-ru.4'
+        default: 'v2.2.0-ru.1'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -75,45 +75,30 @@ jobs:
           echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
           echo "BT=$SDK_ROOT/build-tools/36.0.0" >> "$GITHUB_ENV"
 
-      - name: Extract v2.1.2 runtime bundle from official APK
-        run: |
-          set -euo pipefail
-          mkdir -p runtime/out/arm64-v8a/assets/runtime runtime/out/arm64-v8a/jniLibs/arm64-v8a
-          curl -fsSL --retry 3 https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.2/dsh-go-2.1.2-arm64.apk -o /tmp/dsh-go-2.1.2-arm64.apk
-          python3 - <<'PY'
-          import zipfile, shutil
-          from pathlib import Path
-          out = Path("runtime/out/arm64-v8a")
-          jni_names = {"libproot.so", "libproot-loader.so", "libtalloc.so", "libandroid-shmem.so"}
-          with zipfile.ZipFile("/tmp/dsh-go-2.1.2-arm64.apk") as zf:
-              for info in zf.infolist():
-                  if info.is_dir(): continue
-                  if info.filename.startswith("assets/runtime/"):
-                      rel = info.filename[len("assets/runtime/"):]
-                      dest = out / "assets" / "runtime" / rel
-                      dest.parent.mkdir(parents=True, exist_ok=True)
-                      with zf.open(info) as src, dest.open("wb") as dst:
-                          shutil.copyfileobj(src, dst)
-                  elif info.filename.startswith("lib/arm64-v8a/"):
-                      name = Path(info.filename).name
-                      if name in jni_names:
-                          dest = out / "jniLibs" / "arm64-v8a" / name
-                          dest.parent.mkdir(parents=True, exist_ok=True)
-                          with zf.open(info) as src, dest.open("wb") as dst:
-                              shutil.copyfileobj(src, dst)
-          PY
-          rm -f /tmp/dsh-go-2.1.2-arm64.apk
-          python3 -I tooling/check_runtime_bundle.py arm64
+      - name: Verify and extract official v2.2.0 runtime
+        run: bash tooling/ru-runtime-220.sh
 
-      - name: Check model pickers and live notification routing
+      - name: Generate and validate localizations
         working-directory: app
         run: |
           flutter pub get
-          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings lib/notify/live_activity.dart lib/notify/notify_channel.dart lib/state/live_activity_state.dart lib/state/agent_backend_state.dart lib/state/notify_state.dart lib/state/sessions_state.dart lib/ui/notify/chat_alert_host.dart lib/ui/chat/agent/agent_model_sheet.dart lib/ui/chat/model_sheet.dart lib/ui/remote/agent_settings_page.dart lib/ui/providers/antigravity_page.dart
+          python3 tool/l10n_merge.py
+          cmp assets/sounds/done.wav android/app/src/main/res/raw/task_done.wav
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutter-localizations
+          path: app/lib/l10n/gen/*.dart
+          retention-days: 3
+
+      - name: Analyze merged application and check upgrade, accessibility and notification routing
+        working-directory: app
+        run: |
+          dart analyze --no-fatal-warnings lib > /tmp/analyze.log 2>&1 || { grep 'error -' /tmp/analyze.log | head -60; exit 1; }
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-cjk-extra
           export DSH_TEST_FONT_DIR=/usr/share/fonts/opentype/noto
-          flutter test --no-pub test/notify/alert_host_test.dart test/agents/agent_effort_existing_chat_test.dart --plain-name 'live tap'
+          flutter test --no-pub --reporter expanded test/notify/notify_state_test.dart test/notify/alert_host_test.dart test/unified_chat_metadata_test.dart test/hive_access_semantics_test.dart test/agents/logical_conversation_test.dart test/hive/hive_open_files_test.dart test/hive/hive_model_routing_test.dart test/chat/ru5_translation_test.dart test/agents/agent_effort_existing_chat_test.dart
 
       - name: Restore signing keys from Secrets
         env:
@@ -130,25 +115,68 @@ jobs:
           echo "$DSH_CERT_DER_B64" | base64 -d > signing-private/release-certificate.der
           echo "$DSH_RELEASE_PASSWORD_B64" | base64 -d > signing-private/release-password.txt
 
+      - name: Prepare private source and signing backup
+        if: ${{ inputs.publish_private_release }}
+        env:
+          VERSION: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          VERSION=${VERSION#v}
+          umask 077
+          [[ "$VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ ]]
+          dir="$RUNNER_TEMP/private-backup"
+          mkdir -m 700 "$dir"
+          archive="$dir/DSH-Go-RU-$VERSION-Full-Source-PRIVATE.zip"
+          # Only committed source at the build SHA plus explicitly listed signing files.
+          git archive --format=zip -o "$archive" "$GITHUB_SHA" -- . \
+            ':(exclude,glob)**/.gradle/**' \
+            ':(exclude,glob)**/.dart_tool/**' ':(exclude,glob)**/.cache/**'
+          python3 -I - "$archive" <<'PY'
+          import os, sys, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(sys.argv[1], "a") as backup:
+              for path in map(Path, ['signing-private/DSH-Go-RU-release.p12', 'signing-private/certificate.sha256', 'signing-private/release-certificate.der', 'signing-private/release-password.txt']):
+                  if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+                      raise SystemExit("Missing or invalid signing file")
+                  backup.write(path)
+          PY
+          unzip -tq "$archive"
+          mkdir "$RUNNER_TEMP/restored"
+          unzip -q "$archive" -d "$RUNNER_TEMP/restored"
+          echo "RESTORED=$RUNNER_TEMP/restored" >> "$GITHUB_ENV"
+          mv runtime/out "$RUNNER_TEMP/restored/runtime/out"
+          (cd "$RUNNER_TEMP/restored/app" && flutter pub get && flutter gen-l10n)
+
+
       - name: Build release APK
         run: |
           set -euo pipefail
+          cd "${RESTORED:-$GITHUB_WORKSPACE}"
           # Flutter forwards Gradle system properties, including the equivalent of --build-cache.
           export GRADLE_OPTS="-Dorg.gradle.caching=true -Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
           version=$(awk '/^version:/ {print $2; exit}' app/pubspec.yaml)
-          bash tooling/build-apk.sh -f arm64 --build-number "${version##*+}" --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation
+          bash tooling/build-apk.sh -f arm64 --build-number "${version##*+}" --ru --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation
 
       - name: Verify APK (apksigner, aapt2)
         run: |
           set -euo pipefail
-          APK_PATH="app/build/app/outputs/flutter-apk/app-arm64-release.apk"
+          cd "${RESTORED:-$GITHUB_WORKSPACE}"
+          APK_PATH="$PWD/app/build/app/outputs/flutter-apk/app-arm64-release.apk"
           if ! test -s "$APK_PATH"; then
-            APK_PATH=$(find app/build/app/outputs -type f -iname "*release*.apk" -print -quit)
+            APK_PATH=$(find "$PWD/app/build/app/outputs" -type f -iname "*release*.apk" -print -quit)
           fi
           test -s "$APK_PATH"
           echo "Found APK: $APK_PATH"
           echo "APK_PATH=$APK_PATH" >> "$GITHUB_ENV"
-          "$BT/apksigner" verify --print-certs "$APK_PATH"
+          "$BT/apksigner" verify --print-certs "$APK_PATH" | tee /tmp/apk-cert
+          grep -q 'certificate SHA-256 digest: 6fee8859f34c878f0d951a724f60791695c9345097aa75ac59f6e75b891be6b2' /tmp/apk-cert
+          "$BT/aapt2" dump badging "$APK_PATH" > /tmp/badging
+          version=$(awk '/^version:/ {print $2; exit}' app/pubspec.yaml)
+          version_code=${version##*+}
+          version_name=${version%+*}
+          grep -F "package: name='com.umedjon.dshgo.ru' versionCode='${version_code}' versionName='${version_name}'" /tmp/badging
+          grep -Fx "native-code: 'arm64-v8a'" /tmp/badging
+          sha256sum "$APK_PATH"
           "$BT/aapt2" dump badging "$APK_PATH" | grep -E "^(package:|application-label:)"
 
       - name: Package public release from tracked sources and verified APK
@@ -169,31 +197,6 @@ jobs:
           VERSION_NAME=$(awk '/^version:/ {split($2,v,"+"); print v[1]; exit}' app/pubspec.yaml)
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION_NAME" >> "$GITHUB_OUTPUT"
-
-      - name: Prepare private source and signing backup
-        if: ${{ inputs.publish_private_release }}
-        env:
-          VERSION: ${{ steps.verify.outputs.version }}
-        run: |
-          set -euo pipefail
-          umask 077
-          [[ "$VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ ]]
-          dir="$RUNNER_TEMP/private-backup"
-          mkdir -m 700 "$dir"
-          archive="$dir/DSH-Go-RU-$VERSION-Full-Source-PRIVATE.zip"
-          # Only committed source at the build SHA plus explicitly listed signing files.
-          git archive --format=zip -o "$archive" "$GITHUB_SHA" -- . \
-            ':(exclude,glob)**/build/**' ':(exclude,glob)**/.gradle/**' \
-            ':(exclude,glob)**/.dart_tool/**' ':(exclude,glob)**/.cache/**'
-          python3 -I - "$archive" <<'PY'
-          import os, sys, zipfile
-          from pathlib import Path
-          with zipfile.ZipFile(sys.argv[1], "a") as backup:
-              for path in map(Path, ['signing-private/DSH-Go-RU-release.p12', 'signing-private/certificate.sha256', 'signing-private/release-certificate.der', 'signing-private/release-password.txt']):
-                  if path.is_symlink() or not path.is_file() or not path.stat().st_size:
-                      raise SystemExit("Missing or invalid signing file")
-                  backup.write(path)
-          PY
 
       - name: Upload only to the private backup repository
         if: ${{ inputs.publish_private_release }}
@@ -222,7 +225,7 @@ jobs:
 
       - name: Remove signing files and private backup
         if: always()
-        run: rm -rf -- "$RUNNER_TEMP/private-backup" signing-private
+        run: rm -rf -- "$RUNNER_TEMP/private-backup" "$RUNNER_TEMP/restored/signing-private" signing-private
 
       - name: Prepare unpublished APK and review draft
         if: ${{ inputs.publish_private_release }}

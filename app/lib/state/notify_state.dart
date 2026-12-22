@@ -6,6 +6,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/l10n.dart';
 import '../notify/chat_alerts.dart';
 import '../notify/answer_native_request.dart';
 import '../notify/notify_channel.dart';
@@ -204,7 +205,7 @@ class CallChat extends Notifier<ChatTarget?> {
 final viewedChatProvider = Provider<ChatTarget?>((ref) {
   if (!ref.watch(appForegroundProvider)) return null;
   if (ref.watch(callChatProvider) case final call?) return call;
-  if (!ref.watch(chatOnScreenProvider)) return null;
+  if (!ref.watch(chatOnScreenProvider) || ref.watch(activeAgentBackendProvider) != null) return null;
   final session = ref.watch(currentSessionProvider);
   if (session == null) return null;
   return (host: ref.watch(activeHostProvider), sessionId: session);
@@ -235,6 +236,7 @@ AlertDelivery deliveryFor(
   required bool foreground,
   ChatTarget? viewed,
   bool petOnScreen = false,
+  bool androidCompletion = false,
 }) {
   if (!prefs.allows(alert.kind)) return AlertDelivery.none;
   // A user-initiated Stop already happened in front of the person; keep
@@ -243,6 +245,9 @@ AlertDelivery deliveryFor(
   // A lifecycle listener may still see the last foreground viewed target.
   if (!foreground) return AlertDelivery.system;
   if (isViewedChat(viewed, alert.host, alert.sessionId)) return AlertDelivery.none;
+  if (androidCompletion && alert.turnEndKind == 'completed' && alert.kind == AlertKind.done) {
+    return AlertDelivery.system;
+  }
   return petOnScreen ? AlertDelivery.pet : AlertDelivery.banner;
 }
 
@@ -354,6 +359,32 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
       }
       _trackers.clear();
     });
+    if (ref.read(operatingSystemProvider) == 'android') {
+      // Snapshot scalar values. AgentTranscript itself is mutated in place.
+      ref.listen(agentChatProvider.select((v) => (
+        backend: v.backendId, id: v.sessionId, conversation: v.conversation,
+        running: v.running, start: v.turns.lastOrNull?.startSeq,
+        reason: v.turns.lastOrNull?.endReason?.kind,
+      )), (before, after) {
+        final id = after.id;
+        if (before == null || id == null || id.isEmpty || before.id != id ||
+            before.backend != after.backend || before.conversation != after.conversation ||
+            before.start != after.start || !before.running || after.running || after.reason != 'completed') return;
+        final view = ref.read(agentChatProvider);
+        if (view.loading || view.opening || view.pending != null ||
+            view.questions.isNotEmpty || view.approvals.isNotEmpty ||
+            !ref.read(notifyPrefsProvider).allows(AlertKind.done)) return;
+        if (ref.read(appForegroundProvider) && !ref.read(appInactiveProvider) &&
+            ref.read(chatOnScreenProvider) && ref.read(activeAgentBackendProvider) == after.backend) return;
+        final host = ref.read(activeHostProvider);
+        unawaited(_channel.show(NotifyPost(
+          group: notifyGroup(host, '${after.backend}:$id'), key: turnKey,
+          host: host, sessionId: id, backendId: after.backend, kind: AlertKind.done.name,
+          attention: false, title: alertTitle(view.title), text: appL10n.stateAlertTurnDone,
+          publicText: AlertKind.done.publicText, reAlert: true,
+        )));
+      });
+    }
     // Watching the phone task from the start, wherever alerts are (web mode too), so the turn
     // that drove the phone is known when it ends (_onAlert).
     ref.listen(phoneTurnEndProvider, (_, _) {});
@@ -889,10 +920,12 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
     if (!alert.kind.attention && ref.read(companionSessionFilterProvider)(alert.host, alert.sessionId)) return;
     final prefs = ref.read(notifyPrefsProvider);
     final foreground = ref.read(appForegroundProvider);
+    final android = ref.read(operatingSystemProvider) == 'android';
     final delivery = deliveryFor(
       alert,
+      androidCompletion: android,
       prefs: prefs,
-      foreground: foreground,
+      foreground: foreground && !(android && alert.turnEndKind == 'completed' && ref.read(appInactiveProvider)),
       viewed: ref.read(viewedChatProvider),
       petOnScreen: ref.read(petOnScreenProvider),
     );

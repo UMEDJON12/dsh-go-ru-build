@@ -107,6 +107,21 @@ void main() {
   });
   tearDown(() => SharedPreferencesAsyncPlatform.instance = previous);
 
+  test('2.1.2-ru.4 v1 metadata survives upgrade and reopening', () async {
+    const fixture = '[{"hostKind":"local","hostId":"local","engine":"codex","sessionId":"s",'
+        '"customTitle":"Проект","isPinned":true,"pinnedAt":1797700000000}]';
+    await SharedPreferencesAsync().setString('unified_chat_metadata.v1', fixture);
+    for (var i = 0; i < 2; i++) {
+      final container = open();
+      final rows = await container.read(unifiedChatMetadataProvider.future);
+      final row = rows[UnifiedChatKey(HostRef.local, 'codex', 's')]!;
+      expect(row.titleFor('auto'), 'Проект');
+      expect(row.isPinned, isTrue);
+      expect(row.pinnedAt?.millisecondsSinceEpoch, 1797700000000);
+      container.dispose();
+    }
+  });
+
   test('isolates engines, host kinds and host IDs, and persists across provider restart', () async {
     final first = open();
     final controls = first.read(unifiedChatMetadataProvider.notifier);

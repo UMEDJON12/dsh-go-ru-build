@@ -212,7 +212,7 @@ class _MentionTile extends StatelessWidget {
                       SizedBox(
                         width: 32,
                         child: Icon(
-                          item.subagent ? AppIcons.subagents : MentionChip.iconFor(item.kind),
+                          item.icon ?? (item.subagent ? AppIcons.subagents : MentionChip.iconFor(item.kind)),
                           size: 20,
                           color: colors.onSurfaceVariant,
                         ),

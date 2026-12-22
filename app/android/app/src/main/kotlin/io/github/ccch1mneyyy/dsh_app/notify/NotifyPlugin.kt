@@ -121,6 +121,7 @@ class NotifyPlugin :
                         sessionId = sessionId,
                         host = call.argument<String>("host") ?: "",
                         kind = call.argument<String>("kind") ?: "",
+                        backendId = call.argument<String>("backendId"),
                         eventId = call.argument<String>("eventId"),
                         canApprove = call.argument<Boolean>("canApprove") == true,
                         fullText = call.argument<String>("fullText"),

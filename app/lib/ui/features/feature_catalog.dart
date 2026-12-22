@@ -4,7 +4,7 @@
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show PluginBundle;
+import 'package:dsh_client/dsh_client.dart' show DshGoPanel, PluginBundle;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +12,7 @@ import '../../desktop/dsh_presence.dart' show dshPresenceProvider;
 import '../../l10n/engine_display.dart';
 import '../../l10n/l10n.dart';
 import '../../plugins/native/native_icons.dart';
+import '../../plugins/native/native_model.dart' show NativeCanvas;
 import '../../plugins/native/native_state.dart';
 import '../../plugins/seams/seams.dart';
 import '../../state/agent_backend_state.dart' show activeAgentBackendProvider;
@@ -31,6 +32,7 @@ import '../files/files_page.dart';
 import '../forum/forum_home_page.dart';
 import '../phone/phone_control_screen.dart';
 import '../phone/system_actions_page.dart';
+import '../plugins/native/native_taps.dart' show openNativeCanvas;
 import '../plugins/plugin_detail_sheet.dart';
 import '../plugins/plugins_screen.dart';
 import '../plugins/seats/plugin_seat_page.dart';
@@ -548,7 +550,11 @@ final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref)
   if (!ref.watch(dshFeaturesAvailableProvider)) return _withoutDsh(sections);
   final plan = ref.watch(seatPlanProvider(const SeatRequest(slot: Slots.main, placement: SeatPlacement.page)));
   final items = plan.visible;
-  if (items.isEmpty) return sections;
+  final canvases = [
+    for (final c in ref.watch(nativeCanvasesProvider('dsh')))
+      if (c.placement.contains(DshGoPanel.features)) c,
+  ];
+  if (items.isEmpty && canvases.isEmpty) return sections;
   final bundles = ref.watch(installedPluginsProvider.select((s) => s.value));
   final inventory = ref.watch(seatInventoryProvider);
   final panels = [
@@ -560,6 +566,8 @@ final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref)
         // A native panel's plugin may have declared a title of its own.
         owner: item.mode == SeatMode.native ? ref.watch(nativePluginTitleProvider(item.occupant.package)) : null,
       ),
+    for (final canvas in canvases)
+      pluginCanvasFeature(canvas, owner: ref.watch(nativePluginTitleProvider(canvas.package))),
   ];
   return [
     for (final section in sections)
@@ -595,5 +603,23 @@ FeatureItem pluginPanelFeature(SeatItem item, {List<PluginBundle>? bundles, Seat
     requiresDsh: true,
     native: item.mode == SeatMode.webLink ? null : (_) => PluginSeatPage(title: title, request: page),
     web: item.mode == SeatMode.webLink ? seatWebTarget(o, bundle: bundle) : null,
+  );
+}
+
+/// One offline plugin canvas as a 全部功能 entry (`placement: "features"`).
+FeatureItem pluginCanvasFeature(NativeCanvas canvas, {String? owner}) {
+  final by = owner ?? canvas.package;
+  final named = by.trim().isNotEmpty && by != canvas.package && by != canvas.title;
+  return FeatureItem.localized(
+    id: 'plugin-canvas:${canvas.package}#${canvas.id}',
+    title: (_) => canvas.title,
+    summary: (l10n) => named ? by : l10n.plugslotsSurfaceCanvases,
+    icon: nativeIcon(canvas.icon) ?? AppIcons.browser,
+    requiresDsh: true,
+    action: (context, ref, sessionId) {
+      final plugin = ref.read(nativeContributionsProvider).plugin(canvas.package);
+      if (plugin == null) return null;
+      return openNativeCanvas(context, ref, plugin, canvas, sessionId: sessionId);
+    },
   );
 }

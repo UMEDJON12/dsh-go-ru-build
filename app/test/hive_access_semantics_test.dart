@@ -50,6 +50,8 @@ void main() {
     final each = find.bySemanticsLabel(l10n.hiveHowEach);
     expect(first, findsOneWidget);
     expect(each, findsOneWidget);
+    expect(tester.getSemantics(each).getSemanticsData().hasFlag(ui.SemanticsFlag.isButton), isTrue);
+    expect(tester.getSemantics(each).getSemanticsData().hasFlag(ui.SemanticsFlag.isSelected), isFalse);
     expect(tester.getSemantics(first).getSemanticsData().hasFlag(ui.SemanticsFlag.isButton), isTrue);
     expect(tester.getSemantics(first).getSemanticsData().hasFlag(ui.SemanticsFlag.isSelected), isTrue);
     expect(tester.getSemantics(each).getSemanticsData().hasAction(ui.SemanticsAction.tap), isTrue);

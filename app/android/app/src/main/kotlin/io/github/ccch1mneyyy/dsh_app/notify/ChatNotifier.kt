@@ -11,6 +11,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -45,7 +46,8 @@ internal fun computeAlertDelivery(
     val channelId = when {
         attention -> ChatNotifier.CHANNEL_ATTENTION
         failed -> ChatNotifier.CHANNEL_FAILED
-        else -> ChatNotifier.CHANNEL_DONE
+        kind == "done" -> ChatNotifier.CHANNEL_DONE
+        else -> ChatNotifier.CHANNEL_OTHER
     }
     val onlyAlertOnce = isReveal || processing || !reAlert
     // Cancel existing (tag, id) before posting when re-alerting across a channel change
@@ -141,6 +143,7 @@ class ChatNotifier(private val app: Context) {
         val fullText: String? = null,
         /** True for fresh alerts (rings/vibrates/heads-up even if key matches); false for reconnect re-announcements. */
         val reAlert: Boolean = true,
+        val backendId: String? = null,
     )
 
     private val nm = app.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -404,8 +407,22 @@ class ChatNotifier(private val app: Context) {
         // "一轮结束" channel goes, and the heads-up one lives under a new id.
         nm.deleteNotificationChannel(LEGACY_CHANNEL_DONE)
         nm.createNotificationChannelGroup(NotificationChannelGroup(GROUP_ID, AppStrings.getForLocale(app, localeOverride, R.string.notify_group_chats)))
+        val previous = nm.getNotificationChannel(CHANNEL_OTHER)
+        val importance = previous?.importance ?: NotificationManager.IMPORTANCE_HIGH
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_DONE, AppStrings.getForLocale(app, localeOverride, R.string.notify_channel_done), NotificationManager.IMPORTANCE_HIGH).apply {
+            NotificationChannel(CHANNEL_OTHER, AppStrings.getForLocale(app, localeOverride, R.string.overlay_stopped), NotificationManager.IMPORTANCE_HIGH).apply {
+                group = GROUP_ID
+                lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+            },
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_DONE, AppStrings.getForLocale(app, localeOverride, R.string.notify_channel_done), importance).apply {
+                // A resource name stays stable across upgrades, unlike an integer resource id.
+                val tone = Uri.parse("android.resource://${app.packageName}/raw/task_done")
+                val muted = previous != null && previous.sound == null
+                setSound(if (muted) null else tone, AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
                 description = AppStrings.getForLocale(app, localeOverride, R.string.notify_channel_done_description)
                 group = GROUP_ID
                 lockscreenVisibility = Notification.VISIBILITY_PRIVATE
@@ -488,7 +505,7 @@ class ChatNotifier(private val app: Context) {
     }
 
     private fun openIntent(post: Post, tag: String, id: Int): PendingIntent =
-        sessionIntent(post.sessionId, post.host, post.kind, post.eventId, 31 * tag.hashCode() + id)
+        sessionIntent(post.sessionId, post.host, post.kind, post.eventId, 31 * tag.hashCode() + id, post.backendId)
 
     /**
      * A tap that opens [sessionId] on [host], the way a chat notification's does (it carries the
@@ -636,7 +653,8 @@ class ChatNotifier(private val app: Context) {
     }
 
     companion object {
-        const val CHANNEL_DONE = "dsh-chat-done-2"
+        const val CHANNEL_DONE = "dsh-chat-done-3"
+        internal const val CHANNEL_OTHER = "dsh-chat-done-2"
         const val CHANNEL_FAILED = "dsh-chat-failed"
         private const val LEGACY_CHANNEL_DONE = "dsh-chat-done"
         const val CHANNEL_ATTENTION = "dsh-chat-attention"

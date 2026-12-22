@@ -80,6 +80,7 @@ class NotifyPost {
     this.fullText,
     this.requestToken,
     this.reAlert,
+    this.backendId,
   });
 
   /// One per conversation: `<host>|<sessionId>` (see [notifyGroup]).
@@ -106,6 +107,7 @@ class NotifyPost {
   /// True for fresh alerts (or omitted: native defaults to true); false ONLY
   /// for silent reconnect re-announcements that refresh an existing card.
   final bool? reAlert;
+  final String? backendId;
 
   Map<String, Object?> toMap({bool ohos = false}) => {
     'group': group,
@@ -122,6 +124,7 @@ class NotifyPost {
     'fullText': ?fullText,
     if (ohos && requestToken != null) 'requestToken': requestToken,
     'reAlert': ?reAlert,
+    'backendId': ?backendId,
   };
 }
 
@@ -143,7 +146,7 @@ class NotifyTap {
       sessionId: session,
       kind: kind is String ? kind : null,
       eventId: event is String ? event : null,
-      backendId: kind == 'live' && backend is String && backend.isNotEmpty ? backend : null,
+      backendId: (kind == 'live' || kind == 'done') && backend is String && backend.isNotEmpty ? backend : null,
     );
   }
 

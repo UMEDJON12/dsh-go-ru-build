@@ -44,6 +44,22 @@ void main() {
     const prefs = NotifyPrefs();
     final done = _alert('s1', AlertKind.done);
 
+    test('Android completion alerts only outside the viewed chat and respects mute', () {
+      const complete = ChatAlert(host: HostRef.local, sessionId: 's1', kind: AlertKind.done,
+          key: turnKey, title: 'Chat', text: 'Done', turnEndKind: 'completed');
+      AlertDelivery send(String id, {bool enabled = true}) => deliveryFor(complete,
+          prefs: NotifyPrefs(done: enabled), foreground: true, androidCompletion: true,
+          petOnScreen: true, viewed: (host: HostRef.local, sessionId: id));
+      expect(send('s2'), AlertDelivery.system);
+      expect(send('s1'), AlertDelivery.none);
+      expect(send('s2', enabled: false), AlertDelivery.none);
+      for (final backend in ['codex', 'acp:agy']) {
+        final post = NotifyPost(group: 'g', key: turnKey, attention: false, title: 't', text: 'd',
+            publicText: 'Done', sessionId: 's1', host: HostRef.local, kind: 'done', backendId: backend);
+        expect(NotifyTap.fromMap(post.toMap())?.backendId, backend);
+      }
+    });
+
     test('background → system, foreground → banner', () {
       expect(deliveryFor(done, prefs: prefs, foreground: false), AlertDelivery.system);
       expect(deliveryFor(done, prefs: prefs, foreground: true), AlertDelivery.banner);

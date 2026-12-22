@@ -14,6 +14,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
+import '../../plugins/native/native_model.dart' show NativeSurface;
+import '../../plugins/native/native_state.dart' show nativeFilesActionsProvider;
 import '../../state/artifact_files.dart';
 import '../../state/artifacts.dart';
 import '../../state/workspace_state.dart';
@@ -30,6 +32,8 @@ import '../common/list_page_row.dart';
 import '../common/search_capsule.dart';
 import '../common/unfocused_editing_actions.dart';
 import '../features/feature_kit.dart' show QuietSpinner;
+import '../plugins/native/native_context_actions.dart'
+    show NativeContextActionGroups, filterNativeActionsForPath, nativeRelativeWorkspacePath;
 import '../session/workspace_files.dart' show FilePreviewPage, formatBytes;
 import '../settings/settings_widgets.dart' show SettingsTile;
 import '../theme/app_icons.dart';
@@ -88,6 +92,7 @@ class WorkspaceBrowser extends ConsumerStatefulWidget {
     required this.sessionId,
     required this.builder,
     this.initialPath = '',
+    this.backend = 'dsh',
     this.header,
     this.handleBack = false,
     this.now,
@@ -98,6 +103,9 @@ class WorkspaceBrowser extends ConsumerStatefulWidget {
 
   /// Folder to start in, relative to the workspace root.
   final String initialPath;
+
+  /// Active backend for filtering `files.actions` (`'dsh'` or an external agent id).
+  final String backend;
 
   /// Extra slivers above the search field, for the folder at [rel].
   final List<Widget> Function(String rel)? header;
@@ -205,7 +213,9 @@ class _WorkspaceBrowserState extends ConsumerState<WorkspaceBrowser> with Single
       ref,
       sessionId: widget.sessionId,
       path: workspaceHostPath(root, rel),
+      relativePath: rel,
       bytes: bytes,
+      backend: widget.backend,
     );
   }
 
@@ -217,6 +227,8 @@ class _WorkspaceBrowserState extends ConsumerState<WorkspaceBrowser> with Single
       sessionId: widget.sessionId,
       name: rel.isEmpty ? appL10n.botsWorkspace : rel.split('/').last,
       path: workspaceHostPath(root, rel),
+      relativePath: rel,
+      backend: widget.backend,
     );
     if (open == true && mounted) _go(rel);
   }
@@ -247,6 +259,7 @@ class _WorkspaceBrowserState extends ConsumerState<WorkspaceBrowser> with Single
       else if (_searching)
         _SearchSliver(
           sessionId: sessionId,
+          backend: widget.backend,
           query: _query,
           root: root,
           onFolder: _go,
@@ -263,6 +276,7 @@ class _WorkspaceBrowserState extends ConsumerState<WorkspaceBrowser> with Single
           sliver: _FolderSliver(
             key: ValueKey(_rel),
             sessionId: sessionId,
+            backend: widget.backend,
             rel: _rel,
             root: root,
             seen: _seen.putIfAbsent(_rel, FolderArrivals.new),
@@ -555,6 +569,7 @@ class _FolderSliver extends ConsumerWidget {
   const _FolderSliver({
     super.key,
     required this.sessionId,
+    required this.backend,
     required this.rel,
     required this.root,
     required this.seen,
@@ -567,6 +582,7 @@ class _FolderSliver extends ConsumerWidget {
   });
 
   final String sessionId;
+  final String backend;
   final String rel;
   final String? root;
   final FolderArrivals seen;
@@ -613,13 +629,23 @@ class _FolderSliver extends ConsumerWidget {
     final files = entries.length - folders;
     final clock = now();
     final local = ref.watch(artifactFilesProvider.select((f) => f.isLocal));
+    final fileActions = ref.watch(nativeFilesActionsProvider(backend));
     return SliverMainAxisGroup(
       slivers: [
         WorkspaceCardSliver(
           count: entries.length,
           itemBuilder: (context, i) {
             final entry = entries[i];
-            final hostPath = workspaceHostPath(root, workspaceChild(rel, entry.name));
+            final childRel = workspaceChild(rel, entry.name);
+            final hostPath = workspaceHostPath(root, childRel);
+            final hasPluginActions =
+                entry.type != DshWorkspaceEntryType.other &&
+                filterNativeActionsForPath(fileActions, childRel, isDirectory: entry.isDirectory).isNotEmpty;
+            final menuCallback = switch (entry.type) {
+              DshWorkspaceEntryType.directory => () => onFolderMenu(entry.name),
+              DshWorkspaceEntryType.file => () => onFileMenu(entry.name, entry.size),
+              DshWorkspaceEntryType.other => null,
+            };
             final row = WorkspaceEntryRow(
               entry: entry,
               sessionId: sessionId,
@@ -631,11 +657,9 @@ class _FolderSliver extends ConsumerWidget {
                 DshWorkspaceEntryType.file => () => onFile(entry.name, entry.size),
                 DshWorkspaceEntryType.other => null,
               },
-              onLongPress: switch (entry.type) {
-                DshWorkspaceEntryType.directory => () => onFolderMenu(entry.name),
-                DshWorkspaceEntryType.file => () => onFileMenu(entry.name, entry.size),
-                DshWorkspaceEntryType.other => null,
-              },
+              onLongPress: menuCallback,
+              onMenuButton: hasPluginActions ? menuCallback : null,
+              menuButtonKey: hasPluginActions ? ValueKey('workspace-file-actions|$childRel') : null,
             );
             return _Entrance(key: ValueKey(entry.name), index: i, arrived: seen.arrivedAt(entry.name), child: row);
           },
@@ -723,6 +747,8 @@ class WorkspaceEntryRow extends StatelessWidget {
     this.modified,
     this.onTap,
     this.onLongPress,
+    this.onMenuButton,
+    this.menuButtonKey,
   });
 
   final DshWorkspaceEntry entry;
@@ -732,6 +758,8 @@ class WorkspaceEntryRow extends StatelessWidget {
   final DateTime now;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
+  final VoidCallback? onMenuButton;
+  final Key? menuButtonKey;
 
   @override
   Widget build(BuildContext context) {
@@ -751,6 +779,10 @@ class WorkspaceEntryRow extends StatelessWidget {
       titleStyle: dim ? theme.textTheme.bodyLarge?.copyWith(fontSize: 15, height: 1.4, color: dsh.textTertiary) : null,
       subtitle: subtitle == null || subtitle.isEmpty ? null : subtitle,
       chevron: directory,
+      trailing: onMenuButton == null
+          ? null
+          : _RowMoreButton(key: menuButtonKey, tooltip: l10n.plugslotsFilesActions, onPressed: onMenuButton!),
+      trailingSemanticLabel: onMenuButton == null ? null : l10n.plugslotsFilesActions,
       onTap: onTap,
     );
     if (onLongPress == null) return row;
@@ -781,7 +813,29 @@ class _WorkspaceRowMenu extends StatelessWidget {
         onLongPress: open,
         onLongPressHint: label,
         customSemanticsActions: {CustomSemanticsAction(label: label): open},
-        child: GestureDetector(onLongPress: open, excludeFromSemantics: true, child: child),
+        child: GestureDetector(onLongPress: open, onSecondaryTap: open, excludeFromSemantics: true, child: child),
+      ),
+    );
+  }
+}
+
+class _RowMoreButton extends StatelessWidget {
+  const _RowMoreButton({super.key, required this.tooltip, required this.onPressed});
+
+  final String tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: InkResponse(
+        onTap: onPressed,
+        radius: 18,
+        child: SizedBox.square(
+          dimension: 32,
+          child: Icon(AppIcons.more, size: 18, color: DshColors.of(context).textTertiary),
+        ),
       ),
     );
   }
@@ -792,6 +846,7 @@ class _WorkspaceRowMenu extends StatelessWidget {
 class _SearchSliver extends ConsumerWidget {
   const _SearchSliver({
     required this.sessionId,
+    required this.backend,
     required this.query,
     required this.root,
     required this.onFolder,
@@ -801,6 +856,7 @@ class _SearchSliver extends ConsumerWidget {
   });
 
   final String sessionId;
+  final String backend;
   final String query;
   final String? root;
   final ValueChanged<String> onFolder;
@@ -836,6 +892,7 @@ class _SearchSliver extends ConsumerWidget {
       );
     }
     final dsh = DshColors.of(context);
+    final fileActions = ref.watch(nativeFilesActionsProvider(backend));
     return SliverMainAxisGroup(
       slivers: [
         const SliverToBoxAdapter(child: SizedBox(height: 12)),
@@ -843,16 +900,27 @@ class _SearchSliver extends ConsumerWidget {
           count: list.length,
           itemBuilder: (context, i) {
             final hit = list[i];
+            final hasPluginActions =
+                filterNativeActionsForPath(fileActions, hit.path, isDirectory: hit.isDirectory).isNotEmpty;
+            void openMenu() => hit.isDirectory ? onFolderMenu(hit.path) : onFileMenu(hit.path, null);
             final row = ListPageRow(
               leading: FileGlyph(name: hit.name, directory: hit.isDirectory),
               title: hit.name,
               subtitle: hit.parent.isEmpty ? l10n.botsWorkspace : hit.parent,
               subtitleColor: dsh.textTertiary,
               chevron: hit.isDirectory,
+              trailing: hasPluginActions
+                  ? _RowMoreButton(
+                      key: ValueKey('workspace-file-actions|${hit.path}'),
+                      tooltip: l10n.plugslotsFilesActions,
+                      onPressed: openMenu,
+                    )
+                  : null,
+              trailingSemanticLabel: hasPluginActions ? l10n.plugslotsFilesActions : null,
               onTap: hit.isDirectory ? () => onFolder(hit.path) : () => onFile(hit.path, null),
             );
             return _WorkspaceRowMenu(
-              onOpenMenu: () => hit.isDirectory ? onFolderMenu(hit.path) : onFileMenu(hit.path, null),
+              onOpenMenu: openMenu,
               child: row,
             );
           },
@@ -865,21 +933,33 @@ class _SearchSliver extends ConsumerWidget {
 // ── Menus ───────────────────────────────────────────────────────────────────
 
 /// Long press on a file: preview, open (with…), share, save to the phone,
-/// copy the path. [path] is what the Host knows the file by.
+/// copy the path. [path] is what the Host knows the file by; [relativePath]
+/// is the workspace-relative path forwarded in plugin `files.actions` scopes.
 Future<void> showWorkspaceFileMenu(
   BuildContext context,
   WidgetRef ref, {
   required String sessionId,
   required String path,
+  String? relativePath,
   int? bytes,
+  String backend = 'dsh',
 }) async {
   final files = ref.read(artifactFilesProvider);
+  final rel = relativePath ?? nativeRelativeWorkspacePath(ref.read(workspaceRootProvider(sessionId)), path);
   final artifact = Artifact(path: path, origin: ArtifactOrigin.linked, turn: 0, bytes: bytes);
   final action = await showArtifactMenu(
     context,
     artifact: artifact,
     canFetch: files.canFetch,
     officeToPdf: files.canConvertOffice,
+    extraBuilder: (sheet) => NativeContextActionGroups(
+      surface: NativeSurface.filesActions,
+      scope: DshGoScope(sessionId: sessionId, path: rel, backend: backend),
+      pathForFilter: rel,
+      hostContext: context,
+      hostRef: ref,
+      onBeforeRun: () => Navigator.pop(sheet),
+    ),
   );
   if (action == null || !context.mounted) return;
   await runArtifactAction(context, ref, sessionId: sessionId, artifact: artifact, action: action);
@@ -892,62 +972,77 @@ Future<bool?> showWorkspaceFolderMenu(
   required String sessionId,
   required String name,
   required String path,
+  String? relativePath,
+  String backend = 'dsh',
 }) {
+  final rel = relativePath ?? nativeRelativeWorkspacePath(ref.read(workspaceRootProvider(sessionId)), path);
   Feel.tick();
   return showAppSheet<bool>(
     context,
+    isScrollControlled: true,
     builder: (sheet) {
       final theme = Theme.of(sheet);
       final dsh = DshColors.of(sheet);
       return SafeArea(
         top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(
+                      path,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppType.mono(size: 12, height: 1.4, color: dsh.textTertiary),
+                    ),
+                  ],
+                ),
+              ),
+              SheetGroup(
                 children: [
-                  Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 4),
-                  Text(
-                    path,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppType.mono(size: 12, height: 1.4, color: dsh.textTertiary),
+                  SettingsTile(
+                    icon: AppIcons.folderOpen,
+                    tinted: false,
+                    title: context.l10n.commonOpen,
+                    chevron: false,
+                    onTap: () => Navigator.pop(sheet, true),
+                  ),
+                  SettingsTile(
+                    icon: AppIcons.copy,
+                    tinted: false,
+                    title: context.l10n.botsCopyPath,
+                    chevron: false,
+                    onTap: () {
+                      Navigator.pop(sheet);
+                      unawaited(
+                        resolveWorkspacePath(ref, sessionId, path).then((full) {
+                          if (context.mounted) return copyPath(context, full);
+                        }),
+                      );
+                    },
                   ),
                 ],
               ),
-            ),
-            SheetGroup(
-              children: [
-                SettingsTile(
-                  icon: AppIcons.folderOpen,
-                  tinted: false,
-                  title: context.l10n.commonOpen,
-                  chevron: false,
-                  onTap: () => Navigator.pop(sheet, true),
-                ),
-                SettingsTile(
-                  icon: AppIcons.copy,
-                  tinted: false,
-                  title: context.l10n.botsCopyPath,
-                  chevron: false,
-                  onTap: () {
-                    Navigator.pop(sheet);
-                    unawaited(
-                      resolveWorkspacePath(ref, sessionId, path).then((full) {
-                        if (context.mounted) return copyPath(context, full);
-                      }),
-                    );
-                  },
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-          ],
+              NativeContextActionGroups(
+                surface: NativeSurface.filesActions,
+                scope: DshGoScope(sessionId: sessionId, path: rel, backend: backend),
+                pathForFilter: rel,
+                isDirectory: true,
+                hostContext: context,
+                hostRef: ref,
+                onBeforeRun: () => Navigator.pop(sheet),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
         ),
       );
     },
