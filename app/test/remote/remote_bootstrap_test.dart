@@ -374,9 +374,11 @@ dsh() {
 
     for (final failingPs in [false, true]) {
       test('legacy node-like unrelated process survives (ps fails: $failingPs)', () async {
-        final sleep = Process.runSync('sh', ['-c', 'command -v sleep']).stdout.toString().trim();
-        final alias = Link('${bin.path}/node-unrelated')..createSync(sleep);
-        final other = await Process.start(alias.path, ['30']);
+        // A multicall coreutils binary dispatches by argv[0] and exits immediately
+        // when symlinked as node-unrelated. Use a real, idle Node process.
+        final node = Process.runSync('sh', ['-c', 'command -v node']).stdout.toString().trim();
+        final alias = Link('${bin.path}/node-unrelated')..createSync(node);
+        final other = await Process.start(alias.path, ['-e', 'setTimeout(() => {}, 30000)']);
         addTearDown(other.kill);
         if (failingPs) {
           final ps = File('${bin.path}/ps')..writeAsStringSync('#!/bin/sh\nexit 1\n');

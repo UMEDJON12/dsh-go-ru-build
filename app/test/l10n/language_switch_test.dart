@@ -117,8 +117,7 @@ void main() {
     await pump(tester);
     expect(find.text('ctx 取消'), findsOneWidget);
 
-    await tester.tap(find.text('Русский'));
-    await tester.pumpAndSettle();
+    await choose(tester, AppLanguage.ru);
     expect(find.text('ctx Отмена'), findsOneWidget);
     expect(find.text('plain Отмена'), findsOneWidget);
     expect(find.text('Язык'), findsOneWidget);

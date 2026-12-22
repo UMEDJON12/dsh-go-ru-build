@@ -206,6 +206,8 @@ void main() {
         ),
       ),
     );
+    await tester.tap(find.byKey(const ValueKey('settings-language')));
+    await tester.pumpAndSettle();
     expect(find.text('Русский'), findsOneWidget);
     await tester.tap(find.text('Русский'));
     await tester.pumpAndSettle();

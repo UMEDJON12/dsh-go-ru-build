@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
+import '../theme/app_icons.dart';
 
 /// One independent participant setting. Keys never pass through localization;
 /// labels come from the agent catalog.
@@ -74,7 +75,7 @@ class _HiveModelFieldState extends State<HiveModelField> {
                       title: Text(entry.value),
                       selected: entry.key == current,
                       onTap: () => Navigator.of(dialogContext).pop((id: entry.key)),
-                      trailing: entry.key == current ? const ExcludeSemantics(child: Icon(Icons.check)) : null,
+                      trailing: entry.key == current ? const ExcludeSemantics(child: Icon(AppIcons.selected)) : null,
                     ),
                   ),
               ],
@@ -102,7 +103,7 @@ class _HiveModelFieldState extends State<HiveModelField> {
       child: Row(
         children: [
           Expanded(child: Text(l10n.hiveSeatModelDisplay(caption, value))),
-          if (editable) const Icon(Icons.unfold_more, size: 18),
+          if (editable) const Icon(AppIcons.expand, size: 18),
         ],
       ),
     );

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../diagnostics/secret_mask.dart';
+import '../../theme/app_icons.dart';
 import '../../../l10n/l10n.dart';
 import '../../../state/logical_conversation.dart';
 import '../../../state/unified_chat_metadata.dart';
@@ -71,7 +72,7 @@ class LogicalHistoryButton extends ConsumerWidget {
     final l10n = context.l10n;
     return IconButton(
       tooltip: l10n.logicalHistoryArchive,
-      icon: const Icon(Icons.history),
+      icon: const Icon(AppIcons.history),
       onPressed: () => showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(

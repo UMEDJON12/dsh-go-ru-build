@@ -274,8 +274,8 @@ final activeHostHasNativeDshProvider = Provider<bool>((ref) {
 /// agents or is still connecting (avoiding a cold-start DSH flash).
 final activeAgentBackendProvider = Provider<String?>((ref) {
   final choice = ref.watch(agentBackendChoiceProvider);
-  final connection = ref.watch(agentBackendsConnectionProvider);
   if (choice != null) {
+    final connection = ref.watch(agentBackendsConnectionProvider);
     if (connection == null) return choice;
     return connection.client.canReachAgentBackends ? choice : null;
   }
@@ -283,6 +283,7 @@ final activeAgentBackendProvider = Provider<String?>((ref) {
   if (host.kind != HostKind.ssh) return null;
   final agentsOnly = ref.watch(hostsProvider.select((s) => s.sshById(host.id)?.dshMode == SshDshMode.none));
   if (!agentsOnly) return null;
+  final connection = ref.watch(agentBackendsConnectionProvider);
   if (connection != null && !connection.client.canReachAgentBackends) return null;
   final backends = ref.watch(agentBackendsProvider.select((s) => s.value?.backends));
   if (backends != null) {

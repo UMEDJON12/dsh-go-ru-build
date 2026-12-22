@@ -229,7 +229,7 @@ void main() {
     expect(find.text('已保存登录令牌（留空保持不变）'), findsOneWidget);
 
     // Tapping the Show eye button must never reveal the stored password.
-    final showBtn = find.byTooltip('显示');
+    final showBtn = find.byTooltip('显示: 密码');
     await tester.ensureVisible(showBtn);
     await tester.tap(showBtn);
     await tester.pumpAndSettle();

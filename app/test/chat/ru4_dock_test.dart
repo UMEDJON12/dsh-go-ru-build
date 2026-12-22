@@ -28,7 +28,7 @@ import 'support/sample_chat.dart';
 
 const _task = 'Проверить разметку';
 const _goal = 'Собрать приложение';
-const _permission = 'Разрешения для этого чата: Полный доступ';
+const _permission = 'Разрешения чата: Полный доступ';
 
 Future<FakeChatController> _open(WidgetTester tester, {bool auto = false}) async {
   usePhoneView(tester);
@@ -121,7 +121,7 @@ void main() {
     final folded = _deck(tester);
     final id = folded.id;
     expect(folded.label, startsWith('Пишет ответ'));
-    expect(folded.label, contains('В работе: $_task'));
+    expect(folded.label, contains('Сейчас: $_task'));
     expect(folded.label, contains(_goal));
     expect(folded.label, contains('0:43'));
     expect(folded.label, contains('Прогресс 3/4'));

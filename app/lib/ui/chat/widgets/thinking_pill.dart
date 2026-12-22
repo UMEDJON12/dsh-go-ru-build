@@ -170,9 +170,9 @@ class _ThinkingPillState extends State<ThinkingPill> {
         ),
         const SizedBox(width: StreamRow.gap),
         // 标签直接换字,不做淡入淡出:两个词叠在同一个位置上闪一下更乱。
-        // Allocate the full label slot: a short title must not pull the
-        // expand arrow into the middle of the row.
-        Expanded(
+        // Let a short label hug the separator. The preview or spacer fills
+        // the remainder, keeping the disclosure arrow on the trailing edge.
+        Flexible(
           flex: translated ? 3 : 2,
           child: FittedBox(
             fit: BoxFit.scaleDown,

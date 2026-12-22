@@ -17,6 +17,7 @@ import 'plugin_namespace_copy_zh.dart';
 /// Page titles of namespaces (the generated form's fallback title).
 Map<String, String> get namespaceTitles => <String, String>{
   if (AppLocale.isChinese) ...pluginNamespaceTitlesZh,
+  if (AppLocale.isRussian) ...pluginNamespaceTitlesRu,
   'subagent': appL10n.engineSubagentTitle,
   'subagent-model-selection-settings': appL10n.engineSubagentModelsTitle,
   'agent-loop': appL10n.engineAgentLoopTitle,
@@ -60,6 +61,7 @@ final _russianPluginFields = <String, Map<String, FieldCopy>>{
 /// Copy by namespace, then by dotted field path.
 Map<String, Map<String, FieldCopy>> get namespaceCopy => <String, Map<String, FieldCopy>>{
   if (AppLocale.isChinese) ...pluginNamespaceCopyZh,
+  if (AppLocale.isRussian) ..._russianPluginFields,
   'subagent': {
     'maxDepth': FieldCopy(
       label: appL10n.engineSubagentMaxDepth,

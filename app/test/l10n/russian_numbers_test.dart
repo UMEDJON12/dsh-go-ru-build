@@ -24,7 +24,7 @@ void main() {
     expect(ru.engineFieldItemCount(25), '25 элементов');
     expect(ru.engineFieldByteCount(101), '101 байт');
     expect(ru.engineProviderAddModels(21), 'Добавить 21 модель');
-    expect(ru.companionNoticesToday(0, 21), 'Сегодня пришло: 0 · она говорила 21 раз');
+    expect(ru.companionNoticesToday(0, 21), 'Сегодня пришло 0 · она отозвалась 21 раз');
     expect(ru.chatHeaderJobs(31), '31 фоновая задача');
     expect(ru.viewReplayHoursMinutes(21, 31), '21 ч 31 мин');
     expect(ru.hubGroupAi, 'ИИ');

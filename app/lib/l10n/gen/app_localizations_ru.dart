@@ -33869,7 +33869,7 @@ class L10nRu extends L10n {
   String get stateProviderAnthropic => 'Совместимый с Anthropic';
 
   @override
-  String get stateProviderUrlRequired => 'Введите Base URL';
+  String get stateProviderUrlRequired => 'Введите URL сервиса';
 
   @override
   String get stateProviderUrlInvalid => 'Укажите полный URL, начинающийся с http:// или https://';

@@ -1614,14 +1614,21 @@ class ThemePack {
   ThemePack sanitizeContrast() => sanitizeThemePackContrast(this);
 
   String displayName([String? languageCode]) {
+    if (languageCode == 'ru' && identical(this, builtInById(id))) {
+      return switch (id) {
+        'paper' => 'Бумага и чернила',
+        'bamboo-celadon' => 'Бамбук и селадон',
+        'terminal-noir' => 'Тёмный терминал',
+        'sakura-card' => 'Цветущая сакура',
+        'amber-cafe' => 'Янтарное кафе',
+        _ => titleEn ?? name,
+      };
+    }
     if (languageCode != null && !languageCode.startsWith('zh') && titleEn != null && titleEn!.trim().isNotEmpty) {
       return titleEn!.trim();
     }
     if (languageCode != null && languageCode.startsWith('zh') && titleZh != null && titleZh!.trim().isNotEmpty) {
       return titleZh!.trim();
-    }
-    if (titleEn != null && titleEn!.trim().isNotEmpty) {
-      return titleEn!.trim();
     }
     return name;
   }

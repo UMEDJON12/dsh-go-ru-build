@@ -213,8 +213,8 @@ void main() {
   testWidgets('Русская форма объясняет превышение лимита, не озвучивая источник ошибки', (tester) async {
     final rig = _Rig(language: const Locale('ru'));
     await rig.pump(tester);
-    await rig.tap(tester, 'Импортировать из файла');
-    const reason = 'Файл слишком большой для приватного ключа';
+    await rig.tap(tester, 'Импорт из файла');
+    const reason = 'Файл слишком большой для закрытого ключа';
     rig.picker.result.completeError(const FormatException(reason, 'synthetic private contents', 0));
     await tester.pumpAndSettle();
     expect(find.text(reason), findsOneWidget);
@@ -227,10 +227,10 @@ void main() {
   testWidgets('При неизвестной ошибке выбора файла есть русская подсказка, а не содержимое исключения', (tester) async {
     final rig = _Rig(language: const Locale('ru'));
     await rig.pump(tester);
-    await rig.tap(tester, 'Импортировать из файла');
+    await rig.tap(tester, 'Импорт из файла');
     rig.picker.result.completeError(const FormatException('synthetic private contents'));
     await tester.pumpAndSettle();
-    expect(find.text('Не удалось прочитать файл. Выберите его заново.'), findsOneWidget);
+    expect(find.text('Не удалось прочитать файл — выберите его снова.'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('synthetic private contents|UNKNOWN')), findsNothing);
     expect(tester.takeException(), isNull);
   });

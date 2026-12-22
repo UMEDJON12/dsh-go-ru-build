@@ -557,7 +557,7 @@ class _UnifiedSessionTileState extends State<UnifiedSessionTile> {
             child: SizedBox.square(
               dimension: 48,
               child: widget.onOpenActions != null
-                  ? IconButton(tooltip: actionLabel, icon: const Icon(Icons.more_vert), onPressed: hold)
+                  ? IconButton(tooltip: actionLabel, icon: const Icon(AppIcons.more), onPressed: hold)
                   : PopupMenuButton<UnifiedDrawerAction>(
                       key: _menu,
                       tooltip: actionLabel,

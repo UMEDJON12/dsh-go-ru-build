@@ -9486,7 +9486,7 @@
   "statePluginConnectFirst": "Подключитесь для установки плагинов",
   "stateProviderOpenAi": "Совместимый с OpenAI",
   "stateProviderAnthropic": "Совместимый с Anthropic",
-  "stateProviderUrlRequired": "Введите Base URL",
+  "stateProviderUrlRequired": "Введите URL сервиса",
   "stateProviderUrlInvalid": "Укажите полный URL, начинающийся с http:// или https://",
   "stateProviderUrlSuffix": "Уберите часть после ? или #",
   "stateProviderKeyRequired": "Введите API-ключ",

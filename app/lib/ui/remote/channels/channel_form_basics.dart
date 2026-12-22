@@ -17,6 +17,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../common/reader_icon_button.dart';
 import '../../../state/model_channels_state.dart';
 import '../../common/capsule_chip.dart';
 import '../../providers/provider_widgets.dart';
@@ -198,7 +199,8 @@ class ChannelBasicsSection extends StatelessWidget {
                     ),
                   ),
                 FormFieldBlock(
-                  label: 'API Key',
+                  label: l10n.mediaSettingsApiKey,
+                  labelEditable: true,
                   error: keyError,
                   helper: isNew
                       ? l10n.agentApiKeyStaysOnHost
@@ -207,7 +209,9 @@ class ChannelBasicsSection extends StatelessWidget {
                       : l10n.modelChannelKeyKeep(keyTail?.isNotEmpty == true ? '…$keyTail' : '••••'),
                   trailing: FormSmallButton(label: l10n.commonPaste, onPressed: enabled ? onPaste : null),
                   child: StatefulBuilder(
-                    builder: (context, setLocal) => TextField(
+                    builder: (context, setLocal) => Semantics(
+                      label: l10n.mediaSettingsApiKey,
+                      child: TextField(
                       key: const ValueKey('channel-key'),
                       controller: draft.key,
                       enabled: enabled,
@@ -218,10 +222,11 @@ class ChannelBasicsSection extends StatelessWidget {
                       decoration: InputDecoration(
                         hintText: 'sk-…',
                         error: keyError == null ? null : const SizedBox.shrink(),
-                        suffixIcon: IconButton(
-                          tooltip: draft.key.masked ? l10n.engineFieldShow : l10n.commonHide,
+                        suffixIcon: readerIconButton(
+                          tooltip: '${draft.key.masked ? l10n.engineFieldShow : l10n.commonHide}: ${l10n.mediaSettingsApiKey}',
                           icon: Icon(draft.key.masked ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                           onPressed: () => setLocal(() => draft.key.masked = !draft.key.masked),
+                        ),
                         ),
                       ),
                     ),

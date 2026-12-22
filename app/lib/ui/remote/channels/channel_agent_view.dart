@@ -157,6 +157,7 @@ class _ChannelAgentViewState extends ConsumerState<ChannelAgentView> {
                 index: index,
                 child: ChannelRow(
                   channel: channel,
+                  multiple: _target.many,
                   selected: _target.many ? channel.uses.contains(_backend) : current == channel.id,
                   busy: _busy == channel.id,
                   translated: channelTranslatesFor(_target, channel),

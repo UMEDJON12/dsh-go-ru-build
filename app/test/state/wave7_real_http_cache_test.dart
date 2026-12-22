@@ -89,7 +89,8 @@ class _HttpLists {
       });
       return;
     }
-    final body = jsonDecode(await utf8.decoder.bind(request).join()) as Map;
+    final payload = await utf8.decoder.bind(request).join();
+    final body = payload.isEmpty ? const {} : jsonDecode(payload) as Map;
     if (body['method'] is! String) {
       request.response.statusCode = 404;
       await request.response.close();

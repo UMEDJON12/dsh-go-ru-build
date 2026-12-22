@@ -471,6 +471,7 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
     if (!mounted) return;
     if (text != null && text.trim().isNotEmpty) {
       setState(() {
+        _privateKey.masked = true;
         _privateKey.text = text.trim();
         _errors = {..._errors}..remove(_F.key);
       });
@@ -504,7 +505,8 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
       return;
     }
     setState(() {
-      _privateKey.text = text!.trim();
+      _privateKey.masked = true;
+        _privateKey.text = text!.trim();
       _errors = {..._errors}..remove(_F.key);
     });
     messenger?.showBriefNotice(l10n.remotePrivateKeyImported);
@@ -634,7 +636,11 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
                           PillSegment(SshAuthMethod.privateKey, l10n.remotePrivateKey),
                         ],
                         selected: _auth,
-                        onChanged: (v) => setState(() => _auth = v),
+                        onChanged: (v) => setState(() {
+                          _obscure = true;
+                          _privateKey.masked = true;
+                          _auth = v;
+                        }),
                       ),
                     ),
                     if (_auth == SshAuthMethod.password)
@@ -712,7 +718,9 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
                                   ),
                                 ),
                               ),
-                            TextField(
+                            Semantics(
+                              label: l10n.remotePrivateKey,
+                              child: TextField(
                               controller: _privateKey,
                               minLines: 3,
                               maxLines: 6,
@@ -726,6 +734,12 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
                                 hintText: '-----BEGIN OPENSSH PRIVATE KEY-----\n…',
                                 hintStyle: AppType.mono(size: 12, color: colors.textTertiary, height: 1.45),
                                 error: _errors[_F.key] == null ? null : const SizedBox.shrink(),
+                                suffixIcon: readerIconButton(
+                                  tooltip: '${_privateKey.masked ? l10n.remoteShow : l10n.commonHide}: ${l10n.remotePrivateKey}',
+                                  icon: Icon(_privateKey.masked ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                                  onPressed: () => setState(() => _privateKey.masked = !_privateKey.masked),
+                                ),
+                              ),
                               ),
                             ),
                           ],

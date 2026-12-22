@@ -121,6 +121,10 @@ void main() {
       return true;
     });
     expect(find.text('允许'), findsNothing);
+    expect(find.text('允许此类'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('hive-ask-more')));
+    await tester.pumpAndSettle();
+    expect(find.text('允许'), findsNothing);
     expect(find.text('允许此类'), findsOneWidget);
     expect(answered, isEmpty);
   });

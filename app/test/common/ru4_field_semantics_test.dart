@@ -106,7 +106,7 @@ void main() {
     await tester.scrollUntilVisible(row, 240, scrollable: find.byType(Scrollable).first);
     await Scrollable.ensureVisible(tester.element(row), alignment: 0.5);
     await tester.pumpAndSettle();
-    final labels = ['Маленький, 14', 'Стандартный, 15', 'Большой, 16', 'Очень большой, 18'];
+    final labels = ['Маленький, 14', 'Обычный, 15', 'Крупный, 16', 'Очень крупный, 18'];
     final marks = ['S', 'M', 'L', 'XL'];
     for (final (i, label) in labels.indexed) {
       expect(find.descendant(of: row, matching: find.text(marks[i])), findsOneWidget);
@@ -122,7 +122,7 @@ void main() {
     }
     await tester.pumpAndSettle();
     final selected = tester.semantics.simulatedAccessibilityTraversal().singleWhere(
-      (n) => n.label == 'Размер текста, Очень большой, 18',
+      (n) => n.label == 'Размер текста, Очень крупный, 18',
     );
     expect(selected.getSemanticsData().flagsCollection.isSelected, ui.Tristate.isTrue);
     final prefs = await SharedPreferences.getInstance();

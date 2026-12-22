@@ -385,7 +385,10 @@ class _CompanionLogGripState extends State<CompanionLogGrip> {
   Widget build(BuildContext context) => Semantics(
     button: true,
     label: widget.label,
+    onTap: widget.onUp,
+    onDismiss: widget.onDown,
     child: GestureDetector(
+      excludeFromSemantics: true,
       behavior: HitTestBehavior.opaque,
       onTap: widget.onUp,
       onVerticalDragStart: (_) => _travel = 0,

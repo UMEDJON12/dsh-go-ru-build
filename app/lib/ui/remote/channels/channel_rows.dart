@@ -99,6 +99,7 @@ class ChannelRow extends StatelessWidget {
     required this.busy,
     required this.onSelect,
     required this.onMore,
+    this.multiple = false,
     this.actions = true,
     this.translated = false,
     this.probe,
@@ -111,6 +112,7 @@ class ChannelRow extends StatelessWidget {
   final VoidCallback? onMore;
 
   /// Whether the ⋯ is there at all (the quick sheet only switches).
+  final bool multiple;
   final bool actions;
 
   /// Reached through the gateway translating the agent's protocol.
@@ -124,10 +126,15 @@ class ChannelRow extends StatelessWidget {
     final l10n = context.l10n;
     final colors = DshColors.of(context);
     return Semantics(
-      selected: selected,
+      container: true,
+      button: multiple ? null : true,
+      selected: multiple ? null : selected,
+      inMutuallyExclusiveGroup: multiple ? null : true,
+      toggled: multiple ? selected : null,
+      enabled: onSelect != null,
       child: ListPageRow(
         key: ValueKey('channel-row-${channel.id}'),
-        leading: Monogram(channel.name),
+        leading: ExcludeSemantics(child: Monogram(channel.name)),
         title: channel.name,
         badge: ChannelTags([
           ChannelTag(channelTransportLabel(l10n, channel.transport)),

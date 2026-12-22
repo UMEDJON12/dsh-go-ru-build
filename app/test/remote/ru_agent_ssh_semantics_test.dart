@@ -181,7 +181,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final node = _node(tester, 'Тестовый канал, sample-model');
+      final node = _node(tester, RegExp('Тестовый канал'));
       final data = node.getSemanticsData();
       if (backend == 'claude') {
         expect(data.flagsCollection.isSelected, ui.Tristate.isTrue);

@@ -81,7 +81,7 @@ void main() {
     final initial = _editor(tester);
     // Material merges the placeholder Text into the field's label; some
     // framework versions instead use the hint channel.
-    expect('${initial.label} ${initial.hint}', contains('Напишите DSH'));
+    expect('${initial.label} ${initial.hint}', contains(appL10n.chatComposerHint));
     expect(initial.getSemanticsData().hasAction(ui.SemanticsAction.paste), isTrue);
     final id = initial.id;
     final textField = tester.widget<TextField>(_field);

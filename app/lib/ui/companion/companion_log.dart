@@ -315,7 +315,13 @@ class _CompanionLogState extends State<CompanionLog> with TickerProviderStateMix
   int _frameFingers = 0;
 
   bool get _veil => widget.layout == CompanionLogLayout.page;
-  bool get _full => widget.layout == CompanionLogLayout.full;
+  bool _expandedHere = false;
+  bool get _full => widget.layout == CompanionLogLayout.full || _expandedHere;
+
+  void _setExpanded(bool value) {
+    setState(() => _expandedHere = value);
+    _settle();
+  }
 
   @override
   void initState() {
@@ -342,6 +348,7 @@ class _CompanionLogState extends State<CompanionLog> with TickerProviderStateMix
   @override
   void didUpdateWidget(CompanionLog old) {
     super.didUpdateWidget(old);
+    if (widget.layout != old.layout || widget.onExpand != null) _expandedHere = false;
     if (!_frameMoving && widget.orbFrame != old.orbFrame) _frameLast = widget.orbFrame;
     if (widget.activity == CompanionActivity.thinking && old.activity != CompanionActivity.thinking) {
       _asked = old.activity == CompanionActivity.speaking ? 0 : old.entries.length;
@@ -1176,7 +1183,7 @@ class _CompanionLogState extends State<CompanionLog> with TickerProviderStateMix
                           ignoring: _full,
                           child: CompanionLogGrip(
                             label: context.l10n.companionLogExpand,
-                            onUp: widget.onExpand ?? () {},
+                            onUp: widget.onExpand ?? () => _setExpanded(true),
                             onDown: widget.onClose,
                           ),
                         ),
@@ -1253,11 +1260,15 @@ class _CompanionLogState extends State<CompanionLog> with TickerProviderStateMix
           ),
           CompanionKey(
             icon: AppIcons.keyDown,
-            label: widget.onShrink == null ? l10n.companionLogCollapse : l10n.companionLogHalf,
+            label: widget.onShrink == null && !_expandedHere ? l10n.companionLogCollapse : l10n.companionLogHalf,
             width: keyWidth,
             onTap: () {
               _frameEnd();
-              (widget.onShrink ?? widget.onClose)();
+              if (_expandedHere) {
+                _setExpanded(false);
+              } else {
+                (widget.onShrink ?? widget.onClose)();
+              }
             },
           ),
         ],

@@ -139,6 +139,8 @@ class _HiveTimelineState extends State<HiveTimeline> with TickerProviderStateMix
                 }
 
                 return Semantics(
+                  container: true,
+                  excludeSemantics: true,
                   slider: true,
                   label: l10n.hiveLastHour,
                   value: hiveAgo(l10n, head ?? now, now),
@@ -223,7 +225,7 @@ class _HiveTimelineState extends State<HiveTimeline> with TickerProviderStateMix
             children: [
               _Word(
                 shown: head == null,
-                child: Text(l10n.hiveLastHour, style: quiet),
+                child: ExcludeSemantics(child: Text(l10n.hiveLastHour, style: quiet)),
               ),
               _Word(
                 shown: head != null,
