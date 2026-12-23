@@ -15,6 +15,7 @@ import android.text.TextWatcher
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.View
 import android.view.WindowInsets
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.inputmethod.EditorInfo
@@ -163,6 +164,11 @@ internal interface AskSurface {
 
     /** [problem]: nothing can be sent now; [sending]: a send is on its way. Null leaves it as it is. */
     fun setState(problem: Boolean? = null, sending: Boolean? = null, listening: Boolean? = null)
+
+    fun recordingStarted() {
+        setState(listening = true)
+        setStatus(AppStrings.get(input.context, R.string.pet_ask_listening))
+    }
 
     /** How loud the person is while recording, 0 to 1. */
     fun level(value: Double) = Unit
@@ -393,7 +399,7 @@ internal class AskBarView(
         refreshKeys()
     }
 
-    fun recordingStarted() {
+    override fun recordingStarted() {
         setState(listening = true)
         setStatus(AppStrings.get(context, if (micHeld) R.string.pet_ask_listening else R.string.pet_ask_mic_active))
     }

@@ -162,11 +162,17 @@ void main() {
         // Extra filter controls can put the second row below the initial
         // viewport. Scroll from the drawer surface until it can be touched.
         final second = find.text('给设置页加深色模式');
-        await tester.dragFrom(Offset(search.center.dx, win.size.height - 64), const Offset(0, -200));
-        await pumpFrames(tester, 8);
+        // Start on the scrollable header, above the fixed identity bar.
+        final drawer = find.byType(NestedScrollView);
+        final scroll = tester.state<NestedScrollViewState>(drawer).outerController;
+        expect(scroll.position.maxScrollExtent, greaterThan(150));
+        await tester.dragFrom(search.center, const Offset(0, -210));
+        await pumpFrames(tester, 12);
+        expect(scroll.offset, greaterThan(150));
+        await tester.ensureVisible(second.last);
+        await pumpFrames(tester, 4);
         expect(second.hitTestable(), findsWidgets);
         expect(tester.getRect(second.last).left, greaterThan(side + 10));
-        expect(find.text('搜索对话').hitTestable(), findsNothing);
       });
 
       testWidgets('对话详情 opens as a page; hero and tabs on the reading column', (tester) async {

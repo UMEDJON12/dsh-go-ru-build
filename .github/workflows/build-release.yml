@@ -47,6 +47,11 @@ jobs:
         with:
           path: ~/.pub-cache
           key: ${{ runner.os }}-pub-${{ hashFiles('app/pubspec.lock') }}
+      - name: Install typefaces for layout tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-cjk-extra
+          echo 'DSH_TEST_FONT_DIR=/usr/share/fonts/opentype/noto' >> "$GITHUB_ENV"
       - name: Generate localizations for analysis
         working-directory: app
         run: |
@@ -64,6 +69,12 @@ jobs:
         working-directory: app
         run: |
           dart analyze --no-fatal-warnings lib test > /tmp/analyze.log 2>&1 || { grep 'error -' /tmp/analyze.log | head -60; exit 1; }
+      - name: Check upgraded layouts, Russian footnotes and local relay transitions
+        working-directory: app
+        run: |
+          flutter test --no-pub --reporter expanded --concurrency=1 \
+            test/landscape/landscape_geometry_test.dart test/chat/{stream_geometry,process_geometry}_test.dart \
+            test/l10n/ru4_localization_test.dart test/remote/gateway_p2p_test.dart test/notify/task_overview_test.dart
       - name: Check Android plugin registration verifier
         working-directory: tooling
         run: python3 -m unittest test_check_apk_jni
@@ -203,7 +214,6 @@ jobs:
           retention-days: 2
 
   android-tests:
-    if: ${{ !inputs.review_screens }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

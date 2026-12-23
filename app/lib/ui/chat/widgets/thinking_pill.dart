@@ -169,39 +169,45 @@ class _ThinkingPillState extends State<ThinkingPill> {
           ),
         ),
         const SizedBox(width: StreamRow.gap),
-        // 标签直接换字,不做淡入淡出:两个词叠在同一个位置上闪一下更乱。
-        // Let a short label hug the separator. The preview or spacer fills
-        // the remainder, keeping the disclosure arrow on the trailing edge.
-        Flexible(
-          flex: translated ? 3 : 2,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ThinkingLabel(active ? l10n.chatThinkingActive : l10n.chatThinking, active: active),
-                if (translated) const ThoughtAttribution(),
-              ],
-            ),
+        Expanded(
+          child: Row(
+            children: [
+              // 标签直接换字,不做淡入淡出:两个词叠在同一个位置上闪一下更乱。
+              // Let a short label hug the separator. The preview or spacer fills
+              // the remainder, keeping the disclosure arrow on the trailing edge.
+              Flexible(
+                flex: translated ? 3 : 2,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ThinkingLabel(active ? l10n.chatThinkingActive : l10n.chatThinking, active: active),
+                      if (translated) const ThoughtAttribution(),
+                    ],
+                  ),
+                ),
+              ),
+              ?widget.meta,
+              if (preview.isNotEmpty) ...[
+                const StreamDot(),
+                Expanded(
+                  child: ShaderMask(
+                    blendMode: BlendMode.dstIn,
+                    shaderCallback: (rect) => LinearGradient(
+                      colors: const [Colors.black, Colors.transparent],
+                      stops: [((rect.width - 40) / rect.width).clamp(0.0, 1.0), 1],
+                    ).createShader(rect),
+                    child: Text(preview, maxLines: 1, softWrap: false, overflow: TextOverflow.clip, style: detail),
+                  ),
+                ),
+              ] else
+                const Spacer(),
+            ],
           ),
         ),
-        ?widget.meta,
-        if (preview.isNotEmpty) ...[
-          const StreamDot(),
-          Expanded(
-            child: ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (rect) => LinearGradient(
-                colors: const [Colors.black, Colors.transparent],
-                stops: [((rect.width - 40) / rect.width).clamp(0.0, 1.0), 1],
-              ).createShader(rect),
-              child: Text(preview, maxLines: 1, softWrap: false, overflow: TextOverflow.clip, style: detail),
-            ),
-          ),
-        ] else
-          const Spacer(),
         const SizedBox(width: 4),
         StreamChevron(open: _expanded),
       ],

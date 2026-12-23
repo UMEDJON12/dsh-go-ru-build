@@ -33,7 +33,11 @@ class TurnFootnote extends StatelessWidget {
     final time = duration == null ? appL10n.commonInProgress : formatSpan(duration);
     final steps = trace.steps > 0 ? appL10n.chatTurnSteps(trace.steps) : null;
     final cost = turnCostLabel(trace);
-    final tokens = !showTokens || trace.usage.isEmpty ? null : '${formatTokens(trace.usage.total)} tokens';
+    final tokens = !showTokens || trace.usage.isEmpty
+        ? null
+        : AppLocale.isRussian
+        ? appL10n.readerTokenTotal(formatTokens(trace.usage.total))
+        : '${formatTokens(trace.usage.total)} tokens';
     final speed = showTokens ? turnSpeedLabel(trace) : null;
     String join(List<String?> parts) => parts.whereType<String>().join(' · ');
     return [
