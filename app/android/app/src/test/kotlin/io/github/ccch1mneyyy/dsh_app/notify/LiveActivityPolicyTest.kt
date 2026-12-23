@@ -137,7 +137,7 @@ class LiveActivityPolicyTest {
         assertEquals("xiaomi_focus", focusOnly.backend)
         assertNull(focusOnly.toMap()["promotable"])
 
-        // Unsupported older Android.
+        // Older Android still has an ordinary shade notification.
         val old = computeLiveStatus(
             canPromote = false,
             promotionPageAvailable = false,
@@ -148,6 +148,10 @@ class LiveActivityPolicyTest {
             sdk = 34,
             vendor = VendorSettings.VIVO,
         )
+        assertEquals(true, old.toMap()["ordinaryFallback"])
+        assertEquals(true, old.toMap()["ordinaryAllowed"])
+        assertEquals(false, old.copy(channelBlocked = true).toMap()["ordinaryAllowed"])
+        assertEquals(false, dual.toMap()["ordinaryFallback"])
         assertFalse(old.supported)
         assertFalse(old.allowed)
         assertFalse(old.settings)

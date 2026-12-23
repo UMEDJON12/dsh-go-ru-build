@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../shell/drawer_drag.dart';
 import '../theme/theme.dart';
 
@@ -24,6 +25,14 @@ class RoomSideSheet extends StatefulWidget {
 class RoomSideSheetState extends State<RoomSideSheet> with SingleTickerProviderStateMixin {
   late final _side = AnimationController(vsync: this)..addListener(_shownChanged);
   bool _shown = false;
+  FocusNode? _opener;
+
+  void _rememberFocus() {
+    if (_shown) return;
+    final current = FocusManager.instance.primaryFocus;
+    _opener = current is FocusScopeNode ? null : current;
+    current?.unfocus();
+  }
 
   @override
   void dispose() {
@@ -33,13 +42,25 @@ class RoomSideSheetState extends State<RoomSideSheet> with SingleTickerProviderS
 
   /// "Back" closes the side first; that needs a rebuild only when it comes or goes.
   void _shownChanged() {
-    if ((_side.value > 0) != _shown) setState(() => _shown = _side.value > 0);
+    if ((_side.value > 0) == _shown) return;
+    setState(() => _shown = _side.value > 0);
+    if (_shown) return;
+    final opener = _opener;
+    _opener = null;
+    if (opener == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _shown || opener.context == null || !opener.canRequestFocus) return;
+      if (ModalRoute.isCurrentOf(context) == false) return;
+      // A member action may have deliberately moved focus to the composer.
+      final current = FocusManager.instance.primaryFocus;
+      if (current == null || current is FocusScopeNode) opener.requestFocus();
+    });
   }
 
   double get _width => (MediaQuery.sizeOf(context).width * 0.86).clamp(280.0, 380.0);
 
   void open() {
-    FocusManager.instance.primaryFocus?.unfocus();
+    _rememberFocus();
     unawaited(_side.animateTo(1, curve: AppMotion.glide, duration: AppMotion.of(context, AppMotion.emphasized)));
   }
 
@@ -77,7 +98,7 @@ class RoomSideSheetState extends State<RoomSideSheet> with SingleTickerProviderS
               isOpen: () => _side.value > 0,
               onStart: () {
                 _side.stop();
-                FocusManager.instance.primaryFocus?.unfocus();
+                _rememberFocus();
               },
               onDelta: (dx) => _side.value = (_side.value - dx / _width).clamp(0.0, 1.0),
               onEnd: (velocity) => _let(-velocity / _width),
@@ -88,17 +109,21 @@ class RoomSideSheetState extends State<RoomSideSheet> with SingleTickerProviderS
         },
         child: Stack(
           children: [
-            widget.child,
+            ExcludeSemantics(excluding: _shown, child: widget.child),
             if (_shown) ...[
               // The page steps back; a tap on it puts the side away.
               Positioned.fill(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: close,
-                  child: FadeTransition(
-                    opacity: _side,
-                    child: ColoredBox(
-                      color: Colors.black.withValues(alpha: theme.brightness == Brightness.dark ? 0.5 : 0.28),
+                child: Semantics(
+                  button: true,
+                  label: context.l10n.commonClose,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: close,
+                    child: FadeTransition(
+                      opacity: _side,
+                      child: ColoredBox(
+                        color: Colors.black.withValues(alpha: theme.brightness == Brightness.dark ? 0.5 : 0.28),
+                      ),
                     ),
                   ),
                 ),
@@ -131,7 +156,7 @@ class RoomSideSheetState extends State<RoomSideSheet> with SingleTickerProviderS
                         borderRadius: BorderRadiusDirectional.horizontal(start: Radius.circular(AppShape.xl)),
                       ),
                       clipBehavior: Clip.antiAlias,
-                      child: side,
+                      child: FocusScope(autofocus: true, child: side),
                     ),
                   ),
                 ),

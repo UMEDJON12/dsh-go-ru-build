@@ -330,10 +330,12 @@ class _NotificationSettingsPageState extends ConsumerState<NotificationSettingsP
     final live = ref.watch(liveSystemStatusProvider).value;
     final ohos = ref.watch(operatingSystemProvider) == 'ohos';
     final ios = wordsForIos || ref.watch(operatingSystemProvider) == 'ios';
-    // HarmonyOS has no live card in this build, only a plain progress notification.
+    // Android's ongoing shade card does not require promoted updates or HyperOS Focus.
+    final shadeOnly = !ios && !ohos && live != null && live.ordinaryFallback && !live.supported;
+    final plainProgress = ohos || shadeOnly;
     // A read that failed says nothing about whether it has one: the switch stays as it is.
     final liveSupported =
-        live == null || live.readFailed || (ohos ? live.ordinaryFallback : live.supported || live.focusNeedsEnable);
+        live == null || live.readFailed || (plainProgress ? live.ordinaryFallback : live.supported || live.focusNeedsEnable);
     final on = prefs.enabled;
     final note = on ? _systemNote(system) : null;
     final liveBlocked =
@@ -341,10 +343,10 @@ class _NotificationSettingsPageState extends ConsumerState<NotificationSettingsP
         prefs.live &&
         live != null &&
         !live.readFailed &&
-        (ohos
+        (plainProgress
             ? live.ordinaryFallback && !live.ordinaryAllowed
             : liveSupported && (!live.allowed || live.channelBlocked || live.focusNeedsEnable));
-    final liveDiag = _liveDiagnostic(l10n, live, ohos);
+    final liveDiag = shadeOnly ? null : _liveDiagnostic(l10n, live, ohos);
 
     return AppPage.list(
       title: l10n.pluginsNotifications,
@@ -404,7 +406,7 @@ class _NotificationSettingsPageState extends ConsumerState<NotificationSettingsP
           title: ohos ? l10n.harmonyLiveTitle : l10n.liveSettingsTitle,
           footer: liveDiag == null
               ? Text(
-                  ohos
+                  plainProgress
                       ? l10n.harmonyLiveFooter
                       : ios
                       ? l10n.liveIosFooter
@@ -424,7 +426,7 @@ class _NotificationSettingsPageState extends ConsumerState<NotificationSettingsP
               title: ohos ? l10n.harmonyLiveSwitch : null,
               subtitle: !ohos && live?.readFailed == true
                   ? l10n.liveStatusReadFailed
-                  : ohos
+                  : plainProgress
                   ? (liveSupported ? l10n.harmonyLiveSubtitle : l10n.harmonyLiveUnavailable)
                   : ios
                   ? (liveSupported ? l10n.liveIosSubtitle : l10n.liveIosUnsupported)

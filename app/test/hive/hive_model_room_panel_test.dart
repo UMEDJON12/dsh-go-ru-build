@@ -29,6 +29,41 @@ void main() {
   setUp(() => AppLocale.use(AppLocale.ru));
   tearDown(() => AppLocale.use(AppLocale.zhCN));
 
+  testWidgets('room sheet has one named dismiss action and returns focus to the opener', (tester) async {
+    final sheet = GlobalKey<RoomSideSheetState>();
+    final opener = FocusNode();
+    addTearDown(opener.dispose);
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: RoomSideSheet(
+          key: sheet,
+          side: const Text('Участники'),
+          child: TextButton(
+            focusNode: opener,
+            onPressed: () => sheet.currentState!.open(),
+            child: const Text('Группа'),
+          ),
+        ),
+      ),
+    ));
+    opener.requestFocus();
+    await tester.pumpAndSettle();
+    expect(opener.hasFocus, isTrue);
+    sheet.currentState!.open();
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Группа'), findsNothing);
+    final close = find.bySemanticsLabel('Закрыть');
+    expect(close, findsOneWidget);
+    final data = tester.getSemantics(close).getSemanticsData();
+    expect(data.hasFlag(ui.SemanticsFlag.isButton), isTrue);
+    expect(data.hasAction(ui.SemanticsAction.tap), isTrue);
+    tester.semantics.tap(find.semantics.byLabel('Закрыть'));
+    await tester.pumpAndSettle();
+    expect(close, findsNothing);
+    expect(find.bySemanticsLabel('Группа'), findsOneWidget);
+    expect(opener.hasFocus, isTrue);
+  });
+
   testWidgets('room participants read their actual configuration; only supported idle seat can be edited', (
     tester,
   ) async {

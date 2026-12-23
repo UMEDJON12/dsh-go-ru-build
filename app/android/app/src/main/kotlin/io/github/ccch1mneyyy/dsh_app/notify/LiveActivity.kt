@@ -84,6 +84,9 @@ internal data class LiveStatusSnapshot(
     fun toMap(): Map<String, Any?> = mapOf(
         "supported" to supported,
         "allowed" to allowed,
+        // The same ongoing card is available in the shade without an island.
+        "ordinaryFallback" to !supported,
+        "ordinaryAllowed" to !channelBlocked,
         "settings" to settings,
         "xiaomiFocus" to xiaomiFocus,
         "canPromote" to canPromote,

@@ -18,7 +18,12 @@ class ForkArtworkTest(unittest.TestCase):
             pack = json.loads((parent / "pack.json").read_text(encoding="utf-8"))
             self.assertEqual(pack["id"], pet_id)
             self.assertEqual(pack["name"], name)
-            self.assertEqual(pack["license"], "AGPL-3.0-only")
+            if pack["source"] == "app/tool/make_ru_artwork.py":
+                self.assertEqual(pack["license"], "AGPL-3.0-only")
+                self.assertEqual(pack["author"], "DSH Go RU")
+            else:
+                self.assertEqual(pack["author"], "ccch1mneyyy" if pet_id == "pink-fish" else "DSH-TUI")
+                self.assertIn("dsh-go", pack["license"])
             sheets = set()
             for name, clip in pack["animations"].items():
                 with self.subTest(pet=pet_id, clip=name):

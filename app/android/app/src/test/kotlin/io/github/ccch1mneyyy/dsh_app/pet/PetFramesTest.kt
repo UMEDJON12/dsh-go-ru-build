@@ -207,17 +207,18 @@ class PetFramesTest {
         val deepy = shipped("deepy-whale")
         val d = frames(deepy)
         assertEquals(FramePx(0, 0, 176, 128), d.rest)
-        // The RU sheets leave transparent padding inside the declared cells.
-        // These are visible bounds, independently measured across every referenced PNG frame.
-        assertEquals(FramePx(-8, -38, 132, 121), drawn("deepy-whale", deepy.primary("thinking", 0), d))
-        assertEquals(FramePx(-5, -28, 149, 128), drawn("deepy-whale", deepy.primary("juggling", 1), d))
-        assertEquals(FramePx(-1, -60, 149, 120), drawn("deepy-whale", deepy.primary("juggling", 2), d))
+        // thinking: the cloud 45 px (11.2 art px) over the rest frame's top and 31 px (7.6) left of it.
+        assertEquals(FramePx(-31, -45, 155, 128), drawn("deepy-whale", deepy.primary("thinking", 0), d))
+        // juggling, one sub-agent: music, 32 px up and 24 left; two or more: conducting, 72 up and 28 left.
+        assertEquals(FramePx(-24, -32, 168, 128), drawn("deepy-whale", deepy.primary("juggling", 1), d))
+        assertEquals(FramePx(-28, -72, 176, 128), drawn("deepy-whale", deepy.primary("juggling", 2), d))
         val girl = shipped("whale-girl")
         val g = frames(girl)
         assertEquals(FramePx(0, 0, 108, 98), g.rest)
-        assertEquals(FramePx(8, -6, 110, 94), drawn("whale-girl", girl.primary("thinking", 0), g))
-        assertEquals(FramePx(-14, -6, 110, 94), drawn("whale-girl", girl.primary("juggling", 2), g))
-        assertEquals(FramePx(-2, 8, 104, 98), drawn("whale-girl", girl.primary("juggling", 1), g))
+        // thinking: 22 px (11 art px) up and 6 right; conducting 22 up, 20 left, 8 right; music 4 left, 2 up.
+        assertEquals(FramePx(4, -22, 114, 98), drawn("whale-girl", girl.primary("thinking", 0), g))
+        assertEquals(FramePx(-20, -22, 116, 98), drawn("whale-girl", girl.primary("juggling", 2), g))
+        assertEquals(FramePx(-4, -2, 106, 98), drawn("whale-girl", girl.primary("juggling", 1), g))
         // Now each is whole in the frame the window takes for it.
         for ((id, p, f) in listOf(Triple("deepy-whale", deepy, d), Triple("whale-girl", girl, g))) {
             for (a in listOf(p.primary("thinking", 0), p.primary("juggling", 1), p.primary("juggling", 2))) {
@@ -304,23 +305,8 @@ class PetFramesTest {
             val d = drawn(id, drag, f)
             assertEquals("$id held is exactly rest plus the drag cell", f.rest.union(f.cell(drag)), f.held)
             assertTrue("$id: $d in ${f.held}", f.held.contains(d))
-            when (id) {
-                "deepy-whale" -> {
-                    assertEquals(FramePx(24, -52, 156, 128), d)
-                    assertFalse(f.rest.contains(d))
-                }
-                "whale-girl" -> {
-                    assertEquals(FramePx(-4, 10, 102, 94), d)
-                    assertFalse(f.rest.contains(d))
-                }
-                "pink-fish" -> {
-                    // Dangle's declared top row is above rest but transparent on the RU sheet.
-                    assertEquals(FramePx(8, 9, 76, 80), d)
-                    assertEquals(FramePx(0, -1, 84, 85), f.held)
-                    assertTrue(f.rest.contains(d))
-                    assertFalse(f.rest.contains(f.cell(drag)))
-                }
-            }
+            assertFalse("$id: $d would be cut at rest ${f.rest}", f.rest.contains(d))
+            if (id == "deepy-whale") assertEquals(FramePx(8, -55, 171, 128), d)
         }
     }
 
@@ -328,14 +314,15 @@ class PetFramesTest {
      * Against the art, for every bundled pack, every animation the pet may show out of the app,
      * every size, several screens: every visible pixel of every frame lands inside the cell PetView
      * draws it in, the window frame it shows in, the docked reach and the picture the bubble keeps
-     * clear of. The frame is exactly the union of rest and the declared cell; the replacement
-     * sheets contain transparent margins, so the physical window is not the alpha-tight rectangle.
+     * clear of. And the frame reaches past rest on a side only as far as the art does (within one
+     * art px of rounding), so the dead spot over other apps grows no more than it must.
      */
     @Test fun everyAnimationIsWholeAndGrowsOnlyWhereNeeded() {
         for (id in packs) {
             val p = shipped(id)
             for (size in listOf("small", "medium", "large")) for (density in listOf(2f, 2.75f, 3.5f)) {
                 val f = frames(p, size, density)
+                val k = ceil(f.k.toDouble()).toInt()
                 for (a in shownAnims(p) + p.reaction("drag")!!) {
                     val held = a.name == p.reaction("drag")?.name
                     val g = f.frameFor(a, holding = false)
@@ -349,6 +336,13 @@ class PetFramesTest {
                         continue
                     }
                     assertTrue("$where (reach)", f.reach.contains(g))
+                    // Grown exactly when the art would be cut at rest.
+                    assertEquals("$where (grown iff cut)", !f.rest.contains(d), a.name in f.grown)
+                    // Per side: as at rest unless the art reaches past it there, and then no further than the art.
+                    if (g.left < 0) assertTrue("$where left", d.left < 0 && d.left - g.left <= k) else assertEquals(where, 0, g.left)
+                    if (g.top < 0) assertTrue("$where top", d.top < 0 && d.top - g.top <= k) else assertEquals(where, 0, g.top)
+                    if (g.right > f.rest.right) assertTrue("$where right", d.right > f.rest.right && g.right - d.right <= k) else assertEquals(where, f.rest.right, g.right)
+                    if (g.bottom > f.rest.bottom) assertTrue("$where bottom", d.bottom > f.rest.bottom && g.bottom - d.bottom <= k) else assertEquals(where, f.rest.bottom, g.bottom)
                     val cell = f.cell(a)
                     assertEquals("$where tight logical frame", f.rest.union(cell), g)
                     assertEquals("$where (grown iff cell extends beyond rest)", !f.rest.contains(cell), a.name in f.grown)
@@ -408,20 +402,13 @@ class PetFramesTest {
         assertEquals(poke, shown)
         assertFalse(p.pixelArt)
 
-        // The replacement's sleep pixels fit poke's frame, but the declared sleep cell
-        // crosses its left and right edges. Preserve the complete outgoing cell during the blend.
+        // Sleep's actual art reaches beyond poke's rest window on both sides.
         val asleep = drawn("pink-fish", outgoing, f)
-        val incoming = f.frameFor(shown, holding = false)
-        assertEquals(FramePx(7, 13, 84, 90), asleep)
-        assertEquals(FramePx(0, 0, 91, 93), incoming)
-        assertTrue(incoming.contains(asleep))
-        assertFalse(incoming.contains(f.cell(outgoing)))
+        assertFalse(f.frameFor(shown, holding = false).contains(asleep))
         val during = f.frameFor(shown, holding = false, fadingFrom = outgoing)
-        assertEquals(FramePx(-1, 0, 92, 93), during)
-        assertEquals(incoming.union(f.cell(outgoing)), during)
         assertTrue(during.contains(asleep))
         assertTrue(during.contains(f.cell(shown)))
-        // Once the outgoing picture is gone, release its extra touch-blocking area.
+        // Once the outgoing picture is gone, do not keep its extra touch-blocking area.
         assertEquals(f.rest, f.frameFor(shown, holding = false, fadingFrom = null))
     }
 
@@ -439,7 +426,7 @@ class PetFramesTest {
         assertEquals(poke, shown)
 
         val asleep = drawn("deepy-whale", outgoing, f)
-        assertEquals(FramePx(-1, -53, 129, 120), asleep)
+        assertEquals(FramePx(-24, -61, 150, 128), asleep)
         val incoming = f.frameFor(shown, holding = false)
         assertEquals(FramePx(0, -8, 176, 128), incoming)
         assertFalse(incoming.contains(asleep))
@@ -591,9 +578,7 @@ class PetFramesTest {
         assertEquals(10, PetFrames.restOf(w, f.held).x)
     }
 
-    // The independent RU artwork is smaller than the original illustrations.
-    // Check safety at all supported sizes without assuming it copies the
-    // original silhouettes. The fixed examples above use measured RU bounds.
+    // Check containment across sizes independently of the fixed measurements above.
     @Test fun ru190ActualArtworkIsContainedAtEverySizeAndDensity() {
         for (id in packs) {
             val art = shipped(id)

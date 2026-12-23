@@ -256,6 +256,22 @@ void main() {
     expect(find.text(zh.pluginsRemoteAlertsRequirement), findsNothing);
   });
 
+  testWidgets('Android without an island still controls the ongoing shade card', (tester) async {
+    final channel = _FixedLive(LiveSystemStatus.fromMap({
+      'sdk': 33, 'supported': false, 'ordinaryFallback': true, 'ordinaryAllowed': true,
+    }));
+    await pump(tester, 'android', channel: channel);
+    expect(find.text(zh.liveUnsupported), findsNothing);
+    expect(find.text(zh.liveBlockedTitle), findsNothing);
+    expect(find.text(zh.harmonyLiveSubtitle), findsOneWidget);
+    final tile = find.ancestor(of: find.text(zh.liveSettingsSwitch), matching: find.byType(SettingsSwitchTile));
+    final toggle = find.descendant(of: tile, matching: find.byType(Switch));
+    expect(tester.widget<Switch>(toggle).value, isTrue);
+    tester.widget<Switch>(toggle).onChanged!(false);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(toggle).value, isFalse);
+  });
+
   testWidgets('on Android: its own words', (tester) async {
     await pump(tester, 'android');
     expect(find.text(zh.liveUnsupported), findsOneWidget);
