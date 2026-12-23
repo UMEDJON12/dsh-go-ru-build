@@ -51,16 +51,19 @@ void main() {
     expect(opener.hasFocus, isTrue);
     sheet.currentState!.open();
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('Группа'), findsNothing);
-    final close = find.bySemanticsLabel('Закрыть');
-    expect(close, findsOneWidget);
-    final data = tester.getSemantics(close).getSemanticsData();
+    // ExcludeSemantics keeps the button mounted. Inspect only the nodes
+    // that are actually reachable from the accessibility tree.
+    final traversal = tester.semantics.simulatedAccessibilityTraversal().toList();
+    expect(traversal.map((node) => node.label), isNot(contains('Группа')));
+    final close = traversal.singleWhere((node) => node.label == 'Закрыть');
+    final data = close.getSemanticsData();
     expect(data.hasFlag(ui.SemanticsFlag.isButton), isTrue);
     expect(data.hasAction(ui.SemanticsAction.tap), isTrue);
     tester.semantics.tap(find.semantics.byLabel('Закрыть'));
     await tester.pumpAndSettle();
-    expect(close, findsNothing);
-    expect(find.bySemanticsLabel('Группа'), findsOneWidget);
+    final restored = tester.semantics.simulatedAccessibilityTraversal().map((node) => node.label).toList();
+    expect(restored, isNot(contains('Закрыть')));
+    expect(restored.where((label) => label == 'Группа'), hasLength(1));
     expect(opener.hasFocus, isTrue);
   });
 

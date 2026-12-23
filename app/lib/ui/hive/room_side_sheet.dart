@@ -114,6 +114,9 @@ class RoomSideSheetState extends State<RoomSideSheet> with SingleTickerProviderS
               // The page steps back; a tap on it puts the side away.
               Positioned.fill(
                 child: Semantics(
+                  container: true,
+                  excludeSemantics: true,
+                  onTap: close,
                   button: true,
                   label: context.l10n.commonClose,
                   child: GestureDetector(
