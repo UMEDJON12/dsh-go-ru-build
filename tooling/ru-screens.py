@@ -12,8 +12,11 @@ for name in subprocess.check_output(['git','diff','--relative','--name-only','--
     actual = Path(name).read_bytes()
     original = subprocess.check_output(['git','show','HEAD:app/'+name])
     old, new = [Image.open(io.BytesIO(data)).convert('RGBA') for data in (original, actual)]
-    assert old.size == new.size, name
-    diff = ImageChops.difference(old,new).convert('RGB')
+    if old.size != new.size:
+        print(name, old.size, new.size)
+        diff = ImageChops.difference(old.resize(new.size),new).convert('RGB')
+    else:
+        diff = ImageChops.difference(old,new).convert('RGB')
     if not diff.getbbox() and old.getchannel('A').tobytes() == new.getchannel('A').tobytes():
         continue
     key = hashlib.sha256(actual).hexdigest()

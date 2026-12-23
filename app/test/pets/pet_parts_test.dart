@@ -283,8 +283,10 @@ void main() {
 
     testWidgets('three choices with names, the source line, size and quiet mode', (tester) async {
       await page(tester);
-      expect(find.text('Deepy 小鲸鱼'), findsOneWidget);
-      expect(find.text('鲸娘'), findsOneWidget);
+      expect(deepy.name, 'Люмен');
+      expect(girl.name, 'Орбита');
+      expect(find.text(deepy.name), findsOneWidget);
+      expect(find.text(girl.name), findsOneWidget);
       expect(find.text('不显示'), findsOneWidget);
       expect(find.textContaining('来自 DSH-TUI'), findsOneWidget);
       expect(find.text('大小'), findsOneWidget);
@@ -297,7 +299,7 @@ void main() {
 
     testWidgets('choosing: the pet, its size, quiet; 不显示 folds the rest away', (tester) async {
       final c = await page(tester);
-      await tester.tap(find.text('鲸娘'));
+      await tester.tap(find.text(girl.name));
       await tester.pump();
       expect(c.read(petPrefsProvider).packId, 'whale-girl');
       await tester.ensureVisible(find.text('大'));

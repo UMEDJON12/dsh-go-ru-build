@@ -229,7 +229,7 @@ void main() {
     );
     await pumpFrames(tester);
     expect(find.byType(SpanTile), findsNWidgets(4));
-    final order = nodes(tester).where((n) => n.label.contains('Длительность:')).toList();
+    final order = nodes(tester).where((n) => n.label.contains(', длительность ')).toList();
     expect(order, hasLength(4));
     for (final (i, match) in [_thought, _cmd, '/root/lib/tokenizer.dart', 'cat README'].indexed) {
       final n = order[i];

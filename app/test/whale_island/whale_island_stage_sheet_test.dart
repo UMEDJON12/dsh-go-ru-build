@@ -155,7 +155,7 @@ void main() {
       await tester.pumpAndSettle();
       final heading = tester.getSemantics(find.bySemanticsLabel('Чай под цветущей сакурой'));
       expect(heading.getSemanticsData().flagsCollection.isHeader, isTrue);
-      final camera = tester.getSemantics(find.bySemanticsLabel('Общий вид'));
+      final camera = tester.getSemantics(find.bySemanticsLabel('Обзор'));
       expect(camera.getSemanticsData().flagsCollection.isSelected, Tristate.isTrue);
       expect(camera.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
       final pet = tester.getSemantics(find.bySemanticsLabel('Погладить Люмена'));

@@ -13,6 +13,7 @@ import '../../../l10n/l10n.dart';
 import '../../../state/agent_backend_state.dart';
 import '../../../state/agent_live_state.dart';
 import '../../../state/hosts_state.dart';
+import '../../../state/connection_state.dart' show HostConnection;
 import '../../../state/read_list_identity.dart';
 import '../../../state/read_list_epoch.dart';
 import '../../../state/unified_chat_metadata.dart';
@@ -28,6 +29,15 @@ import '../../theme/theme.dart';
 import '../sessions_drawer.dart' show sessionSelectionColor;
 import 'session_tile.dart';
 import 'unified_session_list.dart';
+
+// A desktop's direct agent transport does not require dsh web. Remote
+// connections still need the active host and live credentials to match.
+final _agentListConnectionProvider = Provider<HostConnection?>((ref) {
+  if (ref.watch(activeHostProvider).isThisComputer) {
+    return ref.watch(agentBackendsConnectionProvider);
+  }
+  return ref.watch(readListLiveConnectionProvider);
+});
 
 /// An external agent's saved sessions on the active Host, as last read.
 @immutable
@@ -93,7 +103,7 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
   @override
   AgentSessionsState build() {
     final generation = ++_generation;
-    final connection = ref.watch(readListLiveConnectionProvider);
+    final connection = ref.watch(_agentListConnectionProvider);
     final backend = scope.backend;
     final host = ref.watch(activeHostProvider);
     ref.onDispose(() => _soon?.cancel());
@@ -323,7 +333,7 @@ final agentSessionRowsByEngineProvider = Provider.autoDispose
       final (scope, inspectLive) = args;
       final (backend: backend, cwd: cwd) = scope;
       final list = ref.watch(agentSessionsProvider(scope));
-      final connection = ref.watch(readListLiveConnectionProvider);
+      final connection = ref.watch(_agentListConnectionProvider);
       // Outside the local device only the newly authenticated catalogue attests
       // rows after an account change. Don't publish a restored chat overlay there.
       final overlay = connection?.isLocal == true;
@@ -444,7 +454,7 @@ class _AgentSessionDrawerListState
     final which = (
       host,
       identity,
-      ref.watch(readListLiveConnectionProvider),
+      ref.watch(_agentListConnectionProvider),
       backend,
       cwd,
     );
@@ -460,7 +470,7 @@ class _AgentSessionDrawerListState
         ref.read(activeHostProvider) == host &&
         ref.read(readListIdentityProvider) == identity &&
         (host.kind != HostKind.computer ||
-            identical(ref.read(readListLiveConnectionProvider), which.$3)) &&
+            identical(ref.read(_agentListConnectionProvider), which.$3)) &&
         ref.read(activeAgentBackendProvider) == backend &&
         ref.read(selectedWorkspaceProvider)?.path == cwd;
     _shown = shown;

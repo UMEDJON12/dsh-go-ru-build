@@ -8,9 +8,9 @@ on:
         default: false
         description: 'Render UI for review only, without signing or releasing'
       release_tag:
-        description: 'Release tag (e.g. v2.3.0-ru.1)'
+        description: 'Release tag (e.g. v2.3.2-ru.1)'
         required: true
-        default: 'v2.3.0-ru.1'
+        default: 'v2.3.2-ru.1'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -64,6 +64,9 @@ jobs:
         working-directory: app
         run: |
           dart analyze --no-fatal-warnings lib test > /tmp/analyze.log 2>&1 || { grep 'error -' /tmp/analyze.log | head -60; exit 1; }
+      - name: Check Android plugin registration verifier
+        working-directory: tooling
+        run: python3 -m unittest test_check_apk_jni
       - name: Verify Hive protocol
         working-directory: packages/dsh_client
         run: |
@@ -258,8 +261,8 @@ jobs:
           echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
           echo "BT=$SDK_ROOT/build-tools/36.0.0" >> "$GITHUB_ENV"
 
-      - name: Verify and extract official v2.3.0 runtime
-        run: bash tooling/ru-runtime-230.sh
+      - name: Verify and extract official v2.3.2 runtime
+        run: bash tooling/ru-runtime-232.sh
 
       - name: Generate and validate localizations
         working-directory: app
@@ -421,5 +424,5 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
-              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.0. Skydive, обновлённый Улей, названия чатов в уведомлениях и сводка активных задач."
+              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.2. Skydive, обновлённый Улей, названия чатов в уведомлениях и сводка активных задач."
           fi

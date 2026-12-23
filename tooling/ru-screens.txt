@@ -20,6 +20,7 @@ test/notify/notify_golden_test.dart
 test/onboarding/local_optional_golden_test.dart
 test/pets/overlay/overlay_settings_tile_test.dart
 test/pets/pet_parts_test.dart
+test/pets/pet_golden_test.dart
 test/plugin_config/plugin_config_golden_test.dart
 test/plugins/seats/seats_pages_test.dart
 test/plugins/view/plugin_card_fold_test.dart

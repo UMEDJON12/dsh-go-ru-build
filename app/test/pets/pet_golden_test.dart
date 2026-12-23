@@ -16,6 +16,7 @@ import 'package:dsh_app/pets/pet_sheets.dart';
 import 'package:dsh_app/pets/pet_signals.dart';
 import 'package:dsh_app/pets/pet_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
+import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/ui/chat/widgets/live_clock.dart';
 import 'package:dsh_app/ui/pets/pet_stage.dart';
 import 'package:flutter/material.dart';
@@ -52,6 +53,7 @@ Future<ProviderContainer> scene(
       const ChatBottomHarness(),
       brightness: brightness,
       overrides: [
+        activeConnectionProvider.overrideWithValue(const AsyncData(null)),
         ...petOverrides(pack: p, clock: clock, size: size, position: position),
         harnessConfigProvider.overrideWith(() => HarnessConfigController(config)),
       ],

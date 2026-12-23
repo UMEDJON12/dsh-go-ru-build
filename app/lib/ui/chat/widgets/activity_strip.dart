@@ -289,7 +289,7 @@ class _ActivityStripState extends State<ActivityStrip> {
     final l10n = context.l10n;
     final a = widget.activity;
     final progress = widget.todoProgress && a.todoTotal > 0;
-    final stats = _statsTimer == null ? null : _stats(a, widget.tokensPerSecond?.call() ?? 0);
+    final stats = _statsTimer == null ? null : _stats(a, widget.tokensPerSecond?.call() ?? 0, showTokens: widget.showTokens);
     // The dock uses this label even while the tool card is off-screen.
     final spokenDetail = stepExcerpt(a.detail, 180);
     final label = [

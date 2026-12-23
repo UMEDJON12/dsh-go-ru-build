@@ -170,7 +170,7 @@ void main() {
     expect(row, findsOneWidget);
 
     // Rename fails when SharedPreferences refuses the write -> shows SnackBar and keeps original name.
-    await tester.tap(find.descendant(of: row, matching: find.byTooltip('编辑')));
+    await tester.tap(find.descendant(of: row, matching: find.byTooltip('编辑: ${desk.name}')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('computer-edit-name')), 'renamed');
     await tester.tap(find.text('保存'));
@@ -181,7 +181,7 @@ void main() {
 
     // Remove fails when SharedPreferences throws -> shows SnackBar and keeps the computer.
     store.fail = true;
-    await tester.tap(find.descendant(of: row, matching: find.byTooltip('编辑')));
+    await tester.tap(find.descendant(of: row, matching: find.byTooltip('编辑: ${desk.name}')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('移除'));
     await tester.pumpAndSettle();

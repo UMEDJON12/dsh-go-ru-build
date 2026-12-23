@@ -350,6 +350,11 @@ void main() {
   });
 
   testWidgets('first run frames inside a centered glass card and defers UsageUpgradeNotice until done', (tester) async {
+    // Exercise the opt-in flow on a reporting-enabled build; the RU
+    // distribution deliberately suppresses it by default.
+    final allowed = UsageBuild.reportsAllowed;
+    UsageBuild.reportsAllowed = true;
+    addTearDown(() => UsageBuild.reportsAllowed = allowed);
     final wasActive = UsageBuild.active;
     UsageBuild.active = true;
     addTearDown(() => UsageBuild.active = wasActive);

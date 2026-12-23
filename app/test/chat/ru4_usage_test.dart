@@ -59,9 +59,9 @@ Future<void> _checkBalance(WidgetTester tester, List<String> urls) async {
   final l10n = appL10n;
   await tester.ensureVisible(find.text(l10n.viewBalanceAlert));
   await pumpFrames(tester);
-  final amount = _readOnly(tester, '¥110.00');
-  final paid = _readOnly(tester, l10n.viewBalancePaid('¥100.00'));
-  final bonus = _readOnly(tester, l10n.viewBalanceGranted('¥10.00'));
+  final amount = _readOnly(tester, '¥110,00');
+  final paid = _readOnly(tester, l10n.viewBalancePaid('¥100,00'));
+  final bonus = _readOnly(tester, l10n.viewBalanceGranted('¥10,00'));
   final topUp = node(tester, l10n.viewBalanceGoTopUp);
   expect(topUp.getSemanticsData().flagsCollection.isButton, isTrue);
   expect(topUp.getSemanticsData().hasAction(ui.SemanticsAction.tap), isTrue);
@@ -130,7 +130,7 @@ void main() {
     activate(contextAction);
     await pumpFrames(tester, 8);
     expect(find.byType(UsageSheet), findsOneWidget);
-    expect(find.text('Расход'), findsOneWidget);
+    expect(find.text(l10n.activityUsage), findsOneWidget);
 
     final contextLabels = [
       l10n.activityUsageProjected,
