@@ -1,4 +1,4 @@
-// SHA-256 of the reviewed PNGs for fork-specific screens (Actions 51278711214).
+// SHA-256 of the reviewed PNGs for fork-specific screens (Actions 51284077185).
 // Keep official reference images intact. Each RU snapshot has exactly one
 // accepted encoding, with no pixel tolerance. An upstream match also fails
 // if the reviewed RU elements have disappeared.

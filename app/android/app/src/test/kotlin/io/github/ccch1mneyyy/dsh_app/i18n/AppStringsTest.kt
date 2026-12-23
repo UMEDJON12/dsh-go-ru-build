@@ -17,7 +17,9 @@ class AppStringsTest {
     @Test fun systemUsesFirstSupportedLanguageAsInFlutter() {
         assertEquals("ru", AppStrings.resolveSystemLanguage(listOf("tg", "ru", "en")))
         assertEquals("en", AppStrings.resolveSystemLanguage(listOf("en", "ru")))
-        assertEquals("zh", AppStrings.resolveSystemLanguage(listOf("es", "zh", "ru")))
+        assertEquals("es", AppStrings.resolveSystemLanguage(listOf("es", "zh", "ru")))
+        assertEquals("ko", AppStrings.resolveSystemLanguage(listOf("tg", "ko-KR", "ja")))
+        assertEquals("ja", AppStrings.preferredLanguage("ja", russianEdition = true))
         assertEquals("en", AppStrings.resolveSystemLanguage(listOf("fa", "fr")))
         assertEquals("zh", AppStrings.resolveSystemLanguage(emptyList()))
     }

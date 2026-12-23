@@ -43,12 +43,21 @@ object AppStrings {
         return code.takeIf { it in LOCALES }
     }
 
-    /** `zh`, `en`, `ja`, `ru`, `es`, `ko`, or null to follow the system. */
+    internal fun preferredLanguage(raw: String?, russianEdition: Boolean): String? {
+        if (raw == "system") return null
+        return supportedLanguage(raw) ?: if (russianEdition) "ru" else null
+    }
+
+    internal fun resolveSystemLanguage(tags: List<String>): String =
+        tags.firstNotNullOfOrNull(::supportedLanguage) ?: if (tags.isEmpty()) "zh" else "en"
+
+    /** A saved choice overrides the edition default, including “system”. */
     fun language(ctx: Context): String? =
-        supportedLanguage(
+        preferredLanguage(
             (ctx.applicationContext ?: ctx)
                 .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .getString(KEY, null),
+            russianEdition,
         )
 
     /** True for non-Chinese locales where bilingual-only assets fall back to English. */
@@ -58,7 +67,10 @@ object AppStrings {
     /** A context whose resources are in the app language. */
     fun context(ctx: Context): Context {
         val app = ctx.applicationContext ?: ctx
-        val lang = language(app) ?: return app
+        val lang = language(app) ?: run {
+            val locales = app.resources.configuration.locales
+            resolveSystemLanguage(List(locales.size()) { locales[it].language })
+        }
         cache?.let { (l, c) -> if (l == lang) return c }
         val locale = LOCALES[lang] ?: return app
         val config = Configuration(app.resources.configuration).apply { setLocale(locale) }

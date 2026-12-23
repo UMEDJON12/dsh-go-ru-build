@@ -196,7 +196,8 @@ jobs:
           if [[ -n "${{ matrix.file }}" ]]; then
             targets=(--total-shards=${{ matrix.total }} --shard-index=${{ matrix.index }} "test/companion/${{ matrix.file }}_test.dart")
           else
-            mapfile -t targets < <(find test -name '*_test.dart' | grep -vxF -e test/companion/companion_page_test.dart -e test/companion/companion_agent_visit_test.dart | LC_ALL=C sort | awk 'NR % 10 == ${{ matrix.shard }}')
+            # The loopback relay test runs serially on preflight to avoid timing contention.
+            mapfile -t targets < <(find test -name '*_test.dart' | grep -vxF -e test/remote/gateway_p2p_test.dart -e test/companion/companion_page_test.dart -e test/companion/companion_agent_visit_test.dart | LC_ALL=C sort | awk 'NR % 10 == ${{ matrix.shard }}')
           fi
           echo "Shard ${{ matrix.shard }}: ${#targets[@]} arguments"
           flutter test --no-pub --concurrency=4 --reporter expanded "${targets[@]}" > /tmp/step.log 2>&1 || {
@@ -247,7 +248,7 @@ jobs:
           cd android
           gradle --build-cache --max-workers=2 :app:testArm64DebugUnitTest -x :app:compileFlutterBuildArm64Debug \
             --tests '*OverlayMachineTest' --tests '*PetFramesTest' --tests '*PetOverlayScreenWatchTest' \
-            --tests '*LiveActivityPolicyTest' --tests '*LiveContentTest' --tests '*SkydiveStreamSessionTest'
+            --tests '*AppStringsTest' --tests '*LiveActivityPolicyTest' --tests '*LiveContentTest' --tests '*SkydiveStreamSessionTest'
           grep -h '^<testsuite ' ../build/app/test-results/testArm64DebugUnitTest/*.xml | cut -c1-200
   build-release:
     needs: [preflight, flutter-tests, android-tests]
