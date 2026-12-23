@@ -1,5 +1,6 @@
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/pets/pet_mood.dart';
+import 'package:dsh_app/pets/pet_overlay_bridge.dart';
 import 'package:dsh_app/pets/pet_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/live_activity_state.dart';
@@ -49,6 +50,29 @@ void main() {
     expect(summary.publicText, 'В работе');
     expect(summary.badgeCount, 1);
     expect(summary.backendId, 'codex');
+  });
+
+  test('external work wakes a selected Android pet without hijacking DSH controls', () {
+    const pet = PetState(packId: 'deepy-whale', foreground: false, quiet: true, fade: false);
+    const native = PetState(packId: 'whale-girl', active: true, target: PetTarget(host, 'one'));
+    for (final backend in ['codex', 'acp:agy']) {
+      for (final kind in [LiveKind.running, LiveKind.waiting]) {
+        final live = LiveActivity(kind: kind, title: 'Проверка', text: 'Идёт работа', chip: 'Работа',
+            publicText: 'Работа', mood: PetStateName.working, target: const PetTarget(host, 'one'), backendId: backend);
+        final active = outsidePetState(pet, live);
+        expect(active.toMap()['active'], isTrue);
+        expect(active.foreground, isFalse);
+        expect(active.packId, 'deepy-whale');
+        expect(active.quiet, isTrue);
+        expect(active.fade, isFalse);
+        expect(active.state, kind == LiveKind.waiting ? PetStateName.notification : PetStateName.working);
+        expect(active.canStop, isFalse);
+        expect(active.target, isNull);
+        expect(outsidePetState(native, live), same(native));
+        expect(outsidePetState(const PetState(), live).packId, noPetId);
+      }
+    }
+    expect(outsidePetState(pet, null), same(pet));
   });
 
   test('leaving the active chat preserves its live target until it finishes', () {

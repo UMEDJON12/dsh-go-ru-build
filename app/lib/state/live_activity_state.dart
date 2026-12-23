@@ -324,7 +324,7 @@ LiveActivity? taskOverview({
     background ??= _externalLiveActivityOf((
       running: !pending, waitingApproval: pending, waitingQuestion: false,
       backendId: session.backendId, sessionId: session.sessionId, title: session.title,
-      since: session.lastActive,
+      since: session.startedAt ?? session.lastActive,
     ), host);
   }
   if (current?.target case final target?) {

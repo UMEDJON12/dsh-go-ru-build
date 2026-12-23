@@ -5,6 +5,7 @@
 
 import 'dart:async';
 
+import 'support/ru_visual_references.dart';
 import 'support/test_defaults.dart';
 import 'support/test_fonts.dart';
 
@@ -12,5 +13,6 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   await loadTestFonts();
   // Also sets debugDesktop = false: the phone layout unless a test asks.
   applyTestDefaults();
+  useRussianVisualReferences();
   await testMain();
 }

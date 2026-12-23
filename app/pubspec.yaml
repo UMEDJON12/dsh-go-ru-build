@@ -183,6 +183,10 @@ flutter:
     - android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_night_foreground.png
     - android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_frost_foreground.png
     - android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_ink_foreground.png
+    - ohos/AppScope/resources/base/media/foreground.png
+    - ohos/AppScope/resources/base/media/night_foreground.png
+    - ohos/AppScope/resources/base/media/frost_foreground.png
+    - ohos/AppScope/resources/base/media/ink_foreground.png
     # The Mac's menu bar icon (tooling/desktop/make-macos-icons.py).
     - path: assets/brand/menu_bar.png
       platforms: [macos]

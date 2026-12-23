@@ -202,8 +202,45 @@ jobs:
           path: /tmp/step.log
           retention-days: 2
 
+  android-tests:
+    if: ${{ !inputs.review_screens }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('app/pubspec.lock') }}
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.3.1'
+          cache-read-only: false
+      - name: Android overlay, notification and Skydive regression tests
+        working-directory: app
+        run: |
+          flutter pub get
+          printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
+          cd android
+          gradle --build-cache --max-workers=2 :app:testArm64DebugUnitTest -x :app:compileFlutterBuildArm64Debug \
+            --tests '*OverlayMachineTest' --tests '*PetFramesTest' --tests '*PetOverlayScreenWatchTest' \
+            --tests '*LiveActivityPolicyTest' --tests '*LiveContentTest' --tests '*SkydiveStreamSessionTest'
+          grep -h '^<testsuite ' ../build/app/test-results/testArm64DebugUnitTest/*.xml | cut -c1-200
   build-release:
-    needs: [preflight, flutter-tests]
+    needs: [preflight, flutter-tests, android-tests]
     runs-on: ubuntu-latest
     timeout-minutes: 75
 
@@ -255,7 +292,7 @@ jobs:
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
-          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --install 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358' > /dev/null
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --install 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358' > /dev/null
           NDK="$SDK_ROOT/ndk/28.2.13676358"
           echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
@@ -359,6 +396,12 @@ jobs:
           python3 -I - "$APK_PATH" <<'PY'
           import sys, zipfile
           with zipfile.ZipFile(sys.argv[1]) as apk:
+              import json
+              for name in ("deepy-whale", "whale-girl", "pink-fish"):
+                  root = "assets/flutter_assets/assets/pets/" + name + "/"
+                  meta = json.loads(apk.read(root + "pack.json"))
+                  assert meta["id"] == name and apk.read(root + "idle.png"), name
+                  print("Embedded pet:", name, meta["name"])
               cue = apk.read('assets/flutter_assets/assets/sounds/done.wav')
               tones = [f.filename for f in apk.infolist() if f.filename.startswith('res/')
                        and f.file_size == len(cue) and apk.read(f) == cue]

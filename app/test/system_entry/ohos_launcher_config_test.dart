@@ -76,29 +76,20 @@ void main() {
     });
 
     test('РУ: все четыре превью соответствуют своим слоям, градиенты Android не изменены', () async {
-      const centers = {
-        AppIcon.mist: Color(0xfff6ecff),
-        AppIcon.night: Color(0xffdcd0ff),
-        AppIcon.frost: Color(0xff27335a),
-        AppIcon.ink: Color(0xffffffff),
-      };
       for (final choice in AppIcon.values) {
         final prefix = choice == AppIcon.mist ? '' : '${choice.name}_';
         final art = AppIconArt.preview(choice, 'ohos');
         final android = AppIconArt.preview(choice, 'android');
         expect(android, same(AppIconArt.of(choice)));
         expect(android.from, isNot(equals(android.to)));
-        expect(art.from, android.from);
-        expect(art.to, art.from);
+        expect(art.foregroundAsset, '$_project/AppScope/resources/base/media/${prefix}foreground.png');
         final background = await _decode('$_project/AppScope/resources/base/media/${prefix}background.png');
-        expect(_pixel(background, 0, 0), _isNear(_lerp(art, 0.069)), reason: '${choice.name} top left');
-        expect(_pixel(background, 1023, 1023), _isNear(_lerp(art, 0.931)), reason: '${choice.name} bottom right');
-        expect(_pixel(background, 512, 512), equals(art.from));
+        expect(_pixel(background, 0, 0), _isNear(_lerp(art, 0)), reason: '${choice.name} top left');
+        expect(_pixel(background, 1023, 1023), _isNear(_lerp(art, 1)), reason: '${choice.name} bottom right');
+        expect(_pixel(background, 512, 512), _isNear(_lerp(art, 0.5)));
         final foreground = await _decode('$_project/AppScope/resources/base/media/${prefix}foreground.png');
         expect(_pixel(foreground, 0, 0).a, 0, reason: 'the launcher masks a transparent layer');
-        // The Russian mark ends above the old upstream whale's tail.
-        expect(_pixel(foreground, 512, 720).a, 0);
-        expect(_pixel(foreground, 512, 512), equals(centers[choice]));
+        expect(_pixel(foreground, 512, 720).a, greaterThan(0.9), reason: 'the body of the glyph');
       }
     });
   });

@@ -211,11 +211,16 @@ class AppIconArt {
   static const end = Offset(100.43, 113.87);
   static const _foreground = 'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher';
 
-  // The RU launcher generator uses the first palette stop as a flat
-  // background on HarmonyOS. Android uses the XML gradient unchanged.
+  // HarmonyOS ships its own layered resources and Android uses RU art.
   static AppIconArt preview(AppIcon icon, String platform) {
-    final art = of(icon);
-    return platform == 'ohos' ? AppIconArt._(art.from, art.from, art.foregroundAsset) : art;
+    if (platform != 'ohos') return of(icon);
+    const base = 'ohos/AppScope/resources/base/media';
+    return switch (icon) {
+      AppIcon.mist => const AppIconArt._(Color(0xff9ab0e8), Color(0xff405aad), '$base/foreground.png'),
+      AppIcon.night => const AppIconArt._(Color(0xff2c3d6c), Color(0xff0c122d), '$base/night_foreground.png'),
+      AppIcon.frost => const AppIconArt._(Color(0xfffcfdff), Color(0xffdde5f8), '$base/frost_foreground.png'),
+      AppIcon.ink => const AppIconArt._(Color(0xff292b30), Color(0xff0d0e11), '$base/ink_foreground.png'),
+    };
   }
 
   // The gradient stops match res/drawable/ic_launcher*_background.xml.

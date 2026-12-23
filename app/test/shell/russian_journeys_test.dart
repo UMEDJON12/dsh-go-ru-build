@@ -127,7 +127,9 @@ void main() {
     expect(find.byType(SettingsScreen), findsOneWidget);
 
     final switches = <String>{};
-    const languages = {'Русский', 'Английский', 'Китайский (упрощённый)', 'Язык устройства'};
+    final ru = appL10n;
+    final languages = {ru.localeRu, ru.localeEn, ru.localeZh, ru.localeSystem,
+                       ru.localeJa, ru.localeEs, ru.localeKo};
     var exactSizeReached = false;
     var reachedEnd = false;
     var scrolled = false;
@@ -151,10 +153,24 @@ void main() {
           expect(data.hasAction(SemanticsAction.tap), isTrue);
           exactSizeReached = true;
         }
-        if (!languages.contains(data.label) || !data.hasAction(SemanticsAction.tap)) continue;
-        expect(data.flagsCollection.isButton, isTrue);
-        expect(data.flagsCollection.isSelected, data.label == 'Русский' ? ui.Tristate.isTrue : ui.Tristate.isFalse);
-        switches.add(data.label);
+        if (switches.isEmpty && data.label.split('\n').first == ru.localeTitle &&
+            data.hasAction(SemanticsAction.tap)) {
+          item.owner!.performAction(item.id, SemanticsAction.tap);
+          await pumpFrames(t, 12);
+          // The sheet now includes endonyms such as English and 한국어.
+          final options = t.semantics.simulatedAccessibilityTraversal().toList();
+          for (final option in options) {
+            final entry = option.getSemanticsData();
+            if (!languages.contains(entry.label) || !entry.hasAction(SemanticsAction.tap)) continue;
+            expect(entry.flagsCollection.isButton, isTrue);
+            expect(entry.flagsCollection.isSelected,
+                entry.label == ru.localeRu ? ui.Tristate.isTrue : ui.Tristate.isFalse);
+            expect(switches.add(entry.label), isTrue);
+          }
+          await _activate(t, options, ru.localeRu);
+          expect(_read(t, 'Возврат к настройкам').any((n) =>
+              n.getSemanticsData().label.split('\n').first == ru.localeTitle), isTrue);
+        }
       }
       if (scrollable.isEmpty) {
         reachedEnd = true;

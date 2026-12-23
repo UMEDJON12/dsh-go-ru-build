@@ -159,10 +159,14 @@ void main() {
         final search = tester.getRect(find.text('搜索对话').first);
         expect(search.left, greaterThan(side + 10));
         // Scrolling the list takes the brand, search and filters with it.
-        final before = tester.getRect(find.text('给设置页加深色模式').last).top;
-        await tester.drag(find.text('给设置页加深色模式').last, const Offset(0, -200));
+        // Extra filter controls can put the second row below the initial
+        // viewport. Scroll from the drawer surface until it can be touched.
+        final second = find.text('给设置页加深色模式');
+        await tester.dragFrom(Offset(search.center.dx, win.size.height - 64), const Offset(0, -200));
         await pumpFrames(tester, 8);
-        expect(tester.getRect(find.text('给设置页加深色模式').last).top, lessThan(before - 150));
+        expect(second.hitTestable(), findsWidgets);
+        expect(tester.getRect(second.last).left, greaterThan(side + 10));
+        expect(find.text('搜索对话').hitTestable(), findsNothing);
       });
 
       testWidgets('对话详情 opens as a page; hero and tabs on the reading column', (tester) async {

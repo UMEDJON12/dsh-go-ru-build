@@ -64,16 +64,13 @@ class LanguageSettingsTile extends ConsumerWidget {
                   child: SheetGroup(
                     children: [
                       for (final option in AppLanguage.values)
-                        Semantics(
+                        ListPageRow(
+                          key: ValueKey('language-option-${option.name}'),
                           selected: option == selected,
-                          inMutuallyExclusiveGroup: true,
-                          child: ListPageRow(
-                            key: ValueKey('language-option-${option.name}'),
-                            title: labelFor(l10n, option),
-                            trailing: option == selected ? Icon(AppIcons.selected, size: 20, color: primary) : null,
-                            chevron: false,
-                            onTap: () => Navigator.pop(sheet, option),
-                          ),
+                          title: labelFor(l10n, option),
+                          trailing: option == selected ? Icon(AppIcons.selected, size: 20, color: primary) : null,
+                          chevron: false,
+                          onTap: () => Navigator.pop(sheet, option),
                         ),
                     ],
                   ),

@@ -301,13 +301,21 @@ void main() {
         ],
         height: 3400,
       );
+      if (language) {
+        expect(spoken(tester), containsAllInOrder([
+          node(ru.hubSettingsInterface),
+          node(Spots.language.title(ru), tap: true),
+        ]));
+        await tester.tap(find.byKey(const ValueKey('settings-language')));
+        await engine.flush(tester);
+        await tester.pumpAndSettle();
+      }
       expect(
         spoken(tester),
         containsAllInOrder(
           language
               ? [
-                  node(ru.hubSettingsInterface),
-                  node(Spots.language.title(ru), heading: true),
+                  node(ru.localeTitle, heading: true),
                   node(ru.localeSystem, selected: false, tap: true),
                   node(ru.localeRu, selected: true, tap: true),
                 ]
