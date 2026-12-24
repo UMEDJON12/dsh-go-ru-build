@@ -54,7 +54,7 @@ void main() {
 
   test('active Codex and Antigravity share no titles even for identical session IDs', () {
     const agy = UnifiedChatKey(host, 'acp:agy', 'one');
-    const listed = NotificationTitles({}, [], listed: {codex: 'Расписание', agy: 'Перевод статьи'});
+    final listed = NotificationTitles({}, [], listed: {codex: 'Расписание', agy: 'Перевод статьи'});
     const second = AgentLiveSession(
       key: 'acp:agy/one', backendId: 'acp:agy', sessionId: 'one', cwd: '/', status: 'running', title: ' ',
     );

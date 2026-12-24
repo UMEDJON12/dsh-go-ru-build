@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/l10n.dart';
 import '../notify/chat_alerts.dart';
-import '../ui/shell/drawer/agent_session_list.dart' show agentSessionsProvider;
+import 'agent_sessions_state.dart' show agentSessionsProvider;
 import 'hosts_state.dart';
 import 'logical_conversation.dart';
 import 'sessions_state.dart';

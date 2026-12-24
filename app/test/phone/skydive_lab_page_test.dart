@@ -567,6 +567,10 @@ void main() {
     final start = find.byKey(const ValueKey('skydive-start-button'));
     final settings = find.byKey(const ValueKey('skydive-allow-settings-switch'));
     Finder field(SkydiveGrant grant) => find.byKey(ValueKey('skydive-grant-${grant.name}'));
+    final trigger = Focus.of(tester.element(find.descendant(of: permissions, matching: find.byType(Text)).first));
+    trigger.requestFocus();
+    await tester.pump();
+    expect(trigger.hasPrimaryFocus, isTrue);
     await tester.tap(permissions.hitTestable());
     await tester.pumpAndSettle();
     for (final grant in SkydiveGrant.values) {
@@ -575,8 +579,10 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(tester.widget<Switch>(settings).value, isTrue);
+    expect(trigger.hasFocus, isFalse);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
+    expect(trigger.hasPrimaryFocus, isTrue);
     await tester.tap(start);
     await settlePhone(tester);
     expect(channel.starts.single['liveGrants'], SkydiveGrant.values.toSet());
