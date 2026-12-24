@@ -68,8 +68,18 @@ for (const [name, path] of [['host', '../agent-host/lib/agents/'], ['bridge', '.
   };
   for (const phone of [false, true]) test(`${name}: settings expose ${phone ? 'phone' : 'computer'} defaults without loading a backend`, async t => {
     const f = fixture(t, AgentHub, commandOf, { phone });
-    assert.deepEqual(value(await f.call()), { idleMinutes: phone ? 10 : 30, maxLive: phone ? 2 : 4, phone });
+    assert.deepEqual(value(await f.call()), { idleMinutes: phone ? 10 : 30, maxLive: phone ? 5 : 4, phone });
     assert.equal(f.loads(), 0);
+  });
+
+  test(`${name}: upgrade the old phone limit, preserve idle timeout and later explicit choices`, async t => {
+    const f = fixture(t, AgentHub, commandOf, { phone: true });
+    writeFileSync(join(f.root, 'session-settings.json'), JSON.stringify({ idleMinutes: 30, maxLive: 2 }));
+    await Promise.all(Array.from({ length: 5 }, () => open(f.hub)));
+    assert.deepEqual(value(await f.call()), { idleMinutes: 30, maxLive: 5, phone: true });
+    await assert.rejects(open(f.hub), { code: 'too-many-sessions' });
+    value(await f.call({ maxLive: 2 }));
+    assert.equal(value(await f.restart().call()).maxLive, 2);
   });
 
   test(`${name}: partial setting writes serialize and survive a new hub`, async t => {

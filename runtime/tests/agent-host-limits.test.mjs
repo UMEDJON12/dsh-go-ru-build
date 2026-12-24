@@ -47,12 +47,15 @@ function fixture(t, { phone = false, status = 'idle', options = {} } = {}) {
 
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-test('a phone runs two busy sessions and refuses a third', async t => {
+test('a phone keeps three to five concurrent chats busy and refuses a sixth', async t => {
   const { hub, sessions } = fixture(t, { phone: true, status: 'running' });
-  await hub.start(create);
-  await hub.start(create);
+  await Promise.all(Array.from({ length: 3 }, () => hub.start(create)));
+  for (let count = 3; count <= 5; count++) {
+    if (count > 3) await hub.start(create);
+    assert.equal(new Set(sessions.filter(s => s.status === 'running').map(s => s.ref.sessionId)).size, count);
+  }
   await assert.rejects(hub.start(create), { code: 'too-many-sessions' });
-  assert.equal(sessions.length, 2);
+  assert.equal(sessions.length, 5);
 });
 
 test('a phone retires an unobserved idle session after ten minutes, a computer after thirty', async t => {

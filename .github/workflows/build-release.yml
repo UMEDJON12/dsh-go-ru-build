@@ -8,9 +8,9 @@ on:
         default: false
         description: 'Render UI for review only, without signing or releasing'
       release_tag:
-        description: 'Release tag (e.g. v2.3.2-ru.1)'
+        description: 'Release tag (e.g. v2.3.3-ru.1)'
         required: true
-        default: 'v2.3.2-ru.1'
+        default: 'v2.3.3-ru.1'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -82,10 +82,20 @@ jobs:
         working-directory: packages/dsh_client
         run: |
           dart pub get
-          dart test test/hive_watch_test.dart
+          dart test test/hive_watch_test.dart test/hive_seat_models_test.dart
 
       - name: Test agent handoff, history, Hive, files, ACP and Antigravity
-        run: node --test --test-concurrency=3 --test-reporter=spec runtime/tests/{room-models*,room-files,agent-neighbours,agent-rooms,agent-host-history,agent-host-handoff,agent-peers,agent-permissions-hive,agent-peer-hub,agents-rooms-hardening,native-locale-separators,agent-room-members,agent-host-web-hive,agent-host-desktop-hive,agent-host-dsh-history,hive-delivery,hive-edges,room-conformance}.test.mjs tooling/{agent-effort-resume,antigravity*}.test.mjs
+        run: node --test --test-concurrency=3 --test-reporter=spec runtime/tests/{agent-host-limits,agent-host-settings,agent-host-start,agent-host-gateway-server,agent-host-gateway-translate,room-models*,room-files,agent-neighbours,agent-rooms,agent-host-history,agent-host-handoff,agent-peers,agent-permissions-hive,agent-peer-hub,agents-rooms-hardening,native-locale-separators,agent-room-members,agent-host-web-hive,agent-host-desktop-hive,agent-host-dsh-history,hive-delivery,hive-edges,room-conformance}.test.mjs tooling/{agent-effort-resume,antigravity*}.test.mjs
+      - name: Verify ChatGPT provider against the locked DSH runtime
+        run: |
+          version=$(sed -nE 's/^DSH_VERSION="\$\{DSH_VERSION:-(.+)\}"$/\1/p' runtime/build-runtime.sh)
+          prefix="$RUNNER_TEMP/dsh"
+          mkdir "$prefix"
+          cp "runtime/locks/dsh-$version/package.json" "runtime/locks/dsh-$version/package-lock.json" "$prefix/"
+          npm ci --prefix "$prefix" --ignore-scripts --no-audit --no-fund
+          cp "$prefix/node_modules/@deepseek-ai/dsh-fs-local/lib/index.js" "$prefix/fs-local-original.js"
+          python3 -I runtime/lib/rtbuild.py patch-dsh --prefix "$prefix" --dsh-version "$version" --target android
+          DSH_TEST_PREFIX="$prefix" node --test app/tool/engine_auth/siwc-{provider,oauth}.test.mjs
 
   screen-review:
     if: inputs.review_screens
@@ -247,8 +257,9 @@ jobs:
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
           cd android
           gradle --build-cache --max-workers=2 :app:testArm64DebugUnitTest -x :app:compileFlutterBuildArm64Debug \
-            --tests '*OverlayMachineTest' --tests '*PetFramesTest' --tests '*PetOverlayScreenWatchTest' \
-            --tests '*AppStringsTest' --tests '*LiveActivityPolicyTest' --tests '*LiveContentTest' --tests '*SkydiveStreamSessionTest'
+            --tests '*AntigravityLinkTest' --tests '*AntigravityProtocolTest' --tests '*EngineUpgradeTest' \
+            --tests '*RuntimeUpgradeIntegrationTest' --tests '*PrivacyGuestTest' --tests '*OverlayMachineTest' --tests '*PetFramesTest' --tests '*PetOverlayScreenWatchTest' \
+            --tests '*AppStringsTest' --tests '*LiveActivityPolicyTest' --tests '*LiveContentTest' --tests '*SkydiveStreamSessionTest' --tests '*SkydiveProtocolTest' --tests '*SkydiveSafetyGuardTest'
           grep -h '^<testsuite ' ../build/app/test-results/testArm64DebugUnitTest/*.xml | cut -c1-200
   build-release:
     needs: [preflight, flutter-tests, android-tests]
@@ -313,8 +324,8 @@ jobs:
           echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
           echo "BT=$SDK_ROOT/build-tools/36.0.0" >> "$GITHUB_ENV"
 
-      - name: Verify and extract official v2.3.2 runtime
-        run: bash tooling/ru-runtime-232.sh
+      - name: Verify and extract official v2.3.3 runtime
+        run: bash tooling/ru-runtime-233.sh
 
       - name: Generate and validate localizations
         working-directory: app
@@ -404,7 +415,7 @@ jobs:
           version=$(awk '/^version:/ {print $2; exit}' app/pubspec.yaml)
           version_code=${version##*+}
           version_name=${version%+*}
-          test "$version_code" -gt 12221625
+          test "$version_code" -gt 12231627
           test "v$version_name" = "$REQUESTED_TAG"
           grep -F "package: name='com.umedjon.dshgo.ru' versionCode='${version_code}' versionName='${version_name}'" /tmp/badging
           grep -Fx "native-code: 'arm64-v8a'" /tmp/badging
@@ -515,5 +526,5 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
-              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.2. Skydive, обновлённый Улей, названия чатов в уведомлениях и сводка активных задач."
+              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3. Фоновый экран Skydive и управление разрешениями. До пяти одновременных сессий внешних агентов по умолчанию. Исправлены названия активных чатов в уведомлениях."
           fi

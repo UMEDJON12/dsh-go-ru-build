@@ -723,7 +723,8 @@ class AgentChatController extends Notifier<AgentChatView> {
       sessionId: session.sessionId,
       // The folder it was opened from: where the agent keeps it.
       cwd: same && known.cwd.isNotEmpty ? known.cwd : session.cwd,
-      title: title != null && title.isNotEmpty ? title : session.title ?? (same ? known.title : ''),
+      title: [title, session.title, if (same) known.title]
+          .whereType<String>().where((name) => name.trim().isNotEmpty).firstOrNull ?? '',
     );
   }
 
@@ -920,6 +921,11 @@ class AgentChatController extends Notifier<AgentChatView> {
     if (attachment.capabilities.mode case final mode?) _transcript.mode = mode;
     _transcript.syntheticBypass = attachment.capabilities.syntheticBypass;
     _settlePending();
+    // A resumed backend can omit the title already shown in the drawer.
+    if ((_transcript.title ?? '').trim().isEmpty && (session.title ?? '').trim().isEmpty &&
+        state.saved?.sessionId == session.sessionId && state.backendId == session.backendId) {
+      _transcript.title = state.saved?.title;
+    }
     state = _view(session: session, saved: null, capabilities: attachment.capabilities, connected: true);
     unawaited(_remember(_conversationOf(session)));
     _save();

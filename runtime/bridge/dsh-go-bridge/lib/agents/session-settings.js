@@ -6,10 +6,12 @@ import { dirname, join } from 'node:path';
 export class SessionSettings {
   #file;
   #defaults;
+  #phoneDefaults;
   #value;
   #pending = Promise.resolve();
 
-  constructor(dataRoot, defaults) {
+  constructor(dataRoot, defaults, phoneDefaults = false) {
+    this.#phoneDefaults = phoneDefaults;
     this.#file = join(dataRoot, 'session-settings.json');
     this.#defaults = defaults;
   }
@@ -19,7 +21,12 @@ export class SessionSettings {
   update({ idleMinutes, maxLive, scanWsl } = {}) {
     const result = this.#pending.then(async () => {
       if (this.#value === undefined) {
-        try { this.#value = JSON.parse(await readFile(this.#file, 'utf8')); }
+        try {
+          const { phoneLimitV2, ...saved } = JSON.parse(await readFile(this.#file, 'utf8'));
+          // Old phones saved the default 2 even when only idle timeout changed.
+          if (this.#phoneDefaults && !phoneLimitV2 && saved.maxLive === 2) saved.maxLive = this.#defaults.maxLive;
+          this.#value = saved;
+        }
         catch (error) {
           if (error.code !== 'ENOENT') throw error;
           this.#value = this.#defaults;
@@ -33,7 +40,8 @@ export class SessionSettings {
       await mkdir(dirname(this.#file), { recursive: true });
       const temporary = `${this.#file}.${randomUUID()}.tmp`;
       try {
-        await writeFile(temporary, `${JSON.stringify(next)}\n`, { mode: 0o600 });
+        const stored = this.#phoneDefaults ? { ...next, phoneLimitV2: true } : next;
+        await writeFile(temporary, `${JSON.stringify(stored)}\n`, { mode: 0o600 });
         await rename(temporary, this.#file);
       } catch (error) {
         await rm(temporary, { force: true });

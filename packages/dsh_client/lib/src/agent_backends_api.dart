@@ -361,7 +361,7 @@ class AgentHostSettings {
     final map = asMapOrEmpty(json);
     return AgentHostSettings(
       idleMinutes: asInt(map['idleMinutes']) ?? 10,
-      maxLive: asInt(map['maxLive']) ?? 2,
+      maxLive: asInt(map['maxLive']) ?? (map['phone'] == true ? 5 : 2),
       phone: asBool(map['phone']) ?? false,
       scanWsl: asBool(map['scanWsl']),
     );

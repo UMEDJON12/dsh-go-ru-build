@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = [
-    'agents/commands.js', 'agents/dsh-peer.js', 'agents/hub.js', 'agents/neighbours.js',
+    'agents/commands.js', 'agents/dsh-peer.js', 'agents/hub.js', 'agents/session-settings.js', 'agents/neighbours.js',
     'agents/peers.js', 'agents/room-models.js', 'agents/rooms.js', 'hive/room.js',
     'vendor/agent-backends/agent-backends.mjs',
 ]
@@ -58,7 +58,7 @@ def patch(folder):
                     out.addfile(item, io.BytesIO(files[extra]))
                     delta += item.size
         if seen != (set(files) - {extra}) | {info}:
-            raise ValueError(f'unexpected v2.3.2 bridge layout: {seen}')
+            raise ValueError(f'unexpected v2.3.3 bridge layout: {seen}')
         packed = Path(tmp) / archive.name
         with packed.open('wb') as dest:
             subprocess.run(['xz', '-T2', '-5', '-c', tar] if archive.suffix == '.xz' else

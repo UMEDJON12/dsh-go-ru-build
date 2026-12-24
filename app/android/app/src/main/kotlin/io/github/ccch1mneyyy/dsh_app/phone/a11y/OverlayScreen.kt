@@ -27,6 +27,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import io.github.ccch1mneyyy.dsh_app.R
+import io.github.ccch1mneyyy.dsh_app.i18n.AppStrings
 import io.github.ccch1mneyyy.dsh_app.pet.SafeArea
 import io.github.ccch1mneyyy.dsh_app.pet.Side
 import kotlin.math.abs
@@ -52,20 +53,31 @@ internal class OverlayScreen(
     private val ctx: Context,
     private val wm: WindowManager,
     private val c: OverlayPalette,
-    private val strings: Strings,
     private val area: () -> SafeArea,
     private val actions: Actions,
 ) {
-    class Strings(
-        val pause: String, val resume: String, val stop: String, val back: String,
-        val view: String, val separator: String,
-        val minimize: String, val restore: String,
-    )
+    private class Strings(ctx: Context) {
+        val pause = AppStrings.get(ctx, R.string.overlay_pause_description)
+        val resume = AppStrings.get(ctx, R.string.overlay_resume_description)
+        val stop = AppStrings.get(ctx, R.string.overlay_stop_description)
+        val back = AppStrings.get(ctx, R.string.overlay_back_description)
+        val view = AppStrings.get(ctx, R.string.overlay_screen_view)
+        val separator = AppStrings.get(ctx, R.string.overlay_meta_separator)
+        val minimize = AppStrings.get(ctx, R.string.overlay_screen_minimize)
+        val left = AppStrings.get(ctx, R.string.overlay_move_left)
+        val right = AppStrings.get(ctx, R.string.overlay_move_right)
+        val up = AppStrings.get(ctx, R.string.overlay_move_up)
+        val down = AppStrings.get(ctx, R.string.overlay_move_down)
+        val restore = AppStrings.get(ctx, R.string.overlay_screen_restore)
+    }
+
+    private val strings = Strings(ctx)
 
     interface Actions {
         /** Any finger came down on the window. */
         fun touched()
-        fun pause()
+        /** Live sessions without a pause action have a direct stop key. */
+        val pause: (() -> Unit)? get() = null
         fun stop()
         fun back()
 
@@ -110,8 +122,39 @@ internal class OverlayScreen(
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
 
+    private fun addMoveActions(info: AccessibilityNodeInfo) {
+        fun add(id: Int, label: String) = info.addAction(AccessibilityNodeInfo.AccessibilityAction(id, label))
+        if (side == Side.LEFT) add(R.id.overlay_action_right, strings.right)
+        else add(R.id.overlay_action_left, strings.left)
+        if (fraction > 0f) add(R.id.overlay_action_up, strings.up)
+        if (fraction < 1f) add(R.id.overlay_action_down, strings.down)
+    }
+
+    private fun moveWindow(action: Int): Boolean {
+        when (action) {
+            R.id.overlay_action_left -> side = Side.LEFT
+            R.id.overlay_action_right -> side = Side.RIGHT
+            R.id.overlay_action_up -> fraction = (fraction - 0.2f).coerceAtLeast(0f)
+            R.id.overlay_action_down -> fraction = (fraction + 0.2f).coerceAtMost(1f)
+            else -> return false
+        }
+        glide?.cancel()
+        prefs.edit().putString(K_SIDE, if (side == Side.LEFT) "left" else "right").putFloat(K_Y, fraction).apply()
+        fit()
+        update()
+        return true
+    }
+
     /** The picture: rounded, view only; a tap switches the size. */
     private val viewport = object : FrameLayout(ctx) {
+        override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
+            super.onInitializeAccessibilityNodeInfo(info)
+            addMoveActions(info)
+        }
+
+        override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean =
+            moveWindow(action) || super.performAccessibilityAction(action, arguments)
+
         override fun getAccessibilityClassName(): CharSequence = android.widget.Button::class.java.name
     }.apply {
         setBackgroundColor(c.field)
@@ -176,10 +219,12 @@ internal class OverlayScreen(
 
         override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
             super.onInitializeAccessibilityNodeInfo(info)
+            addMoveActions(info)
             if (state?.stopped != true) info.addAction(AccessibilityNodeInfo.AccessibilityAction(R.id.overlay_action_stop, strings.stop))
         }
 
         override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean {
+            if (moveWindow(action)) return true
             if (action == R.id.overlay_action_stop && state?.stopped != true) {
                 actions.stop()
                 return true
@@ -246,9 +291,17 @@ internal class OverlayScreen(
         disc = c.tonal
         ink = c.ink
         holdColor = c.danger
-        contentDescription = strings.pause
-        setOnClickListener { actions.pause() }
-        holdToStop({ if (state?.stopped == true) null else strings.stop }) { actions.stop() }
+        val toggle = actions.pause
+        if (toggle == null) {
+            setGlyph(Glyph.STOP, animated = false)
+            contentDescription = strings.stop
+            ink = c.danger
+            setOnClickListener { actions.stop() }
+        } else {
+            contentDescription = strings.pause
+            setOnClickListener { toggle() }
+            holdToStop({ if (state?.stopped == true) null else strings.stop }) { actions.stop() }
+        }
     }
 
     private val back = RoundKey(ctx, KEY_DISC_DP, 15).apply {
@@ -499,15 +552,29 @@ internal class OverlayScreen(
         val keys = if (s.stopped) View.GONE else View.VISIBLE
         pause.visibility = keys
         back.visibility = keys
-        pause.setGlyph(if (s.paused) Glyph.PLAY else Glyph.PAUSE, old != null)
-        pause.disc = if (s.paused) c.accentSoft else c.tonal
-        pause.ink = if (s.paused) c.accent else c.ink
-        pause.contentDescription = if (s.paused) strings.resume else strings.pause
+        if (actions.pause != null) {
+            pause.setGlyph(if (s.paused) Glyph.PLAY else Glyph.PAUSE, old != null)
+            pause.disc = if (s.paused) c.accentSoft else c.tonal
+            pause.ink = if (s.paused) c.accent else c.ink
+            pause.contentDescription = if (s.paused) strings.resume else strings.pause
+        }
         beam.running = s.look == MarkLook.RUNNING
         mini.beam.running = s.look == MarkLook.RUNNING
         mini.look = s.look
         mini.icon = s.icon
         minKey.visibility = if (s.stopped) View.GONE else View.VISIBLE
+    }
+
+    /** Video goes behind the status label and the minimize button, with the same touch target. */
+    fun attachVideo(video: View, width: Int, height: Int) {
+        aspect = height.toFloat() / width
+        viewport.addView(video, 1, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        showFrame(null, AppStrings.get(ctx, R.string.overlay_preview_waiting))
+    }
+
+    fun videoReady() {
+        label.visibility = View.GONE
+        viewport.contentDescription = strings.view
     }
 
     /** A frame of the background screen, or what to say in its place (waiting, protected…). */

@@ -305,7 +305,7 @@ LiveActivity? taskOverview({
   void add(UnifiedChatKey task, UnifiedChatKey chat, String? title, {bool needsReply = false}) {
     tasks.add(task);
     final origin = names.origin(chat);
-    final name = names.title(chat, title, fallback: rows[origin]);
+    final name = names.taskTitle(chat, title, fallback: rows[origin]);
     rows[origin] = name.replaceAll(RegExp(r'[\r\n]+'), ' ');
     if (needsReply) waiting.add(origin);
   }

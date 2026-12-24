@@ -339,7 +339,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
         ? ref.read(sessionsProvider).asData?.value.where((s) => s.sessionId == alert.sessionId).firstOrNull?.title
         : null;
     return postFor(alert, reAlert: reAlert,
-        title: ref.read(notificationTitlesProvider).title(key, alert.title, fallback: fallback));
+        title: ref.read(notificationTitlesProvider).taskTitle(key, alert.title, fallback: fallback));
   }
 
   NotifyChannel get _channel => ref.read(notifyChannelProvider);
@@ -396,7 +396,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
           group: notifyGroup(host, '${after.backend}:$id'), key: turnKey,
           host: host, sessionId: id, backendId: after.backend, kind: AlertKind.done.name,
           attention: false,
-          title: ref.read(notificationTitlesProvider).title(
+          title: ref.read(notificationTitlesProvider).taskTitle(
             UnifiedChatKey(host, after.backend, id), view.title,
             fallback: ref.exists(agentLiveProvider)
                 ? ref.read(agentLiveProvider).value?.where((s) => s.backendId == after.backend && s.sessionId == id)

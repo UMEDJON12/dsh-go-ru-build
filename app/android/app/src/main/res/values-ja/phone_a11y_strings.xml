@@ -40,4 +40,6 @@
     <string name="overlay_preview_in_use">別のタスクをプレビュー中です</string>
     <string name="background_parallel_limit_invalid">バックグラウンドタスク上限は 1、2、3 のいずれかを選んでください。</string>
     <string name="background_parallel_limit_save_failed">バックグラウンドタスク上限を保存できませんでした。再試行してください。</string>
+    <string name="overlay_move_up">上に移動</string>
+    <string name="overlay_move_down">下に移動</string>
 </resources>

@@ -20,6 +20,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/agent_live_state.dart';
+import '../../state/hosts_state.dart';
+import '../../state/notification_titles.dart';
+import '../../state/unified_chat_metadata.dart';
 import '../../state/session_search.dart' show folderLabel;
 import '../chat/agent/agent_mark.dart';
 import '../common/app_dialog.dart';
@@ -111,6 +114,8 @@ class _AgentLiveCardState extends ConsumerState<AgentLiveCard> {
     final l10n = context.l10n;
     final live = widget.live;
     if (live.isEmpty) return const SizedBox.shrink();
+    final names = ref.watch(notificationTitlesProvider);
+    final host = ref.watch(activeHostProvider);
     return Padding(
       padding: const EdgeInsets.only(bottom: 24),
       child: Column(
@@ -125,10 +130,9 @@ class _AgentLiveCardState extends ConsumerState<AgentLiveCard> {
                     final (tone, state) = agentLiveStatus(l10n, session);
                     final label = widget.labelOf(session.backendId);
                     final ending = _ending.contains(session.key);
-                    final title = switch (session.title) {
-                      final name? when name.trim().isNotEmpty => name,
-                      _ => l10n.commonNewChat,
-                    };
+                    final title = names.taskTitle(
+                      UnifiedChatKey(host, session.backendId, session.sessionId), session.title,
+                    );
                     final subtitle = [label, ?folderLabel(session.cwd)].join(' · ');
                     final status = ending ? l10n.commonRunning : state;
                     final stopLabel = "${l10n.agentLiveEndSession}: $title, $label";

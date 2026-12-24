@@ -52,6 +52,31 @@ void main() {
     expect(summary.backendId, 'codex');
   });
 
+  test('active Codex and Antigravity share no titles even for identical session IDs', () {
+    const agy = UnifiedChatKey(host, 'acp:agy', 'one');
+    const listed = NotificationTitles({}, [], listed: {codex: 'Расписание', agy: 'Перевод статьи'});
+    const second = AgentLiveSession(
+      key: 'acp:agy/one', backendId: 'acp:agy', sessionId: 'one', cwd: '/', status: 'running', title: ' ',
+    );
+    LiveActivity overview(List<AgentLiveSession> sessions, NotificationTitles titles) => taskOverview(
+      primary: null, current: null, host: host, sessions: sessions, names: titles, runs: const [], remembered: {},
+    )!;
+    for (final session in [external, second]) {
+      final single = overview([session], listed);
+      expect(single.title, session == external ? 'Расписание' : 'Перевод статьи');
+      expect(single.text, isNot(contains(appL10n.commonUntitledChat)));
+    }
+    final both = overview([external, second], listed);
+    expect(both.text, 'Задач — 2, чатов — 2\nРасписание\nПеревод статьи');
+    expect(both.publicText, isNot(contains('Расписание')));
+    final unnamed = overview([second, external], const NotificationTitles({}, []));
+    expect(unnamed.title, startsWith('Чат Google Antigravity №'));
+    expect(unnamed.text, contains('Чат Codex №'));
+    expect(unnamed.text, isNot(contains(appL10n.commonUntitledChat)));
+    expect(listed.taskTitle(codex, untitledSession), 'Расписание');
+    expect(listed.taskTitle(dsh, null), startsWith('Чат '));
+  });
+
   test('external work wakes a selected Android pet without hijacking DSH controls', () {
     const pet = PetState(packId: 'deepy-whale', foreground: false, quiet: true, fade: false);
     const native = PetState(packId: 'whale-girl', active: true, target: PetTarget(host, 'one'));

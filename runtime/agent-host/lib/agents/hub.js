@@ -269,9 +269,9 @@ export class AgentHub {
     this.#logger = logger;
     this.#appVersion = appVersion;
     this.#installTimeoutMs = installTimeoutMs;
-    this.#maxLive = maxLive ?? (this.#phone ? 2 : 4);
+    this.#maxLive = maxLive ?? (this.#phone ? 5 : 4);
     this.#idleMs = idleMs ?? (this.#phone ? 10 : 30) * 60_000;
-    this.#settings = new SessionSettings(dataRoot, { idleMinutes: this.#idleMs / 60_000, maxLive: this.#maxLive });
+    this.#settings = new SessionSettings(dataRoot, { idleMinutes: this.#idleMs / 60_000, maxLive: this.#maxLive }, this.#phone && maxLive == null);
     this.#sessionModes = new SessionModes(dataRoot);
     this.#load = load ?? (() => import(VENDOR.href));
     this.#gatewayFactory = gatewayFactory ?? (() => import('./gateway.js'));

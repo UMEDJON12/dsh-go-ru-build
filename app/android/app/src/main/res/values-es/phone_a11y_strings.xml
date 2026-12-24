@@ -40,4 +40,6 @@
     <string name="overlay_preview_in_use">Se está previsualizando otra tarea</string>
     <string name="background_parallel_limit_invalid">Elige 1, 2 o 3 tareas en segundo plano.</string>
     <string name="background_parallel_limit_save_failed">No se pudo guardar el límite de tareas en segundo plano. Inténtalo de nuevo.</string>
+    <string name="overlay_move_up">Mover hacia arriba</string>
+    <string name="overlay_move_down">Mover hacia abajo</string>
 </resources>

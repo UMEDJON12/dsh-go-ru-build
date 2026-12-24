@@ -9,4 +9,4 @@ export GRADLE_OPTS="-Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false -Dor
 python3 -I tooling/check_runtime_bundle.py arm64
 (cd app && flutter pub get)
 python3 app/tool/l10n_merge.py
-bash tooling/build-apk.sh -f arm64 -n 12231627 --ru --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation
+bash tooling/build-apk.sh -f arm64 -n 12231628 --ru --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation

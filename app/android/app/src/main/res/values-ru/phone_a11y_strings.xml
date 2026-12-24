@@ -40,4 +40,6 @@
     <string name="overlay_preview_in_use">Идёт предпросмотр другой задачи</string>
     <string name="background_parallel_limit_invalid">Выберите 1, 2 или 3 фоновые задачи.</string>
     <string name="background_parallel_limit_save_failed">Не удалось сохранить лимит фоновых задач. Попробуйте ещё раз.</string>
+    <string name="overlay_move_up">Переместить выше</string>
+    <string name="overlay_move_down">Переместить ниже</string>
 </resources>
