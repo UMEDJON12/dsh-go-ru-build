@@ -605,6 +605,7 @@ class AgentSessionCapabilities {
     String? mode,
     bool? syntheticBypass,
     Object? effort = _keep,
+    List<AgentOption>? efforts,
     List<AgentCommand>? commands,
   }) => AgentSessionCapabilities(
     permissions: permissions,
@@ -616,7 +617,7 @@ class AgentSessionCapabilities {
     modes: modes,
     syntheticBypass: syntheticBypass ?? this.syntheticBypass,
     effort: identical(effort, _keep) ? this.effort : effort as String?,
-    efforts: efforts,
+    efforts: efforts ?? this.efforts,
     commands: commands ?? this.commands,
     compact: compact,
     init: init,
@@ -1055,6 +1056,24 @@ class AgentChannel {
   /// Whether the switch happened; the backend may refuse.
   Future<bool> setModel(String key, String model) async =>
       asMapOrEmpty(await request('model', {'key': key, 'model': model}))['kind'] == 'switched';
+
+  /// Switches the session's model and returns the Host's updated effort
+  /// capability when the Host includes it (`hasEffort == true`).
+  Future<({bool switched, bool hasEffort, String? effort, List<AgentOption> efforts})> setModelWithCapabilities(
+    String key,
+    String model,
+  ) async {
+    final reply = asMapOrEmpty(await request('model', {'key': key, 'model': model}));
+    final switched = reply['kind'] == 'switched';
+    final hasEffort = reply.containsKey('effort');
+    final effortMap = asMap(reply['effort']);
+    return (
+      switched: switched,
+      hasEffort: hasEffort,
+      effort: asString(effortMap?['current']),
+      efforts: asListOrEmpty(effortMap?['levels']).map(AgentOption.fromJson).toList(growable: false),
+    );
+  }
 
   /// Switches permission mode and returns the effective mode plus whether the
   /// Host enabled synthetic auto-approval fallback (defaults for older Hosts).

@@ -733,6 +733,7 @@
   "agentEffortNotSaved": "Could not apply the thinking level. Try again.",
   "agentEffortWake": "Resume chat to choose thinking level",
   "agentEffortReopenSheet": "Open the model picker in the other chat to change its thinking level.",
+  "agentEffortModelUnsupported": "選択したモデルは思考レベルの設定に対応していません。",
   "channelOfficial": "公式ログイン",
   "channelOfficialTitle": "公式ログイン（OAuth）",
   "channelOfficialHint": "エージェント自身のアカウントまたはサブスクリプションを使用",

@@ -28072,16 +28072,27 @@ var AcpTranslator = class {
 
 // src/backends/acp/config.ts
 var record4 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+function readSelectCategory(value) {
+  if (value.category === "mode" || value.category === "model" || value.category === "thought_level") return value.category;
+  if (value.category === "reasoning_effort" || value.category === "effort") return "thought_level";
+  if (value.category !== void 0) return void 0;
+  const id = value.id.trim().toLowerCase();
+  if (id === "thought_level" || id === "reasoning_effort" || id === "effort" || id === "thoughtlevel") return "thought_level";
+  if (id === "model") return "model";
+  if (id === "mode") return "mode";
+  return void 0;
+}
 function readSelect(value) {
   if (!record4(value) || value.type !== "select" || typeof value.id !== "string" || typeof value.currentValue !== "string" || !Array.isArray(value.options)) return void 0;
-  if (value.category !== "mode" && value.category !== "model" && value.category !== "thought_level") return void 0;
+  const category = readSelectCategory(value);
+  if (category === void 0) return void 0;
   const values = value.options.flatMap((option) => record4(option) && Array.isArray(option.options) ? option.options : [option]);
   const options = [];
   for (const option of values) {
     if (!record4(option) || typeof option.value !== "string" || typeof option.name !== "string") continue;
     options.push({ id: option.value, label: option.name, ...typeof option.description === "string" ? { description: option.description } : {} });
   }
-  return { id: value.id, category: value.category, current: value.currentValue, options };
+  return { id: value.id, category, current: value.currentValue, options };
 }
 var AcpConfig = class {
   constructor(request, emit, extras = {}) {
@@ -28242,6 +28253,7 @@ var AcpConfig = class {
   }
   replace(value, source) {
     if (!Array.isArray(value)) return [];
+    const hadEffort = this.find("thought_level") !== void 0;
     this.options = value.flatMap((option) => {
       const select = readSelect(option);
       return select === void 0 ? [] : [select];
@@ -28255,7 +28267,8 @@ var AcpConfig = class {
       events.push({ type: "model.changed", model: model.current, source });
     }
     if (mode !== void 0) events.push({ type: "mode.changed", modeId: this.shown(mode.current) });
-    if (effort !== void 0) events.push({ type: "effort.changed", effort: effort.current });
+    if (effort !== void 0) events.push({ type: "effort.changed", effort: effort.current, levels: effort.options });
+    else if (hadEffort) events.push({ type: "effort.changed", effort: null, levels: [] });
     return events;
   }
   async set(category, value) {

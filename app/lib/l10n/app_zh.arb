@@ -1467,6 +1467,7 @@
   "agentEffortNotSaved": "无法应用思考深度，请重试。",
   "agentEffortWake": "恢复对话以选择思考深度",
   "agentEffortReopenSheet": "请在另一个对话中打开模型选择以更改思考深度。",
+  "agentEffortModelUnsupported": "当前模型不支持调整思考深度。",
   "channelOfficial": "官方登录",
   "channelOfficialTitle": "官方登录（OAuth）",
   "channelOfficialHint": "用 Agent 自家的账号或订阅",

@@ -225,14 +225,14 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     var applied = false;
     try {
       await pickAgentModel(ref, id);
-      applied = mounted && ref.read(agentChatControlsProvider).view.model == id;
+      applied = mounted && _current() && ref.read(agentChatControlsProvider).view.model == id;
     } catch (_) {
       // Keep the sheet open with its localized error and the original choice.
     } finally {
       if (mounted) {
         setState(() {
           _model = null;
-          _failed = !applied;
+          _failed = _current() && !applied;
         });
       }
     }
@@ -399,6 +399,15 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                 ),
               ),
             ],
+            if (efforts.isEmpty && models.isNotEmpty && !unknown && view.started && active)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(inset, 12, inset, 0),
+                child: Text(
+                  l10n.agentEffortModelUnsupported,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: DshColors.of(context).textTertiary),
+                ),
+              ),
             if (view.asleep && efforts.isEmpty && active)
               Center(
                 child: TextButton(

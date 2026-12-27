@@ -492,6 +492,7 @@ class AgentChatController extends Notifier<AgentChatView> {
   Timer? _flushTimer;
   var _revision = 0;
   var _commandsRevision = 0;
+  var _effortLevelsRevision = 0;
   Completer<void>? _idle;
 
   /// The running turn as last seen: what 停止 names.
@@ -519,6 +520,7 @@ class AgentChatController extends Notifier<AgentChatView> {
   var _conversation = 0;
   var _reattaching = false;
   Future<bool>? _attaching;
+  Future<void>? _modelChange;
   Future<AgentEffortPick>? _effortChange;
 
   /// Detached while the app is away ([_park]); attached again on the way back.
@@ -595,6 +597,7 @@ class AgentChatController extends Notifier<AgentChatView> {
 
   void _blank() {
     _newDirectory = null;
+    _modelChange = null;
     _effortChange = null;
     _cancelFlush();
     _transcript.reset(const []);
@@ -608,6 +611,7 @@ class AgentChatController extends Notifier<AgentChatView> {
     _again = null;
     _pendingMode = null;
     _commandsRevision = 0;
+    _effortLevelsRevision = 0;
   }
 
   /// A new chat.
@@ -918,6 +922,7 @@ class AgentChatController extends Notifier<AgentChatView> {
     _again = null;
     _pendingMode = null;
     _commandsRevision = _transcript.commandsRevision;
+    _effortLevelsRevision = _transcript.effortLevelsRevision;
     if (attachment.capabilities.mode case final mode?) _transcript.mode = mode;
     _transcript.syntheticBypass = attachment.capabilities.syntheticBypass;
     _settlePending();
@@ -1134,6 +1139,12 @@ class AgentChatController extends Notifier<AgentChatView> {
           _toasts.add(toast.text);
         }
         final commandsChanged = _transcript.commandsRevision != _commandsRevision;
+        final nextEffortLevels = _transcript.effortLevels;
+        final effortsChanged =
+            _transcript.effortLevelsRevision != _effortLevelsRevision && nextEffortLevels != null;
+        if (reset && nextEffortLevels == null) {
+          _effortLevelsRevision = _transcript.effortLevelsRevision;
+        }
         final stopping = state.stopping && _transcript.running;
         // Coalesce bursty streaming deltas so fast output does not rebuild the
         // transcript on every socket frame; flush immediately for structural or
@@ -1147,6 +1158,7 @@ class AgentChatController extends Notifier<AgentChatView> {
             !pendingSettled &&
             !hasToast &&
             !commandsChanged &&
+            !effortsChanged &&
             stopping == state.stopping &&
             state.error == null &&
             !state.opening &&
@@ -1154,6 +1166,16 @@ class AgentChatController extends Notifier<AgentChatView> {
             !state.waking;
         if (pureDelta) {
           _scheduleFlush();
+        } else if (effortsChanged) {
+          _effortLevelsRevision = _transcript.effortLevelsRevision;
+          final nextCaps = state.capabilities.copyWith(
+            effort: _transcript.effort,
+            efforts: nextEffortLevels,
+          );
+          state = _view(stopping: stopping, capabilities: nextCaps);
+          if (nextCaps.efforts.isNotEmpty) {
+            unawaited(ref.read(agentChatDefaultsProvider(_backend).notifier).learn(nextCaps));
+          }
         } else {
           state = _view(stopping: stopping);
         }
@@ -1234,6 +1256,12 @@ class AgentChatController extends Notifier<AgentChatView> {
     final beforeEffort = _generation;
     // Do not submit the next message at the old level while a pick is being
     // saved. A refused pick leaves the previous confirmed level in place.
+    if (_modelChange case final changing?) {
+      await changing;
+      if (!ref.mounted || beforeEffort != _generation || !identical(channel, _channel) || _pending != null) {
+        return false;
+      }
+    }
     if (_effortChange case final changing?) {
       await changing;
       if (!ref.mounted || beforeEffort != _generation || !identical(channel, _channel) || _pending != null) {
@@ -1512,11 +1540,70 @@ class AgentChatController extends Notifier<AgentChatView> {
     await _guard(() => _channel!.answerQuestion(key, request.eventId, null));
   }
 
-  // The transcript's value wins in the view, so a change shows at once.
-  Future<void> setModel(String model) => _setAttachedSelection((channel, key) => channel.setModel(key, model), () {
-    _transcript.model = model;
-    state = _view(capabilities: state.capabilities.copyWith(model: model));
-  });
+  /// Switches this conversation's model, waking a saved asleep session first
+  /// without mutating global new-chat defaults, and refreshes effort levels.
+  Future<void> setModel(String model) {
+    final key = state.conversationKey;
+    final channel = _channel;
+    if (key == null || channel == null || _modelChange != null || state.opening) return Future.value();
+    final generation = _generation;
+    late final Future<void> change;
+    change = _setConversationModel(channel, generation, key, model).whenComplete(() {
+      if (identical(_modelChange, change)) _modelChange = null;
+    });
+    return _modelChange = change;
+  }
+
+  Future<void> _setConversationModel(
+    AgentChannel channel,
+    int generation,
+    String key,
+    String model,
+  ) async {
+    bool current() =>
+        ref.mounted && generation == _generation && identical(_channel, channel) && state.conversationKey == key;
+
+    try {
+      final connected = await _reattach();
+      if (!current() || !connected) return;
+      for (var attempt = 0; attempt < 2; attempt++) {
+        if (!current()) return;
+        if (!state.started) {
+          final saved = state.saved;
+          if (saved == null || state.opening) return;
+          state = _view(opening: true, waking: true, loading: true);
+          final opened = await _open(saved, generation, wake: _Wake.always);
+          if (!current() || !opened || state.session?.key != key) return;
+        }
+        late final ({bool switched, bool hasEffort, String? effort, List<AgentOption> efforts}) result;
+        try {
+          result = await channel.setModelWithCapabilities(key, model);
+        } on DshRemoteException catch (error) {
+          if (attempt != 0 || !_notLive(error) || !current()) rethrow;
+          _ended();
+          continue;
+        }
+        if (!current() || state.session?.key != key) return;
+        if (!result.switched) return;
+        _transcript.model = model;
+        if (result.hasEffort) {
+          _transcript.effort = result.effort;
+          final nextCaps = state.capabilities.copyWith(model: model, effort: result.effort, efforts: result.efforts);
+          state = _view(capabilities: nextCaps);
+          if (nextCaps.efforts.isNotEmpty) {
+            unawaited(ref.read(agentChatDefaultsProvider(_backend).notifier).learn(nextCaps));
+          }
+        } else {
+          state = _view(capabilities: state.capabilities.copyWith(model: model));
+        }
+        return;
+      }
+    } catch (error) {
+      if (!current()) return;
+      if (_notLive(error)) _ended();
+      state = _view(error: _describe(error), errorDetails: _failureCode(error));
+    }
+  }
 
   /// Stores a permission mode to apply when this asleep conversation wakes,
   /// without mutating global new-chat defaults.
@@ -1557,26 +1644,6 @@ class AgentChatController extends Notifier<AgentChatView> {
       final message = _describe(error);
       state = _view(error: message, errorDetails: _failureCode(error));
       return message;
-    }
-  }
-
-  /// A model/mode write can finish after a switch or host change. Both a
-  /// successful acknowledgement and an error belong only to its old session.
-  Future<void> _setAttachedSelection(
-    Future<bool> Function(AgentChannel channel, String key) write,
-    void Function() onApplied,
-  ) async {
-    final key = state.session?.key;
-    final channel = _channel;
-    final owner = _generation;
-    if (key == null || channel == null) return;
-    bool current() => ref.mounted && owner == _generation && identical(channel, _channel) && state.session?.key == key;
-    try {
-      if (await write(channel, key) && current()) onApplied();
-    } catch (error) {
-      if (!current()) return;
-      if (_notLive(error)) _ended();
-      state = _view(error: _describe(error), errorDetails: _failureCode(error));
     }
   }
 

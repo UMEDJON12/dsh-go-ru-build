@@ -13,6 +13,7 @@ library;
 
 import 'dart:convert';
 
+import 'agent_backends_api.dart' show AgentOption;
 import 'json.dart';
 import 'models.dart';
 import 'transcript.dart';
@@ -247,6 +248,10 @@ class AgentTranscript {
   /// Bumped when the command list changed: the screen reads it again.
   int commandsRevision = 0;
 
+  /// Latest thinking-level list pushed by `effort.changed`, and its revision.
+  List<AgentOption>? effortLevels;
+  int effortLevelsRevision = 0;
+
   List<ChatItem> get items => [for (final key in _order) _items[key]!];
   List<TurnTrace> get turns => [for (final turn in _turns.values) turn.trace()];
   List<ApprovalRequest> get approvals => _approvals.values.toList(growable: false);
@@ -315,6 +320,8 @@ class AgentTranscript {
     rateLimits = const [];
     cost = null;
     commandsRevision = 0;
+    effortLevels = null;
+    effortLevelsRevision = 0;
     apply(events);
     _toasts.clear();
   }
@@ -426,6 +433,13 @@ class AgentTranscript {
         model = asString(event['model']) ?? model;
       case 'effort.changed':
         effort = asString(event['effort']);
+        if (event.containsKey('levels')) {
+          effortLevels = asListOrEmpty(event['levels'])
+              .map(AgentOption.fromJson)
+              .where((option) => option.id.trim().isNotEmpty)
+              .toList(growable: false);
+          effortLevelsRevision++;
+        }
       case 'mode.changed':
         mode = asString(event['modeId']) ?? asString(event['mode']) ?? mode;
         if (event.containsKey('syntheticBypass') || event.containsKey('synthetic')) {

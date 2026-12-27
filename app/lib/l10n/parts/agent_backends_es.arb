@@ -167,5 +167,6 @@
   "agentEffortUnavailable": "This thinking level is not available in the current chat.",
   "agentEffortNotSaved": "Could not apply the thinking level. Try again.",
   "agentEffortWake": "Resume chat to choose thinking level",
-  "agentEffortReopenSheet": "Open the model picker in the other chat to change its thinking level."
+  "agentEffortReopenSheet": "Open the model picker in the other chat to change its thinking level.",
+  "agentEffortModelUnsupported": "El modelo seleccionado no ofrece niveles de razonamiento."
 }

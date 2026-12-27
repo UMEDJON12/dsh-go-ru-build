@@ -216,12 +216,15 @@ class AgentHostDefaultsController extends Notifier<AgentChatDefaults> {
   AgentHostDefaultsController(this._arg);
 
   final AgentHostBackend _arg;
+  int _version = 0;
+  Future<void> _queue = Future<void>.value();
 
   @override
   AgentChatDefaults build() {
+    final version = ++_version;
     unawaited(
       readAgentChatDefaults(_arg.host, _arg.backend).then((stored) {
-        if (ref.mounted) state = stored;
+        if (ref.mounted && _version == version) state = stored;
       }),
     );
     return AgentChatDefaults(modes: agentKnownModes(_arg.backend));
@@ -243,8 +246,8 @@ class AgentHostDefaultsController extends Notifier<AgentChatDefaults> {
     ),
   );
 
-  /// Keeps what an open session of this agent offers. A session that listed
-  /// no commands (it may not have got to it yet) leaves the last list alone.
+  /// Keeps what an open session of this agent offers. Empty lists keep the
+  /// last known choices so a session without a knob does not erase them.
   Future<void> learn(AgentSessionCapabilities caps) => _update(
     (d) => AgentChatDefaults(
       model: d.model,
@@ -252,9 +255,9 @@ class AgentHostDefaultsController extends Notifier<AgentChatDefaults> {
       effort: d.effort,
       loaded: true,
       learned: true,
-      models: caps.models,
-      modes: caps.modes,
-      efforts: caps.efforts,
+      models: caps.models.isEmpty ? d.models : caps.models,
+      modes: caps.modes.isEmpty ? d.modes : caps.modes,
+      efforts: caps.efforts.isEmpty ? d.efforts : caps.efforts,
       images: caps.images,
       commands: caps.commands.isEmpty ? d.commands : caps.commands,
     ),
@@ -277,16 +280,21 @@ class AgentHostDefaultsController extends Notifier<AgentChatDefaults> {
   );
 
   /// Read, change and write against storage, not [state], which may not have
-  /// loaded yet.
-  Future<void> _update(AgentChatDefaults Function(AgentChatDefaults) change) async {
-    final next = change(await readAgentChatDefaults(_arg.host, _arg.backend));
-    try {
-      await (await SharedPreferences.getInstance()).setString(
-        _defaultsKey(_arg.host, _arg.backend),
-        jsonEncode(next.toJson()),
-      );
-    } catch (_) {}
-    if (ref.mounted) state = next;
+  /// loaded yet. Serialized so concurrent updates never overwrite each other.
+  Future<void> _update(AgentChatDefaults Function(AgentChatDefaults) change) {
+    ++_version;
+    final task = _queue.catchError((_) {}).then((_) async {
+      final next = change(await readAgentChatDefaults(_arg.host, _arg.backend));
+      try {
+        await (await SharedPreferences.getInstance()).setString(
+          _defaultsKey(_arg.host, _arg.backend),
+          jsonEncode(next.toJson()),
+        );
+      } catch (_) {}
+      if (ref.mounted) state = next;
+    });
+    _queue = task;
+    return task;
   }
 }
 
@@ -344,7 +352,7 @@ final agentChatControlsProvider = Provider<({AgentChatView view, bool unknown})>
   return (
     view: view.withCapabilities(
       AgentSessionCapabilities(
-        model: defaults.model,
+        model: view.saved == null ? defaults.model : view.model,
         models: defaults.models,
         mode: view.saved != null ? (view.pendingMode ?? view.transcript.mode) : defaults.mode,
         modes: modes,
@@ -359,12 +367,16 @@ final agentChatControlsProvider = Provider<({AgentChatView view, bool unknown})>
   );
 });
 
-/// Picks [model] for the open session, or before one opens, for new chats
-/// (applied when the session opens).
-Future<void> pickAgentModel(WidgetRef ref, String model) {
+/// Picks [model] for the open or saved conversation, or before one opens,
+/// for new chats (applied when the session opens).
+Future<void> pickAgentModel(WidgetRef ref, String model) async {
   final view = ref.read(agentChatProvider);
-  if (view.started) return ref.read(agentChatProvider.notifier).setModel(model);
-  return ref.read(agentChatDefaultsProvider(view.backendId).notifier).pick(model: model);
+  if (view.conversationKey != null) {
+    await ref.read(agentChatProvider.notifier).setModel(model);
+    return;
+  }
+  if (view.loading || view.opening) return;
+  await ref.read(agentChatDefaultsProvider(view.backendId).notifier).pick(model: model);
 }
 
 /// As [pickAgentModel], for the thinking depth (null: the agent's own).

@@ -94,4 +94,81 @@ for await (const line of createInterface({input:process.stdin})) {
     ]);
     assert.ok(calls.every(row => row.sessionId === 'saved-conversation'));
   });
+
+  test(subdir + ': ACP model switch updates effort levels and falls back to reasoning_effort id without category', async t => {
+    const root = mkdtempSync(join(tmpdir(), 'dsh-acp-model-effort-'));
+    const script = join(root, 'agy-model.mjs');
+    const backendId = 'acp:agy';
+    const key = backendId + '/model-switch';
+    const hubs = [];
+    t.after(async () => {
+      await Promise.all(hubs.map(h => h.dispose()));
+      rmSync(root, { recursive: true, force: true });
+    });
+    writeFileSync(script, String.raw`
+import assert from 'node:assert/strict';
+import { createInterface } from 'node:readline';
+if (process.argv.includes('--version')) { console.log('agy 1.6.4'); process.exit(0); }
+let model = 'gemini-helium';
+let effort = 'medium';
+const config = () => [
+  { type: 'select', id: 'model', category: 'model', currentValue: model,
+    options: [
+      { value: 'gemini-helium', name: 'Gemini Helium' },
+      { value: 'orchestrator-neon', name: 'Orchestrator (Neon)' },
+    ] },
+  ...(model === 'gemini-helium'
+    ? [{ type: 'select', id: 'reasoning_effort', currentValue: effort,
+        options: ['low', 'medium', 'high'].map(value => ({ value, name: value })) }]
+    : []),
+];
+for await (const line of createInterface({ input: process.stdin })) {
+  const { id, method, params } = JSON.parse(line);
+  const send = result => console.log(JSON.stringify({ jsonrpc: '2.0', id, result }));
+  if (method === 'initialize') {
+    send({ protocolVersion: 1, agentCapabilities: { sessionCapabilities: { resume: {} } } });
+  } else if (method === 'session/resume') {
+    send({ sessionId: params.sessionId, configOptions: config() });
+  } else if (method === 'session/set_config_option') {
+    if (params.configId === 'model') {
+      model = params.value;
+      effort = model === 'gemini-helium' ? 'medium' : null;
+    } else if (params.configId === 'reasoning_effort') {
+      effort = params.value;
+    } else {
+      assert.fail('unexpected configId ' + params.configId);
+    }
+    send({ configOptions: config() });
+  } else {
+    assert.fail(method);
+  }
+}
+`);
+    const agy = vendor.ACP_PRESETS.find(spec => spec.key === 'agy');
+    const hub = new AgentHub({
+      dataRoot: join(root, 'data'),
+      load: async () => ({
+        ...vendor,
+        ACP_PRESETS: [{ ...agy, command: process.execPath, args: [script], versionArgs: [script, '--version'] }],
+      }),
+    });
+    hubs.push(hub);
+    assert.equal(await hub.start({ backendId, target: { kind: 'resume', sessionId: 'model-switch', cwd: root } }), key);
+    const seen = [];
+    const attached = (await hub.prepareAttachment(key))(message => {
+      if (Array.isArray(message?.events)) seen.push(...message.events);
+    });
+    assert.deepEqual(attached.capabilities.effort.levels.map(l => l.id), ['low', 'medium', 'high']);
+
+    const toOrchestrator = await hub.setModel(key, 'orchestrator-neon');
+    assert.deepEqual(toOrchestrator, { kind: 'switched', effort: null });
+    assert.deepEqual(seen.findLast(e => e.type === 'effort.changed'), { type: 'effort.changed', effort: null, levels: [] });
+
+    const backToHelium = await hub.setModel(key, 'gemini-helium');
+    assert.deepEqual(backToHelium.kind, 'switched');
+    assert.equal(backToHelium.effort.current, 'medium');
+    assert.deepEqual(backToHelium.effort.levels.map(l => l.id), ['low', 'medium', 'high']);
+    assert.deepEqual(seen.findLast(e => e.type === 'effort.changed').levels.map(l => l.id), ['low', 'medium', 'high']);
+    attached.detach();
+  });
 }

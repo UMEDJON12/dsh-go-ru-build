@@ -72,6 +72,8 @@ class _HostSocket extends Fake implements WebSocket {
   bool closeOnce = false;
   Completer<void>? delaySet;
   Completer<void>? delayModel;
+  bool allowModelSwitch = false;
+  String currentModel = _model;
   List<String> levels = _levels;
   String? recordedEffort = 'medium';
   final calls = <Map<String, Object?>>[];
@@ -127,18 +129,20 @@ class _HostSocket extends Fake implements WebSocket {
     'cwd': '/workspace',
     'capabilities': {
       'models': {
-        'current': _model,
+        'current': currentModel,
         'options': [
           {'id': _model, 'label': 'Gemini 4 Hydrogen'},
-          if (delayModel != null) {'id': 'fixture-alternative', 'label': 'Вторая тестовая модель'},
+          if (delayModel != null || allowModelSwitch) {'id': 'fixture-alternative', 'label': 'Вторая тестовая модель'},
         ],
       },
-      'effort': {
-        'current': recordedEffort,
-        'levels': [
-          for (final level in levels) {'id': level, 'label': level},
-        ],
-      },
+      'effort': levels.isEmpty
+          ? null
+          : {
+              'current': recordedEffort,
+              'levels': [
+                for (final level in levels) {'id': level, 'label': level},
+              ],
+            },
     },
     'events': history,
   };
@@ -233,13 +237,36 @@ class _HostSocket extends Fake implements WebSocket {
           ok({});
         }
       case 'model':
-        if (request['key'] != key || request['model'] != 'fixture-alternative' || delayModel == null) {
+        final nextModel = request['model'] as String?;
+        final allowed = nextModel == 'fixture-alternative' || (allowModelSwitch && nextModel == _model);
+        if (request['key'] != key || !allowed || (delayModel == null && !allowModelSwitch)) {
           protocolErrors.add('wrong model destination');
           fail('invalid', 'wrong model destination');
           return;
         }
-        await delayModel!.future;
-        ok({'kind': 'switched'});
+        if (delayModel case final delay?) {
+          await delay.future;
+          ok({'kind': 'switched'});
+          return;
+        }
+        currentModel = nextModel!;
+        if (currentModel == 'fixture-alternative') {
+          levels = const [];
+          recordedEffort = null;
+          ok({'kind': 'switched', 'effort': null});
+        } else {
+          levels = _levels;
+          recordedEffort = 'medium';
+          ok({
+            'kind': 'switched',
+            'effort': {
+              'current': recordedEffort,
+              'levels': [
+                for (final level in levels) {'id': level, 'label': level},
+              ],
+            },
+          });
+        }
       case 'detach':
         ok({});
       default:
@@ -508,5 +535,45 @@ void main() {
     expect(host.of('effort').single['effort'], isNull);
     expect(c.read(agentChatProvider).effort, isNull);
     expect(host.of('open'), isEmpty);
+  });
+
+  testWidgets('asleep Antigravity: picking a model wakes that chat without changing new-chat defaults', (
+    tester,
+  ) async {
+    final host = _HostSocket(backend: 'acp:agy')..allowModelSwitch = true;
+    final c = await _mount(tester, host);
+    expect(c.read(agentChatProvider).asleep, isTrue);
+    await _show(tester);
+    activate(nodes(tester).singleWhere((n) => n.label.contains('Вторая тестовая модель')));
+    await tester.pumpAndSettle();
+    expect(host.of('open'), hasLength(1));
+    expect(host.of('model').single['key'], host.key);
+    expect(host.of('model').single['model'], 'fixture-alternative');
+    expect(c.read(agentChatProvider).model, 'fixture-alternative');
+    expect(find.text(appL10n.commonSaveFailedRetry), findsNothing);
+    expect(find.text(appL10n.agentEffortModelUnsupported), findsOneWidget);
+    expect((await readAgentChatDefaults(host.hostRef, host.backend)).model, _model);
+    expect((await readAgentChatDefaults(host.hostRef, host.backend)).efforts.map((e) => e.id), _levels);
+  });
+
+  testWidgets('live Antigravity: switching models updates efforts without wiping cached defaults', (tester) async {
+    final host = _HostSocket(backend: 'acp:agy', live: true)..allowModelSwitch = true;
+    final c = await _mount(tester, host);
+    await _show(tester);
+    activate(nodes(tester).singleWhere((n) => n.label.contains('Вторая тестовая модель')));
+    await tester.pumpAndSettle();
+    expect(c.read(agentChatProvider).capabilities.efforts, isEmpty);
+    expect(find.text(appL10n.agentEffortModelUnsupported), findsOneWidget);
+    expect((await readAgentChatDefaults(host.hostRef, host.backend)).efforts.map((e) => e.id), _levels);
+
+    activate(nodes(tester).singleWhere((n) => n.label.contains('Gemini 4 Hydrogen')));
+    await tester.pumpAndSettle();
+    expect(c.read(agentChatProvider).capabilities.efforts.map((e) => e.id), _levels);
+    expect(find.text(appL10n.agentEffortModelUnsupported), findsNothing);
+    expect(nodes(tester).where((n) => n.label == appL10n.viewModelEffortLabel('Средний')), hasLength(1));
+
+    await c.read(agentChatProvider.notifier).newChat();
+    await tester.pumpAndSettle();
+    expect(c.read(agentChatControlsProvider).view.capabilities.efforts.map((e) => e.id), _levels);
   });
 }

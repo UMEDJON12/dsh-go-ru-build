@@ -733,6 +733,7 @@
   "agentEffortNotSaved": "Could not apply the thinking level. Try again.",
   "agentEffortWake": "Resume chat to choose thinking level",
   "agentEffortReopenSheet": "Open the model picker in the other chat to change its thinking level.",
+  "agentEffortModelUnsupported": "선택한 모델은 사고 깊이 설정을 지원하지 않습니다.",
   "channelOfficial": "공식 로그인",
   "channelOfficialTitle": "공식 로그인 (OAuth)",
   "channelOfficialHint": "에이전트 자체 계정 또는 구독 사용",

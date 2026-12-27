@@ -1769,6 +1769,18 @@ export class AgentHub {
         const current = live.session.capabilities.models?.current?.()?.model;
         live.model = current && current !== prevModel ? current : model;
       }
+      if (result?.kind === 'switched') {
+        const effortCap = live.session.capabilities.effort;
+        live.effort = effortCap === undefined ? null : (effortCap.current() ?? null);
+        this.#peers?.asking();
+        return {
+          ...result,
+          effort: effortCap === undefined ? null : {
+            current: effortCap.current() ?? null,
+            levels: effortCap.levels().map(levelOf),
+          },
+        };
+      }
       this.#peers?.asking();
     }
     return result;
