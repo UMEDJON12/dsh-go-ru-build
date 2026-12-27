@@ -291,6 +291,7 @@ Future<ProviderContainer> _mount(
       'learned': true,
       'models': [
         {'id': _model, 'label': 'Gemini 4 Hydrogen'},
+        if (host.allowModelSwitch) {'id': 'fixture-alternative', 'label': 'Вторая тестовая модель'},
       ],
       'efforts': [
         for (final level in _levels) {'id': level, 'label': level},
