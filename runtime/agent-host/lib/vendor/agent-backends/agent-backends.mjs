@@ -29091,8 +29091,20 @@ async function openAcpSession(backendId, launch, target, host, agentKey, discove
       };
       if (placement === "steer") {
         if (!agy) return { accepted: false, reason: "busy", dropped: true };
-        if (status !== "running" || permissions.size > 0 || authentication?.busy || canceling || inFlight.size === 0) {
-          return { accepted: false, reason: "busy", dropped: true, fallback: "queue" };
+        const steerBlockReason = () => permissions.size > 0
+          ? `permissions=${permissions.size}`
+          : authentication?.busy
+          ? "auth-busy"
+          : canceling
+          ? "canceling"
+          : inFlight.size === 0
+          ? "no-in-flight"
+          : status === "running" || (status === "requires-action" && permissions.size === 0)
+          ? void 0
+          : `status=${status}`;
+        const blockBefore = steerBlockReason();
+        if (blockBefore !== void 0) {
+          return { accepted: false, reason: blockBefore, dropped: true, fallback: "queue" };
         }
         const preparation = new AbortController();
         preparingPrompts.add(preparation);
@@ -29108,8 +29120,9 @@ async function openAcpSession(backendId, launch, target, host, agentKey, discove
         }
         if (disposed()) return { accepted: false, reason: "disposed", dropped: true };
         if (preparation.signal.aborted || canceling) return { accepted: false, reason: "cancelled", dropped: true, fallback: "queue" };
-        if (status !== "running" || permissions.size > 0 || authentication?.busy || inFlight.size === 0) {
-          return { accepted: false, reason: "busy", dropped: true, fallback: "queue" };
+        const blockAfter = steerBlockReason();
+        if (blockAfter !== void 0) {
+          return { accepted: false, reason: blockAfter, dropped: true, fallback: "queue" };
         }
         const blocks = input.blocks ?? [{ type: "text", text: input.text }];
         const token = { isSteer: true, settled: false };

@@ -1591,14 +1591,19 @@ export class AgentHub {
     if (this.#live.get(live.key) !== live) return refuse('this session is no longer running on the host', staged);
     if (live.cancellation) return refuse('a cancellation is still unsettled for this session', staged);
     if (kindOf(live.backendId) === 'acp' && (placement === 'followup' || placement === 'steer')) {
-      if (placement === 'steer' && live.session.capabilities.steer === true && live.session.status === 'running' && live.queue.length === 0) {
+      const steerStatusOk = live.session.status === 'running'
+        || (live.session.status === 'requires-action' && live.autoApprove && live.pendingPermissions.size === 0);
+      if (placement === 'steer' && live.session.capabilities.steer === true && steerStatusOk && live.queue.length === 0) {
+        this.#logger?.info?.(`agents: ${live.key} steer attempt (status=${live.session.status}, autoApprove=${live.autoApprove})`);
         try {
           const result = await this.#send(live, input, staged, 'steer');
           if (result.accepted) {
+            this.#logger?.info?.(`agents: ${live.key} steer accepted`);
             live.claiming = false;
             return result;
           }
           if (result.fallback === 'queue') {
+            this.#logger?.warn?.(`agents: ${live.key} steer fallback to queue (${cleanAgentDiagnostic(result.reason ?? 'unknown')})`);
             if (live.queue.length >= MAX_QUEUED) return refuse('too many messages are already waiting for this turn', staged);
             live.claiming = false;
             live.queue.push({ input, staged, sent: false });
@@ -1614,6 +1619,11 @@ export class AgentHub {
           this.#notifySlot();
           throw error;
         }
+      }
+      if (placement === 'steer') {
+        this.#logger?.info?.(
+          `agents: ${live.key} steer bypassed to queue (cap=${live.session.capabilities.steer === true}, status=${live.session.status}, queue=${live.queue.length}, pendingPerms=${live.pendingPermissions.size}, autoApprove=${live.autoApprove})`,
+        );
       }
       if (live.queue.length > 0 || live.session.status !== 'idle') {
         if (live.queue.length >= MAX_QUEUED) return refuse('too many messages are already waiting for this turn', staged);

@@ -627,11 +627,13 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
   }
 
   /// Where a plain send goes while a turn runs: what the Host's
-  /// 「AI 工作时发送」 says, queued without one. An agent that cannot be told
-  /// mid-turn is stopped for it instead.
+  /// 「AI 工作时发送」 says; unset defaults to steer for `acp:agy` when
+  /// supported, and queued otherwise. An agent that cannot be told mid-turn is
+  /// stopped for it instead.
   SendMode _busyMode(AgentChatView view) => switch (ref.read(_busySendProvider)) {
+    'queue' => SendMode.queue,
     'steer' => view.steersWhileRunning ? SendMode.steer : SendMode.interrupt,
-    _ => SendMode.queue,
+    _ => view.backendId == 'acp:agy' && view.steersWhileRunning ? SendMode.steer : SendMode.queue,
   };
 
   static Set<SendMode> _sendModes(AgentChatView view) => {
