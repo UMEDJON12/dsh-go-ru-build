@@ -498,6 +498,7 @@ class AgentSessionCapabilities {
     this.account = false,
     this.login = false,
     this.queues = false,
+    this.steer = false,
     this.goals = false,
     this.subagents = false,
     this.subagentHistory = false,
@@ -532,6 +533,7 @@ class AgentSessionCapabilities {
       account: asBool(map['account']) ?? false,
       login: asBool(asMap(map['auth'])?['login']) ?? false,
       queues: asBool(map['queues']) ?? false,
+      steer: asBool(map['steer']) ?? false,
       goals: asBool(map['goals']) ?? false,
       subagents: asBool(map['subagents']) ?? false,
       subagentHistory: asBool(map['subagentHistory']) ?? false,
@@ -576,6 +578,10 @@ class AgentSessionCapabilities {
   /// Input sent while a turn runs waits for it (announced as `pending.changed`)
   /// instead of being refused. False from a Host too old to say.
   final bool queues;
+
+  /// True when the Host allows mid-turn steering (`placement: 'steer'`) into
+  /// a running turn without cancelling it (currently `acp:agy`).
+  final bool steer;
 
   /// A goal can be set, paused, resumed and cleared ([AgentChannel.setGoal]).
   final bool goals;
@@ -626,6 +632,7 @@ class AgentSessionCapabilities {
     account: account,
     login: login,
     queues: queues,
+    steer: steer,
     goals: goals,
     subagents: subagents,
     subagentHistory: subagentHistory,

@@ -440,9 +440,9 @@ class AgentChatView {
   bool get isBypassMode => agentModeIsBypass(mode);
   bool get syntheticBypass => isBypassMode && (transcript.syntheticBypass || capabilities.syntheticBypass);
 
-  /// Told at its next step while a turn runs: Claude and Codex. An ACP agent
-  /// runs one prompt at a time.
-  bool get steersWhileRunning => !backendId.startsWith('acp:');
+  /// Told at its next step while a turn runs: Claude, Codex, and ACP agents
+  /// whose Host advertises `steer` (currently `acp:agy`).
+  bool get steersWhileRunning => !backendId.startsWith('acp:') || capabilities.steer;
 
   /// A message sent while a turn runs waits for it: in the agent's own queue,
   /// or in the Host's for an ACP agent (an older Host keeps none).
@@ -1693,7 +1693,7 @@ class AgentChatController extends Notifier<AgentChatView> {
             return state.connected ? AgentEffortPick.refused : AgentEffortPick.offline;
           }
         }
-        if (state.running && !state.steersWhileRunning) return AgentEffortPick.busy;
+        if (state.running && state.backendId.startsWith('acp:')) return AgentEffortPick.busy;
         final caps = state.capabilities;
         if (effort != null && !caps.efforts.any((choice) => choice.id == effort)) return AgentEffortPick.unavailable;
         try {

@@ -1481,6 +1481,7 @@ export class AgentHub {
       ...Object.fromEntries(Object.entries(METHODS).map(([flag, [name, method]]) => [flag, typeof capabilities[name]?.[method] === 'function'])),
       // Input sent while a turn runs waits for it: Claude and Codex queue it themselves, ACP in this hub.
       queues: true,
+      steer: capabilities.steer === true,
       images: imageLimits(capabilities.images?.limits),
       models: capabilities.models === undefined ? null : {
         current: capabilities.models.current().model,
@@ -1590,6 +1591,30 @@ export class AgentHub {
     if (this.#live.get(live.key) !== live) return refuse('this session is no longer running on the host', staged);
     if (live.cancellation) return refuse('a cancellation is still unsettled for this session', staged);
     if (kindOf(live.backendId) === 'acp' && (placement === 'followup' || placement === 'steer')) {
+      if (placement === 'steer' && live.session.capabilities.steer === true && live.session.status === 'running' && live.queue.length === 0) {
+        try {
+          const result = await this.#send(live, input, staged, 'steer');
+          if (result.accepted) {
+            live.claiming = false;
+            return result;
+          }
+          if (result.fallback === 'queue') {
+            if (live.queue.length >= MAX_QUEUED) return refuse('too many messages are already waiting for this turn', staged);
+            live.claiming = false;
+            live.queue.push({ input, staged, sent: false });
+            this.#publish(live, [this.#pending(live)]);
+            this.#drain(live);
+            return { accepted: true };
+          }
+          live.claiming = false;
+          if (!result.accepted) this.#notifySlot();
+          return result;
+        } catch (error) {
+          live.claiming = false;
+          this.#notifySlot();
+          throw error;
+        }
+      }
       if (live.queue.length > 0 || live.session.status !== 'idle') {
         if (live.queue.length >= MAX_QUEUED) return refuse('too many messages are already waiting for this turn', staged);
         live.claiming = false;
@@ -1622,7 +1647,7 @@ export class AgentHub {
     }
     // Only a definite refusal frees the files now: a queued input may read them
     // later, and an exception does not prove the backend never took them.
-    if (staged && result.accepted === false) {
+    if (staged && result.accepted === false && result.fallback !== 'queue') {
       live.inputImages.delete(input.clientMessageId);
       await staged.release();
     }

@@ -27849,6 +27849,13 @@ var AcpTranslator = class {
     events.push({ type: "user.message", id, anchor: `${this.sessionId}#${this.turn}`, seq: ++this.seq, turn: this.turn, time, source: "user", text: text2, blocks, ...images.length === 0 ? {} : { images } });
     return events;
   }
+  /** A mid-turn user steer joins the active turn without closing it. */
+  userSteer(id, text2, blocks, images = []) {
+    const time = now();
+    const turn = this.turn > 0 ? this.turn : 1;
+    const seq = ++this.seq;
+    return [{ type: "user.message", id, anchor: `${this.sessionId}#${turn}.s${seq}`, seq, turn, time, source: "user", text: text2, blocks, ...images.length === 0 ? {} : { images } }];
+  }
   update(update) {
     if (update.sessionUpdate !== "user_message_chunk" && this.userText !== void 0) {
       const events = this.flushUser();
@@ -28712,10 +28719,27 @@ async function openAcpSession(backendId, launch, target, host, agentKey, discove
   const permissions = /* @__PURE__ */ new Map();
   let status = "starting";
   let preparing;
+  const preparingPrompts = /* @__PURE__ */ new Set();
+  const inFlight = /* @__PURE__ */ new Set();
+  let canceling = false;
+  let steerCancelled = false;
+  let lastStopResult;
   let cancelTimer;
+  const STEER_ACK_MS = 200;
   const clearCancel = () => {
     clearTimeout(cancelTimer);
     cancelTimer = void 0;
+  };
+  const resetPrompts = () => {
+    clearCancel();
+    canceling = false;
+    steerCancelled = false;
+    lastStopResult = void 0;
+    inFlight.clear();
+    preparing?.abort();
+    preparing = void 0;
+    for (const controller of preparingPrompts) controller.abort();
+    preparingPrompts.clear();
   };
   let seeded = false;
   let sessionId = target.kind === "resume" ? target.sessionId : "";
@@ -28801,12 +28825,10 @@ async function openAcpSession(backendId, launch, target, host, agentKey, discove
       exit(info) {
         discovery.connections?.delete(agent);
         if (connection !== agent) return;
-        clearCancel();
+        resetPrompts();
         authentication?.dispose();
         if (status === "disposed") return;
         status = "disposed";
-        preparing?.abort();
-        preparing = void 0;
         const message = info.error?.message ?? `agent process exited (${info.signal ?? info.code ?? "unknown"})`;
         emit([...settleAll(), ...translator.promptFailed(message), { type: "notice", level: "error", text: message }, { type: "session.status", status: "disposed" }]);
       }
@@ -28919,7 +28941,7 @@ async function openAcpSession(backendId, launch, target, host, agentKey, discove
           previous = connection;
           candidates.add(previous);
           discovery.connections?.delete(previous);
-          clearCancel();
+          resetPrompts();
           connection = candidate;
           init = candidateInit;
           discovery.init = init;
@@ -28983,11 +29005,12 @@ async function openAcpSession(backendId, launch, target, host, agentKey, discove
         const option = decision.kind === "allow-always" && decision.optionId !== void 0 ? pending.view.options.find((o) => o.id === decision.optionId) : pending.view.options.find((o) => o.kind === wanted);
         pending.settle(option === void 0 ? { outcome: "cancelled" } : { outcome: "selected", optionId: option.id });
         emit([{ type: "permission.settled", requestId, outcome: option === void 0 ? "cancelled" : decision.kind === "reject" ? "rejected" : decision.kind }]);
-        if (permissions.size === 0 && status === "requires-action") setStatus("running");
+        if (permissions.size === 0 && status === "requires-action") setStatus(inFlight.size > 0 ? "running" : "idle");
       },
       pending: () => [...permissions.values()].map((p) => p.view)
     },
     commands: { list: () => Promise.resolve(commands) },
+    ...agy ? { steer: true } : {},
     ...images ? { images: { limits: IMAGE_LIMITS } } : {},
     get models() {
       return config.models;
@@ -29024,52 +29047,170 @@ async function openAcpSession(backendId, launch, target, host, agentKey, discove
     },
     async submit(input, placement) {
       if (status === "disposed") return { accepted: false, reason: "disposed", dropped: true };
-      if (status !== "idle" || authentication?.busy || placement === "steer") return { accepted: false, reason: "busy", dropped: true };
-      status = "running";
-      const preparation = new AbortController();
-      preparing = preparation;
-      let prompt;
-      try {
-        prompt = await promptBlocks(input, preparation.signal);
-      } catch (error) {
-        if (disposed()) return { accepted: false, reason: "disposed", dropped: true };
-        if (preparing !== preparation) return { accepted: false, reason: "cancelled", dropped: true };
-        preparing = void 0;
-        if (status === "running") status = "idle";
-        return { accepted: false, reason: errorText3(error), dropped: true };
-      }
-      if (disposed()) return { accepted: false, reason: "disposed", dropped: true };
-      if (preparing !== preparation) return { accepted: false, reason: "cancelled", dropped: true };
-      preparing = void 0;
-      const blocks = input.blocks ?? [{ type: "text", text: input.text }];
-      const started = [...translator.userPrompt(input.clientMessageId, input.text, blocks, input.images), { type: "session.status", status: "running" }];
-      let finished = false;
-      const finish = (events) => {
+      const closeIdle = (events) => {
+        canceling = false;
+        steerCancelled = false;
+        lastStopResult = void 0;
         clearCancel();
-        finished = true;
         const settled = settleAll();
         if (status === "disposed") return emit([...settled, ...events]);
         status = "idle";
         emit([...settled, ...events, { type: "session.status", status: "idle" }]);
       };
-      const failed = (error) => {
-        if (!isAcpAuthRequired(error)) return finish(translator.promptFailed(errorText3(error)));
-        authentication?.required();
-        const message = acpText(host.locale(), authentication === void 0 ? "auth-open-required" : "auth-required");
-        finish([...translator.promptFailed(message), { type: "notice", level: "error", text: message }]);
+      const completePrompt = (token, result) => {
+        if (token.settled) return;
+        token.settled = true;
+        inFlight.delete(token);
+        if (result?.stopReason === "cancelled") steerCancelled = true;
+        lastStopResult = lastStopResult === void 0 ? result : {
+          ...result,
+          ...result?.usage === void 0 && lastStopResult.usage !== void 0 ? { usage: lastStopResult.usage } : {}
+        };
+        if (inFlight.size > 0) return;
+        const finalResult = (canceling || steerCancelled) && lastStopResult?.stopReason !== "cancelled"
+          ? { ...lastStopResult, stopReason: "cancelled" }
+          : (lastStopResult ?? result);
+        closeIdle(translator.promptEnd(finalResult));
       };
-      void connection.request("session/prompt", { sessionId, prompt }, (result) => finish(translator.promptEnd(result)), failed).catch((error) => {
-        if (!finished) failed(error);
+      const failPrompt = (token, error) => {
+        if (token.settled) return;
+        token.settled = true;
+        inFlight.delete(token);
+        const authError = isAcpAuthRequired(error);
+        if (authError) authentication?.required();
+        const message = authError
+          ? acpText(host.locale(), authentication === void 0 ? "auth-open-required" : "auth-required")
+          : errorText3(error);
+        if (inFlight.size > 0) {
+          emit([{ type: "notice", level: authError ? "error" : "warning", text: message }]);
+          return;
+        }
+        closeIdle(authError
+          ? [...translator.promptFailed(message), { type: "notice", level: "error", text: message }]
+          : translator.promptFailed(message));
+      };
+      if (placement === "steer") {
+        if (!agy) return { accepted: false, reason: "busy", dropped: true };
+        if (status !== "running" || permissions.size > 0 || authentication?.busy || canceling || inFlight.size === 0) {
+          return { accepted: false, reason: "busy", dropped: true, fallback: "queue" };
+        }
+        const preparation = new AbortController();
+        preparingPrompts.add(preparation);
+        let prompt;
+        try {
+          prompt = await promptBlocks(input, preparation.signal);
+        } catch (error) {
+          if (disposed()) return { accepted: false, reason: "disposed", dropped: true };
+          if (preparation.signal.aborted || canceling) return { accepted: false, reason: "cancelled", dropped: true, fallback: "queue" };
+          return { accepted: false, reason: errorText3(error), dropped: true, fallback: "queue" };
+        } finally {
+          preparingPrompts.delete(preparation);
+        }
+        if (disposed()) return { accepted: false, reason: "disposed", dropped: true };
+        if (preparation.signal.aborted || canceling) return { accepted: false, reason: "cancelled", dropped: true, fallback: "queue" };
+        if (status !== "running" || permissions.size > 0 || authentication?.busy || inFlight.size === 0) {
+          return { accepted: false, reason: "busy", dropped: true, fallback: "queue" };
+        }
+        const blocks = input.blocks ?? [{ type: "text", text: input.text }];
+        const token = { isSteer: true, settled: false };
+        inFlight.add(token);
+        let ackSettled = false;
+        let ackResolve;
+        const ackPromise = new Promise((resolve5) => {
+          ackResolve = resolve5;
+        });
+        const emitSteerAccepted = () => {
+          if (ackSettled) return;
+          ackSettled = true;
+          clearTimeout(ackTimer);
+          emit(translator.userSteer(input.clientMessageId, input.text, blocks, input.images));
+          ackResolve({ accepted: true });
+        };
+        const ackTimer = setTimeout(emitSteerAccepted, STEER_ACK_MS);
+        ackTimer.unref?.();
+        const steerFailed = (error) => {
+          if (!ackSettled) {
+            ackSettled = true;
+            clearTimeout(ackTimer);
+            token.settled = true;
+            inFlight.delete(token);
+            const authError = isAcpAuthRequired(error);
+            if (authError) authentication?.required();
+            const message = authError
+              ? acpText(host.locale(), authentication === void 0 ? "auth-open-required" : "auth-required")
+              : errorText3(error);
+            if (inFlight.size === 0 && status !== "disposed") {
+              closeIdle(authError
+                ? [...translator.promptFailed(message), { type: "notice", level: "error", text: message }]
+                : translator.promptFailed(message));
+            } else if (authError) {
+              emit([{ type: "notice", level: "error", text: message }]);
+            }
+            ackResolve({ accepted: false, reason: message, dropped: true, ...authError ? {} : { fallback: "queue" } });
+            return;
+          }
+          failPrompt(token, error);
+        };
+        void connection.request("session/prompt", { sessionId, prompt }, (result) => {
+          emitSteerAccepted();
+          completePrompt(token, result);
+        }, steerFailed).catch((error) => {
+          if (!token.settled) steerFailed(error);
+        });
+        return ackPromise;
+      }
+      if (status !== "idle" || inFlight.size > 0 || authentication?.busy || preparingPrompts.size > 0) return { accepted: false, reason: "busy", dropped: true };
+      status = "running";
+      const preparation = new AbortController();
+      preparing = preparation;
+      preparingPrompts.add(preparation);
+      let prompt;
+      try {
+        prompt = await promptBlocks(input, preparation.signal);
+      } catch (error) {
+        if (disposed()) return { accepted: false, reason: "disposed", dropped: true };
+        if (preparing !== preparation || preparation.signal.aborted) return { accepted: false, reason: "cancelled", dropped: true };
+        preparing = void 0;
+        if (status === "running" && inFlight.size === 0) status = "idle";
+        return { accepted: false, reason: errorText3(error), dropped: true };
+      } finally {
+        preparingPrompts.delete(preparation);
+      }
+      if (disposed()) return { accepted: false, reason: "disposed", dropped: true };
+      if (preparing !== preparation || preparation.signal.aborted) return { accepted: false, reason: "cancelled", dropped: true };
+      preparing = void 0;
+      const blocks = input.blocks ?? [{ type: "text", text: input.text }];
+      const started = [...translator.userPrompt(input.clientMessageId, input.text, blocks, input.images), { type: "session.status", status: "running" }];
+      const token = { isSteer: false, settled: false };
+      inFlight.add(token);
+      void connection.request("session/prompt", { sessionId, prompt }, (result) => completePrompt(token, result), (error) => failPrompt(token, error)).catch((error) => {
+        if (!token.settled) failPrompt(token, error);
       });
       emit(started);
       return { accepted: true };
     },
     cancel(_cause) {
+      if (preparingPrompts.size > 0) {
+        for (const controller of preparingPrompts) controller.abort();
+        preparingPrompts.clear();
+      }
       if (preparing !== void 0) {
         preparing.abort();
         preparing = void 0;
-        if (status === "running") status = "idle";
-      } else if (status === "running" || status === "requires-action") {
+      }
+      if (inFlight.size === 0) {
+        canceling = false;
+        steerCancelled = false;
+        lastStopResult = void 0;
+        clearCancel();
+        if (status === "running" || status === "requires-action") {
+          status = "idle";
+          emit([...settleAll(), { type: "session.status", status: "idle" }]);
+        }
+        return Promise.resolve({ stillQueued: [], outcome: "confirmed" });
+      }
+      if (status === "running" || status === "requires-action") {
+        canceling = true;
         connection.notify("session/cancel", { sessionId });
         const agent = connection;
         if (cancelTimer === void 0) {
@@ -29090,13 +29231,11 @@ async function openAcpSession(backendId, launch, target, host, agentKey, discove
       return Promise.resolve({ stillQueued: [], outcome: "confirmed" });
     },
     async dispose() {
-      clearCancel();
+      resetPrompts();
       discovery.connections?.delete(connection);
       if (status !== "disposed") {
         authentication?.dispose();
         status = "disposed";
-        preparing?.abort();
-        preparing = void 0;
         emit(settleAll());
         listeners.clear();
       }
