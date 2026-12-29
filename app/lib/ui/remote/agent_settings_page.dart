@@ -434,6 +434,7 @@ class _NewChatDefaults extends ConsumerWidget {
     final l10n = context.l10n;
     final defaults = ref.watch(agentChatDefaultsProvider(backendId));
     final controller = ref.read(agentChatDefaultsProvider(backendId).notifier);
+    final modelEfforts = defaults.effortsForModel(defaults.model);
     if (defaults.learned && defaults.models.isEmpty && defaults.modes.isEmpty && defaults.efforts.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -517,15 +518,15 @@ class _NewChatDefaults extends ConsumerWidget {
                     ),
                   ),
                 ),
-              if (defaults.efforts.isNotEmpty)
+              if (modelEfforts.isNotEmpty)
                 choiceRow(
                   ListPageRow(
                     leading: ThinkGlyph(size: 20, color: iconColor),
                     title: l10n.engineFieldReasoningEffort,
-                    value: valueOf(defaults.effort, defaults.efforts, effortLabel),
+                    value: valueOf(defaults.effort, modelEfforts, effortLabel),
                     onTap: () => pick(
                       title: l10n.engineFieldReasoningEffort,
-                      options: defaults.efforts,
+                      options: modelEfforts,
                       current: defaults.effort,
                       labelOf: (o) => effortLabel(o.id, o.label),
                       onPicked: (effort) => unawaited(controller.pick(effort: effort)),

@@ -28073,26 +28073,43 @@ var AcpTranslator = class {
 // src/backends/acp/config.ts
 var record4 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 function readSelectCategory(value) {
-  if (value.category === "mode" || value.category === "model" || value.category === "thought_level") return value.category;
-  if (value.category === "reasoning_effort" || value.category === "effort") return "thought_level";
-  if (value.category !== void 0) return void 0;
+  if (typeof value.category === "string") {
+    const category = value.category.trim().toLowerCase();
+    if (category === "mode" || category === "model" || category === "thought_level") return category;
+    if (category === "reasoning_effort" || category === "effort" || category === "thinking_level" || category === "thinking" || category === "thoughtlevel" || category === "thinkinglevel") return "thought_level";
+    if (category !== "") return void 0;
+  } else if (value.category !== void 0 && value.category !== null) {
+    return void 0;
+  }
   const id = value.id.trim().toLowerCase();
-  if (id === "thought_level" || id === "reasoning_effort" || id === "effort" || id === "thoughtlevel") return "thought_level";
+  if (id === "thought_level" || id === "reasoning_effort" || id === "effort" || id === "thoughtlevel" || id === "thinking_level" || id === "thinking" || id === "thinkinglevel") return "thought_level";
   if (id === "model") return "model";
   if (id === "mode") return "mode";
   return void 0;
 }
 function readSelect(value) {
-  if (!record4(value) || value.type !== "select" || typeof value.id !== "string" || typeof value.currentValue !== "string" || !Array.isArray(value.options)) return void 0;
+  if (!record4(value) || value.type !== "select" || typeof value.id !== "string" || !Array.isArray(value.options)) return void 0;
   const category = readSelectCategory(value);
   if (category === void 0) return void 0;
   const values = value.options.flatMap((option) => record4(option) && Array.isArray(option.options) ? option.options : [option]);
   const options = [];
   for (const option of values) {
-    if (!record4(option) || typeof option.value !== "string" || typeof option.name !== "string") continue;
-    options.push({ id: option.value, label: option.name, ...typeof option.description === "string" ? { description: option.description } : {} });
+    if (typeof option === "string") {
+      const id = option.trim();
+      if (id !== "") options.push({ id, label: id });
+      continue;
+    }
+    if (!record4(option) || typeof option.value !== "string" || option.value.trim() === "") continue;
+    const label = typeof option.name === "string" && option.name.trim() !== ""
+      ? option.name
+      : typeof option.label === "string" && option.label.trim() !== ""
+        ? option.label
+        : option.value;
+    options.push({ id: option.value, label, ...typeof option.description === "string" ? { description: option.description } : {} });
   }
-  return { id: value.id, category, current: value.currentValue, options };
+  const current = typeof value.currentValue === "string" ? value.currentValue : "";
+  if (current === "" && options.length === 0) return void 0;
+  return { id: value.id, category, current, options };
 }
 var AcpConfig = class {
   constructor(request, emit, extras = {}) {
@@ -28253,6 +28270,7 @@ var AcpConfig = class {
   }
   replace(value, source) {
     if (!Array.isArray(value)) return [];
+    if (source === "resume" && value.length === 0 && (this.options?.length ?? 0) > 0) return [];
     const hadEffort = this.find("thought_level") !== void 0;
     this.options = value.flatMap((option) => {
       const select = readSelect(option);
@@ -28267,7 +28285,7 @@ var AcpConfig = class {
       events.push({ type: "model.changed", model: model.current, source });
     }
     if (mode !== void 0) events.push({ type: "mode.changed", modeId: this.shown(mode.current) });
-    if (effort !== void 0) events.push({ type: "effort.changed", effort: effort.current, levels: effort.options });
+    if (effort !== void 0) events.push({ type: "effort.changed", effort: effort.current || null, levels: effort.options });
     else if (hadEffort) events.push({ type: "effort.changed", effort: null, levels: [] });
     return events;
   }

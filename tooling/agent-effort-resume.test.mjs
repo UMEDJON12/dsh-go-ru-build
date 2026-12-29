@@ -171,4 +171,58 @@ for await (const line of createInterface({ input: process.stdin })) {
     assert.deepEqual(seen.findLast(e => e.type === 'effort.changed').levels.map(l => l.id), ['low', 'medium', 'high']);
     attached.detach();
   });
+
+  test(subdir + ': ACP accepts null category, missing option labels, and ignores empty resume snapshots', async t => {
+    const root = mkdtempSync(join(tmpdir(), 'dsh-acp-compat-effort-'));
+    const script = join(root, 'agy-compat.mjs');
+    const backendId = 'acp:agy';
+    const key = backendId + '/compat-effort';
+    const hubs = [];
+    t.after(async () => {
+      await Promise.all(hubs.map(h => h.dispose()));
+      rmSync(root, { recursive: true, force: true });
+    });
+    writeFileSync(script, String.raw`
+import assert from 'node:assert/strict';
+import { createInterface } from 'node:readline';
+if (process.argv.includes('--version')) { console.log('agy 1.6.5'); process.exit(0); }
+const config = [
+  { type: 'select', id: 'model', category: 'model', currentValue: 'gemini-helium',
+    options: [{ value: 'gemini-helium', name: 'Gemini Helium' }] },
+  { type: 'select', id: 'thinking_level', category: null, currentValue: null,
+    options: [{ value: 'low' }, 'medium', { value: 'xhigh', label: 'Extra' }] },
+];
+for await (const line of createInterface({ input: process.stdin })) {
+  const { id, method, params } = JSON.parse(line);
+  const send = result => console.log(JSON.stringify({ jsonrpc: '2.0', id, result }));
+  if (method === 'initialize') {
+    send({ protocolVersion: 1, agentCapabilities: { loadSession: true, sessionCapabilities: { resume: {} } } });
+  } else if (method === 'session/load') {
+    send({ sessionId: params.sessionId, configOptions: config });
+  } else if (method === 'session/resume') {
+    send({ sessionId: params.sessionId, configOptions: [] });
+  } else {
+    assert.fail(method);
+  }
+}
+`);
+    const agy = vendor.ACP_PRESETS.find(spec => spec.key === 'agy');
+    const hub = new AgentHub({
+      dataRoot: join(root, 'data'),
+      load: async () => ({
+        ...vendor,
+        ACP_PRESETS: [{ ...agy, command: process.execPath, args: [script], versionArgs: [script, '--version'] }],
+      }),
+    });
+    hubs.push(hub);
+    assert.equal(await hub.start({ backendId, target: { kind: 'resume', sessionId: 'compat-effort', cwd: root } }), key);
+    const attached = (await hub.prepareAttachment(key))(() => {});
+    assert.equal(attached.capabilities.effort.current, null);
+    assert.deepEqual(attached.capabilities.effort.levels, [
+      { id: 'low', label: 'low' },
+      { id: 'medium', label: 'medium' },
+      { id: 'xhigh', label: 'Extra' },
+    ]);
+    attached.detach();
+  });
 }

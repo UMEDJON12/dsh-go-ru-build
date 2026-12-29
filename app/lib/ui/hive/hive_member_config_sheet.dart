@@ -427,7 +427,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
             final text? when text.isNotEmpty => text,
             _ => null,
           },
-          efforts: defaults.efforts,
+          efforts: defaults.effortsForModel(o.id),
         ),
     ];
   }

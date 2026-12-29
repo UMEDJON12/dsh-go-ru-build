@@ -68,10 +68,13 @@ String _backendDisplayName(String id) => switch (id) {
       _nonEmpty(caps.models.where((o) => o.id == model).firstOrNull?.label) ??
       agentShortModel(model) ??
       (caps.models.isEmpty || !view.started ? l10n.agentModelDefault : l10n.viewModelSelect);
-  final effort = switch (view.effort) {
-    final id? => effortLabel(id, caps.efforts.where((o) => o.id == id).firstOrNull?.label),
-    null => null,
-  };
+  final rawEffort = view.effort;
+  final showEffort =
+      rawEffort != null &&
+      (caps.efforts.isEmpty ? !view.backendId.startsWith('acp:') : caps.efforts.any((o) => o.id == rawEffort));
+  final effort = showEffort
+      ? effortLabel(rawEffort, caps.efforts.where((o) => o.id == rawEffort).firstOrNull?.label)
+      : null;
   return (name: name, effort: effort);
 }
 
@@ -399,7 +402,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                 ),
               ),
             ],
-            if (efforts.isEmpty && models.isNotEmpty && !unknown && view.started && active)
+            if (efforts.isEmpty && models.isNotEmpty && !unknown && !view.asleep && active)
               Padding(
                 padding: const EdgeInsets.fromLTRB(inset, 12, inset, 0),
                 child: Text(

@@ -1488,7 +1488,7 @@ export class AgentHub {
       },
       modes,
       ...(live.syntheticBypass ? { syntheticBypass: true } : {}),
-      effort: capabilities.effort === undefined ? null : { current: capabilities.effort.current() ?? null, levels: capabilities.effort.levels().map(levelOf) },
+      effort: capabilities.effort === undefined ? null : { current: capabilities.effort.current() || null, levels: capabilities.effort.levels().map(levelOf) },
       commands: await commandsOf(capabilities),
       auth: capabilities.auth === undefined ? null : { login: typeof capabilities.auth.login === 'function' },
     };
@@ -1771,12 +1771,13 @@ export class AgentHub {
       }
       if (result?.kind === 'switched') {
         const effortCap = live.session.capabilities.effort;
-        live.effort = effortCap === undefined ? null : (effortCap.current() ?? null);
+        const currentEffort = effortCap === undefined ? null : (effortCap.current() || null);
+        live.effort = currentEffort;
         this.#peers?.asking();
         return {
           ...result,
           effort: effortCap === undefined ? null : {
-            current: effortCap.current() ?? null,
+            current: currentEffort,
             levels: effortCap.levels().map(levelOf),
           },
         };

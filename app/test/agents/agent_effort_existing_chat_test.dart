@@ -577,4 +577,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(c.read(agentChatControlsProvider).view.capabilities.efforts.map((e) => e.id), _levels);
   });
+
+  testWidgets('per-model effort cache keeps each Antigravity model levels separate in new chats', (tester) async {
+    final host = _HostSocket(backend: 'acp:agy', live: true)..allowModelSwitch = true;
+    final c = await _mount(tester, host);
+    await _show(tester);
+    // Switch to a model with no thinking levels: its empty list is learned for
+    // that model without wiping the first model's cached levels.
+    activate(nodes(tester).singleWhere((n) => n.label.contains('Вторая тестовая модель')));
+    await tester.pumpAndSettle();
+    expect(c.read(agentChatProvider).capabilities.efforts, isEmpty);
+    expect(c.read(agentChatProvider).effort, isNull);
+    final stored = await readAgentChatDefaults(host.hostRef, host.backend);
+    expect(stored.effortsForModel(_model).map((e) => e.id), _levels);
+    expect(stored.effortsForModel('fixture-alternative'), isEmpty);
+
+    // Open a new chat and toggle between both models: each model shows its own
+    // real thinking-level options.
+    await c.read(agentChatProvider.notifier).newChat();
+    await tester.pumpAndSettle();
+    await pickAgentModelFromTest(c, 'fixture-alternative');
+    await tester.pumpAndSettle();
+    expect(c.read(agentChatControlsProvider).view.capabilities.efforts, isEmpty);
+    await pickAgentModelFromTest(c, _model);
+    await tester.pumpAndSettle();
+    expect(c.read(agentChatControlsProvider).view.capabilities.efforts.map((e) => e.id), _levels);
+  });
 }
+
+Future<void> pickAgentModelFromTest(ProviderContainer c, String model) =>
+    c.read(agentChatDefaultsProvider('acp:agy').notifier).pick(model: model);

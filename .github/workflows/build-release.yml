@@ -8,9 +8,9 @@ on:
         default: false
         description: 'Render UI for review only, without signing or releasing'
       release_tag:
-        description: 'Release tag (e.g. v2.3.3-ru.2)'
+        description: 'Release tag (e.g. v2.3.3-ru.3)'
         required: true
-        default: 'v2.3.3-ru.2'
+        default: 'v2.3.3-ru.3'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -523,5 +523,5 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
-              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.2. Исправлен выбор модели в спящем чате (без перезаписи настроек новых чатов и ложной ошибки сохранения), сохранение и обновление глубины размышления при смене модели и в новых чатах, защита от гонок сохранения настроек, поддержка reasoning_effort в ACP и пояснение для моделей без выбора уровня мышления."
+              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.3. Исправлен показ уровней мышления для Antigravity: кэширование уровней отдельно для каждой модели, защита от показа устаревших уровней на неподдерживающих моделях, совместимость разбора ACP configOptions (category: null, варианты без name, пустой snapshot при resume) и нормализация пустого current."
           fi

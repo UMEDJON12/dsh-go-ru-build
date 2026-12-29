@@ -78,6 +78,7 @@ class AgentChatDefaults {
     this.models = const [],
     this.modes = const [],
     this.efforts = const [],
+    this.effortsByModel = const {},
     this.images = false,
     this.commands = const [],
   });
@@ -87,6 +88,17 @@ class AgentChatDefaults {
     List<AgentOption> options(String name) => [
       for (final option in map[name] is List ? map[name] as List : const []) AgentOption.fromJson(option),
     ];
+    Map<String, List<AgentOption>> optionMap(String name) {
+      final raw = map[name];
+      if (raw is! Map) return const {};
+      return {
+        for (final entry in raw.entries)
+          if (entry.key is String && (entry.key as String).trim().isNotEmpty && entry.value is List)
+            (entry.key as String).trim(): [
+              for (final option in entry.value as List) AgentOption.fromJson(option),
+            ],
+      };
+    }
     String? pick(String name) => map[name] is String ? map[name] as String : null;
     return AgentChatDefaults(
       model: pick('model'),
@@ -97,6 +109,7 @@ class AgentChatDefaults {
       models: options('models'),
       modes: options('modes'),
       efforts: options('efforts'),
+      effortsByModel: optionMap('effortsByModel'),
       images: map['images'] == true,
       commands: [
         for (final command in map['commands'] is List ? map['commands'] as List : const [])
@@ -119,6 +132,20 @@ class AgentChatDefaults {
   final List<AgentOption> modes;
   final List<AgentOption> efforts;
 
+  /// Per-model thinking levels observed in real sessions (including an empty
+  /// list when a model explicitly advertises no thinking-level control).
+  final Map<String, List<AgentOption>> effortsByModel;
+
+  /// Thinking levels known for [modelId] specifically; falls back to the
+  /// agent's last non-empty list only when [modelId] has not been observed yet.
+  List<AgentOption> effortsForModel(String? modelId, {bool fallbackToGlobal = true}) {
+    final key = modelId?.trim();
+    if (key != null && key.isNotEmpty && effortsByModel.containsKey(key)) {
+      return effortsByModel[key]!;
+    }
+    return fallbackToGlobal ? efforts : const [];
+  }
+
   /// The last session took pictures.
   final bool images;
 
@@ -138,6 +165,10 @@ class AgentChatDefaults {
       'models': rows(models),
       'modes': rows(modes),
       'efforts': rows(efforts),
+      if (effortsByModel.isNotEmpty)
+        'effortsByModel': {
+          for (final entry in effortsByModel.entries) entry.key: rows(entry.value),
+        },
       'images': images,
       'commands': [
         for (final command in commands)
@@ -241,15 +272,21 @@ class AgentHostDefaultsController extends Notifier<AgentChatDefaults> {
       models: d.models,
       modes: d.modes,
       efforts: d.efforts,
+      effortsByModel: d.effortsByModel,
       images: d.images,
       commands: d.commands,
     ),
   );
 
   /// Keeps what an open session of this agent offers. Empty lists keep the
-  /// last known choices so a session without a knob does not erase them.
-  Future<void> learn(AgentSessionCapabilities caps) => _update(
-    (d) => AgentChatDefaults(
+  /// last known global choices, while [effortsByModel] records each model's
+  /// real levels (including an empty list when that model offers none).
+  Future<void> learn(AgentSessionCapabilities caps) => _update((d) {
+    final modelKey = caps.model?.trim();
+    final nextByModel = modelKey != null && modelKey.isNotEmpty
+        ? {...d.effortsByModel, modelKey: caps.efforts}
+        : d.effortsByModel;
+    return AgentChatDefaults(
       model: d.model,
       mode: d.mode,
       effort: d.effort,
@@ -258,10 +295,11 @@ class AgentHostDefaultsController extends Notifier<AgentChatDefaults> {
       models: caps.models.isEmpty ? d.models : caps.models,
       modes: caps.modes.isEmpty ? d.modes : caps.modes,
       efforts: caps.efforts.isEmpty ? d.efforts : caps.efforts,
+      effortsByModel: nextByModel,
       images: caps.images,
       commands: caps.commands.isEmpty ? d.commands : caps.commands,
-    ),
-  );
+    );
+  });
 
   /// The session's commands changed (a skill was added, the list arrived late).
   Future<void> learnCommands(List<AgentCommand> commands) => _update(
@@ -274,6 +312,7 @@ class AgentHostDefaultsController extends Notifier<AgentChatDefaults> {
       models: d.models,
       modes: d.modes,
       efforts: d.efforts,
+      effortsByModel: d.effortsByModel,
       images: d.images,
       commands: commands,
     ),
@@ -349,10 +388,11 @@ final agentChatControlsProvider = Provider<({AgentChatView view, bool unknown})>
   if (view.started) return (view: view, unknown: false);
   final defaults = ref.watch(agentChatDefaultsProvider(view.backendId));
   final modes = defaults.modes.isNotEmpty ? defaults.modes : agentKnownModes(view.backendId);
+  final model = view.saved == null ? defaults.model : view.model;
   return (
     view: view.withCapabilities(
       AgentSessionCapabilities(
-        model: view.saved == null ? defaults.model : view.model,
+        model: model,
         models: defaults.models,
         mode: view.saved != null ? (view.pendingMode ?? view.transcript.mode) : defaults.mode,
         modes: modes,
@@ -360,7 +400,7 @@ final agentChatControlsProvider = Provider<({AgentChatView view, bool unknown})>
         // until its real session is attached. Do not show a new-chat pick as
         // a successful update to this conversation.
         effort: view.saved == null ? defaults.effort : view.effort,
-        efforts: view.capabilities.efforts.isEmpty ? defaults.efforts : view.capabilities.efforts,
+        efforts: view.capabilities.efforts.isEmpty ? defaults.effortsForModel(model) : view.capabilities.efforts,
       ),
     ),
     unknown: !defaults.learned,

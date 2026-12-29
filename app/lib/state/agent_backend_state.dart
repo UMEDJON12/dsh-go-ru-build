@@ -924,6 +924,11 @@ class AgentChatController extends Notifier<AgentChatView> {
     _commandsRevision = _transcript.commandsRevision;
     _effortLevelsRevision = _transcript.effortLevelsRevision;
     if (attachment.capabilities.mode case final mode?) _transcript.mode = mode;
+    if (_backend.startsWith('acp:') &&
+        attachment.capabilities.effort == null &&
+        attachment.capabilities.efforts.isEmpty) {
+      _transcript.effort = null;
+    }
     _transcript.syntheticBypass = attachment.capabilities.syntheticBypass;
     _settlePending();
     // A resumed backend can omit the title already shown in the drawer.
@@ -1169,11 +1174,12 @@ class AgentChatController extends Notifier<AgentChatView> {
         } else if (effortsChanged) {
           _effortLevelsRevision = _transcript.effortLevelsRevision;
           final nextCaps = state.capabilities.copyWith(
+            model: _transcript.model ?? state.capabilities.model,
             effort: _transcript.effort,
             efforts: nextEffortLevels,
           );
           state = _view(stopping: stopping, capabilities: nextCaps);
-          if (nextCaps.efforts.isNotEmpty) {
+          if (nextCaps.efforts.isNotEmpty || (nextCaps.model?.trim().isNotEmpty ?? false)) {
             unawaited(ref.read(agentChatDefaultsProvider(_backend).notifier).learn(nextCaps));
           }
         } else {
@@ -1590,9 +1596,7 @@ class AgentChatController extends Notifier<AgentChatView> {
           _transcript.effort = result.effort;
           final nextCaps = state.capabilities.copyWith(model: model, effort: result.effort, efforts: result.efforts);
           state = _view(capabilities: nextCaps);
-          if (nextCaps.efforts.isNotEmpty) {
-            unawaited(ref.read(agentChatDefaultsProvider(_backend).notifier).learn(nextCaps));
-          }
+          unawaited(ref.read(agentChatDefaultsProvider(_backend).notifier).learn(nextCaps));
         } else {
           state = _view(capabilities: state.capabilities.copyWith(model: model));
         }
