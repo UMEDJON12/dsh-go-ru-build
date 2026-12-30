@@ -227,6 +227,12 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
   /// How the last turn ended, for the header's live region.
   String? _spoken;
 
+  /// Periodic quota polling while an Antigravity turn runs in foreground.
+  Timer? _agQuotaPollTimer;
+
+  /// One-shot timer firing shortly after the earliest known quota reset.
+  Timer? _agQuotaResetTimer;
+
   @override
   void initState() {
     super.initState();
@@ -254,7 +260,24 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
       _syncOpenedSession(ref.read(agentChatProvider));
       _takeComposerInsert();
       _maybeRefreshAntigravityQuotaOnOpen(ref.read(agentChatProvider).backendId);
+      _syncAgQuotaPollTimer();
+      _scheduleAgQuotaResetTimer(allowImmediateResetFetch: false);
     });
+  }
+
+  void _stopAgQuotaPollTimer() {
+    _agQuotaPollTimer?.cancel();
+    _agQuotaPollTimer = null;
+  }
+
+  void _stopAgQuotaResetTimer() {
+    _agQuotaResetTimer?.cancel();
+    _agQuotaResetTimer = null;
+  }
+
+  void _stopAgQuotaTimers() {
+    _stopAgQuotaPollTimer();
+    _stopAgQuotaResetTimer();
   }
 
   void _maybeRefreshAntigravityQuotaOnOpen(String backendId) {
@@ -265,6 +288,97 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
         minInterval: const Duration(seconds: 20),
       ),
     );
+  }
+
+  void _syncAgQuotaPollTimer({String? backendId, bool? running, bool? foreground}) {
+    if (!mounted) {
+      _stopAgQuotaPollTimer();
+      return;
+    }
+    final view = ref.read(agentChatProvider);
+    final activeBackend = backendId ?? view.backendId;
+    final activeRunning = running ?? view.running;
+    final inForeground = foreground ?? ref.read(appForegroundProvider);
+    final shouldPoll =
+        activeBackend == 'acp:agy' && ref.read(antigravityVisibleProvider) && inForeground && activeRunning;
+    if (!shouldPoll) {
+      _stopAgQuotaPollTimer();
+      return;
+    }
+    if (_agQuotaPollTimer != null) return;
+    _agQuotaPollTimer = Timer.periodic(const Duration(seconds: 15), (_) {
+      if (!mounted) {
+        _stopAgQuotaPollTimer();
+        return;
+      }
+      final current = ref.read(agentChatProvider);
+      if (current.backendId != 'acp:agy' ||
+          !ref.read(antigravityVisibleProvider) ||
+          !ref.read(appForegroundProvider) ||
+          !current.running) {
+        _stopAgQuotaPollTimer();
+        return;
+      }
+      if (ModalRoute.isCurrentOf(context) == false) return;
+      final ag = ref.read(antigravityProvider);
+      if (ag.busy || const {'off', 'expired'}.contains(ag.account)) return;
+      unawaited(
+        ref.read(antigravityProvider.notifier).refreshQuotaIfNeeded(
+          maxAge: Duration.zero,
+          minInterval: const Duration(seconds: 12),
+        ),
+      );
+    });
+  }
+
+  void _scheduleAgQuotaResetTimer({
+    required bool allowImmediateResetFetch,
+    String? backendId,
+    bool? foreground,
+  }) {
+    _stopAgQuotaResetTimer();
+    if (!mounted) return;
+    final activeBackend = backendId ?? ref.read(agentChatProvider).backendId;
+    final inForeground = foreground ?? ref.read(appForegroundProvider);
+    if (activeBackend != 'acp:agy' || !ref.read(antigravityVisibleProvider) || !inForeground) return;
+    final ag = ref.read(antigravityProvider);
+    if (const {'off', 'expired'}.contains(ag.account)) return;
+    DateTime? nextReset;
+    for (final row in ag.rows) {
+      final reset = row.reset;
+      if (reset == null) continue;
+      if (nextReset == null || reset.isBefore(nextReset)) nextReset = reset;
+    }
+    if (nextReset == null) return;
+    final delay = nextReset.difference(DateTime.now());
+    if (delay <= Duration.zero) {
+      if (allowImmediateResetFetch && !ag.busy) {
+        unawaited(
+          ref.read(antigravityProvider.notifier).refreshQuotaIfNeeded(
+            maxAge: Duration.zero,
+            minInterval: const Duration(seconds: 20),
+          ),
+        );
+      }
+      return;
+    }
+    if (delay > const Duration(hours: 24)) return;
+    _agQuotaResetTimer = Timer(delay + const Duration(seconds: 1), () {
+      if (!mounted) return;
+      if (ref.read(agentChatProvider).backendId != 'acp:agy' ||
+          !ref.read(antigravityVisibleProvider) ||
+          !ref.read(appForegroundProvider)) {
+        return;
+      }
+      final current = ref.read(antigravityProvider);
+      if (current.busy || const {'off', 'expired'}.contains(current.account)) return;
+      unawaited(
+        ref.read(antigravityProvider.notifier).refreshQuotaIfNeeded(
+          maxAge: Duration.zero,
+          minInterval: const Duration(seconds: 5),
+        ),
+      );
+    });
   }
 
   /// Emits `session.opened` when entering or switching to an external conversation.
@@ -340,6 +454,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
 
   @override
   void dispose() {
+    _stopAgQuotaTimers();
     WidgetsBinding.instance.removeObserver(this);
     _draftScope = Object();
     unawaited(_toasts?.cancel());
@@ -354,6 +469,27 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     _edges.dispose();
     _toTop?.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        _syncAgQuotaPollTimer(foreground: true);
+        _scheduleAgQuotaResetTimer(allowImmediateResetFetch: true, foreground: true);
+        if (ref.read(agentChatProvider).backendId == 'acp:agy' && ref.read(antigravityVisibleProvider)) {
+          unawaited(
+            ref.read(antigravityProvider.notifier).refreshQuotaIfNeeded(
+              maxAge: Duration.zero,
+              minInterval: const Duration(seconds: 5),
+            ),
+          );
+        }
+      case AppLifecycleState.paused || AppLifecycleState.hidden || AppLifecycleState.detached:
+        _stopAgQuotaTimers();
+      case AppLifecycleState.inactive:
+        break;
+    }
   }
 
   /// The keyboard going down closes the slash palette, as on DSH's chat.
@@ -1085,14 +1221,54 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     ref.listen(agentChatProvider.select((v) => (v.backendId, v.sessionId)), (_, _) {
       _syncOpenedSession(ref.read(agentChatProvider));
     });
+    ref.listen(appForegroundProvider, (previous, foreground) {
+      if (!foreground) {
+        _stopAgQuotaTimers();
+        return;
+      }
+      _syncAgQuotaPollTimer(foreground: true);
+      _scheduleAgQuotaResetTimer(allowImmediateResetFetch: true, foreground: true);
+      if (previous == false &&
+          ref.read(agentChatProvider).backendId == 'acp:agy' &&
+          ref.read(antigravityVisibleProvider)) {
+        unawaited(
+          ref.read(antigravityProvider.notifier).refreshQuotaIfNeeded(
+            maxAge: Duration.zero,
+            minInterval: const Duration(seconds: 5),
+          ),
+        );
+      }
+    });
+    ref.listen(antigravityVisibleProvider, (_, visible) {
+      if (visible) {
+        _syncAgQuotaPollTimer();
+        _scheduleAgQuotaResetTimer(allowImmediateResetFetch: false);
+      } else {
+        _stopAgQuotaTimers();
+      }
+    });
+    ref.listen(antigravityProvider.select((s) => s.rows), (_, _) {
+      _scheduleAgQuotaResetTimer(allowImmediateResetFetch: false);
+    });
     ref.listen(agentChatProvider.select((v) => (v.backendId, v.running)), (previous, next) {
+      _syncAgQuotaPollTimer(backendId: next.$1, running: next.$2);
+      if (previous != null && previous.$1 != next.$1) {
+        if (next.$1 == 'acp:agy') {
+          _maybeRefreshAntigravityQuotaOnOpen(next.$1);
+          _scheduleAgQuotaResetTimer(allowImmediateResetFetch: false, backendId: next.$1);
+        } else {
+          _stopAgQuotaResetTimer();
+        }
+      }
       if (previous != null && previous.$2 && !next.$2 && next.$1 == 'acp:agy' && ref.read(antigravityVisibleProvider)) {
         unawaited(
           ref.read(antigravityProvider.notifier).refreshQuotaIfNeeded(
             maxAge: Duration.zero,
-            minInterval: const Duration(seconds: 20),
+            minInterval: const Duration(seconds: 2),
+            queueIfBusy: true,
           ),
         );
+        _scheduleAgQuotaResetTimer(allowImmediateResetFetch: false, backendId: next.$1);
       }
     });
     ref.listen(composerInsertProvider, (_, next) {
@@ -1221,7 +1397,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     // even in default/auto mode so users can always inspect or switch it.
     final modes = ref.watch(agentChatControlsProvider).view;
     final hasModeEntry = agentShowsMode(modes);
-    final modeBesideStrip = activity != null && !typing && hasModeEntry;
+    final modeBesideStrip = !showAgQuota && activity != null && !typing && hasModeEntry;
 
     final scaffold = Scaffold(
       backgroundColor: Colors.transparent,
@@ -1385,11 +1561,13 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
               ),
               // Always show the compact permission entry above the composer when idle
               // (calm on default, highlighted with quick-reset on bypass).
+              // For Antigravity on Android local host, the mode capsule sits next to
+              // the quota pill in the always-visible row directly above the composer.
               SmoothSize(
                 duration: AppMotion.of(context, AppMotion.standard),
                 curve: AppMotion.std,
                 alignment: Alignment.bottomLeft,
-                child: activity == null && !typing && !awaited && hasModeEntry
+                child: !showAgQuota && activity == null && !typing && !awaited && hasModeEntry
                     ? Padding(
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Align(
@@ -1438,6 +1616,29 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
                   ),
                 ),
               ),
+              // Always-visible Antigravity row directly above the composer so
+              // the quota pill stays reachable and focusable without opening
+              // the keyboard, both while idle and while the agent is running.
+              if (showAgQuota && !typing)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: PetPerch(
+                      kind: PerchKind.banner,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (hasModeEntry) ...[
+                            Flexible(child: AgentModeCapsule(view: modes)),
+                            const SizedBox(width: 6),
+                          ],
+                          const AntigravityQuotaPill(),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               PetCover(
                 active: toolbarOpen,
                 child: ExpandableToolbar(
@@ -1509,18 +1710,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
                       ),
                     ),
                     keyboardInset: MediaQuery.viewInsetsOf(context).bottom,
-                    footer: composerOpens
-                        ? showAgQuota
-                              ? const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Flexible(child: AgentComposerModelPill()),
-                                    SizedBox(width: 6),
-                                    AntigravityQuotaPill(),
-                                  ],
-                                )
-                              : const AgentComposerModelPill()
-                        : null,
+                    footer: composerOpens ? const AgentComposerModelPill() : null,
                     tray: ComposerTrayStack.maybe(
                       quote: switch (quote) {
                         final quote? => QuoteChip(

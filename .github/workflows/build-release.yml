@@ -8,9 +8,9 @@ on:
         default: false
         description: 'Render UI for review only, without signing or releasing'
       release_tag:
-        description: 'Release tag (e.g. v2.3.3-ru.6)'
+        description: 'Release tag (e.g. v2.3.3-ru.7)'
         required: true
-        default: 'v2.3.3-ru.6'
+        default: 'v2.3.3-ru.7'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -496,7 +496,7 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
-              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.6. Удалена вкладка Gemini Web и её Share/файловый выбор. В чате Antigravity (acp:agy) рядом с выбором модели добавлена доступная для Jieshuo+ кнопка лимита (5ч/неделя) с автообновлением при открытии чата и после каждого хода, без мигания старого процента и с bottom sheet подробного описания и обновления. Ускорена сборка CI: быстрый dart analyze внутри build-release при full_tests=false, кэш runtime/out, раннее создание draft и параллельная отправка бэкапа в GitHub-сейф и Telegram с параллельными чанками SaveBigFilePartRequest."
+              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.7. Кнопка лимита Antigravity перенесена из скрывающегося footer панели ввода в всегда видимую строку прямо над полем ввода рядом с чипом режима доступа (видна и в покое, и во время работы агента со строкой прогресса). Точность на чипе повышена до 0,1% (для целых — без .0, без навязчивых liveRegion). Добавлено обновление почти в реальном времени: опрос каждые 15 с во время работы в переднем плане, немедленное обновление после завершения хода (с дочитыванием, если запрос уже шёл), при возврате из фона (resumed) и по наступлению времени сброса reset — старые значения не пропадают и не мигают."
           fi
 
       - name: Upload to private backup repository and Telegram in parallel

@@ -12,13 +12,11 @@ import '../../common/smooth_size.dart';
 import '../../providers/antigravity_controller.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
-import '../composer.dart';
+import 'agent_mode_sheet.dart' show AgentModeCapsule;
 
-String _formatShortPercent(double value) => '${value.round()}%';
-
-String _formatSpokenPercent(BuildContext context, double value) {
+String _formatQuotaPercent(BuildContext context, double value) {
   final lang = Localizations.localeOf(context).languageCode;
-  final raw = value.toStringAsFixed(1).replaceFirst(RegExp(r'\.?0+$'), '');
+  final raw = value.toStringAsFixed(1).replaceFirst(RegExp(r'\.0$'), '');
   final localized = (lang == 'ru' || lang == 'es') ? raw.replaceFirst('.', ',') : raw;
   return '$localized%';
 }
@@ -30,8 +28,8 @@ String _quotaSemanticsLabel(BuildContext context, AgState ag, {required bool loa
   final prefix = l10n.agQuotaSemanticsPrefix;
   final hint = l10n.agQuotaHint;
   final parts = <String>[
-    if (five != null) l10n.agQuotaSemanticsFive(_formatSpokenPercent(context, five)),
-    if (weekly != null) l10n.agQuotaSemanticsWeekly(_formatSpokenPercent(context, weekly)),
+    if (five != null) l10n.agQuotaSemanticsFive(_formatQuotaPercent(context, five)),
+    if (weekly != null) l10n.agQuotaSemanticsWeekly(_formatQuotaPercent(context, weekly)),
   ];
   if (parts.isNotEmpty) {
     final body = parts.join(', ');
@@ -42,7 +40,8 @@ String _quotaSemanticsLabel(BuildContext context, AgState ag, {required bool loa
   return '$prefix: $body. $hint';
 }
 
-/// Compact quota chip shown next to the model pill for `acp:agy` on Android local host.
+/// Compact quota chip always shown next to the permission mode chip above the composer
+/// for `acp:agy` on Android local host.
 class AntigravityQuotaPill extends ConsumerWidget {
   const AntigravityQuotaPill({super.key});
 
@@ -55,14 +54,17 @@ class AntigravityQuotaPill extends ConsumerWidget {
     final loading = ag.busy && ag.action == 'quota';
     final five = ag.fiveHourWindow?.remaining;
     final visual = five != null
-        ? l10n.agQuotaPillFiveHour(_formatShortPercent(five))
+        ? l10n.agQuotaPillFiveHour(_formatQuotaPercent(context, five))
         : loading
         ? l10n.agQuotaPillLoading
         : l10n.agQuotaPillShort;
     final semanticsLabel = _quotaSemanticsLabel(context, ag, loading: loading);
+    final labelStyle = (theme.textTheme.labelMedium ?? const TextStyle(fontSize: 12.5)).copyWith(
+      color: colors.onSurface,
+      fontWeight: FontWeight.w500,
+    );
 
     void onTap() {
-      Composer.prepareFooterAction(context);
       unawaited(showAntigravityQuotaSheet(context));
     }
 
@@ -73,30 +75,28 @@ class AntigravityQuotaPill extends ConsumerWidget {
       onTap: onTap,
       child: Pressable(
         behavior: HitTestBehavior.translucent,
-        child: InkResponse(
+        child: GlassSurface(
           key: const ValueKey('composer-ag-quota'),
+          tier: GlassTier.chrome,
+          stadium: true,
           onTap: onTap,
-          highlightShape: BoxShape.rectangle,
-          borderRadius: AppShape.radiusLg,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 36),
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: ShapeDecoration(color: colors.onSurface.withValues(alpha: 0.06), shape: const StadiumBorder()),
-            child: Center(
-              widthFactor: 1,
-              heightFactor: 1,
-              child: SmoothSize(
-                duration: AppMotion.of(context, AppMotion.quick),
-                curve: AppMotion.std,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  visual,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    fontSize: 12.5,
-                    color: colors.onSurface,
-                    fontWeight: FontWeight.w400,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AgentModeCapsule.height),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Center(
+                widthFactor: 1,
+                heightFactor: 1,
+                child: SmoothSize(
+                  duration: AppMotion.of(context, AppMotion.quick),
+                  curve: AppMotion.std,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    visual,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppType.tabular(labelStyle),
                   ),
                 ),
               ),

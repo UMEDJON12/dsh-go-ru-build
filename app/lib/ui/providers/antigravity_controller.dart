@@ -123,6 +123,7 @@ class AgState {
   bool get browser => stage == 'browser' || awaitingCode;
   GeminiWindow? get fiveHourWindow => rows.where((r) => !r.weekly).firstOrNull;
   GeminiWindow? get weeklyWindow => rows.where((r) => r.weekly).firstOrNull;
+  bool hasExpiredReset(DateTime now) => rows.any((r) => r.reset != null && !r.reset!.isAfter(now));
   String get label =>
       _stageText[stage] ??
       switch (account) {
@@ -151,6 +152,7 @@ class AntigravityController extends Notifier<AgState> {
   late MethodChannel _bridge;
   Future<void>? _current;
   DateTime? _lastQuotaAttemptAt;
+  bool _queuedQuotaRefresh = false;
   @override
   AgState build() {
     _bridge = ref.watch(antigravityChannelProvider);
@@ -170,6 +172,7 @@ class AntigravityController extends Notifier<AgState> {
       }
     });
     ref.onDispose(() {
+      _queuedQuotaRefresh = false;
       _bridge.setMethodCallHandler(null);
       if (_current != null) unawaited(_send('cancel'));
     });
@@ -241,8 +244,15 @@ class AntigravityController extends Notifier<AgState> {
   Future<void> refreshQuotaIfNeeded({
     Duration maxAge = const Duration(seconds: 60),
     Duration minInterval = const Duration(seconds: 20),
+    bool queueIfBusy = false,
   }) {
-    if (state.busy || !ref.read(antigravityVisibleProvider)) {
+    if (!ref.read(antigravityVisibleProvider)) {
+      return Future<void>.value();
+    }
+    if (state.busy) {
+      if (queueIfBusy && state.action == 'quota') {
+        _queuedQuotaRefresh = true;
+      }
       return Future<void>.value();
     }
     final now = DateTime.now();
@@ -251,7 +261,8 @@ class AntigravityController extends Notifier<AgState> {
       return Future<void>.value();
     }
     final updated = state.quotaUpdatedAt;
-    if (maxAge > Duration.zero && state.rows.isNotEmpty && updated != null && now.difference(updated) < maxAge) {
+    final resetDue = state.hasExpiredReset(now);
+    if (!resetDue && maxAge > Duration.zero && state.rows.isNotEmpty && updated != null && now.difference(updated) < maxAge) {
       return Future<void>.value();
     }
     return run('quota');
@@ -272,6 +283,7 @@ class AntigravityController extends Notifier<AgState> {
     final id = _id = ++_lastId;
     final account = state.account;
     final isQuota = action == 'quota';
+    if (!isQuota) _queuedQuotaRefresh = false;
     final prevRows = isQuota ? state.rows : const <GeminiWindow>[];
     final prevQuotaAt = isQuota ? state.quotaUpdatedAt : null;
     if (isQuota) _lastQuotaAttemptAt = DateTime.now();
@@ -366,7 +378,23 @@ class AntigravityController extends Notifier<AgState> {
         );
       }
     } finally {
-      if (_id == id) _current = null;
+      if (_id == id) {
+        _current = null;
+        if (isQuota && _queuedQuotaRefresh) {
+          _queuedQuotaRefresh = false;
+          if (ref.mounted &&
+              !state.busy &&
+              state.account == 'connected' &&
+              state.notice != 'cancelled' &&
+              ref.read(antigravityVisibleProvider)) {
+            scheduleMicrotask(() {
+              if (ref.mounted && !state.busy && ref.read(antigravityVisibleProvider)) {
+                unawaited(run('quota'));
+              }
+            });
+          }
+        }
+      }
     }
   }
 }
