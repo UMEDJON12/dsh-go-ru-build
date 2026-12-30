@@ -59,5 +59,8 @@
   "geminiFileLoading": "ファイルを検索中…",
   "geminiFileClearSearch": "検索をクリア",
   "geminiFileRefreshList": "一覧を更新",
-  "geminiFileAttachSelected": "添付（{count}）"
+  "geminiFileAttachSelected": "添付（{count}）",
+  "geminiFileExternalManager": "他のファイル管理",
+  "geminiPendingFileBanner": "添付準備完了：{name}。対象のチャットを開いて「ファイルを添付」を押してください。",
+  "geminiPendingFileClear": "クリア"
 }

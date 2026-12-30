@@ -59,5 +59,8 @@
   "geminiFileLoading": "파일 검색 중…",
   "geminiFileClearSearch": "검색 지우기",
   "geminiFileRefreshList": "목록 새로고침",
-  "geminiFileAttachSelected": "첨부({count})"
+  "geminiFileAttachSelected": "첨부({count})",
+  "geminiFileExternalManager": "다른 파일 관리자",
+  "geminiPendingFileBanner": "첨부 준비 완료: {name}. 원하는 채팅을 열고 '파일 첨부'를 누르세요.",
+  "geminiPendingFileClear": "지우기"
 }

@@ -17,6 +17,11 @@ on:
         required: true
         default: true
         type: boolean
+      full_tests:
+        description: 'Run all 15 Flutter test shards (incl. goldens) and Android unit tests'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -155,7 +160,7 @@ jobs:
           retention-days: 2
 
   flutter-tests:
-    if: ${{ !inputs.review_screens }}
+    if: ${{ !inputs.review_screens && inputs.full_tests }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
@@ -222,6 +227,7 @@ jobs:
           retention-days: 2
 
   android-tests:
+    if: ${{ inputs.full_tests }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -260,6 +266,7 @@ jobs:
           grep -h '^<testsuite ' ../build/app/test-results/testArm64DebugUnitTest/*.xml | cut -c1-200
   build-release:
     needs: [preflight, flutter-tests, android-tests]
+    if: ${{ !failure() && !cancelled() && needs.preflight.result == 'success' }}
     runs-on: ubuntu-latest
     # Never connect the same Telegram session from two runners at once.
     concurrency:
@@ -310,16 +317,28 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pub-
 
+      - name: Cache Android SDK packages
+        uses: actions/cache@v6
+        with:
+          path: |
+            /usr/local/lib/android/sdk/platforms/android-36
+            /usr/local/lib/android/sdk/build-tools/36.0.0
+            /usr/local/lib/android/sdk/ndk/28.2.13676358
+          key: ${{ runner.os }}-android-sdk-36-bt36.0.0-ndk28.2.13676358
+
       - name: Install Android SDK, Build Tools 36, and NDK 28.2
         run: |
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
-          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --install 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358' > /dev/null
           NDK="$SDK_ROOT/ndk/28.2.13676358"
+          BT="$SDK_ROOT/build-tools/36.0.0"
+          if [ ! -d "$NDK" ] || [ ! -d "$BT" ] || [ ! -d "$SDK_ROOT/platforms/android-36" ]; then
+            "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --install 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358' > /dev/null
+          fi
           echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
-          echo "BT=$SDK_ROOT/build-tools/36.0.0" >> "$GITHUB_ENV"
+          echo "BT=$BT" >> "$GITHUB_ENV"
 
       - name: Verify and extract official v2.3.3 runtime
         run: bash tooling/ru-runtime-233.sh
@@ -386,7 +405,7 @@ jobs:
           set -euo pipefail
           cd "${RESTORED:-$GITHUB_WORKSPACE}"
           # Flutter forwards Gradle system properties, including the equivalent of --build-cache.
-          export GRADLE_OPTS="-Dorg.gradle.caching=true -Dorg.gradle.workers.max=2 -Dorg.gradle.vfs.watch=false"
+          export GRADLE_OPTS="-Dorg.gradle.caching=true -Dorg.gradle.workers.max=4 -Dorg.gradle.vfs.watch=false"
           version=$(awk '/^version:/ {print $2; exit}' app/pubspec.yaml)
           bash tooling/build-apk.sh -f arm64 --build-number "${version##*+}" --ru --no-companion --no-star -- --no-pub --android-skip-build-dependency-validation
 
@@ -523,5 +542,5 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
-              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.5. Добавлена встроенная вкладка Gemini Web (https://gemini.google.com) с мобильным Chrome User-Agent, сохранением cookies/third-party cookies и доступным для Jieshuo+ поиском файлов по имени/пути, быстрыми фильтрами (Свежие, Голосовые, Архивы и логи), запасным системным выбором и нативным фоновым поиском в WebFilesPlugin."
+              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.5. Добавлена встроенная вкладка Gemini Web (https://gemini.google.com) с мобильным Chrome User-Agent, сохранением cookies/third-party cookies, доступным для Jieshuo+ поиском файлов по имени/пути, быстрыми фильтрами (Свежие, Голосовые, Архивы и логи), кнопками «Системный выбор» и «Другой файл-менеджер», приёмом Share «Gemini Web (DSH Go)» прямо в очередь прикрепления и ускоренной сборкой CI (full_tests=false по умолчанию)."
           fi

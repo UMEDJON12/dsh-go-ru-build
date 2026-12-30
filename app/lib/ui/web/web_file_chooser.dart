@@ -31,6 +31,7 @@ class WebFileChooser {
     this.customFilePicker = false,
     this._contextProvider,
     this._customPickerBuilder,
+    this._consumePendingFiles,
   }) : _channel = channel ?? const MethodChannel('dsh/web-files'),
        _ohos = ohos ?? Platform.operatingSystem == 'ohos';
 
@@ -40,6 +41,7 @@ class WebFileChooser {
   final bool customFilePicker;
   final BuildContext? Function()? _contextProvider;
   final GeminiFilePickerBuilder? _customPickerBuilder;
+  final List<String> Function()? _consumePendingFiles;
   int _generation = 0;
   bool _disposed = false;
   bool _busy = false;
@@ -89,7 +91,15 @@ class WebFileChooser {
       if (!current() || uri == null || !['http', 'https'].contains(uri.scheme)) {
         return const [];
       }
+      var useChooser = false;
       if (customFilePicker) {
+        final pending = _consumePendingFiles?.call() ?? const [];
+        if (pending.isNotEmpty) {
+          final valid = pending.where(_allowedCustomUri).toList();
+          if (valid.isNotEmpty) {
+            return params.mode == FileSelectorMode.open ? [valid.first] : valid;
+          }
+        }
         final ctx = _contextProvider?.call();
         if (ctx != null && ctx.mounted) {
           final picker = _customPickerBuilder ?? _openSheet;
@@ -104,13 +114,15 @@ class WebFileChooser {
               return uris;
             case GeminiUseSystemPicker():
               break;
+            case GeminiUseExternalFileManager():
+              useChooser = true;
             case null:
               return const [];
           }
         }
       }
       _owner = owner;
-      final files = await _channel.invokeListMethod<String>('pick', {
+      final files = await _channel.invokeListMethod<String>(useChooser ? 'pickChooser' : 'pick', {
         'owner': owner,
         'webViewId': webViewId,
         'url': url,
@@ -123,7 +135,8 @@ class WebFileChooser {
       if (files == null || files.isEmpty) return const [];
       // Native also validates grants/providers. Never hand an app-private path
       // or a malformed plugin response to the WebView.
-      if (!files.every(_grantedUri)) return const [];
+      final validator = useChooser ? _allowedCustomUri : _grantedUri;
+      if (!files.every(validator)) return const [];
       if (params.mode == FileSelectorMode.open && files.length != 1) return const [];
       return files;
     } on Object {

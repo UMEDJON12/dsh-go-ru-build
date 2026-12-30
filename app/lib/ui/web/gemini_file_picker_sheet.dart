@@ -29,6 +29,10 @@ final class GeminiUseSystemPicker extends GeminiFilePickerResult {
   const GeminiUseSystemPicker();
 }
 
+final class GeminiUseExternalFileManager extends GeminiFilePickerResult {
+  const GeminiUseExternalFileManager();
+}
+
 /// A local file entry returned by `"searchLocalFiles"` on `dsh/web-files`.
 class LocalFileEntry {
   const LocalFileEntry({
@@ -438,6 +442,15 @@ class _GeminiFilePickerSheetState extends State<GeminiFilePickerSheet> {
                     avatar: const Icon(AppIcons.files, size: 18),
                     label: Text(l10n.geminiFileSystemPicker),
                     onPressed: _buildingZip ? null : () => Navigator.of(context).pop(const GeminiUseSystemPicker()),
+                  ),
+                  const SizedBox(width: 8),
+                  ActionChip(
+                    key: const ValueKey('gemini-external-manager'),
+                    avatar: const Icon(AppIcons.folderOpen, size: 18),
+                    label: Text(l10n.geminiFileExternalManager),
+                    onPressed: _buildingZip
+                        ? null
+                        : () => Navigator.of(context).pop(const GeminiUseExternalFileManager()),
                   ),
                 ],
               ),

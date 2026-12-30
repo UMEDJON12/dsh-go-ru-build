@@ -51,6 +51,8 @@ class WebViewPage extends StatefulWidget {
     this.onSession,
     this.geminiWeb = false,
     this.customFilePicker = false,
+    this.consumePendingFiles,
+    this.topBanner,
   });
 
   final Uri url;
@@ -112,6 +114,13 @@ class WebViewPage extends StatefulWidget {
   /// Uses the accessible local file search bottom sheet in [WebFileChooser]
   /// with fallback to the system picker (`ACTION_GET_CONTENT`).
   final bool customFilePicker;
+
+  /// Optional queued files (e.g. from Android Share → Gemini Web). Returned
+  /// immediately on the next `setOnShowFileSelector` callback and cleared.
+  final List<String> Function()? consumePendingFiles;
+
+  /// Optional accessible banner rendered right below the floating top bar.
+  final Widget? topBanner;
 
   bool get _adapt => dshWeb && phoneLayout;
 
@@ -645,6 +654,7 @@ class _WebViewPageState extends State<WebViewPage> {
   late final WebFileChooser _files = WebFileChooser(
     customFilePicker: widget.customFilePicker,
     contextProvider: () => mounted ? context : null,
+    consumePendingFiles: widget.consumePendingFiles,
   );
   int _progress = 0;
   bool _loading = true;
@@ -1302,6 +1312,13 @@ class _WebViewPageState extends State<WebViewPage> {
                 WebChrome.side => _sideControls(padding),
                 WebChrome.bar => _bar(context, padding),
               },
+              if (widget.topBanner case final banner?)
+                Positioned(
+                  left: padding.left + WebChromeMetrics.edge,
+                  right: padding.right + WebChromeMetrics.edge,
+                  top: padding.top + WebChromeMetrics.barHeight + 4,
+                  child: banner,
+                ),
             ],
           ),
         ),

@@ -73,5 +73,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "geminiFileExternalManager": "其他文件管理器",
+  "geminiPendingFileBanner": "文件已准备好附加：{name}。请打开目标对话并点击“附加文件”。",
+  "@geminiPendingFileBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "geminiPendingFileClear": "清除"
 }

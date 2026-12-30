@@ -215,6 +215,25 @@
             </intent-filter>
         </activity>
 
+        <!-- Dedicated share sheet target sending files directly to built-in Gemini Web. -->
+        <activity-alias
+            android:name=".share.GeminiWebShareAlias"
+            android:targetActivity=".share.ShareActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/share_gemini_web">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity-alias>
+
         <!-- Launcher shortcuts and the Quick Settings tile land here (shortcuts/EntryActivity.kt).
              Not exported: launchers start shortcuts as this app, the tile's PendingIntent is ours. -->
         <activity

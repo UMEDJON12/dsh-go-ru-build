@@ -59,5 +59,8 @@
   "geminiFileLoading": "Buscando archivos…",
   "geminiFileClearSearch": "Borrar búsqueda",
   "geminiFileRefreshList": "Actualizar lista",
-  "geminiFileAttachSelected": "Adjuntar ({count})"
+  "geminiFileAttachSelected": "Adjuntar ({count})",
+  "geminiFileExternalManager": "Otro gestor de archivos",
+  "geminiPendingFileBanner": "Archivo listo para adjuntar: {name}. Abre el chat y pulsa “Adjuntar archivo”.",
+  "geminiPendingFileClear": "Limpiar"
 }

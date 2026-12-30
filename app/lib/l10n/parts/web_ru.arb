@@ -59,5 +59,8 @@
   "geminiFileLoading": "Поиск файлов…",
   "geminiFileClearSearch": "Очистить поиск",
   "geminiFileRefreshList": "Обновить список",
-  "geminiFileAttachSelected": "Прикрепить ({count})"
+  "geminiFileAttachSelected": "Прикрепить ({count})",
+  "geminiFileExternalManager": "Другой файл-менеджер",
+  "geminiPendingFileBanner": "Готов файл к прикреплению: {name}. Откройте нужный чат и нажмите «Прикрепить файл».",
+  "geminiPendingFileClear": "Сбросить"
 }

@@ -49,18 +49,32 @@ class SkippedShare {
 
 /// One arrival from the share sheet.
 class IncomingShare {
-  const IncomingShare({this.text, this.subject, this.files = const [], this.skipped = const [], this.consumption});
+  const IncomingShare({
+    this.text,
+    this.subject,
+    this.target,
+    this.files = const [],
+    this.skipped = const [],
+    this.consumption,
+  });
+
+  static const geminiWebTarget = 'gemini_web';
 
   /// EXTRA_TEXT (several joined by a blank line).
   final String? text;
 
   /// EXTRA_SUBJECT: a browser's page title, a mail subject.
   final String? subject;
+
+  /// Optional explicit target from an activity-alias (e.g. `gemini_web`).
+  final String? target;
   final List<SharedFile> files;
   final List<SkippedShare> skipped;
 
   /// Present only for an explicitly owned OH native incoming batch.
   final ShareConsumption? consumption;
+
+  bool get isGeminiWeb => target == geminiWebTarget;
 
   bool get isEmpty => (text == null || text!.trim().isEmpty) && files.isEmpty && skipped.isEmpty;
 
@@ -133,6 +147,7 @@ class IncomingShare {
     final share = IncomingShare(
       text: string(raw['text']),
       subject: string(raw['subject']),
+      target: string(raw['target']),
       files: files,
       skipped: skipped,
     );
@@ -155,6 +170,7 @@ class ShareIntake extends NativeInbox<IncomingShare> {
     return IncomingShare(
       text: share.text,
       subject: share.subject,
+      target: share.target,
       files: share.files,
       skipped: share.skipped,
       consumption: lease,

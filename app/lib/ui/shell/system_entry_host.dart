@@ -47,6 +47,7 @@ import '../companion/companion_page.dart';
 import '../companion/companion_tasks_page.dart';
 import '../tavern/tavern_deepseek_import.dart';
 import '../tavern/tavern_intake.dart';
+import '../web/gemini_web_page.dart';
 
 /// Draws nothing. Put it once in the home shell's stack, next to [LinkHost].
 class SystemEntryHost extends ConsumerStatefulWidget {
@@ -88,6 +89,15 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
   }
 
   Future<void> _onShare(IncomingShare share) async {
+    // Explicit Share target: Gemini Web (DSH Go).
+    if (share.isGeminiWeb && share.files.isNotEmpty) {
+      final ui = ref.read(linkRouterProvider).context ?? (mounted ? context : null);
+      if (ui != null && ui.mounted) {
+        await openGeminiWebWithSharedFiles(ui, ref, share.files);
+      }
+      if (share.consumption case final consumption?) unawaited(consumption.finish());
+      return;
+    }
     // A share code goes to its importer, the same way as when it's opened.
     if (share.shareCodeFile case final file?) {
       ref.read(appLinksProvider).add(Uri.file(file.path));

@@ -232,5 +232,53 @@ void main() {
       final result = await custom.choose(_params(), webViewId: 7, currentUrl: () async => 'https://gemini.google.com');
       expect(result, isEmpty);
     });
+
+    testWidgets('launches pickChooser when GeminiUseExternalFileManager is returned', (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      final ctx = tester.element(find.byType(SizedBox));
+      messenger.setMockMethodCallHandler(_channel, (call) async {
+        calls.add(call);
+        return call.method == 'pickChooser' ? [ownProviderUri] : null;
+      });
+      final custom = WebFileChooser(
+        channel: _channel,
+        customFilePicker: true,
+        contextProvider: () => ctx,
+        customPickerBuilder: ({required context, required params, required channel}) async =>
+            const GeminiUseExternalFileManager(),
+      );
+      addTearDown(custom.dispose);
+      final result = await custom.choose(_params(), webViewId: 7, currentUrl: () async => 'https://gemini.google.com');
+      expect(result, [ownProviderUri]);
+      expect(calls.single.method, 'pickChooser');
+    });
+
+    testWidgets('returns queued pending files directly and clears queue without opening sheet', (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      final ctx = tester.element(find.byType(SizedBox));
+      var openedSheet = false;
+      final queued = [ownProviderUri];
+      final custom = WebFileChooser(
+        channel: _channel,
+        customFilePicker: true,
+        contextProvider: () => ctx,
+        consumePendingFiles: () {
+          final copy = [...queued];
+          queued.clear();
+          return copy;
+        },
+        customPickerBuilder: ({required context, required params, required channel}) async {
+          openedSheet = true;
+          return null;
+        },
+      );
+      addTearDown(custom.dispose);
+      final first = await custom.choose(_params(), webViewId: 7, currentUrl: () async => 'https://gemini.google.com');
+      expect(first, [ownProviderUri]);
+      expect(openedSheet, isFalse);
+      final second = await custom.choose(_params(), webViewId: 7, currentUrl: () async => 'https://gemini.google.com');
+      expect(second, isEmpty);
+      expect(openedSheet, isTrue);
+    });
   });
 }

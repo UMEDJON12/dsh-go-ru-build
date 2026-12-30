@@ -23,6 +23,8 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.PluginRegistry
 import io.flutter.plugins.webviewflutter.WebViewFlutterAndroidExternalApi
 import io.github.ccch1mneyyy.dsh_app.MainActivity
+import io.github.ccch1mneyyy.dsh_app.R
+import io.github.ccch1mneyyy.dsh_app.i18n.AppStrings
 import java.io.File
 import kotlin.concurrent.thread
 
@@ -35,8 +37,12 @@ import kotlin.concurrent.thread
 class WebFilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler,
     PluginRegistry.ActivityResultListener {
     private data class Pending(
-        val owner: String, val view: WebView, val url: String,
-        val multiple: Boolean, val result: MethodChannel.Result,
+        val owner: String,
+        val view: WebView,
+        val url: String,
+        val multiple: Boolean,
+        val useChooser: Boolean,
+        val result: MethodChannel.Result,
     )
 
     private data class FoundFile(
@@ -83,7 +89,8 @@ class WebFilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHan
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
-            "pick" -> pick(call, result)
+            "pick" -> pick(call, result, useChooser = false)
+            "pickChooser" -> pick(call, result, useChooser = true)
             "cancel" -> {
                 if (call.argument<String>("owner") == pending?.owner) cancel()
                 result.success(null)
@@ -139,8 +146,11 @@ class WebFilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHan
                 if (!file.isFile || !file.canRead()) return@runCatching null
                 val canonical = file.canonicalPath
                 val dataDir = context.applicationInfo.dataDir?.let { runCatching { File(it).canonicalPath }.getOrNull() }
-                val allowedCacheDir = runCatching { File(context.cacheDir, "artifacts").canonicalPath }.getOrNull()
-                val inAllowedCache = allowedCacheDir != null && canonical.startsWith("$allowedCacheDir/")
+                val allowedArtifactsDir = runCatching { File(context.cacheDir, "artifacts").canonicalPath }.getOrNull()
+                val allowedShareDir = runCatching { File(context.cacheDir, "share").canonicalPath }.getOrNull()
+                val inAllowedCache =
+                    (allowedArtifactsDir != null && canonical.startsWith("$allowedArtifactsDir/")) ||
+                        (allowedShareDir != null && canonical.startsWith("$allowedShareDir/"))
                 if (!inAllowedCache && WebFilePolicy.isPrivateAppPath(canonical, dataDir)) return@runCatching null
                 resolveShareableUri(context, file)
             }.getOrNull()
@@ -288,7 +298,7 @@ class WebFilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHan
         }
     }
 
-    private fun pick(call: MethodCall, result: MethodChannel.Result) {
+    private fun pick(call: MethodCall, result: MethodChannel.Result, useChooser: Boolean) {
         val binding = engine
         val activity = activity?.activity
         val id = (call.argument<Any>("webViewId") as? Number)?.toLong()
@@ -305,21 +315,32 @@ class WebFilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHan
             result.success(emptyList<String>())
             return
         }
-        val types = WebFilePolicy.acceptTypes(call.argument<List<String>>("acceptTypes") ?: emptyList()) {
-            MimeTypeMap.getSingleton().getMimeTypeFromExtension(it)
-        }
         val multiple = call.argument<Boolean>("multiple") == true
-        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
-            addCategory(Intent.CATEGORY_OPENABLE)
-            type = types.singleOrNull() ?: "*/*"
-            if (types.size > 1) putExtra(Intent.EXTRA_MIME_TYPES, types.toTypedArray())
-            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, multiple)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        val launchIntent = if (useChooser) {
+            val base = Intent(Intent.ACTION_GET_CONTENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, multiple)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            val title = runCatching { AppStrings.get(activity, R.string.gemini_file_chooser_title) }.getOrNull()
+            Intent.createChooser(base, title)
+        } else {
+            val types = WebFilePolicy.acceptTypes(call.argument<List<String>>("acceptTypes") ?: emptyList()) {
+                MimeTypeMap.getSingleton().getMimeTypeFromExtension(it)
+            }
+            Intent(Intent.ACTION_GET_CONTENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = types.singleOrNull() ?: "*/*"
+                if (types.size > 1) putExtra(Intent.EXTRA_MIME_TYPES, types.toTypedArray())
+                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, multiple)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
         }
-        pending = Pending(owner, view, url, multiple, result)
+        pending = Pending(owner, view, url, multiple, useChooser, result)
         waiting = true
         try {
-            activity.startActivityForResult(intent, REQUEST)
+            activity.startActivityForResult(launchIntent, REQUEST)
         } catch (_: Exception) {
             waiting = false
             cancel()
@@ -340,11 +361,39 @@ class WebFilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHan
         }
         val uris = data.clipData?.let { clip -> (0 until clip.itemCount).map { clip.getItemAt(it).uri } }
             ?: listOfNotNull(data.data)
+        val dataDir = context.applicationInfo.dataDir?.let { runCatching { File(it).canonicalPath }.getOrNull() }
         val allowed = uris.isNotEmpty() && (request.multiple || uris.size == 1) && uris.all { uri ->
-            uri != null && WebFilePolicy.isExternalContent(uri.toString(), context.packageName) &&
-                context.packageManager.resolveContentProvider(uri.authority ?: "", 0)?.applicationInfo?.uid != Process.myUid() &&
-                context.checkUriPermission(uri, Process.myPid(), Process.myUid(), Intent.FLAG_GRANT_READ_URI_PERMISSION) ==
-                    PackageManager.PERMISSION_GRANTED
+            if (uri == null) return@all false
+            if (request.useChooser) {
+                when (uri.scheme?.lowercase()) {
+                    "content" -> !uri.authority.isNullOrEmpty() &&
+                        WebFilePolicy.isExternalContent(uri.toString(), context.packageName) &&
+                        context.packageManager.resolveContentProvider(uri.authority ?: "", 0)?.applicationInfo?.uid !=
+                            Process.myUid() &&
+                        context.checkUriPermission(
+                            uri,
+                            Process.myPid(),
+                            Process.myUid(),
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                        ) == PackageManager.PERMISSION_GRANTED
+                    "file" -> {
+                        val path = uri.path ?: return@all false
+                        val canonical = runCatching { File(path).canonicalPath }.getOrNull() ?: return@all false
+                        !WebFilePolicy.isPrivateAppPath(canonical, dataDir)
+                    }
+                    else -> false
+                }
+            } else {
+                WebFilePolicy.isExternalContent(uri.toString(), context.packageName) &&
+                    context.packageManager.resolveContentProvider(uri.authority ?: "", 0)?.applicationInfo?.uid !=
+                        Process.myUid() &&
+                    context.checkUriPermission(
+                        uri,
+                        Process.myPid(),
+                        Process.myUid(),
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                    ) == PackageManager.PERMISSION_GRANTED
+            }
         }
         request.result.success(if (allowed) uris.map { it.toString() }.distinct() else emptyList<String>())
         return true

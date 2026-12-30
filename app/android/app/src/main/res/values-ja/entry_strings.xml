@@ -3,4 +3,6 @@
     <string name="shortcut_new_chat">新しいチャット</string>
     <string name="shortcut_voice_input">音声入力</string>
     <string name="tile_new_chat">新しいチャット</string>
+    <string name="share_gemini_web">Gemini Web (DSH Go)</string>
+    <string name="gemini_file_chooser_title">ファイルマネージャーを選択</string>
 </resources>

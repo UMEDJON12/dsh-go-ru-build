@@ -59,5 +59,8 @@
   "geminiFileLoading": "Searching files…",
   "geminiFileClearSearch": "Clear search",
   "geminiFileRefreshList": "Refresh list",
-  "geminiFileAttachSelected": "Attach ({count})"
+  "geminiFileAttachSelected": "Attach ({count})",
+  "geminiFileExternalManager": "Other file manager",
+  "geminiPendingFileBanner": "File ready to attach: {name}. Open the chat you want and tap “Attach file”.",
+  "geminiPendingFileClear": "Clear"
 }
