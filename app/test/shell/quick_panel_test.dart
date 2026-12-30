@@ -21,6 +21,7 @@ import 'package:dsh_app/ui/session/session_detail_page.dart';
 import 'package:dsh_app/ui/settings/search/settings_search_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/ui/shell/home_shell.dart';
+import 'package:dsh_app/ui/web/gemini_web_page.dart';
 import 'package:dsh_app/ui/shell/quick_panel.dart';
 import 'package:dsh_app/ui/shell/sessions_drawer.dart';
 import 'package:dsh_app/ui/web/local_web_screen.dart';
@@ -511,6 +512,7 @@ void main() {
       expect(find.byTooltip('设置'), findsOneWidget);
       for (final other in [
         DrawerDestination.web,
+        DrawerDestination.geminiWeb,
         DrawerDestination.remote,
         DrawerDestination.settingsSearch,
         DrawerDestination.features,
@@ -521,6 +523,7 @@ void main() {
 
     final pages = <DrawerDestination, Type>{
       DrawerDestination.web: LocalWebScreen,
+      DrawerDestination.geminiWeb: GeminiWebPage,
       DrawerDestination.remote: RemoteScreen,
       DrawerDestination.plugins: PluginsScreen,
       DrawerDestination.engine: EngineScreen,

@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:dsh_app/ui/web/gemini_file_picker_sheet.dart';
 import 'package:dsh_app/ui/web/web_file_chooser.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
@@ -164,5 +166,71 @@ void main() {
     chooser.invalidate();
     finalUrl.complete(_url);
     expect(await pending, isEmpty);
+  });
+
+  group('customFilePicker (Gemini Web)', () {
+    const ownProviderUri = 'content://com.umedjon.dshgo.ru.files/storage/Download/dsh_for_review.zip';
+
+    testWidgets('returns local FileProvider URI from custom sheet without calling system pick', (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      final ctx = tester.element(find.byType(SizedBox));
+      final custom = WebFileChooser(
+        channel: _channel,
+        customFilePicker: true,
+        contextProvider: () => ctx,
+        customPickerBuilder: ({required context, required params, required channel}) async =>
+            const GeminiFilesSelected([ownProviderUri]),
+      );
+      addTearDown(custom.dispose);
+      final result = await custom.choose(_params(), webViewId: 7, currentUrl: () async => 'https://gemini.google.com');
+      expect(result, [ownProviderUri]);
+      expect(calls, isEmpty);
+    });
+
+    testWidgets('falls back to system pick when GeminiUseSystemPicker is returned', (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      final ctx = tester.element(find.byType(SizedBox));
+      final custom = WebFileChooser(
+        channel: _channel,
+        customFilePicker: true,
+        contextProvider: () => ctx,
+        customPickerBuilder: ({required context, required params, required channel}) async =>
+            const GeminiUseSystemPicker(),
+      );
+      addTearDown(custom.dispose);
+      final result = await custom.choose(_params(), webViewId: 7, currentUrl: () async => 'https://gemini.google.com');
+      expect(result, [_file]);
+      expect(calls.single.method, 'pick');
+    });
+
+    testWidgets('dismissing custom sheet returns empty list and never hangs callback', (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      final ctx = tester.element(find.byType(SizedBox));
+      final custom = WebFileChooser(
+        channel: _channel,
+        customFilePicker: true,
+        contextProvider: () => ctx,
+        customPickerBuilder: ({required context, required params, required channel}) async => null,
+      );
+      addTearDown(custom.dispose);
+      final result = await custom.choose(_params(), webViewId: 7, currentUrl: () async => 'https://gemini.google.com');
+      expect(result, isEmpty);
+      expect(calls, isEmpty);
+    });
+
+    testWidgets('refuses app-private file:// paths from custom picker', (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      final ctx = tester.element(find.byType(SizedBox));
+      final custom = WebFileChooser(
+        channel: _channel,
+        customFilePicker: true,
+        contextProvider: () => ctx,
+        customPickerBuilder: ({required context, required params, required channel}) async =>
+            const GeminiFilesSelected(['file:///data/user/0/com.umedjon.dshgo.ru/files/secret']),
+      );
+      addTearDown(custom.dispose);
+      final result = await custom.choose(_params(), webViewId: 7, currentUrl: () async => 'https://gemini.google.com');
+      expect(result, isEmpty);
+    });
   });
 }

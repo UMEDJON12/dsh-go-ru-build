@@ -115,6 +115,7 @@ void main() {
       DrawerDestination.engine,
       DrawerDestination.settings,
       DrawerDestination.web,
+      DrawerDestination.geminiWeb,
       DrawerDestination.remote,
       DrawerDestination.settingsSearch,
       DrawerDestination.features,
@@ -265,6 +266,7 @@ void main() {
   test('every destination has a stable id and they stay what storage holds', () {
     expect(DrawerDestination.values.map((d) => d.name), [
       'web',
+      'geminiWeb',
       'remote',
       'plugins',
       'engine',

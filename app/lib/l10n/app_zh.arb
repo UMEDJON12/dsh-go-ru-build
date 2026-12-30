@@ -24748,6 +24748,32 @@
     }
   },
   "webTargetTabMissing": "没找到这个标签页，可能它的插件没开",
+  "geminiWebTitle": "Gemini Web",
+  "geminiWebSummary": "内置 Gemini 网页版，支持按文件名和语音快速选文件",
+  "geminiWebBackToChat": "关闭并返回对话",
+  "geminiFilePickerTitle": "选择要发给 Gemini 的文件",
+  "geminiFileSearchHint": "按文件名或路径搜索",
+  "geminiFileFilterRecent": "最近",
+  "geminiFileFilterVoice": "语音",
+  "geminiFileFilterArchives": "压缩包与日志",
+  "geminiFileSystemPicker": "系统选择",
+  "geminiFileMakeReviewZip": "打包项目 _for_review.zip",
+  "geminiFilePickProject": "选择项目文件夹",
+  "geminiFileZipBuilding": "正在打包…",
+  "geminiFileZipFailed": "无法打包项目压缩包",
+  "geminiFileNoMatches": "未找到文件",
+  "geminiFilePermissionNeeded": "没有手机文件访问权限。请使用“系统选择”或授予权限。",
+  "geminiFileLoading": "正在搜索文件…",
+  "geminiFileClearSearch": "清除搜索",
+  "geminiFileRefreshList": "刷新列表",
+  "geminiFileAttachSelected": "附加（{count}）",
+  "@geminiFileAttachSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workshopTitle": "创意工坊",
   "workshopSubtitle": "大家做的主题、宠物和伙伴，挑喜欢的装上",
   "workshopEntrySubtitle": "找别人做的宠物和伙伴",

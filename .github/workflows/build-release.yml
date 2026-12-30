@@ -8,9 +8,9 @@ on:
         default: false
         description: 'Render UI for review only, without signing or releasing'
       release_tag:
-        description: 'Release tag (e.g. v2.3.3-ru.4)'
+        description: 'Release tag (e.g. v2.3.3-ru.5)'
         required: true
-        default: 'v2.3.3-ru.4'
+        default: 'v2.3.3-ru.5'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -523,5 +523,5 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
-              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.4. Для Antigravity (acp:agy) по умолчанию включена отправка поправок по ходу при обычном нажатии «Отправить» (с сохранением явной настройки busyEnter), исправлен пропуск transient requires-action без реальных запросов разрешений при autoApprove, добавлены точные причины отката и диагностическое логирование steer в hub.js/agent-backends.mjs."
+              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.5. Добавлена встроенная вкладка Gemini Web (https://gemini.google.com) с мобильным Chrome User-Agent, сохранением cookies/third-party cookies и доступным для Jieshuo+ поиском файлов по имени/пути, быстрыми фильтрами (Свежие, Голосовые, Архивы и логи), запасным системным выбором и нативным фоновым поиском в WebFilesPlugin."
           fi
