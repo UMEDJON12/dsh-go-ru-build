@@ -105,33 +105,21 @@ class SharePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
             subject = intent.getStringExtra(Intent.EXTRA_SUBJECT)?.trim()?.takeIf { it.isNotEmpty() },
             streams = streamsOf(intent),
             type = intent.type,
-            target = intent.getStringExtra(EXTRA_TARGET)?.takeIf { it.isNotEmpty() },
         )
         if (share.text == null && share.streams.isEmpty()) return true
         worker.execute {
             val event = try {
                 read(share)
             } catch (_: Throwable) {
-                mapOf(
-                    "text" to share.text,
-                    "subject" to share.subject,
-                    "target" to share.target,
-                    "files" to emptyList<Any>(),
-                    "skipped" to share.streams.map { skip(null, "unreadable") },
-                )
+                mapOf("text" to share.text, "subject" to share.subject, "files" to emptyList<Any>(),
+                    "skipped" to share.streams.map { skip(null, "unreadable") })
             }
             main.post { deliver(event) }
         }
         return true
     }
 
-    private class Received(
-        val text: String?,
-        val subject: String?,
-        val streams: List<Uri>,
-        val type: String?,
-        val target: String?,
-    )
+    private class Received(val text: String?, val subject: String?, val streams: List<Uri>, val type: String?)
 
     // Reading
 
@@ -148,12 +136,7 @@ class SharePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
                     skipped += skip(null, "too_many")
                     continue
                 }
-                val item = readOne(
-                    uri,
-                    slot,
-                    if (share.streams.size == 1) share.type else null,
-                    scaleImages = share.target != TARGET_GEMINI_WEB,
-                )
+                val item = readOne(uri, slot, if (share.streams.size == 1) share.type else null)
                 if (item.file == null) {
                     skipped += skip(item.name, item.problem ?: "unreadable")
                     continue
@@ -173,18 +156,12 @@ class SharePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
                 )
             }
         }
-        return mapOf(
-            "text" to share.text,
-            "subject" to share.subject,
-            "target" to share.target,
-            "files" to files,
-            "skipped" to skipped,
-        )
+        return mapOf("text" to share.text, "subject" to share.subject, "files" to files, "skipped" to skipped)
     }
 
     private class Item(val file: File?, val name: String?, val mime: String?, val problem: String? = null)
 
-    private fun readOne(uri: Uri, slot: File, fallbackType: String?, scaleImages: Boolean = true): Item {
+    private fun readOne(uri: Uri, slot: File, fallbackType: String?): Item {
         if (!readable(uri)) return Item(null, null, null, "unreadable")
         val resolver = context.contentResolver
         var name: String? = null
@@ -212,7 +189,7 @@ class SharePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
         )
         val target = ShareNames.unique(slot, shown)
 
-        if (scaleImages && ShareImages.scalable(mime)) {
+        if (ShareImages.scalable(mime)) {
             try {
                 ShareImages.prepare(resolver, uri, target)?.let { return Item(it, shown, ShareImages.mimeOf(it), null) }
             } catch (_: Throwable) {
@@ -278,8 +255,6 @@ class SharePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
 
         /** The action the sender used (ACTION_SEND / ACTION_SEND_MULTIPLE). */
         const val EXTRA_SENT_AS = "io.github.ccch1mneyyy.dsh_app.share.SENT_AS"
-        const val EXTRA_TARGET = "io.github.ccch1mneyyy.dsh_app.share.TARGET"
-        const val TARGET_GEMINI_WEB = "gemini_web"
         private const val EXTRA_TAKEN = "io.github.ccch1mneyyy.dsh_app.share.TAKEN"
 
         /** The composer's limit (lib/state/attachments.dart `maxAttachments`). */

@@ -57,7 +57,6 @@ import '../theme/theme.dart';
 import '../update/update_launch_check.dart';
 import '../wallpaper/wallpaper_backdrop.dart';
 import '../web/dsh_web_launcher.dart';
-import '../web/gemini_web_page.dart';
 import 'adaptive/adaptive_layout.dart';
 import 'adaptive/adaptive_rail.dart';
 import 'adaptive/adaptive_scaffold.dart';
@@ -263,7 +262,6 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
     final page = switch (destination) {
       // The active host's DSH Web, as every other 网页版 entry opens it.
       DrawerDestination.web => null,
-      DrawerDestination.geminiWeb => const GeminiWebPage(),
       DrawerDestination.remote => const RemoteScreen(),
       DrawerDestination.plugins => const PluginsScreen(),
       DrawerDestination.engine => const EngineScreen(),

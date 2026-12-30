@@ -86,6 +86,19 @@
   "agentAuthOpenAiKeyDetail": "Ключ сохранится в хранилище учётных данных Codex.",
   "agentAuthDeviceCodePrompt": "Введите этот код на странице подтверждения: {code}",
   "agentAuthWaitingBrowser": "Ожидается подтверждение в браузере. Вход можно отменить.",
+  "agQuotaPillShort": "Лимит",
+  "agQuotaPillLoading": "Лимит…",
+  "agQuotaPillFiveHour": "5ч: {percent}",
+  "agQuotaSheetTitle": "Лимиты Antigravity",
+  "agQuotaRefresh": "Обновить лимит",
+  "agQuotaRefreshing": "Обновляем лимиты…",
+  "agQuotaEmpty": "Лимит ещё не загружен. Нажмите «Обновить лимит».",
+  "agQuotaHint": "Нажмите для подробностей и обновления",
+  "agQuotaSemanticsPrefix": "Лимит Antigravity",
+  "agQuotaSemanticsFive": "5 часов — осталось {percent}",
+  "agQuotaSemanticsWeekly": "недельный — {percent}",
+  "agQuotaSemanticsLoading": "обновляется",
+  "agQuotaSemanticsUnknown": "данные не загружены",
   "@agentAuthDeviceCodePrompt": {
     "placeholders": {
       "code": {

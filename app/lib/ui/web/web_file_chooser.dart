@@ -3,45 +3,22 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
-
-import 'gemini_file_picker_sheet.dart';
-
-typedef GeminiFilePickerBuilder = Future<GeminiFilePickerResult?> Function({
-  required BuildContext context,
-  required FileSelectorParams params,
-  required MethodChannel channel,
-});
 
 /// A document chooser belongs to the document that requested it. Navigation,
 /// a renderer loss or disposal retires it even if Android returns a file later.
 /// The platform returns temporary content URIs (on HarmonyOS the system
 /// picker's `file://docs/…` and `file://media/…`), without copying file contents
 /// into Dart or granting the page access to app-private filesystem paths.
-///
-/// When [customFilePicker] is enabled (used for Gemini Web), it opens the
-/// accessible search sheet first and falls back to the system picker on demand.
 class WebFileChooser {
-  WebFileChooser({
-    MethodChannel? channel,
-    bool? ohos,
-    this._canChoose,
-    this.customFilePicker = false,
-    this._contextProvider,
-    this._customPickerBuilder,
-    this._consumePendingFiles,
-  }) : _channel = channel ?? const MethodChannel('dsh/web-files'),
-       _ohos = ohos ?? Platform.operatingSystem == 'ohos';
+  WebFileChooser({MethodChannel? channel, bool? ohos, this._canChoose})
+    : _channel = channel ?? const MethodChannel('dsh/web-files'),
+      _ohos = ohos ?? Platform.operatingSystem == 'ohos';
 
   final MethodChannel _channel;
   final bool _ohos;
   final bool Function()? _canChoose;
-  final bool customFilePicker;
-  final BuildContext? Function()? _contextProvider;
-  final GeminiFilePickerBuilder? _customPickerBuilder;
-  final List<String> Function()? _consumePendingFiles;
   int _generation = 0;
   bool _disposed = false;
   bool _busy = false;
@@ -91,38 +68,8 @@ class WebFileChooser {
       if (!current() || uri == null || !['http', 'https'].contains(uri.scheme)) {
         return const [];
       }
-      var useChooser = false;
-      if (customFilePicker) {
-        final pending = _consumePendingFiles?.call() ?? const [];
-        if (pending.isNotEmpty) {
-          final valid = pending.where(_allowedCustomUri).toList();
-          if (valid.isNotEmpty) {
-            return params.mode == FileSelectorMode.open ? [valid.first] : valid;
-          }
-        }
-        final ctx = _contextProvider?.call();
-        if (ctx != null && ctx.mounted) {
-          final picker = _customPickerBuilder ?? _openSheet;
-          final picked = await picker(context: ctx, params: params, channel: _channel);
-          if (!current()) return const [];
-          switch (picked) {
-            case GeminiFilesSelected(:final uris):
-              final after = await currentUrl();
-              if (!current() || after != url || uris.isEmpty) return const [];
-              if (!uris.every(_allowedCustomUri)) return const [];
-              if (params.mode == FileSelectorMode.open && uris.length != 1) return const [];
-              return uris;
-            case GeminiUseSystemPicker():
-              break;
-            case GeminiUseExternalFileManager():
-              useChooser = true;
-            case null:
-              return const [];
-          }
-        }
-      }
       _owner = owner;
-      final files = await _channel.invokeListMethod<String>(useChooser ? 'pickChooser' : 'pick', {
+      final files = await _channel.invokeListMethod<String>('pick', {
         'owner': owner,
         'webViewId': webViewId,
         'url': url,
@@ -135,8 +82,7 @@ class WebFileChooser {
       if (files == null || files.isEmpty) return const [];
       // Native also validates grants/providers. Never hand an app-private path
       // or a malformed plugin response to the WebView.
-      final validator = useChooser ? _allowedCustomUri : _grantedUri;
-      if (!files.every(validator)) return const [];
+      if (!files.every(_grantedUri)) return const [];
       if (params.mode == FileSelectorMode.open && files.length != 1) return const [];
       return files;
     } on Object {
@@ -149,33 +95,11 @@ class WebFileChooser {
     }
   }
 
-  Future<GeminiFilePickerResult?> _openSheet({
-    required BuildContext context,
-    required FileSelectorParams params,
-    required MethodChannel channel,
-  }) => showGeminiFilePickerSheet(
-    context: context,
-    channel: channel,
-    multiple: params.mode == FileSelectorMode.openMultiple,
-    acceptTypes: params.acceptTypes,
-  );
-
   bool _grantedUri(String raw) {
     final uri = Uri.tryParse(raw);
     if (uri == null) return false;
     if (_ohos) return uri.scheme == 'file' && const {'docs', 'media'}.contains(uri.authority);
     return uri.scheme == 'content' && uri.authority.isNotEmpty;
-  }
-
-  bool _allowedCustomUri(String raw) {
-    final uri = Uri.tryParse(raw);
-    if (uri == null) return false;
-    if (uri.scheme == 'content') return uri.authority.isNotEmpty;
-    if (uri.scheme == 'file') {
-      final path = uri.path;
-      return path.startsWith('/') && !path.startsWith('/data/data/') && !path.startsWith('/data/user/');
-    }
-    return false;
   }
 
   void invalidate() {

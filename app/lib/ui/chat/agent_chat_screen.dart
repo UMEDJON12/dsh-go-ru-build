@@ -74,8 +74,10 @@ import 'agent/agent_docks.dart';
 import 'agent/agent_empty_state.dart';
 import 'agent/agent_history_sheet.dart';
 import 'agent/agent_lane_page.dart';
+import '../providers/antigravity_controller.dart' show antigravityProvider, antigravityVisibleProvider;
 import 'agent/agent_mode_sheet.dart';
 import 'agent/agent_model_sheet.dart';
+import 'agent/agent_quota_pill.dart';
 import 'agent/agent_usage_sheet.dart';
 import 'agent_chat_list.dart';
 import 'chat_chrome.dart';
@@ -251,7 +253,18 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
       if (!mounted) return;
       _syncOpenedSession(ref.read(agentChatProvider));
       _takeComposerInsert();
+      _maybeRefreshAntigravityQuotaOnOpen(ref.read(agentChatProvider).backendId);
     });
+  }
+
+  void _maybeRefreshAntigravityQuotaOnOpen(String backendId) {
+    if (backendId != 'acp:agy' || !ref.read(antigravityVisibleProvider)) return;
+    unawaited(
+      ref.read(antigravityProvider.notifier).refreshQuotaIfNeeded(
+        maxAge: const Duration(seconds: 60),
+        minInterval: const Duration(seconds: 20),
+      ),
+    );
   }
 
   /// Emits `session.opened` when entering or switching to an external conversation.
@@ -412,6 +425,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     _conversation++;
     _edges.resetTop();
     _edges.resetBottom();
+    if (previous.$1 != next.$1) _maybeRefreshAntigravityQuotaOnOpen(next.$1);
   }
 
   /// Another conversation (or Host): its own draft in the composer.
@@ -1071,6 +1085,16 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     ref.listen(agentChatProvider.select((v) => (v.backendId, v.sessionId)), (_, _) {
       _syncOpenedSession(ref.read(agentChatProvider));
     });
+    ref.listen(agentChatProvider.select((v) => (v.backendId, v.running)), (previous, next) {
+      if (previous != null && previous.$2 && !next.$2 && next.$1 == 'acp:agy' && ref.read(antigravityVisibleProvider)) {
+        unawaited(
+          ref.read(antigravityProvider.notifier).refreshQuotaIfNeeded(
+            maxAge: Duration.zero,
+            minInterval: const Duration(seconds: 20),
+          ),
+        );
+      }
+    });
     ref.listen(composerInsertProvider, (_, next) {
       if (next != null) _takeComposerInsert();
     });
@@ -1111,6 +1135,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     final narrow = viewport.narrow;
     // DSH's rule for the model at the composer's foot: a phone held upright.
     final composerOpens = viewport.composerOpens;
+    final showAgQuota = view.backendId == 'acp:agy' && ref.watch(antigravityVisibleProvider);
     final approval = view.approvals.firstOrNull;
     final question = view.questions.firstOrNull;
     // As DSH's header: what waits on you, else how the turn went, read out.
@@ -1484,7 +1509,18 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
                       ),
                     ),
                     keyboardInset: MediaQuery.viewInsetsOf(context).bottom,
-                    footer: composerOpens ? const AgentComposerModelPill() : null,
+                    footer: composerOpens
+                        ? showAgQuota
+                              ? const Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Flexible(child: AgentComposerModelPill()),
+                                    SizedBox(width: 6),
+                                    AntigravityQuotaPill(),
+                                  ],
+                                )
+                              : const AgentComposerModelPill()
+                        : null,
                     tray: ComposerTrayStack.maybe(
                       quote: switch (quote) {
                         final quote? => QuoteChip(

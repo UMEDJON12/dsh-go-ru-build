@@ -115,7 +115,6 @@ void main() {
       DrawerDestination.engine,
       DrawerDestination.settings,
       DrawerDestination.web,
-      DrawerDestination.geminiWeb,
       DrawerDestination.remote,
       DrawerDestination.settingsSearch,
       DrawerDestination.features,
@@ -159,7 +158,7 @@ void main() {
     expect(await _stored(), ['settings', 'plugins', 'engine']);
 
     // An unticked row moved up, then ticked, takes the place it was put in.
-    await _drag(tester, DrawerDestination.features, -6);
+    await _drag(tester, DrawerDestination.features, -5);
     expect(_rows(tester).take(3), [DrawerDestination.settings, DrawerDestination.features, DrawerDestination.plugins]);
     expect(await _stored(), ['settings', 'plugins', 'engine']);
     await tester.tap(_sheetRow(DrawerDestination.features));
@@ -266,7 +265,6 @@ void main() {
   test('every destination has a stable id and they stay what storage holds', () {
     expect(DrawerDestination.values.map((d) => d.name), [
       'web',
-      'geminiWeb',
       'remote',
       'plugins',
       'engine',

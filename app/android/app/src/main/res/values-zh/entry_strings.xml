@@ -5,6 +5,4 @@
     <string name="shortcut_new_chat">新对话</string>
     <string name="shortcut_voice_input">语音输入</string>
     <string name="tile_new_chat">新对话</string>
-    <string name="share_gemini_web">Gemini Web (DSH Go)</string>
-    <string name="gemini_file_chooser_title">选择文件管理器</string>
 </resources>

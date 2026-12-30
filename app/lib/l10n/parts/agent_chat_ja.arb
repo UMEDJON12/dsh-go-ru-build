@@ -86,6 +86,19 @@
   "agentAuthOpenAiKeyDetail": "The key is saved in the Codex credential store.",
   "agentAuthDeviceCodePrompt": "Enter this code on the verification page: {code}",
   "agentAuthWaitingBrowser": "Waiting for confirmation in your browser. You can cancel sign-in.",
+  "agQuotaPillShort": "上限",
+  "agQuotaPillLoading": "上限…",
+  "agQuotaPillFiveHour": "5時間: {percent}",
+  "agQuotaSheetTitle": "Antigravity 上限",
+  "agQuotaRefresh": "上限を更新",
+  "agQuotaRefreshing": "上限を更新中…",
+  "agQuotaEmpty": "上限はまだ読み込まれていません。「上限を更新」をタップしてください。",
+  "agQuotaHint": "タップして詳細表示と更新",
+  "agQuotaSemanticsPrefix": "Antigravity 上限",
+  "agQuotaSemanticsFive": "5時間 — 残り {percent}",
+  "agQuotaSemanticsWeekly": "週間 — {percent}",
+  "agQuotaSemanticsLoading": "更新中",
+  "agQuotaSemanticsUnknown": "未読み込み",
   "@agentAuthDeviceCodePrompt": {
     "placeholders": {
       "code": {

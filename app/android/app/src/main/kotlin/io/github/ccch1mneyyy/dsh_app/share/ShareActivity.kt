@@ -22,14 +22,10 @@ class ShareActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val received = intent
-        val toGeminiWeb = received.component?.className?.endsWith("GeminiWebShareAlias") == true
         val forward = Intent(received).apply {
             setClass(this@ShareActivity, MainActivity::class.java)
             action = SharePlugin.ACTION_SHARE
             putExtra(SharePlugin.EXTRA_SENT_AS, received.action)
-            if (toGeminiWeb) {
-                putExtra(SharePlugin.EXTRA_TARGET, SharePlugin.TARGET_GEMINI_WEB)
-            }
             // The sender's startActivity normally moves EXTRA_STREAM into ClipData (that is
             // what carries the read grant); do it here when it didn't.
             if (clipData == null) {

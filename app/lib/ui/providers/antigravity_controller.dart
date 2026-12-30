@@ -108,6 +108,7 @@ class AgState {
     this.failure = '',
     this.notice = '',
     this.rows = const [],
+    this.quotaUpdatedAt,
   });
   final String account;
   final String stage;
@@ -115,10 +116,13 @@ class AgState {
   final String failure;
   final String notice;
   final List<GeminiWindow> rows;
+  final DateTime? quotaUpdatedAt;
   bool get connected => account == 'connected';
   bool get busy => stage.isNotEmpty;
   bool get awaitingCode => stage == 'manual' || stage == 'invalid';
   bool get browser => stage == 'browser' || awaitingCode;
+  GeminiWindow? get fiveHourWindow => rows.where((r) => !r.weekly).firstOrNull;
+  GeminiWindow? get weeklyWindow => rows.where((r) => r.weekly).firstOrNull;
   String get label =>
       _stageText[stage] ??
       switch (account) {
@@ -146,6 +150,7 @@ class AntigravityController extends Notifier<AgState> {
   int _id = 0;
   late MethodChannel _bridge;
   Future<void>? _current;
+  DateTime? _lastQuotaAttemptAt;
   @override
   AgState build() {
     _bridge = ref.watch(antigravityChannelProvider);
@@ -233,6 +238,25 @@ class AntigravityController extends Notifier<AgState> {
     }
   }
 
+  Future<void> refreshQuotaIfNeeded({
+    Duration maxAge = const Duration(seconds: 60),
+    Duration minInterval = const Duration(seconds: 20),
+  }) {
+    if (state.busy || !ref.read(antigravityVisibleProvider)) {
+      return Future<void>.value();
+    }
+    final now = DateTime.now();
+    final lastAttempt = _lastQuotaAttemptAt;
+    if (lastAttempt != null && now.difference(lastAttempt) < minInterval) {
+      return Future<void>.value();
+    }
+    final updated = state.quotaUpdatedAt;
+    if (maxAge > Duration.zero && state.rows.isNotEmpty && updated != null && now.difference(updated) < maxAge) {
+      return Future<void>.value();
+    }
+    return run('quota');
+  }
+
   Future<void> run(String action) {
     if (state.busy) return _current ?? Future<void>.value();
     if (!ref.read(antigravityVisibleProvider)) {
@@ -247,12 +271,22 @@ class AntigravityController extends Notifier<AgState> {
   Future<void> _run(String action) async {
     final id = _id = ++_lastId;
     final account = state.account;
+    final isQuota = action == 'quota';
+    final prevRows = isQuota ? state.rows : const <GeminiWindow>[];
+    final prevQuotaAt = isQuota ? state.quotaUpdatedAt : null;
+    if (isQuota) _lastQuotaAttemptAt = DateTime.now();
     final stage = switch (action) {
       'status' => 'checking',
       'disconnect' || 'quota' || 'shortcut' => action,
       _ => 'prepare',
     };
-    state = AgState(account: account, action: action, stage: stage);
+    state = AgState(
+      account: account,
+      action: action,
+      stage: stage,
+      rows: prevRows,
+      quotaUpdatedAt: prevQuotaAt,
+    );
     try {
       if (action == 'shortcut') {
         final status = await _bridge.invokeMethod<String>('shortcut', {'id': id});
@@ -275,10 +309,13 @@ class AntigravityController extends Notifier<AgState> {
       final next = res?['state'];
       if (problem != null || next is! String || !const {'connected', 'off', 'expired'}.contains(next)) {
         final cancelled = problem == 'cancelled';
+        final keepRows = isQuota && problem != 'auth';
         state = AgState(
           account: problem == 'auth' ? 'expired' : account,
           action: action,
           notice: cancelled ? 'cancelled' : '',
+          rows: keepRows ? prevRows : const [],
+          quotaUpdatedAt: keepRows ? prevQuotaAt : null,
           failure: cancelled
               ? ''
               : problem is String && _failures.containsKey(problem)
@@ -290,7 +327,7 @@ class AntigravityController extends Notifier<AgState> {
       }
       final raw = res?['rows'];
       final buckets = <bool, GeminiWindow>{};
-      if (action == 'quota' && next == 'connected' && raw is List) {
+      if (isQuota && next == 'connected' && raw is List) {
         for (final entry in raw.take(8)) {
           final row = GeminiWindow.read(entry);
           if (row != null) buckets.putIfAbsent(row.weekly, () => row);
@@ -298,12 +335,16 @@ class AntigravityController extends Notifier<AgState> {
       }
       final rows = buckets.values.toList();
       final notice = res?['notice'];
+      final keepFallback = isQuota && next == 'connected' && rows.isEmpty;
       state = AgState(
         account: next,
         action: action,
         notice: notice is String && _noticeText.containsKey(notice) ? notice : '',
-        rows: rows,
-        failure: action != 'quota'
+        rows: keepFallback ? prevRows : rows,
+        quotaUpdatedAt: isQuota && next == 'connected'
+            ? (rows.isNotEmpty ? DateTime.now() : prevQuotaAt)
+            : null,
+        failure: !isQuota
             ? ''
             : next != 'connected'
             ? 'auth'
@@ -315,7 +356,15 @@ class AntigravityController extends Notifier<AgState> {
         ref.invalidate(modelCatalogProvider);
       }
     } catch (_) {
-      if (ref.mounted && _id == id) state = AgState(account: account, action: action, failure: 'failed');
+      if (ref.mounted && _id == id) {
+        state = AgState(
+          account: account,
+          action: action,
+          failure: 'failed',
+          rows: prevRows,
+          quotaUpdatedAt: prevQuotaAt,
+        );
+      }
     } finally {
       if (_id == id) _current = null;
     }

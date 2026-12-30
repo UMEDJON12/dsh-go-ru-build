@@ -4,13 +4,26 @@ import html
 import logging
 import os
 import re
+import secrets
 import subprocess
 import sys
+import time
 from pathlib import Path
 from zipfile import ZipFile
 
 from telethon import TelegramClient, functions, types
 from telethon.sessions import StringSession
+
+try:
+    import cryptg  # noqa: F401
+    HAS_CRYPTG = True
+except ImportError:
+    HAS_CRYPTG = False
+
+CHUNK_SIZE = 512 * 1024
+PARALLEL_WORKERS = 8
+LARGE_FILE_THRESHOLD = 10 * 1024 * 1024
+MAX_PART_RETRIES = 3
 
 
 def release_files():
@@ -72,6 +85,99 @@ async def destination(client, chat_id, topic_id, app):
     return group
 
 
+def _pread_exact(fd, length, offset):
+    chunks = []
+    remaining = length
+    pos = offset
+    while remaining > 0:
+        data = os.pread(fd, remaining, pos)
+        if not data:
+            raise IOError("Incomplete archive read")
+        chunks.append(data)
+        pos += len(data)
+        remaining -= len(data)
+    return chunks[0] if len(chunks) == 1 else b"".join(chunks)
+
+
+async def upload_big_parallel(client, path, filename, workers=PARALLEL_WORKERS):
+    size = path.stat().st_size
+    total = (size + CHUNK_SIZE - 1) // CHUNK_SIZE
+    file_id = secrets.randbits(63)
+    parts = iter(range(total))
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        async def worker():
+            for index in parts:
+                offset = index * CHUNK_SIZE
+                expected = min(CHUNK_SIZE, size - offset)
+                data = _pread_exact(fd, expected, offset)
+                for attempt in range(MAX_PART_RETRIES):
+                    try:
+                        ok = await client(
+                            functions.upload.SaveBigFilePartRequest(
+                                file_id, index, total, data
+                            )
+                        )
+                        if ok:
+                            break
+                        raise IOError("Unconfirmed archive part")
+                    except Exception:
+                        if attempt + 1 >= MAX_PART_RETRIES:
+                            raise
+                        await asyncio.sleep(0.5 * (2 ** attempt))
+
+        await asyncio.gather(*(worker() for _ in range(min(workers, total))))
+    finally:
+        os.close(fd)
+    return types.InputFileBig(file_id, total, filename)
+
+
+async def upload_and_send(client, chat_id, topic_id, app, path, mime, caption):
+    size = path.stat().st_size
+    filename = path.name.replace("-full-source.zip", "-Full-Source-PRIVATE.zip")
+    started = time.monotonic()
+    if size > LARGE_FILE_THRESHOLD:
+        try:
+            upload = await upload_big_parallel(client, path, filename)
+            group = await destination(client, chat_id, topic_id, app)
+            message = await client.send_file(
+                group, upload, force_document=True, mime_type=mime,
+                attributes=[types.DocumentAttributeFilename(filename)],
+                caption=caption, parse_mode="html", reply_to=topic_id,
+            )
+            if not message or not message.document or message.document.size != size:
+                raise RuntimeError("File delivery not confirmed")
+            elapsed = max(time.monotonic() - started, 0.001)
+            mb = size / (1024 * 1024)
+            print(
+                f"Telegram delivery confirmed for {path.suffix} "
+                f"({mb:.1f} MiB in {elapsed:.1f}s, {mb / elapsed:.2f} MiB/s, parallel={PARALLEL_WORKERS}, cryptg={HAS_CRYPTG})",
+                flush=True,
+            )
+            return
+        except Exception as error:
+            print(
+                f"::warning::Parallel upload fallback for {path.suffix} ({type(error).__name__}); retrying standard send_file",
+                flush=True,
+            )
+    started = time.monotonic()
+    group = await destination(client, chat_id, topic_id, app)
+    message = await client.send_file(
+        group, str(path), force_document=True, mime_type=mime,
+        attributes=[types.DocumentAttributeFilename(filename)],
+        caption=caption, parse_mode="html", reply_to=topic_id,
+    )
+    if not message or not message.document or message.document.size != size:
+        raise RuntimeError("File delivery not confirmed")
+    elapsed = max(time.monotonic() - started, 0.001)
+    mb = size / (1024 * 1024)
+    print(
+        f"Telegram delivery confirmed for {path.suffix} "
+        f"({mb:.1f} MiB in {elapsed:.1f}s, {mb / elapsed:.2f} MiB/s, standard, cryptg={HAS_CRYPTG})",
+        flush=True,
+    )
+
+
 async def main():
     logging.disable(logging.CRITICAL)
     app = os.environ["APP_NAME"]
@@ -81,7 +187,8 @@ async def main():
     label = f"{app} {version(apk)}"
     source_caption = f"{label} — исходный код и ключи"
     run = (f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
-           f"/actions/runs/{os.environ['GITHUB_RUN_ID']}")
+           f"/actions/runs/{os.getenv('ORIGINAL_RUN') or os.environ['GITHUB_RUN_ID']}")
+    print(f"Telegram archive starting (cryptg={HAS_CRYPTG}, workers={PARALLEL_WORKERS})", flush=True)
     client = TelegramClient(
         StringSession(os.environ["TG_ARCHIVE_SESSION"]),
         int(os.environ["TG_ARCHIVE_API_ID"]), os.environ["TG_ARCHIVE_API_HASH"],
@@ -97,18 +204,7 @@ async def main():
              f'{html.escape(label)}\n<a href="{html.escape(run)}">Сборка на GitHub</a>'),
             (archive, "application/zip", html.escape(source_caption)),
         ):
-            filename = path.name.replace("-full-source.zip", "-Full-Source-PRIVATE.zip")
-            upload = await client.upload_file(str(path), file_name=filename)
-            # Recheck access after the long upload, immediately before publishing.
-            group = await destination(client, chat_id, topic_id, app)
-            message = await client.send_file(
-                group, upload, force_document=True, mime_type=mime,
-                attributes=[types.DocumentAttributeFilename(filename)],
-                caption=caption, parse_mode="html", reply_to=topic_id,
-            )
-            if not message or not message.document or message.document.size != path.stat().st_size:
-                raise RuntimeError("File delivery not confirmed")
-            print(f"Telegram delivery confirmed for {path.suffix}", flush=True)
+            await upload_and_send(client, chat_id, topic_id, app, path, mime, caption)
     finally:
         await client.disconnect()
 

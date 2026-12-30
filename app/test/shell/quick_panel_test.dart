@@ -21,7 +21,6 @@ import 'package:dsh_app/ui/session/session_detail_page.dart';
 import 'package:dsh_app/ui/settings/search/settings_search_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/ui/shell/home_shell.dart';
-import 'package:dsh_app/ui/web/gemini_web_page.dart';
 import 'package:dsh_app/ui/shell/quick_panel.dart';
 import 'package:dsh_app/ui/shell/sessions_drawer.dart';
 import 'package:dsh_app/ui/web/local_web_screen.dart';
@@ -29,11 +28,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
 
 import '../chat/support/harness.dart';
 import '../chat/support/sample_chat.dart';
-import '../web/support/fake_webview.dart';
 import 'adaptive/support.dart';
 
 const _phone = Size(390, 844);
@@ -514,7 +511,6 @@ void main() {
       expect(find.byTooltip('设置'), findsOneWidget);
       for (final other in [
         DrawerDestination.web,
-        DrawerDestination.geminiWeb,
         DrawerDestination.remote,
         DrawerDestination.settingsSearch,
         DrawerDestination.features,
@@ -525,7 +521,6 @@ void main() {
 
     final pages = <DrawerDestination, Type>{
       DrawerDestination.web: LocalWebScreen,
-      DrawerDestination.geminiWeb: GeminiWebPage,
       DrawerDestination.remote: RemoteScreen,
       DrawerDestination.plugins: PluginsScreen,
       DrawerDestination.engine: EngineScreen,
@@ -535,9 +530,6 @@ void main() {
     };
     for (final MapEntry(key: destination, value: page) in pages.entries) {
       testWidgets('${destination.name} opens its page; back lands on the chat', (tester) async {
-        if (destination == DrawerDestination.geminiWeb) {
-          WebViewPlatform.instance = FakeWebViewPlatform();
-        }
         SharedPreferences.setMockInitialValues({
           QuickPanelController.itemsKey: [destination.name],
         });

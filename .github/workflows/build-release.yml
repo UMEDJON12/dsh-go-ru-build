@@ -8,9 +8,9 @@ on:
         default: false
         description: 'Render UI for review only, without signing or releasing'
       release_tag:
-        description: 'Release tag (e.g. v2.3.3-ru.5)'
+        description: 'Release tag (e.g. v2.3.3-ru.6)'
         required: true
-        default: 'v2.3.3-ru.5'
+        default: 'v2.3.3-ru.6'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -32,6 +32,7 @@ env:
 
 jobs:
   preflight:
+    if: ${{ !inputs.review_screens && inputs.full_tests }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -266,7 +267,7 @@ jobs:
           grep -h '^<testsuite ' ../build/app/test-results/testArm64DebugUnitTest/*.xml | cut -c1-200
   build-release:
     needs: [preflight, flutter-tests, android-tests]
-    if: ${{ !failure() && !cancelled() && needs.preflight.result == 'success' }}
+    if: ${{ !inputs.review_screens && !failure() && !cancelled() && (!inputs.full_tests || needs.preflight.result == 'success') }}
     runs-on: ubuntu-latest
     # Never connect the same Telegram session from two runners at once.
     concurrency:
@@ -340,7 +341,15 @@ jobs:
           echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
           echo "BT=$BT" >> "$GITHUB_ENV"
 
+      - name: Cache verified v2.3.3 runtime bundle
+        id: runtime-cache
+        uses: actions/cache@v6
+        with:
+          path: runtime/out
+          key: ${{ runner.os }}-dsh-runtime-233-${{ hashFiles('tooling/ru-runtime-233.sh', 'tooling/ru_bridge.py', 'tooling/check_runtime_bundle.py', 'runtime/bridge/dsh-go-bridge/lib/**') }}
+
       - name: Verify and extract official v2.3.3 runtime
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
         run: bash tooling/ru-runtime-233.sh
 
       - name: Generate and validate localizations
@@ -351,6 +360,12 @@ jobs:
           python3 tool/check_android_russian_resources.py
           python3 tool/test_ru_localization_audit.py
           cmp assets/sounds/done.wav android/app/src/main/res/raw/task_done.wav
+
+      - name: Quick static analysis (fast mode)
+        if: ${{ !inputs.full_tests }}
+        working-directory: app
+        run: |
+          dart analyze --no-fatal-warnings lib test > /tmp/analyze.log 2>&1 || { grep 'error -' /tmp/analyze.log | head -60; exit 1; }
 
       - name: Restore signing keys from Secrets
         env:
@@ -396,7 +411,8 @@ jobs:
           mkdir "$RUNNER_TEMP/restored"
           unzip -q "$archive" -d "$RUNNER_TEMP/restored"
           echo "RESTORED=$RUNNER_TEMP/restored" >> "$GITHUB_ENV"
-          mv runtime/out "$RUNNER_TEMP/restored/runtime/out"
+          mkdir -p "$RUNNER_TEMP/restored/runtime"
+          cp -al runtime/out "$RUNNER_TEMP/restored/runtime/out" 2>/dev/null || cp -a runtime/out "$RUNNER_TEMP/restored/runtime/out"
           (cd "$RUNNER_TEMP/restored/app" && flutter pub get && flutter gen-l10n)
 
 
@@ -462,72 +478,10 @@ jobs:
           set -euo pipefail
           [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
           mkdir -p release_artifacts
-          cp "$APK_PATH" release_artifacts/
           VERSION_NAME=$(awk '/^version:/ {split($2,v,"+"); print v[1]; exit}' app/pubspec.yaml)
+          cp "$APK_PATH" "release_artifacts/DSH-Go-RU-$VERSION_NAME-arm64.apk"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION_NAME" >> "$GITHUB_OUTPUT"
-
-      - name: Upload only to the private backup repository
-        if: ${{ inputs.publish_private_release }}
-        env:
-          GH_TOKEN: ${{ secrets.PRIVATE_BACKUP_TOKEN }}
-          TAG: ${{ steps.verify.outputs.tag }}
-          VERSION: ${{ steps.verify.outputs.version }}
-        run: |
-          set -euo pipefail
-          : "${GH_TOKEN:?Missing backup token}"
-          vault=UMEDJON12/umedjon-private-backups
-          [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
-          ref="dsh-go-ru-$TAG"
-          archive="$RUNNER_TEMP/private-backup/DSH-Go-RU-$VERSION-Full-Source-PRIVATE.zip"
-          test -s "$archive"
-          # Reject a renamed, replaced or non-private destination.
-          [[ "$(gh api "repos/$vault" --jq '.id == 1504704130 and .private and .visibility == "private" and .full_name == "UMEDJON12/umedjon-private-backups"')" == true ]]
-          apk="release_artifacts/DSH-Go-RU-$VERSION-arm64.apk"
-          mv release_artifacts/*.apk "$apk"
-          if gh release view "$ref" -R "$vault" >/dev/null 2>&1; then
-            gh release upload "$ref" "$archive" "$apk" -R "$vault" --clobber
-          else
-            gh release create "$ref" "$archive" "$apk" -R "$vault" --title "$ref" --notes "$GITHUB_REPOSITORY@$GITHUB_SHA"
-          fi
-          echo "https://github.com/$vault/releases/tag/$ref" | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Install isolated Telegram dependencies
-        if: ${{ inputs.publish_private_release && github.ref == 'refs/heads/main' }}
-        continue-on-error: true
-        timeout-minutes: 4
-        run: |
-          set -euo pipefail
-          venv="$RUNNER_TEMP/tg-archive"
-          python3 -I -m venv "$venv"
-          "$venv/bin/python" -I -m pip install --disable-pip-version-check --no-cache-dir --require-hashes -r /dev/stdin <<'DEPS'
-          telethon==1.46.0 --hash=sha256:c56e55e4a1f95fde556fe13459a542fc758e8ba501c0bf76f2fc5d8409fa81cb
-          pyaes==1.6.1 --hash=sha256:02c1b1405c38d3c370b085fb952dd8bea3fadcee6411ad99f312cc129c536d8f
-          rsa==4.9.1 --hash=sha256:68635866661c6836b8d39430f97a996acbd61bfa49406748ea243539fe239762
-          pyasn1==0.6.5 --hash=sha256:4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587
-          DEPS
-          "$venv/bin/python" -I -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes -r /dev/stdin <<'FAST' || echo "Using Telethon without cryptg"
-          cryptg==0.6.1 --hash=sha256:2796055bcb73f901c7cdce0ed038bc166ad356b34a0fe9df7318d78404bc83b4 --hash=sha256:1eec66bb14aa4c030c7b191542e3fd52b9218a5c8d9b41a38830e1b9c4bd3f8f
-          FAST
-
-      - name: Archive APK and Full Source to Telegram
-        if: ${{ inputs.publish_private_release && github.ref == 'refs/heads/main' }}
-        continue-on-error: true
-        timeout-minutes: 20
-        env:
-          APP_NAME: "DSH Go RU"
-          APK_DIR: release_artifacts
-          SOURCE_DIR: ${{ runner.temp }}/private-backup
-          TG_ARCHIVE_API_ID: ${{ secrets.TG_ARCHIVE_API_ID }}
-          TG_ARCHIVE_API_HASH: ${{ secrets.TG_ARCHIVE_API_HASH }}
-          TG_ARCHIVE_SESSION: ${{ secrets.TG_ARCHIVE_SESSION }}
-          TG_ARCHIVE_CHAT_ID: ${{ secrets.TG_ARCHIVE_CHAT_ID }}
-          TG_ARCHIVE_TOPIC_ID: ${{ secrets.TG_ARCHIVE_TOPIC_ID }}
-        run: '"$RUNNER_TEMP/tg-archive/bin/python" -I .github/scripts/archive_telegram.py'
-
-      - name: Remove signing files and private backup
-        if: always()
-        run: rm -rf -- "$RUNNER_TEMP/private-backup" "$RUNNER_TEMP/restored/signing-private" signing-private
 
       - name: Prepare unpublished APK draft
         if: ${{ inputs.publish_private_release }}
@@ -542,5 +496,102 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
-              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.5. Добавлена встроенная вкладка Gemini Web (https://gemini.google.com) с мобильным Chrome User-Agent, сохранением cookies/third-party cookies, доступным для Jieshuo+ поиском файлов по имени/пути, быстрыми фильтрами (Свежие, Голосовые, Архивы и логи), кнопками «Системный выбор» и «Другой файл-менеджер», приёмом Share «Gemini Web (DSH Go)» прямо в очередь прикрепления и ускоренной сборкой CI (full_tests=false по умолчанию)."
+              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.6. Удалена вкладка Gemini Web и её Share/файловый выбор. В чате Antigravity (acp:agy) рядом с выбором модели добавлена доступная для Jieshuo+ кнопка лимита (5ч/неделя) с автообновлением при открытии чата и после каждого хода, без мигания старого процента и с bottom sheet подробного описания и обновления. Ускорена сборка CI: быстрый dart analyze внутри build-release при full_tests=false, кэш runtime/out, раннее создание draft и параллельная отправка бэкапа в GitHub-сейф и Telegram с параллельными чанками SaveBigFilePartRequest."
           fi
+
+      - name: Upload to private backup repository and Telegram in parallel
+        if: ${{ inputs.publish_private_release }}
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_BACKUP_TOKEN }}
+          TAG: ${{ steps.verify.outputs.tag }}
+          VERSION: ${{ steps.verify.outputs.version }}
+          DO_TG: ${{ github.ref == 'refs/heads/main' }}
+          APP_NAME: "DSH Go RU"
+          APK_DIR: release_artifacts
+          SOURCE_DIR: ${{ runner.temp }}/private-backup
+          TG_ARCHIVE_API_ID: ${{ secrets.TG_ARCHIVE_API_ID }}
+          TG_ARCHIVE_API_HASH: ${{ secrets.TG_ARCHIVE_API_HASH }}
+          TG_ARCHIVE_SESSION: ${{ secrets.TG_ARCHIVE_SESSION }}
+          TG_ARCHIVE_CHAT_ID: ${{ secrets.TG_ARCHIVE_CHAT_ID }}
+          TG_ARCHIVE_TOPIC_ID: ${{ secrets.TG_ARCHIVE_TOPIC_ID }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Missing backup token}"
+          vault=UMEDJON12/umedjon-private-backups
+          [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
+          ref="dsh-go-ru-$TAG"
+          archive="$RUNNER_TEMP/private-backup/DSH-Go-RU-$VERSION-Full-Source-PRIVATE.zip"
+          apk="release_artifacts/DSH-Go-RU-$VERSION-arm64.apk"
+          test -s "$archive"
+          test -s "$apk"
+
+          upload_vault() {
+            # Reject a renamed, replaced or non-private destination.
+            [[ "$(gh api "repos/$vault" --jq '.id == 1504704130 and .private and .visibility == "private" and .full_name == "UMEDJON12/umedjon-private-backups"')" == true ]]
+            if gh release view "$ref" -R "$vault" >/dev/null 2>&1; then
+              gh release upload "$ref" "$archive" "$apk" -R "$vault" --clobber
+            else
+              gh release create "$ref" "$archive" "$apk" -R "$vault" --title "$ref" --notes "$GITHUB_REPOSITORY@$GITHUB_SHA"
+            fi
+            echo "https://github.com/$vault/releases/tag/$ref"
+          }
+
+          upload_telegram() {
+            venv="$RUNNER_TEMP/tg-archive"
+            python3 -I -m venv "$venv"
+            "$venv/bin/python" -I -m pip install --disable-pip-version-check --no-cache-dir --require-hashes -r /dev/stdin <<'DEPS'
+          telethon==1.46.0 --hash=sha256:c56e55e4a1f95fde556fe13459a542fc758e8ba501c0bf76f2fc5d8409fa81cb
+          pyaes==1.6.1 --hash=sha256:02c1b1405c38d3c370b085fb952dd8bea3fadcee6411ad99f312cc129c536d8f
+          rsa==4.9.1 --hash=sha256:68635866661c6836b8d39430f97a996acbd61bfa49406748ea243539fe239762
+          pyasn1==0.6.5 --hash=sha256:4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587
+          DEPS
+            "$venv/bin/python" -I -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes -r /dev/stdin <<'FAST' || echo "Using Telethon without cryptg"
+          cryptg==0.6.1 --hash=sha256:2796055bcb73f901c7cdce0ed038bc166ad356b34a0fe9df7318d78404bc83b4 --hash=sha256:1eec66bb14aa4c030c7b191542e3fd52b9218a5c8d9b41a38830e1b9c4bd3f8f
+          FAST
+            "$venv/bin/python" -I .github/scripts/archive_telegram.py
+          }
+
+          vault_start=$(date +%s)
+          ( upload_vault ) > /tmp/vault.log 2>&1 &
+          vault_pid=$!
+
+          tg_pid=""
+          tg_start=$(date +%s)
+          if [[ "$DO_TG" == "true" ]]; then
+            ( upload_telegram ) > /tmp/tg.log 2>&1 &
+            tg_pid=$!
+          fi
+
+          set +e
+          wait "$vault_pid"
+          vault_rc=$?
+          vault_elapsed=$(( $(date +%s) - vault_start ))
+          tg_rc=0
+          tg_elapsed=0
+          if [[ -n "$tg_pid" ]]; then
+            wait "$tg_pid"
+            tg_rc=$?
+            tg_elapsed=$(( $(date +%s) - tg_start ))
+          fi
+          set -e
+
+          echo "=== Private GitHub vault (${vault_elapsed}s, rc=${vault_rc}) ==="
+          cat /tmp/vault.log
+          if [[ "$vault_rc" -eq 0 ]]; then
+            echo "https://github.com/$vault/releases/tag/$ref" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [[ -n "$tg_pid" ]]; then
+            echo "=== Telegram archive (${tg_elapsed}s, rc=${tg_rc}) ==="
+            cat /tmp/tg.log
+            if [[ "$tg_rc" -ne 0 ]]; then
+              echo "::warning::Telegram archive exited with code ${tg_rc}"
+            fi
+          fi
+          if [[ "$vault_rc" -ne 0 ]]; then
+            exit "$vault_rc"
+          fi
+
+      - name: Remove signing files and private backup
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/private-backup" "$RUNNER_TEMP/restored/signing-private" signing-private

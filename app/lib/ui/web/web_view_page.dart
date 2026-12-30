@@ -49,10 +49,6 @@ class WebViewPage extends StatefulWidget {
     this.root = false,
     this.link,
     this.onSession,
-    this.geminiWeb = false,
-    this.customFilePicker = false,
-    this.consumePendingFiles,
-    this.topBanner,
   });
 
   final Uri url;
@@ -105,22 +101,6 @@ class WebViewPage extends StatefulWidget {
   /// With [dshWeb]: the conversation on screen, whenever it changes (from
   /// the client's stored selection; null for none).
   final ValueChanged<String?>? onSession;
-
-  /// Built-in Gemini Web mode: uses a clean mobile Chrome User-Agent,
-  /// enables and flushes cookies (including third-party cookies for Google
-  /// sign-in), and shows an explicit return-to-chat button.
-  final bool geminiWeb;
-
-  /// Uses the accessible local file search bottom sheet in [WebFileChooser]
-  /// with fallback to the system picker (`ACTION_GET_CONTENT`).
-  final bool customFilePicker;
-
-  /// Optional queued files (e.g. from Android Share → Gemini Web). Returned
-  /// immediately on the next `setOnShowFileSelector` callback and cleared.
-  final List<String> Function()? consumePendingFiles;
-
-  /// Optional accessible banner rendered right below the floating top bar.
-  final Widget? topBanner;
 
   bool get _adapt => dshWeb && phoneLayout;
 
@@ -644,18 +624,10 @@ class WebKeyboard {
 }
 
 class _WebViewPageState extends State<WebViewPage> {
-  static const _webFilesChannel = MethodChannel('dsh/web-files');
-  static const _fallbackChromeUa =
-      'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
-
   late WebViewController _controller;
   late final AppLifecycleListener _lifecycle;
   late final WebViewGuard _guard = WebViewGuard(onGone: _onRendererGone);
-  late final WebFileChooser _files = WebFileChooser(
-    customFilePicker: widget.customFilePicker,
-    contextProvider: () => mounted ? context : null,
-    consumePendingFiles: widget.consumePendingFiles,
-  );
+  final _files = WebFileChooser();
   int _progress = 0;
   bool _loading = true;
   String? _error;
@@ -742,9 +714,6 @@ class _WebViewPageState extends State<WebViewPage> {
               if (widget.dshWeb && widget.onSession != null) {
                 unawaited(_injectStateBridge());
               }
-              if (widget.geminiWeb) {
-                unawaited(_flushGeminiCookies());
-              }
             },
             onWebResourceError: (error) {
               if (!mounted || _gone || controller != _controller) return;
@@ -784,57 +753,7 @@ class _WebViewPageState extends State<WebViewPage> {
       await _guard.prepareRussianDshWeb(widget.url);
       if (!mounted || _gone || controller != _controller) return;
     }
-    if (widget.geminiWeb) {
-      await _configureGeminiWeb(controller);
-      if (!mounted || _gone || controller != _controller) return;
-    }
     await controller.loadRequest(widget.url).catchError((_) {});
-  }
-
-  Future<void> _configureGeminiWeb(WebViewController controller) async {
-    String? cleanUa;
-    final webViewId = WebViewGuard.identifierOf(controller);
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android && webViewId != null) {
-      try {
-        cleanUa = await _webFilesChannel.invokeMethod<String>('configureGeminiWeb', {'webViewId': webViewId});
-      } on Object {
-        cleanUa = null;
-      }
-    }
-    if (cleanUa == null || cleanUa.isEmpty) {
-      String? currentUa;
-      try {
-        currentUa = await controller.getUserAgent();
-      } on Object {
-        currentUa = null;
-      }
-      cleanUa = _sanitizeChromeUa(currentUa);
-    }
-    try {
-      await controller.setUserAgent(cleanUa);
-    } on Object {
-      // Some test fakes or platforms may not support overriding UA.
-    }
-  }
-
-  static String _sanitizeChromeUa(String? raw) {
-    final trimmed = raw?.trim() ?? '';
-    if (trimmed.isEmpty || !trimmed.contains('Chrome/')) return _fallbackChromeUa;
-    final cleaned = trimmed
-        .replaceAll(RegExp(r';\s*wv\b', caseSensitive: false), '')
-        .replaceAll(RegExp(r'\bVersion/\d+(?:\.\d+)*\s*', caseSensitive: false), '')
-        .replaceAll(RegExp(r'\s{2,}'), ' ')
-        .trim();
-    return cleaned.contains('Chrome/') ? cleaned : _fallbackChromeUa;
-  }
-
-  Future<void> _flushGeminiCookies() async {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
-    try {
-      await _webFilesChannel.invokeMethod<bool>('flushCookies');
-    } on Object {
-      // Best-effort persistence flush.
-    }
   }
 
   void _onRendererGone(bool crashed) {
@@ -1104,7 +1023,6 @@ class _WebViewPageState extends State<WebViewPage> {
     _hiddenAt = DateTime.now();
     _appHidden = true;
     _syncPause();
-    if (widget.geminiWeb) unawaited(_flushGeminiCookies());
   }
 
   Future<void> _onShow() async {
@@ -1136,7 +1054,6 @@ class _WebViewPageState extends State<WebViewPage> {
 
   @override
   void dispose() {
-    if (widget.geminiWeb) unawaited(_flushGeminiCookies());
     widget.link?._detach(this);
     _keyboardRest?.cancel();
     _files.dispose();
@@ -1312,13 +1229,6 @@ class _WebViewPageState extends State<WebViewPage> {
                 WebChrome.side => _sideControls(padding),
                 WebChrome.bar => _bar(context, padding),
               },
-              if (widget.topBanner case final banner?)
-                Positioned(
-                  left: padding.left + WebChromeMetrics.edge,
-                  right: padding.right + WebChromeMetrics.edge,
-                  top: padding.top + WebChromeMetrics.barHeight + 4,
-                  child: banner,
-                ),
             ],
           ),
         ),
@@ -1477,15 +1387,6 @@ class _WebViewPageState extends State<WebViewPage> {
                       : (widget.externalDisabledReason ?? context.l10n.webBrowserUnavailable),
                   onPressed: widget.allowOpenExternal ? () => unawaited(_openExternal()) : null,
                 ),
-                if (widget.geminiWeb) ...[
-                  const SizedBox(width: 8),
-                  GlassIconButton(
-                    key: const ValueKey('gemini-web-close'),
-                    icon: AppIcons.close,
-                    tooltip: context.l10n.geminiWebBackToChat,
-                    onPressed: () => unawaited(_leave()),
-                  ),
-                ],
               ],
             ],
           ),

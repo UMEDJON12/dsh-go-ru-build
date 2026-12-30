@@ -86,6 +86,19 @@
   "agentAuthOpenAiKeyDetail": "The key is saved in the Codex credential store.",
   "agentAuthDeviceCodePrompt": "Enter this code on the verification page: {code}",
   "agentAuthWaitingBrowser": "Waiting for confirmation in your browser. You can cancel sign-in.",
+  "agQuotaPillShort": "Límite",
+  "agQuotaPillLoading": "Límite…",
+  "agQuotaPillFiveHour": "5h: {percent}",
+  "agQuotaSheetTitle": "Límites de Antigravity",
+  "agQuotaRefresh": "Actualizar límite",
+  "agQuotaRefreshing": "Actualizando límites…",
+  "agQuotaEmpty": "El límite aún no se ha cargado. Pulsa Actualizar límite.",
+  "agQuotaHint": "Pulsa para ver detalles y actualizar",
+  "agQuotaSemanticsPrefix": "Límite de Antigravity",
+  "agQuotaSemanticsFive": "5 horas — queda {percent}",
+  "agQuotaSemanticsWeekly": "semanal — {percent}",
+  "agQuotaSemanticsLoading": "actualizando",
+  "agQuotaSemanticsUnknown": "sin cargar",
   "@agentAuthDeviceCodePrompt": {
     "placeholders": {
       "code": {

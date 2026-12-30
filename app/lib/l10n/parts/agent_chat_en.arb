@@ -152,6 +152,40 @@
   "agentAuthOpenAiKeyDetail": "The key is saved in the Codex credential store.",
   "agentAuthDeviceCodePrompt": "Enter this code on the verification page: {code}",
   "agentAuthWaitingBrowser": "Waiting for confirmation in your browser. You can cancel sign-in.",
+  "agQuotaPillShort": "Quota",
+  "agQuotaPillLoading": "Quota…",
+  "agQuotaPillFiveHour": "5h: {percent}",
+  "@agQuotaPillFiveHour": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "agQuotaSheetTitle": "Antigravity Quota",
+  "agQuotaRefresh": "Refresh quota",
+  "agQuotaRefreshing": "Refreshing quota…",
+  "agQuotaEmpty": "Quota has not loaded yet. Tap Refresh quota.",
+  "agQuotaHint": "Tap for details and refresh",
+  "agQuotaSemanticsPrefix": "Antigravity quota",
+  "agQuotaSemanticsFive": "5-hour — {percent} remaining",
+  "@agQuotaSemanticsFive": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "agQuotaSemanticsWeekly": "weekly — {percent}",
+  "@agQuotaSemanticsWeekly": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "agQuotaSemanticsLoading": "refreshing",
+  "agQuotaSemanticsUnknown": "not loaded yet",
   "@agentAuthDeviceCodePrompt": {
     "placeholders": {
       "code": {

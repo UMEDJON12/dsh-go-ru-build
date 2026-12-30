@@ -86,6 +86,19 @@
   "agentAuthOpenAiKeyDetail": "The key is saved in the Codex credential store.",
   "agentAuthDeviceCodePrompt": "Enter this code on the verification page: {code}",
   "agentAuthWaitingBrowser": "Waiting for confirmation in your browser. You can cancel sign-in.",
+  "agQuotaPillShort": "한도",
+  "agQuotaPillLoading": "한도…",
+  "agQuotaPillFiveHour": "5시간: {percent}",
+  "agQuotaSheetTitle": "Antigravity 한도",
+  "agQuotaRefresh": "한도 새로고침",
+  "agQuotaRefreshing": "한도를 새로고침하는 중…",
+  "agQuotaEmpty": "아직 한도를 불러오지 않았습니다. 한도 새로고침을 누르세요.",
+  "agQuotaHint": "탭하여 세부 정보 확인 및 새로고침",
+  "agQuotaSemanticsPrefix": "Antigravity 한도",
+  "agQuotaSemanticsFive": "5시간 — {percent} 남음",
+  "agQuotaSemanticsWeekly": "주간 — {percent}",
+  "agQuotaSemanticsLoading": "새로고침 중",
+  "agQuotaSemanticsUnknown": "불러오지 않음",
   "@agentAuthDeviceCodePrompt": {
     "placeholders": {
       "code": {

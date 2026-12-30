@@ -45,7 +45,6 @@ import '../share_code/profile_share_sheet.dart';
 import '../shell/session_search_page.dart';
 import '../terminal/terminal_page.dart';
 import '../theme/app_icons.dart';
-import '../web/gemini_web_page.dart';
 import '../web/web_target.dart';
 import '../workspace/workspaces_page.dart';
 import 'feature_widgets.dart' show openSessionInChat;
@@ -421,13 +420,6 @@ final featureSections = <FeatureSection>[
       icon: AppIcons.webApp,
       requiresDsh: true,
       web: const DshWebTarget(),
-    ),
-    FeatureItem.localized(
-      id: 'gemini-web',
-      title: (l10n) => l10n.geminiWebTitle,
-      summary: (l10n) => l10n.geminiWebSummary,
-      icon: AppIcons.askAi,
-      native: (_) => const GeminiWebPage(),
     ),
   ]),
   // The same pages as in 设置 (one home, one name), for people who look

@@ -54,7 +54,6 @@ import 'dsh_web_launcher.dart';
 import 'local_web_screen.dart';
 import 'web_handle.dart';
 import 'web_target.dart';
-import 'gemini_web_page.dart';
 import 'web_view_page.dart';
 
 /// Most a share may bring into the page's composer in one paste (files are
@@ -327,11 +326,6 @@ class _WebEntryHostState extends ConsumerState<WebEntryHost> {
   }
 
   Future<void> _onShare(IncomingShare share) async {
-    if (share.isGeminiWeb && share.files.isNotEmpty) {
-      if (mounted) await openGeminiWebWithSharedFiles(context, ref, share.files);
-      if (share.consumption case final consumption?) unawaited(consumption.finish());
-      return;
-    }
     // Share codes and links open their native pages, as on the native home.
     if (share.shareCodeFile case final file?) {
       ref.read(appLinksProvider).add(Uri.file(file.path));
