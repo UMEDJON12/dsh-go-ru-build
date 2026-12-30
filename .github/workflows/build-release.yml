@@ -8,9 +8,9 @@ on:
         default: false
         description: 'Render UI for review only, without signing or releasing'
       release_tag:
-        description: 'Release tag (e.g. v2.3.3-ru.7)'
+        description: 'Release tag (e.g. v2.3.3-ru.8)'
         required: true
-        default: 'v2.3.3-ru.7'
+        default: 'v2.3.3-ru.8'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -496,7 +496,7 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
-              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.7. Кнопка лимита Antigravity перенесена из скрывающегося footer панели ввода в всегда видимую строку прямо над полем ввода рядом с чипом режима доступа (видна и в покое, и во время работы агента со строкой прогресса). Точность на чипе повышена до 0,1% (для целых — без .0, без навязчивых liveRegion). Добавлено обновление почти в реальном времени: опрос каждые 15 с во время работы в переднем плане, немедленное обновление после завершения хода (с дочитыванием, если запрос уже шёл), при возврате из фона (resumed) и по наступлению времени сброса reset — старые значения не пропадают и не мигают."
+              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.8. Устранена задержка 3–4 с и «впрыгивание» чатов Antigravity (acp:agy) в левом меню: добавлен фоновый прогрев списка сессий (agentSessionsWarmUpProvider) сразу после подключения локального хоста и при возврате приложения в передний план с учётом кэша _fresh. Добавлен метод upsert() для мгновенной записи текущего/нового чата в память, состояние и SharedPreferences с сериализацией записи и защитой общего списка (cwd: null) от вытеснения. В _ask() добавлено сравнение списка перед обновлением состояния для защиты фокуса Jieshuo+ от лишних перерисовок. При создании/переключении чата и завершении хода на локальном хосте вместо отложенного markStale() выполняется мгновенный upsert и фоновый refreshSoon(keepAlive: true) для общего списка и текущей папки."
           fi
 
       - name: Upload to private backup repository and Telegram in parallel

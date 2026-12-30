@@ -4,14 +4,17 @@ import 'dart:convert';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show KeepAliveLink;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
 import 'agent_backend_state.dart';
 import 'connection_state.dart' show HostConnection;
 import 'hosts_state.dart';
+import 'notify_state.dart' show appForegroundProvider;
 import 'read_list_epoch.dart';
 import 'read_list_identity.dart';
+import 'workspaces_state.dart' show selectedWorkspaceProvider;
 
 // A desktop's direct agent transport does not require dsh web. Remote
 // connections still need the active host and live credentials to match.
@@ -69,6 +72,7 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
   /// each (absent: it has changed since, see [markStale]).
   static final _memory = <String, List<AgentSessionSummary>>{};
   static final _askedAt = <String, DateTime>{};
+  static final _keepQueue = <String, Future<void>>{};
 
   /// How long a list is fresh enough for the drawer opening again.
   static const _fresh = Duration(seconds: 10);
@@ -79,8 +83,12 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
   String? _prefName;
   DshClient? _client;
   String _backend = '';
+  bool _isLocal = false;
+  bool _recalled = false;
+  bool _fromHost = false;
   Future<void>? _asking;
   Timer? _soon;
+  KeepAliveLink? _bgKeepAlive;
   int _generation = 0;
 
   @override
@@ -89,15 +97,26 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
     final connection = ref.watch(agentListConnectionProvider);
     final backend = scope.backend;
     final host = ref.watch(activeHostProvider);
-    ref.onDispose(() => _soon?.cancel());
+    ref.onDispose(() {
+      _soon?.cancel();
+      _soon = null;
+      _bgKeepAlive?.close();
+      _bgKeepAlive = null;
+    });
     _asking = null;
     _soon?.cancel();
+    _soon = null;
+    _bgKeepAlive = null;
+    _recalled = false;
+    _fromHost = false;
     _client = connection?.client.canReachAgentBackends == true
         ? connection!.client
         : null;
+    _isLocal = host.isLocal && connection?.isLocal == true;
     _backend = backend ?? '';
     if (backend == null) {
       _id = null;
+      _recalled = true;
       return const AgentSessionsState(loaded: true);
     }
     final identity = host.isLocal ? null : ref.watch(readListIdentityProvider);
@@ -112,14 +131,17 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
         : 'agent_sessions_v2.${host.kind.name}.${host.id}.${identity.digest}.$backend';
     final id = _id = name == null ? null : '$name\n${cwd ?? ''}';
     final kept = _memory[id];
-    if (kept != null)
+    if (kept != null) {
+      _recalled = true;
       return AgentSessionsState(
         sessions: kept,
         loaded: true,
         failed: _client == null,
       );
-    if (name != null && id != null)
+    }
+    if (name != null && id != null) {
       unawaited(Future.microtask(() => _recall(id, name, generation)));
+    }
     return AgentSessionsState(failed: _client == null);
   }
 
@@ -130,24 +152,76 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
       final rows = stored == null
           ? null
           : (jsonDecode(stored) as Map)[cwd ?? ''];
-      if (!ref.mounted ||
-          generation != _generation ||
-          state.loaded ||
-          rows is! Map)
+      if (!ref.mounted || generation != _generation) return;
+      _recalled = true;
+      if (_fromHost) return;
+      final localRows = state.sessions;
+      if (rows is! Map) {
+        if (localRows.isNotEmpty) unawaited(_keep(name, localRows));
         return;
-      final sessions = [
+      }
+      final recalled = [
         for (final row in rows['rows'] as List)
           AgentSessionSummary.fromJson(row),
       ];
+      final sessions = localRows.isEmpty
+          ? (recalled..sort(_compareAgentSessions))
+          : _mergeAgentSessionLists(recalled, localRows);
       _memory[id] = sessions;
-      state = AgentSessionsState(
-        sessions: sessions,
-        loaded: true,
-        refreshing: state.refreshing,
-        failed: state.failed,
-      );
+      if (!state.loaded || !_agentSessionsEqual(state.sessions, sessions)) {
+        state = AgentSessionsState(
+          sessions: sessions,
+          loaded: true,
+          refreshing: state.refreshing,
+          failed: state.failed,
+        );
+      }
+      if (localRows.isNotEmpty && !_agentSessionsEqual(recalled, sessions)) {
+        unawaited(_keep(name, sessions));
+      }
     } catch (_) {
+      if (ref.mounted && generation == _generation) _recalled = true;
       // No preferences here, or an unreadable value: the Host's list will do.
+    }
+  }
+
+  void _retainBackground() {
+    _bgKeepAlive ??= ref.keepAlive();
+  }
+
+  void _releaseBackgroundIfIdle() {
+    if (_soon != null || _asking != null) return;
+    final link = _bgKeepAlive;
+    _bgKeepAlive = null;
+    link?.close();
+  }
+
+  /// Immediately inserts or updates [summary] in memory, state, and cache so
+  /// newly created or active chats appear without waiting for the Host.
+  void upsert(AgentSessionSummary summary) {
+    final id = _id;
+    final name = _prefName;
+    if (id == null || name == null || summary.id.trim().isEmpty) return;
+    if (cwd != null &&
+        summary.cwd.isNotEmpty &&
+        _normSessionFolder(summary.cwd) != _normSessionFolder(cwd)) {
+      return;
+    }
+    final base = state.loaded
+        ? state.sessions
+        : (_memory[id] ?? const <AgentSessionSummary>[]);
+    final next = _mergeAgentSessionLists(base, [summary]);
+    final changed = !state.loaded || !_agentSessionsEqual(base, next);
+    if (!changed) return;
+    _memory[id] = next;
+    state = AgentSessionsState(
+      sessions: next,
+      loaded: true,
+      refreshing: state.refreshing,
+      failed: state.failed,
+    );
+    if (_recalled) {
+      unawaited(_keep(name, next));
     }
   }
 
@@ -170,16 +244,34 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
     if (!state.loaded ||
         state.failed ||
         at == null ||
-        DateTime.now().difference(at) > _fresh)
+        DateTime.now().difference(at) > _fresh) {
       unawaited(refresh());
+    }
+  }
+
+  /// Warms the cache in the background for a local host without permanently
+  /// keeping the autoDispose provider alive after the fetch finishes.
+  void warmUp() {
+    if (_client == null || !_isLocal || _asking != null) return;
+    final at = _askedAt[_id];
+    final stale = !state.loaded ||
+        state.failed ||
+        at == null ||
+        DateTime.now().difference(at) > _fresh;
+    if (!stale) return;
+    _retainBackground();
+    unawaited(refresh().whenComplete(_releaseBackgroundIfIdle));
   }
 
   /// [refresh] in a second (what just happened has reached the agent's
   /// files): a turn ended in front of the list.
-  void refreshSoon() {
+  void refreshSoon({bool keepAlive = false}) {
     _soon?.cancel();
+    if (keepAlive) _retainBackground();
     _soon = Timer(const Duration(seconds: 1), () {
-      if (ref.mounted) unawaited(refresh());
+      _soon = null;
+      if (!ref.mounted) return;
+      unawaited(refresh().whenComplete(_releaseBackgroundIfIdle));
     });
   }
 
@@ -193,12 +285,13 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
     final client = _client;
     final backend = _backend;
     if (client == null) return;
-    if (!state.refreshing)
+    if (!state.loaded && !state.refreshing) {
       state = AgentSessionsState(
         sessions: state.sessions,
         loaded: state.loaded,
         refreshing: true,
       );
+    }
     final lang = appL10n.localeName.startsWith('zh') ? 'zh' : 'en';
     try {
       final listed = await client.agentBackendSessions(
@@ -207,19 +300,23 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
         lang: lang,
       );
       if (!ref.mounted || generation != _generation) return;
-      final sessions = [...listed]
-        ..sort(
-          (a, b) => (validAgentUpdatedAt(b.updatedAt) ?? DateTime(0)).compareTo(
-            validAgentUpdatedAt(a.updatedAt) ?? DateTime(0),
-          ),
-        );
+      _fromHost = true;
+      final sessions = [...listed]..sort(_compareAgentSessions);
+      final unchanged =
+          state.loaded &&
+          !state.failed &&
+          _agentSessionsEqual(state.sessions, sessions);
       if (id != null && name != null) {
-        _memory[id] = sessions;
+        _memory[id] = unchanged ? state.sessions : sessions;
         // Stamp freshness only after this generation successfully lists its rows.
         _askedAt[id] = DateTime.now();
-        unawaited(_keep(name, sessions));
+        if (!unchanged) unawaited(_keep(name, sessions));
       }
-      state = AgentSessionsState(sessions: sessions, loaded: true);
+      if (!unchanged) {
+        state = AgentSessionsState(sessions: sessions, loaded: true);
+      } else if (state.refreshing) {
+        state = AgentSessionsState(sessions: state.sessions, loaded: true);
+      }
     } catch (_) {
       if (!ref.mounted || generation != _generation) return;
       _askedAt.remove(id);
@@ -232,40 +329,208 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
   }
 
   /// Into the preferences, beside this agent's other folders' lists.
-  Future<void> _keep(String name, List<AgentSessionSummary> sessions) async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final stored = prefs.getString(name);
-      final lists = <String, Object?>{
-        ...?(stored == null
-            ? null
-            : jsonDecode(stored) as Map<String, Object?>?),
-      };
-      lists[cwd ?? ''] = {
-        'at': DateTime.now().millisecondsSinceEpoch,
-        'rows': [
-          for (final session in sessions.take(_keptRows))
-            {
-              'id': session.id,
-              'title': session.title,
-              'cwd': session.cwd,
-              'updatedAt': ?validAgentUpdatedAt(session.updatedAt)?.millisecondsSinceEpoch,
-              'model': ?session.model,
-            },
-        ],
-      };
-      // The folders looked at longest ago go.
-      final byAge = lists.keys.toList()
-        ..sort(
-          (a, b) => ((lists[b] as Map)['at'] as int).compareTo(
-            (lists[a] as Map)['at'] as int,
-          ),
-        );
-      byAge.skip(_keptLists).forEach(lists.remove);
-      await prefs.setString(name, jsonEncode(lists));
-    } catch (_) {}
+  /// Serialized per [name] so concurrent global (`cwd: null`) and folder saves
+  /// never overwrite each other; the global list (`''`) is never evicted.
+  Future<void> _keep(String name, List<AgentSessionSummary> sessions) {
+    final folderKey = cwd ?? '';
+    final snapshot = [
+      for (final session in sessions.take(_keptRows))
+        {
+          'id': session.id,
+          'title': session.title,
+          'cwd': session.cwd,
+          'updatedAt':
+              ?validAgentUpdatedAt(session.updatedAt)?.millisecondsSinceEpoch,
+          'model': ?session.model,
+        },
+    ];
+    final prev = _keepQueue[name] ?? Future<void>.value();
+    final next = prev.then<void>((_) {}, onError: (_) {}).then((_) async {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        final stored = prefs.getString(name);
+        final lists = <String, Object?>{
+          ...?(stored == null
+              ? null
+              : jsonDecode(stored) as Map<String, Object?>?),
+        };
+        lists[folderKey] = {
+          'at': DateTime.now().millisecondsSinceEpoch,
+          'rows': snapshot,
+        };
+        // Keep the all-folders cache ('') and evict only the oldest folders.
+        final folders = lists.keys.where((k) => k.isNotEmpty).toList()
+          ..sort(
+            (a, b) => ((lists[b] as Map)['at'] as int).compareTo(
+              (lists[a] as Map)['at'] as int,
+            ),
+          );
+        folders.skip(_keptLists).forEach(lists.remove);
+        await prefs.setString(name, jsonEncode(lists));
+      } catch (_) {}
+    });
+    _keepQueue[name] = next;
+    return next.whenComplete(() {
+      if (identical(_keepQueue[name], next)) _keepQueue.remove(name);
+    });
   }
 }
+
+String _normSessionFolder(String? path) =>
+    (path ?? '').replaceAll(RegExp(r'[/\\]+$'), '');
+
+int _compareAgentSessions(AgentSessionSummary a, AgentSessionSummary b) =>
+    (validAgentUpdatedAt(b.updatedAt) ?? DateTime(0)).compareTo(
+      validAgentUpdatedAt(a.updatedAt) ?? DateTime(0),
+    );
+
+bool _agentSessionsEqual(
+  List<AgentSessionSummary> a,
+  List<AgentSessionSummary> b,
+) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    final x = a[i];
+    final y = b[i];
+    if (x.id != y.id ||
+        x.title != y.title ||
+        x.cwd != y.cwd ||
+        x.model != y.model ||
+        validAgentUpdatedAt(x.updatedAt)?.millisecondsSinceEpoch !=
+            validAgentUpdatedAt(y.updatedAt)?.millisecondsSinceEpoch) {
+      return false;
+    }
+  }
+  return true;
+}
+
+AgentSessionSummary _mergeAgentSession(
+  AgentSessionSummary? existing,
+  AgentSessionSummary incoming,
+) {
+  final incomingAt = validAgentUpdatedAt(incoming.updatedAt);
+  final existingAt = validAgentUpdatedAt(existing?.updatedAt);
+  final mergedAt =
+      incomingAt != null &&
+          (existingAt == null || !incomingAt.isBefore(existingAt))
+      ? incomingAt
+      : existingAt;
+  return AgentSessionSummary(
+    id: incoming.id,
+    title: incoming.title.trim().isNotEmpty
+        ? incoming.title
+        : (existing?.title ?? ''),
+    cwd: incoming.cwd.isNotEmpty ? incoming.cwd : (existing?.cwd ?? ''),
+    updatedAt: mergedAt,
+    model: incoming.model ?? existing?.model,
+  );
+}
+
+List<AgentSessionSummary> _mergeAgentSessionLists(
+  List<AgentSessionSummary> base,
+  Iterable<AgentSessionSummary> overlay,
+) {
+  final out = [...base];
+  for (final item in overlay) {
+    if (item.id.trim().isEmpty) continue;
+    final at = out.indexWhere((s) => s.id == item.id);
+    if (at < 0) {
+      out.add(item);
+    } else {
+      out[at] = _mergeAgentSession(out[at], item);
+    }
+  }
+  out.sort(_compareAgentSessions);
+  return out;
+}
+
+/// Handles a newly created/switched chat or completed turn for [next.engine].
+///
+/// On a local host, immediately inserts/updates the chat in both the global
+/// (`cwd: null`) and current folder caches and schedules a background refresh
+/// so opening the drawer never waits on a cold catalogue fetch.
+void handleAgentListChatChanged(
+  WidgetRef ref,
+  AgentListChatSignal? was,
+  AgentListChatSignal next, {
+  required String? cwd,
+  required bool shown,
+}) {
+  final host = ref.read<HostRef>(activeHostProvider);
+  final connection = ref.read<HostConnection?>(agentListConnectionProvider);
+  final notifier = ref.read(
+    agentSessionsProvider((backend: next.engine, cwd: cwd)).notifier,
+  );
+  final allNotifier = cwd != null
+      ? ref.read(
+          agentSessionsProvider((backend: next.engine, cwd: null)).notifier,
+        )
+      : notifier;
+  final isLocal = host.isLocal && connection?.isLocal == true;
+  if (isLocal && next.id != null) {
+    final view = ref.read<AgentChatView>(agentChatProvider);
+    if (view.backendId == next.engine && view.sessionId == next.id) {
+      final turnAt = validAgentUpdatedAt(
+        view.turns.lastOrNull?.end ?? view.turns.lastOrNull?.start,
+      );
+      final summary = AgentSessionSummary(
+        id: next.id!,
+        title: view.title ?? '',
+        cwd: view.cwd ?? '',
+        updatedAt:
+            turnAt ??
+            (was != null && was.running && !next.running
+                ? DateTime.now()
+                : null),
+        model: view.model,
+      );
+      allNotifier.upsert(summary);
+      if (cwd != null) notifier.upsert(summary);
+    }
+    allNotifier.refreshSoon(keepAlive: true);
+    if (cwd != null) notifier.refreshSoon(keepAlive: true);
+    return;
+  }
+  if (shown) {
+    notifier.refreshSoon();
+  } else {
+    notifier.markStale();
+  }
+  if (cwd != null) allNotifier.markStale();
+}
+
+/// Background warm-up for Antigravity (`acp:agy`) session lists on a local
+/// host right after connection and when returning to the foreground.
+final agentSessionsWarmUpProvider = Provider<void>((ref) {
+  final host = ref.watch<HostRef>(activeHostProvider);
+  final connection = ref.watch<HostConnection?>(agentListConnectionProvider);
+  final backend = ref.watch<String?>(activeAgentBackendProvider);
+  final cwd = ref.watch<String?>(
+    selectedWorkspaceProvider.select((w) => w?.path),
+  );
+  final foreground = ref.watch<bool>(appForegroundProvider);
+  if (!host.isLocal ||
+      connection == null ||
+      !connection.isLocal ||
+      !connection.client.canReachAgentBackends ||
+      backend != 'acp:agy' ||
+      !foreground) {
+    return;
+  }
+  var active = true;
+  ref.onDispose(() => active = false);
+  Future.microtask(() {
+    if (!active) return;
+    ref
+        .read(agentSessionsProvider((backend: backend, cwd: null)).notifier)
+        .warmUp();
+    if (cwd != null) {
+      ref
+          .read(agentSessionsProvider((backend: backend, cwd: cwd)).notifier)
+          .warmUp();
+    }
+  });
+});
 
 typedef AgentSessionListScope = ({String? backend, String? cwd});
 

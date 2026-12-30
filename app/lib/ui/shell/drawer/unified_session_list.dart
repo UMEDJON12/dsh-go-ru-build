@@ -203,17 +203,11 @@ class _UnifiedSessionListState extends ConsumerState<UnifiedSessionList> {
     _lastFetch = fetchScope;
 
     // A newly assigned real ID (e.g. after a handoff) or a completed turn
-    // changes only that engine's catalogue. Refresh behind existing rows.
+    // changes only that engine's catalogue. On a local host, update the cache
+    // immediately and refresh behind existing rows before the drawer opens.
     ref.listen(agentChatProvider.select(agentListChatSignal), (was, next) {
       if (!unifiedExternalChatEngines.contains(next.engine) || !agentListChatChanged(was, next)) return;
-      final cwd = workspace?.path;
-      final notifier = ref.read(agentSessionsProvider((backend: next.engine, cwd: cwd)).notifier);
-      if (_shown) {
-        notifier.refreshSoon();
-      } else {
-        notifier.markStale();
-      }
-      if (cwd != null) ref.read(agentSessionsProvider((backend: next.engine, cwd: null)).notifier).markStale();
+      handleAgentListChatChanged(ref, was, next, cwd: workspace?.path, shown: _shown);
     });
 
     final dsh = scope?.sessions ?? const <SessionSummary>[];

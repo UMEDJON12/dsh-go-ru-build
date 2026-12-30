@@ -199,14 +199,7 @@ class _AgentSessionDrawerListState
     // A real ID may arrive before the first turn (including handoff).
     ref.listen(agentChatProvider.select(agentListChatSignal), (was, next) {
       if (next.engine != backend || !agentListChatChanged(was, next)) return;
-      final sessions = ref.read(
-        agentSessionsProvider((backend: backend, cwd: cwd)).notifier,
-      );
-      _shown ? sessions.refreshSoon() : sessions.markStale();
-      if (cwd != null)
-        ref
-            .read(agentSessionsProvider((backend: backend, cwd: null)).notifier)
-            .markStale();
+      handleAgentListChatChanged(ref, was, next, cwd: cwd, shown: _shown);
     });
 
     if (rows.isEmpty && !list.loaded && !list.failed)
