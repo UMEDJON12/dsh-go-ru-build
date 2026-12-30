@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:io' show Directory, File, Platform, Process;
+import 'dart:io' show Directory, File, FileSystemException, Platform, Process;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
