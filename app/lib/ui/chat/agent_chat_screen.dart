@@ -298,7 +298,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     final view = ref.read(agentChatProvider);
     final activeBackend = backendId ?? view.backendId;
     final activeRunning = running ?? view.running;
-    final inForeground = foreground ?? ref.read(appForegroundProvider);
+    final inForeground = foreground ?? ref.read<bool>(appForegroundProvider);
     final shouldPoll =
         activeBackend == 'acp:agy' && ref.read(antigravityVisibleProvider) && inForeground && activeRunning;
     if (!shouldPoll) {
@@ -339,7 +339,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     _stopAgQuotaResetTimer();
     if (!mounted) return;
     final activeBackend = backendId ?? ref.read(agentChatProvider).backendId;
-    final inForeground = foreground ?? ref.read(appForegroundProvider);
+    final inForeground = foreground ?? ref.read<bool>(appForegroundProvider);
     if (activeBackend != 'acp:agy' || !ref.read(antigravityVisibleProvider) || !inForeground) return;
     final ag = ref.read(antigravityProvider);
     if (const {'off', 'expired'}.contains(ag.account)) return;
