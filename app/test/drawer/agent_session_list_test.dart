@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:dsh_app/l10n/l10n.dart';
@@ -16,9 +17,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _SessionsCarrier extends DshCarrier {
-  _SessionsCarrier(this.sessions);
+  _SessionsCarrier(this.sessions, {this.beforeReply});
 
   final List<Map<String, Object?>> sessions;
+  final Future<void> Function()? beforeReply;
 
   @override
   String get kind => 'remote-test';
@@ -29,6 +31,7 @@ class _SessionsCarrier extends DshCarrier {
   @override
   Future<RpcResult> call(String endpoint, Map<String, Object?> args, {Duration? timeout}) async {
     if (endpoint == agentBackendsCallEndpoint) {
+      await beforeReply?.call();
       return RpcOk({'ok': true, 'result': {'sessions': sessions}});
     }
     return const RpcOk({});
@@ -269,5 +272,49 @@ void main() {
       final zeroRow = cachedRows.cast<Map>().singleWhere((r) => r['id'] == 'zero');
       expect(zeroRow.containsKey('updatedAt'), isFalse);
     });
+  });
+
+  test('a late host refresh keeps a session upserted while it was in flight', () async {
+    final started = Completer<void>();
+    final reply = Completer<void>();
+    final backend = 'acp:race-${DateTime.now().microsecondsSinceEpoch}';
+    final carrier = _SessionsCarrier([
+      {'id': 'older', 'title': 'Older session', 'cwd': '/w/project'},
+    ], beforeReply: () {
+      if (!started.isCompleted) started.complete();
+      return reply.future;
+    });
+    final client = DshClient.withCarrier(carrier);
+    addTearDown(client.close);
+    final conn = HostConnection(client: client, isLocal: true, kind: HostKind.local, hostId: HostRef.local.id);
+    final container = ProviderContainer(
+      overrides: [
+        activeHostProvider.overrideWith(() => _FixedHost(HostRef.local)),
+        activeConnectionProvider.overrideWithValue(AsyncData<HostConnection?>(conn)),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final provider = agentSessionsProvider((backend: backend, cwd: null));
+    container.listen(provider, (_, _) {});
+    final notifier = container.read(provider.notifier);
+    final pending = notifier.refresh();
+    await started.future;
+
+    notifier.upsert(
+      AgentSessionSummary(
+        id: 'created-while-refreshing',
+        title: 'New chat',
+        cwd: '/w/project',
+        updatedAt: DateTime(2025, 8, 1),
+      ),
+    );
+    reply.complete();
+    await pending;
+
+    expect(
+      container.read(provider).sessions.map((session) => session.id),
+      contains('created-while-refreshing'),
+    );
   });
 }

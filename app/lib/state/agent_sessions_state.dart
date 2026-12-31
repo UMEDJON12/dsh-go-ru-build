@@ -87,6 +87,7 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
   bool _recalled = false;
   bool _fromHost = false;
   Future<void>? _asking;
+  Map<String, AgentSessionSummary> _upsertsWhileRefreshing = {};
   Timer? _soon;
   KeepAliveLink? _bgKeepAlive;
   int _generation = 0;
@@ -104,6 +105,7 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
       _bgKeepAlive = null;
     });
     _asking = null;
+    _upsertsWhileRefreshing = {};
     _soon?.cancel();
     _soon = null;
     _bgKeepAlive = null;
@@ -213,6 +215,7 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
     final next = _mergeAgentSessionLists(base, [summary]);
     final changed = !state.loaded || !_agentSessionsEqual(base, next);
     if (!changed) return;
+    if (_asking != null) _upsertsWhileRefreshing[summary.id] = summary;
     _memory[id] = next;
     state = AgentSessionsState(
       sessions: next,
@@ -279,6 +282,7 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
   void markStale() => _askedAt.remove(_id);
 
   Future<void> _ask() async {
+    final upserts = _upsertsWhileRefreshing = <String, AgentSessionSummary>{};
     final id = _id;
     final name = _prefName;
     final generation = _generation;
@@ -301,7 +305,8 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
       );
       if (!ref.mounted || generation != _generation) return;
       _fromHost = true;
-      final sessions = [...listed]..sort(_compareAgentSessions);
+      final sessions = _mergeAgentSessionLists(listed, upserts.values);
+      upserts.clear();
       final unchanged =
           state.loaded &&
           !state.failed &&
@@ -319,6 +324,7 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
       }
     } catch (_) {
       if (!ref.mounted || generation != _generation) return;
+      upserts.clear();
       _askedAt.remove(id);
       state = AgentSessionsState(
         sessions: state.sessions,
