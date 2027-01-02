@@ -319,7 +319,7 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
       default:
         _fail(
           l10n.agentLoginFailed,
-          [?safeAgentDiagnosticCode(job.error)],
+          tail: [?safeAgentDiagnosticCode(job.error)],
           cliProblem: AgentCliProblem.detect(_id, job.tail.join('\n')),
         );
     }
@@ -355,11 +355,11 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
     if (error is DshRemoteException && error.code == 'agent-backends/auth-busy') {
       _fail(l10n.agentLoginBusy);
     } else {
-      _fail(safeAgentErrorText(l10n, error, includeCode: false), [?safeAgentDiagnosticCode(error)]);
+      _fail(safeAgentErrorText(l10n, error, includeCode: false), tail: [?safeAgentDiagnosticCode(error)]);
     }
   }
 
-  void _fail(String problem, [List<String> tail = const []], {AgentCliProblem? cliProblem}) => setState(() {
+  void _fail(String problem, {List<String> tail = const [], AgentCliProblem? cliProblem}) => setState(() {
     _flow = _Flow.failed;
     _problem = problem;
     _cliProblem = cliProblem;

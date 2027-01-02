@@ -666,8 +666,7 @@ class AppUpdateController extends Notifier<AppUpdateState> {
       installable: false,
       noticeOnly: true,
       current: current,
-      // The public feed carries full APKs. Remote-only builds can still opt in.
-      autoCheck: _autoCheckEnabled(prefs, remoteOnly: app?.remoteOnly == true),
+      autoCheck: _autoCheckEnabled(prefs),
       skippedVersion: () => prefs.getString(_skippedKey),
       lastCheckedAt: checked == null ? null : DateTime.fromMillisecondsSinceEpoch(checked),
       latest: () => latest,

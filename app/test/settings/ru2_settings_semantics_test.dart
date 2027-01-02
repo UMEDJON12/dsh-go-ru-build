@@ -60,7 +60,7 @@ class _FixedPanels extends SessionPanelsController {
 
 List<Override> get _quiet => [
   localConnectionProvider.overrideWith(FakeConnection.new),
-  localRuntimeProvider.overrideWith(FakeRuntime.new),
+  localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true))),
   activeConnectionProvider.overrideWithValue(const AsyncData(null)),
 ];
 
