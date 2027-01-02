@@ -89,8 +89,7 @@ typedef _HistoryRows = ({List<AgentSessionRow> visible, List<AgentSessionRow> hi
 /// new one is there as soon as it has a session), newest first.
 final _historyRows = Provider.autoDispose.family<_HistoryRows, (String?, bool)>((ref, args) {
   final (cwd, inspectLive) = args;
-  final backend = ref.watch(activeAgentBackendProvider);
-  final all = ref.watch(agentSessionRowsByEngineProvider(((backend: backend, cwd: cwd), inspectLive)));
+  final all = ref.watch(agentSessionRowsByEngineProvider(((backend: null, cwd: cwd), inspectLive)));
   final live = ref.watch(_drawerLiveProvider);
   final hiddenIds = ref.watch(_hiddenIds(ref.watch(_hiddenKey))).value ?? const <String>{};
   final visible = <AgentSessionRow>[];
@@ -109,12 +108,10 @@ final agentSessionRowsProvider = Provider.autoDispose.family<List<AgentSessionRo
 final agentSessionRowsByEngineProvider = Provider.autoDispose
     .family<List<AgentSessionRow>, (AgentSessionListScope, bool)>((ref, args) {
       final (scope, inspectLive) = args;
-      final (backend: backend, cwd: cwd) = scope;
+      final (backend: scopeBackend, cwd: cwd) = scope;
+      final backend = scopeBackend ?? ref.watch(activeAgentBackendProvider);
       final list = ref.watch(agentSessionsProvider(scope));
-      final connection = ref.watch(agentListConnectionProvider);
-      // Outside the local device only the newly authenticated catalogue attests
-      // rows after an account change. Don't publish a restored chat overlay there.
-      final overlay = connection?.isLocal == true;
+      final overlay = scopeBackend == null || ref.watch(agentListConnectionProvider)?.isLocal == true;
       final view = ref.watch(
         agentChatProvider.select(
           (v) => (
@@ -128,17 +125,25 @@ final agentSessionRowsByEngineProvider = Provider.autoDispose
       );
       // Reuse the drawer's read-only live query instead of starting agents to
       // detect them when a persisted All drawer is still closed.
-      final live = connection != null && inspectLive
-          ? ref.watch(
-              agentLiveProvider.select(
-                (s) => {
-                  for (final session in s.value ?? const <AgentLiveSession>[])
-                    if (session.backendId == backend)
-                      session.sessionId: session.status,
-                },
-              ),
-            )
-          : const <String, String>{};
+      final Map<String, String> live;
+      if (!inspectLive) {
+        live = const <String, String>{};
+      } else if (scopeBackend == null) {
+        live = ref.watch(_drawerLiveProvider);
+      } else {
+        final connection = ref.watch(agentListConnectionProvider);
+        live = connection != null
+            ? ref.watch(
+                agentLiveProvider.select(
+                  (s) => {
+                    for (final session in s.value ?? const <AgentLiveSession>[])
+                      if (session.backendId == backend)
+                        session.sessionId: session.status,
+                  },
+                ),
+              )
+            : const <String, String>{};
+      }
       final sessions = [...list.sessions];
       final current = view.id;
       if (current != null) {
@@ -204,10 +209,6 @@ class _AgentSessionDrawerListState
     final backend = ref.watch(activeAgentBackendProvider)!;
     final host = ref.watch(activeHostProvider);
     final identity = ref.watch(readListIdentityProvider);
-    final showMetadata = unifiedExternalChatEngines.contains(backend);
-    final metadata = showMetadata
-        ? ref.watch(unifiedChatMetadataProvider).value
-        : null;
     final history = ref.watch(agentHistoryFoldersProvider.select((s) => s.selected));
     final projects = history == null ? ref.watch(drawerProjectsProvider) : const <Workspace>[];
     final cwd = history == null && projects.isEmpty ? ref.watch(selectedWorkspaceProvider)?.path : null;
@@ -223,13 +224,16 @@ class _AgentSessionDrawerListState
       }),
     );
     final live = ref.watch(_drawerLiveProvider);
-    final list = ref.watch(agentSessionsProvider((backend: backend, cwd: cwd)));
+    final list = ref.watch(agentSessionsProvider((backend: null, cwd: cwd)));
     List<AgentSessionRow> inFolder(List<AgentSessionRow> items) =>
         history == null ? items : items.where((row) => sameWorkspacePath(row.session.cwd, history)).toList();
-    final historyRows = ref.watch(_historyRows((cwd, TickerMode.valuesOf(context).enabled)));
-    final rows = inFolder(historyRows.visible);
-    final hidden = inFolder(historyRows.hidden);
-    final sessions = ref.read(agentSessionsProvider((backend: backend, cwd: cwd)).notifier);
+    final inspectLive = TickerMode.valuesOf(context).enabled;
+    final visibleRows = inspectLive
+        ? ref.watch(agentSessionRowsProvider(cwd))
+        : ref.watch(_historyRows((cwd, false))).visible;
+    final rows = inFolder(visibleRows);
+    final hidden = inFolder(ref.watch(_historyRows((cwd, inspectLive))).hidden);
+    final sessions = ref.read(agentSessionsProvider((backend: null, cwd: cwd)).notifier);
 
     // Opened, reconnected, or on another list while open: what changed on the Host
     // meanwhile is asked for behind the rows. Closed, nothing is asked.
@@ -281,7 +285,7 @@ class _AgentSessionDrawerListState
       }
       if (!current()) return;
       ref.invalidate(agentSessionsProvider);
-      unawaited(ref.read(agentSessionsProvider((backend: backend, cwd: cwd)).notifier).refresh());
+      unawaited(ref.read(agentSessionsProvider((backend: null, cwd: cwd)).notifier).refresh());
       final title = aliases[session.id] ?? agentSessionTitle(session, empty: l10n.commonNewChat);
       messenger?.showSnackBar(
         SnackBar(content: Text(delete ? l10n.shellChatsDeleted(1) : l10n.shellChatArchived(title))),
@@ -362,37 +366,7 @@ class _AgentSessionDrawerListState
                     ?.copyWith(color: DshColors.of(context).textTertiary),
               ),
             ),
-          if (showMetadata)
-            for (final row in sortUnifiedDrawerRows([
-              for (final row in rows)
-                externalUnifiedDrawerRow(
-                  host,
-                  backend,
-                  row,
-                  metadata?[UnifiedChatKey(host, backend, row.session.id)],
-                ),
-            ]))
-              UnifiedSessionTile(
-                key: ValueKey(row.key),
-                row: row,
-                onTap: () {
-                  if (sameScope() && openDrawerChat(ref, row.key, external: row.external)) widget.onClose();
-                },
-                onAction: (action) {
-                  if (sameScope()) {
-                    unawaited(
-                      editUnifiedDrawerRow(
-                        context,
-                        ref,
-                        row,
-                        action,
-                        currentScope: sameScope,
-                      ),
-                    );
-                  }
-                },
-              )
-          else if (projects.isEmpty)
+          if (projects.isEmpty)
             for (final row in rows) tile(row, folder: cwd == null && history == null)
           else
             for (final (project, members, depth) in visibleProjectRows(

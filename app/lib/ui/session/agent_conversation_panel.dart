@@ -964,11 +964,13 @@ class _ForkSessionState extends ConsumerState<_ForkSession> {
       await ref.read(agentChatProvider.notifier).forkSession();
       AgentSessionsController.markCatalogStale(host, view.backendId);
       if (!current()) return;
-      for (final cwd in {null, view.session!.cwd}) {
-        final list = agentSessionsProvider((backend: view.backendId, cwd: cwd));
-        if (ref.exists(list)) {
-          ref.invalidate(list);
-          unawaited(ref.read(list.notifier).refresh());
+      for (final b in {null, view.backendId}) {
+        for (final cwd in {null, view.session!.cwd}) {
+          final list = agentSessionsProvider((backend: b, cwd: cwd));
+          if (ref.exists(list)) {
+            ref.invalidate(list);
+            unawaited(ref.read(list.notifier).refresh());
+          }
         }
       }
       messenger?.showSnackBar(SnackBar(content: Text(l10n.agentForkCreated)));

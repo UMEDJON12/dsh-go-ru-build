@@ -190,6 +190,11 @@ void main() {
     await tester.ensureVisible(button);
     await tester.tap(button);
     await pumpFrames(tester);
+    final confirm = find.byKey(const ValueKey('risk-confirm'));
+    if (confirm.evaluate().isNotEmpty) {
+      await tester.tap(confirm);
+      await pumpFrames(tester);
+    }
     expect(approved, 1);
   });
 

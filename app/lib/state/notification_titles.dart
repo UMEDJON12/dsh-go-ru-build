@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n.dart';
 import '../notify/chat_alerts.dart';
 import 'agent_sessions_state.dart' show agentSessionsProvider;
+import 'connection_state.dart';
 import 'hosts_state.dart';
 import 'logical_conversation.dart';
 import 'sessions_state.dart';
@@ -58,11 +59,14 @@ final notificationTitlesProvider = Provider<NotificationTitles>((ref) {
   // Use the same identity-scoped caches as the drawer, without triggering agent detection.
   final folder = ref.watch(selectedWorkspaceProvider)?.path;
   final listed = <UnifiedChatKey, String>{};
-  for (final engine in unifiedExternalChatEngines) {
-    for (final cwd in <String?>{null, folder}) {
-      final list = ref.watch(agentSessionsProvider((backend: engine, cwd: cwd)));
-      for (final item in list.sessions) {
-        if (item.title.trim().isNotEmpty) listed[UnifiedChatKey(host, engine, item.id)] = item.title;
+  final canReachAgents = host.isLocal || ref.watch(activeConnectionProvider).value?.client.canReachAgentBackends == true;
+  if (canReachAgents) {
+    for (final engine in unifiedExternalChatEngines) {
+      for (final cwd in <String?>{null, folder}) {
+        final list = ref.watch(agentSessionsProvider((backend: engine, cwd: cwd)));
+        for (final item in list.sessions) {
+          if (item.title.trim().isNotEmpty) listed[UnifiedChatKey(host, engine, item.id)] = item.title;
+        }
       }
     }
   }

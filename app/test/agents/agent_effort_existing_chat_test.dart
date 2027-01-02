@@ -369,6 +369,7 @@ Future<void> _pick(WidgetTester tester, String russianLevel) async {
   final label = appL10n.viewModelEffortLabel(russianLevel);
   expect(nodes(tester).where((n) => n.label == label), hasLength(1));
   activate(nodes(tester).singleWhere((n) => n.label == label));
+  await tester.pump(const Duration(milliseconds: 500));
   await tester.pumpAndSettle();
 }
 

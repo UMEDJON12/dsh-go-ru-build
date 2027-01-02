@@ -184,7 +184,7 @@ void main() {
     expect(container.read(drawerSelectionProvider), isNull);
     await tester.tap(find.descendant(of: engineBar, matching: find.text('DSH')));
     await _settle(tester);
-    expect(_tile('A first'), findsOneWidget);
+    expect(find.text('A first'), findsOneWidget);
     expect(container.read(drawerSelectionProvider), isNull);
     expect(fixture.backend.calls, isEmpty);
   });

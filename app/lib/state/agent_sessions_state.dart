@@ -106,6 +106,8 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
     final generation = ++_generation;
     final (:host, backend: scopeBackend, :client, :sshTarget) = ref.watch(agentHistoryScopeProvider);
     final backend = scope.backend ?? scopeBackend;
+    final identity = host.isLocal ? null : ref.watch(readListIdentityProvider);
+    if (!host.isLocal) ref.watch(readListCredentialEpochProvider);
     ref.onDispose(() {
       _soon?.cancel();
       _soon = null;
@@ -122,16 +124,22 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
     _client = client?.canReachAgentBackends == true ? client : null;
     _isLocal = host.isLocal && _client != null;
     _backend = backend ?? '';
-    if (backend == null || _client == null) {
+    if (backend == null || (_client == null && !host.isLocal && identity == null)) {
       _id = null;
       _prefName = null;
       _recalled = true;
       return const AgentSessionsState(loaded: true);
     }
-    // An old SSH cache keyed by saved ID alone cannot be attributed to
-    // the current target. Refill from the Host on the first visit.
-    var name = _catalog(host, backend);
-    if (host.kind == HostKind.ssh) name += '@${sshTarget ?? 'unbound'}';
+    // Remote account-verified caches are keyed by verified identity so offline
+    // reads stay strictly scoped to the matching account; otherwise use the
+    // Host/SSH-target catalog key.
+    String name;
+    if (!host.isLocal && identity != null) {
+      name = 'agent_sessions_v2.${host.kind.name}.${host.id}.${identity.digest}.$backend';
+    } else {
+      name = _catalog(host, backend);
+      if (host.kind == HostKind.ssh) name += '@${sshTarget ?? 'unbound'}';
+    }
     _prefName = name;
     final id = _id = '$name\n${cwd ?? ''}';
     final kept = _memory[id];
@@ -140,10 +148,11 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
       return AgentSessionsState(
         sessions: kept,
         loaded: true,
+        failed: _client == null,
       );
     }
     unawaited(Future.microtask(() => _recall(id, name, generation)));
-    return const AgentSessionsState();
+    return AgentSessionsState(failed: _client == null);
   }
 
   /// The list kept from the last launch.

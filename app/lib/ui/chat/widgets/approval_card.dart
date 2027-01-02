@@ -135,7 +135,7 @@ class _ApprovalCardState extends State<ApprovalCard> {
     await _run(_ApprovalBusy.allowAlways, (request) async {
       await allow(request);
       return null;
-    });
+    }, risk: _rememberPermission(context.l10n));
   }
 
   Future<void> _allowForSession() async {
