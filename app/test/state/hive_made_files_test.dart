@@ -476,7 +476,9 @@ void main() {
     final origin = open(['a.md']);
     final gate = watch.gate = Completer<void>();
     final older = origin.files.materialize('s', origin.artifact);
-    await pumpEventQueue();
+    for (var i = 0; i < 100 && watch.asked.isEmpty; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
     watch.gate = null;
     final newer = <File>[];
     for (final (i, text) in ['two', 'three'].indexed) {
@@ -525,7 +527,9 @@ void main() {
     final read = open(['a.bin']);
     watch.gate = Completer();
     final reading = expectLater(fetch(read), throwsA(isA<DshClosedException>()));
-    await pumpEventQueue();
+    for (var i = 0; i < 100 && watch.asked.isEmpty; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
     read.close();
     watch.gate!.complete();
     await reading;
@@ -536,7 +540,10 @@ void main() {
     watch.gate = Completer();
     final joined = fetch(saved);
     final saving = saved.files.saveToDownloads(saved.sessionId, saved.artifact);
-    await pumpEventQueue();
+    final beforeSave = watch.asked.length;
+    for (var i = 0; i < 100 && watch.asked.length == beforeSave; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
     saved.close();
     watch.gate!.complete();
     expect(await saving, 'Download/DSH-Go/b.bin');
