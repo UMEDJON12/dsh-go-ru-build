@@ -97,7 +97,7 @@ class WebClient implements DshClient {
   @override
   final DshCarrier carrier;
   @override
-  bool get canReachAgentBackends => false;
+  bool supportsEndpoint(String endpoint) => false;
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
