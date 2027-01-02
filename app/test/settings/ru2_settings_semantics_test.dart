@@ -60,7 +60,6 @@ class _FixedPanels extends SessionPanelsController {
 
 List<Override> get _quiet => [
   localConnectionProvider.overrideWith(FakeConnection.new),
-  localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true))),
   activeConnectionProvider.overrideWithValue(const AsyncData(null)),
 ];
 
@@ -349,7 +348,7 @@ void main() {
     await mountPage(
       tester,
       const InterfacePage(),
-      height: 5200,
+      height: 6400,
       overrides: [localConnectionProvider.overrideWith(FakeConnection.new), ...engine.engineOverrides(client)],
     );
     expect(
@@ -376,6 +375,7 @@ void main() {
       animations: true,
       overrides: [
         ..._quiet,
+        localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true))),
         performanceDefaultsProvider.overrideWithValue(
           const PerformanceDefaults(
             lightweight: false,
@@ -426,6 +426,7 @@ void main() {
       const BackgroundGuidePage(),
       overrides: [
         ..._quiet,
+        localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true))),
         backgroundProtectionProvider.overrideWith((ref) async => const BackgroundProtection(supported: true)),
         backgroundSettingsProvider.overrideWith((ref) async => const BackgroundSettingsInfo(vendor: 'xiaomi')),
       ],

@@ -65,11 +65,12 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
 
   static const _prefix = 'agent_sessions_v1';
 
+  static String _catalog(HostRef host, String backend) => '$_prefix.${host.kind.name}.${host.id}.$backend';
+
   /// A new branch can appear in the all-folders history and in a workspace.
   static void markCatalogStale(HostRef host, String backend) {
-    final hostTag = '.${host.kind.name}.${host.id}.';
-    final suffix = '.$backend\n';
-    _askedAt.removeWhere((id, _) => id.contains(hostTag) && id.contains(suffix));
+    final prefix = '${_catalog(host, backend)}${host.kind == HostKind.ssh ? '@' : '\n'}';
+    _askedAt.removeWhere((id, _) => id.startsWith(prefix));
   }
 
   /// Rows kept of one list, and folders' lists kept of one agent.
@@ -103,9 +104,8 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
   @override
   AgentSessionsState build() {
     final generation = ++_generation;
-    final connection = ref.watch(agentListConnectionProvider);
-    final backend = scope.backend ?? ref.watch(activeAgentBackendProvider);
-    final host = ref.watch(activeHostProvider);
+    final (:host, backend: scopeBackend, :client, :sshTarget) = ref.watch(agentHistoryScopeProvider);
+    final backend = scope.backend ?? scopeBackend;
     ref.onDispose(() {
       _soon?.cancel();
       _soon = null;
@@ -119,40 +119,31 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
     _bgKeepAlive = null;
     _recalled = false;
     _fromHost = false;
-    _client = connection?.client.canReachAgentBackends == true
-        ? connection!.client
-        : null;
-    _isLocal = host.isLocal && connection?.isLocal == true;
+    _client = client?.canReachAgentBackends == true ? client : null;
+    _isLocal = host.isLocal && _client != null;
     _backend = backend ?? '';
-    if (backend == null) {
+    if (backend == null || _client == null) {
       _id = null;
+      _prefName = null;
       _recalled = true;
       return const AgentSessionsState(loaded: true);
     }
-    final identity = host.isLocal ? null : ref.watch(readListIdentityProvider);
-    if (!host.isLocal) ref.watch(readListCredentialEpochProvider);
-    // The old remote keys are not proof of which account supplied their rows.
-    // The same device can retain its existing local history cache; remote
-    // cache entries are reused only with a matching identity.
-    final name = _prefName = host.isLocal
-        ? '$_prefix.${host.kind.name}.${host.id}.$backend'
-        : identity == null
-        ? null
-        : 'agent_sessions_v2.${host.kind.name}.${host.id}.${identity.digest}.$backend';
-    final id = _id = name == null ? null : '$name\n${cwd ?? ''}';
+    // An old SSH cache keyed by saved ID alone cannot be attributed to
+    // the current target. Refill from the Host on the first visit.
+    var name = _catalog(host, backend);
+    if (host.kind == HostKind.ssh) name += '@${sshTarget ?? 'unbound'}';
+    _prefName = name;
+    final id = _id = '$name\n${cwd ?? ''}';
     final kept = _memory[id];
     if (kept != null) {
       _recalled = true;
       return AgentSessionsState(
         sessions: kept,
         loaded: true,
-        failed: _client == null,
       );
     }
-    if (name != null && id != null) {
-      unawaited(Future.microtask(() => _recall(id, name, generation)));
-    }
-    return AgentSessionsState(failed: _client == null);
+    unawaited(Future.microtask(() => _recall(id, name, generation)));
+    return const AgentSessionsState();
   }
 
   /// The list kept from the last launch.

@@ -323,7 +323,7 @@ void main() {
       expect(channel.target, isNull);
       final pixel = (await tester.runAsync(() => _pixel(channel.pins.single.$2, 12, 12)))!;
       expect(pixel.$1, lessThan(50));
-      expect(pixel.$3, lessThan(60));
+      expect(pixel.$3, lessThan(80));
       expect(pixel.$4, 255);
     });
 

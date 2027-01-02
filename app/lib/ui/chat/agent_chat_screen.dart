@@ -1566,7 +1566,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
                           padding: const EdgeInsets.only(bottom: 8),
                           child: ErrorBanner(
                             message: cliProblem?.hint(l10n) ?? view.error!,
-                            details: cliProblem == null ? view.errorDetails : view.error,
+                            details: cliProblem == null ? null : view.error,
                             onDismiss: controller.dismissError,
                             action: view.retryable
                                 ? (label: l10n.commonRetry, onPressed: () => unawaited(controller.retry()))

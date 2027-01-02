@@ -177,7 +177,7 @@ void main() {
     final engineBar = find.byType(AgentEngineBar);
     await tester.tap(find.descendant(of: engineBar, matching: find.text('Codex')));
     await _settle(tester);
-    expect(container.read(drawerEngineCategoryProvider), 'codex');
+    expect(container.read(drawerEngineCategoryProvider)[HostRef.local]?.backend, 'codex');
     expect(_tile('A first'), findsNothing);
     expect(find.byType(SelectionActionBar), findsNothing);
     expect(find.byType(DrawerSelectionHeader), findsNothing);

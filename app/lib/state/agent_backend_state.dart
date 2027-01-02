@@ -1989,18 +1989,11 @@ class AgentChatController extends Notifier<AgentChatView> {
     }
   }
 
-  /// Switches this conversation's model, waking a saved asleep session first
-  /// without mutating global new-chat defaults, and refreshes effort levels.
-  Future<void> setModel(String model) {
-    final key = state.conversationKey;
-    final channel = _channel;
-    if (key == null || channel == null || _modelChange != null || state.opening) return Future.value();
-    final generation = _generation;
-    late final Future<void> change;
-    change = _setConversationModel(channel, generation, key, model).whenComplete(() {
-      if (identical(_modelChange, change)) _modelChange = null;
-    });
-    return _modelChange = change;
+  // The transcript's value wins in the view, so a change shows at once.
+  Future<void> setModel(String model) async {
+    if (state.saved == null) return _control((key) => _switchModel(key, model));
+    _pendingModel = model;
+    _showChoices();
   }
 
   /// False when a newer pick or conversation has taken over.
@@ -2021,55 +2014,6 @@ class AgentChatController extends Notifier<AgentChatView> {
     state = _view(capabilities: caps);
     unawaited(ref.read(agentChatDefaultsProvider(_backend).notifier).learn(caps));
     return true;
-  }
-
-  Future<void> _setConversationModel(
-    AgentChannel channel,
-    int generation,
-    String key,
-    String model,
-  ) async {
-    bool current() =>
-        ref.mounted && generation == _generation && identical(_channel, channel) && state.conversationKey == key;
-
-    try {
-      final connected = await _reattach();
-      if (!current() || !connected) return;
-      for (var attempt = 0; attempt < 2; attempt++) {
-        if (!current()) return;
-        if (!state.started) {
-          final saved = state.saved;
-          if (saved == null || state.opening) return;
-          state = _view(opening: true, waking: true, loading: true);
-          final opened = await _open(saved, generation, wake: _Wake.always);
-          if (!current() || !opened || state.session?.key != key) return;
-        }
-        late final ({bool switched, bool hasEffort, String? effort, List<AgentOption> efforts}) result;
-        try {
-          result = await channel.setModelWithCapabilities(key, model);
-        } on DshRemoteException catch (error) {
-          if (attempt != 0 || !_notLive(error) || !current()) rethrow;
-          _ended();
-          continue;
-        }
-        if (!current() || state.session?.key != key) return;
-        if (!result.switched) return;
-        _transcript.model = model;
-        if (result.hasEffort) {
-          _transcript.effort = result.effort;
-          final nextCaps = state.capabilities.copyWith(model: model, effort: result.effort, efforts: result.efforts);
-          state = _view(capabilities: nextCaps);
-          unawaited(ref.read(agentChatDefaultsProvider(_backend).notifier).learn(nextCaps));
-        } else {
-          state = _view(capabilities: state.capabilities.copyWith(model: model));
-        }
-        return;
-      }
-    } catch (error) {
-      if (!current()) return;
-      if (_notLive(error)) _ended();
-      state = _view(error: _describe(error), errorDetails: _failureCode(error));
-    }
   }
 
   /// Stores a permission mode to apply when this asleep conversation wakes,
@@ -2118,14 +2062,18 @@ class AgentChatController extends Notifier<AgentChatView> {
     }
   }
 
-  /// A saved conversation exists even when the host has reaped its process.
-  /// Explicitly wake *that* conversation (no prompt, no new session) before
-  /// asking its own agent to change the thinking level.
-  Future<AgentEffortPick> setEffort(String? effort) {
+  Future<AgentEffortPick> setEffort(String? effort) async {
+    // ACP has no null reset. Keep the actual level on old and new hosts.
+    if (effort == null && _backend.startsWith('acp:')) return AgentEffortPick.unavailable;
+    if (state.saved != null) {
+      _pendingEffort = (effort,);
+      _showChoices();
+      return AgentEffortPick.applied;
+    }
     final key = state.conversationKey;
     final channel = _channel;
-    if (key == null || channel == null) return Future.value(AgentEffortPick.offline);
-    if (_effortChange != null || state.opening) return Future.value(AgentEffortPick.busy);
+    if (key == null || channel == null) return AgentEffortPick.offline;
+    if (state.opening) return AgentEffortPick.busy;
     final generation = _generation;
     late final Future<AgentEffortPick> change;
     change = _setConversationEffort(channel, generation, key, effort).whenComplete(() {
@@ -2145,25 +2093,28 @@ class AgentChatController extends Notifier<AgentChatView> {
 
     if (effort == null && state.backendId.startsWith('acp:')) return AgentEffortPick.unavailable;
     final pick = ++_effortPick;
+    final modelPick = _modelPick;
     try {
       final connected = await _reattach();
-      if (!current() || pick != _effortPick) return AgentEffortPick.superseded;
+      if (!current() || pick != _effortPick || modelPick != _modelPick) return AgentEffortPick.superseded;
       if (!connected) return AgentEffortPick.offline;
       for (var attempt = 0; attempt < 2; attempt++) {
-        if (!current() || pick != _effortPick) return AgentEffortPick.superseded;
+        if (!current() || pick != _effortPick || modelPick != _modelPick) return AgentEffortPick.superseded;
         if (!state.started) {
           final saved = state.saved;
           if (saved == null || state.opening) return AgentEffortPick.busy;
           state = _view(opening: true, waking: true, loading: true);
           final opened = await _open(saved, generation, wake: _Wake.always);
-          if (!current() || pick != _effortPick) return AgentEffortPick.superseded;
+          if (!current() || pick != _effortPick || modelPick != _modelPick) return AgentEffortPick.superseded;
           if (!opened || state.session?.key != key) {
             return state.connected ? AgentEffortPick.refused : AgentEffortPick.offline;
           }
         }
         if (state.running && state.backendId.startsWith('acp:')) return AgentEffortPick.busy;
         final caps = state.capabilities;
-        if (effort != null && !caps.efforts.any((choice) => choice.id == effort)) return AgentEffortPick.unavailable;
+        if (effort != null && caps.efforts.isNotEmpty && !caps.efforts.any((choice) => choice.id == effort)) {
+          return AgentEffortPick.unavailable;
+        }
         try {
           await channel.setEffort(key, effort);
         } on DshRemoteException catch (error) {
@@ -2173,7 +2124,9 @@ class AgentChatController extends Notifier<AgentChatView> {
           _ended();
           continue;
         }
-        if (!current() || state.session?.key != key || pick != _effortPick) return AgentEffortPick.superseded;
+        if (!current() || state.session?.key != key || pick != _effortPick || modelPick != _modelPick) {
+          return AgentEffortPick.superseded;
+        }
         _transcript.effort = effort;
         state = _view(capabilities: state.capabilities.copyWith(effort: effort));
         return AgentEffortPick.applied;

@@ -106,7 +106,7 @@ class _TextSheetState extends State<_TextSheet> {
                         builder: (context, focus) => TextField(
                           controller: _text,
                           focusNode: focus,
-                          autofocus: true,
+                          autofocus: UnfocusedEditingActions.autofocus(context, true),
                           minLines: 3,
                           maxLines: 8,
                           keyboardType: TextInputType.multiline,

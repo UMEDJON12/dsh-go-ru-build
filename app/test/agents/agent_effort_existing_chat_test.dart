@@ -267,6 +267,10 @@ class _HostSocket extends Fake implements WebSocket {
             },
           });
         }
+      case 'preview':
+        ok({'events': history});
+      case 'submit':
+        ok({'accepted': true});
       case 'detach':
         ok({});
       default:
@@ -395,7 +399,7 @@ void main() {
     expect(host.of('open'), isEmpty);
   });
 
-  testWidgets('suspended Antigravity: chooser wakes the same saved chat and really saves the selected level', (
+  testWidgets('suspended Antigravity: chooser stages the pick without waking and applies it on send', (
     tester,
   ) async {
     final host = _HostSocket(backend: 'acp:agy');
@@ -406,22 +410,21 @@ void main() {
     await _show(tester);
     expect(find.text(appL10n.commonDefault), findsNothing);
     await _pick(tester, 'Низкий');
-    expect(host.of('open'), hasLength(1));
-    expect(host.of('effort').single['effort'], 'low');
-    expect(host.recordedEffort, 'low');
+    expect(host.of('open'), isEmpty, reason: '#3852: picking effort on an asleep chat must not wake it early');
+    expect(c.read(agentChatProvider).asleep, isTrue);
     expect(c.read(agentChatProvider).sessionId, 'saved');
     expect(c.read(agentChatProvider).effort, 'low');
     expect(nodes(tester).any((n) => n.label.contains('Низкий')), isTrue);
     expect(find.text(appL10n.viewModelSelect), findsNothing);
     await _defaultStill(host, 'high');
-    // Reopen that session: its decision belongs to it, not to the new tab.
-    await c.read(agentChatProvider.notifier).newChat();
-    await c
-        .read(agentChatProvider.notifier)
-        .resume(AgentSessionSummary(id: 'saved', cwd: '/workspace', title: 'Старый тестовый чат'));
+    // Waking via send applies the staged level before submit without touching defaults.
+    expect(await c.read(agentChatProvider.notifier).send('Привет'), isTrue);
     await tester.pumpAndSettle();
-    expect(c.read(agentChatProvider).effort, 'low');
     expect(host.of('open'), hasLength(1));
+    expect(host.of('effort').single['effort'], 'low');
+    expect(host.recordedEffort, 'low');
+    expect(c.read(agentChatProvider).effort, 'low');
+    await _defaultStill(host, 'high');
   });
 
   testWidgets('the same saved-chat level UI also works with the actual 2.1 Hive feed protocol', (tester) async {
@@ -431,6 +434,10 @@ void main() {
     expect(host.of('open'), isEmpty);
     await _show(tester);
     await _pick(tester, 'Низкий');
+    expect(host.of('open'), isEmpty);
+    expect(c.read(agentChatProvider).effort, 'low');
+    expect(await c.read(agentChatProvider.notifier).send('Привет'), isTrue);
+    await tester.pumpAndSettle();
     expect(host.of('link'), hasLength(1));
     expect(host.of('open').single['feed'], isTrue);
     expect(host.of('effort').single['key'], host.key);
@@ -477,7 +484,9 @@ void main() {
     final c = await _mount(tester, host);
     await _show(tester);
     await _pick(tester, 'Низкий');
-    expect(find.text(appL10n.agentEffortUnavailable), findsOneWidget);
+    expect(host.of('open'), isEmpty);
+    expect(await c.read(agentChatProvider.notifier).send('Привет'), isTrue);
+    await tester.pumpAndSettle();
     expect(host.of('open'), hasLength(1));
     expect(host.of('effort'), isEmpty);
     expect(c.read(agentChatProvider).effort, 'medium');
@@ -538,7 +547,7 @@ void main() {
     expect(host.of('open'), isEmpty);
   });
 
-  testWidgets('asleep Antigravity: picking a model wakes that chat without changing new-chat defaults', (
+  testWidgets('asleep Antigravity: picking a model stages it off new-chat defaults and applies on send', (
     tester,
   ) async {
     final host = _HostSocket(backend: 'acp:agy')..allowModelSwitch = true;
@@ -547,12 +556,14 @@ void main() {
     await _show(tester);
     activate(nodes(tester).singleWhere((n) => n.label.contains('Вторая тестовая модель')));
     await tester.pumpAndSettle();
+    expect(host.of('open'), isEmpty);
+    expect(c.read(agentChatProvider).model, 'fixture-alternative');
+    expect(await c.read(agentChatProvider.notifier).send('Привет'), isTrue);
+    await tester.pumpAndSettle();
     expect(host.of('open'), hasLength(1));
     expect(host.of('model').single['key'], host.key);
     expect(host.of('model').single['model'], 'fixture-alternative');
     expect(c.read(agentChatProvider).model, 'fixture-alternative');
-    expect(find.text(appL10n.commonSaveFailedRetry), findsNothing);
-    expect(find.text(appL10n.agentEffortModelUnsupported), findsOneWidget);
     expect((await readAgentChatDefaults(host.hostRef, host.backend)).model, _model);
     expect((await readAgentChatDefaults(host.hostRef, host.backend)).efforts.map((e) => e.id), _levels);
   });

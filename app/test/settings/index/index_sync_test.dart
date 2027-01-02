@@ -223,7 +223,12 @@ List<Override> _running() => [
 
 class _AndroidUpdate extends AppUpdateController {
   @override
-  AppUpdateState build() => const AppUpdateState(loaded: true, current: AppVersion(1, 0, 0), flavor: ApkFlavor.arm64);
+  AppUpdateState build() => AppUpdateState(
+    loaded: true,
+    current: const AppVersion(1, 0, 0),
+    flavor: ApkFlavor.arm64,
+    hasSource: ref.watch(updateSourcesProvider).metadataEndpoints().isNotEmpty,
+  );
 }
 
 void main() {

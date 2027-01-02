@@ -530,12 +530,19 @@ class _Title extends ConsumerWidget {
   Future<void> _rename(BuildContext context, WidgetRef ref, UnifiedChatKey key, String current) async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final liveKey = view.capabilities.rename ? view.session?.key : null;
     final next = (await showTextPrompt(context, title: l10n.commonRename, initial: current, maxLength: 80))?.trim();
     if (!context.mounted ||
         next == null ||
         next.isEmpty ||
         next == current ||
         ref.read(activeHostProvider) != key.host) {
+      return;
+    }
+    if (liveKey != null) {
+      final now = ref.read(agentChatProvider);
+      if (now.session?.key != liveKey) return;
+      await ref.read(agentChatProvider.notifier).renameSession(next);
       return;
     }
     try {
@@ -562,7 +569,8 @@ class _Title extends ConsumerWidget {
         : view.running
         ? l10n.hubSessionTurnsRunning(turns.length)
         : l10n.hubSessionTurns(turns.length);
-    final rename = key == null ? null : () => unawaited(_rename(context, ref, key, title));
+    final canRename = (view.capabilities.rename && view.session != null) || (key != null && AppLocale.isRussian);
+    final rename = canRename && key != null ? () => unawaited(_rename(context, ref, key, title)) : null;
     return Semantics(
       button: rename != null,
       hint: rename == null ? null : l10n.commonRename,
