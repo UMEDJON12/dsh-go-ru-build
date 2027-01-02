@@ -287,7 +287,7 @@ final liveActivityProvider = Provider<LiveActivity?>((ref) {
   if (primary?.kind == LiveKind.done || primary?.kind == LiveKind.failed) return primary;
   final live = ref.watch(agentLiveProvider);
   final sessions = live.isReloading ? const <AgentLiveSession>[] : live.value ?? const <AgentLiveSession>[];
-  if (sessions.isEmpty && (signals.runs.length <= 1 || (primary != null && primary.badgeCount > 0))) return primary;
+  if (sessions.isEmpty && (signals.runs.length <= 1 || (primary?.badgeCount ?? 0) > 0)) return primary;
   return taskOverview(
     primary: primary,
     runs: signals.runs,
