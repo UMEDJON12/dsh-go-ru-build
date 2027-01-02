@@ -205,8 +205,8 @@ class _LiveSliderState extends State<_LiveSlider> {
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           MergeSemantics(
             child: Semantics(

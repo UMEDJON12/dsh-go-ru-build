@@ -21,6 +21,7 @@ import 'package:dsh_client/dsh_client.dart' show AgentOption;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../desktop/platform.dart';
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../state/agent_backend_state.dart';

@@ -1,0 +1,27 @@
+{
+  "activityApprovalAnswered": "已答复",
+  "activityApprovalUnanswered": "无人确认",
+  "activityStepNeedsPermission": "需要授权",
+  "activityUsageContextSemantics": "上下文已用 {percent}，查看用量",
+  "@activityUsageContextSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerInspectZoom": "放大微距",
+  "stateSizeExtraLarge": "特大",
+  "viewChartMax": "最大",
+  "viewChartMin": "最小",
+  "viewChartQ1": "下四分位",
+  "viewChartQ3": "上四分位",
+  "viewChartSampleCount": "共 {count} 个数",
+  "@viewChartSampleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

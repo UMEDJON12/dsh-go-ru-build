@@ -16,6 +16,7 @@ import '../../root/root_terminal_backend.dart' show rootTerminalOwner;
 import '../../state/android_features.dart';
 import '../../state/terminal_state.dart';
 import '../chat/widgets/message_menu.dart' show showSelectTextSheet;
+import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
 import '../common/confirm_dialog.dart';
 import '../common/empty_view.dart';

@@ -1,0 +1,13 @@
+{
+  "activityApprovalAnswered": "回答済み",
+  "activityApprovalUnanswered": "未確認",
+  "activityStepNeedsPermission": "承認が必要",
+  "activityUsageContextSemantics": "コンテキスト使用率 {percent}、使用量を見る",
+  "stargazerInspectZoom": "マクロ拡大",
+  "stateSizeExtraLarge": "特大",
+  "viewChartMax": "最大",
+  "viewChartMin": "最小",
+  "viewChartQ1": "第1四分位",
+  "viewChartQ3": "第3四分位",
+  "viewChartSampleCount": "全{count}件"
+}

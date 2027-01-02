@@ -355,8 +355,8 @@ void main() {
         ],
       );
       addTearDown(app.dispose);
-      app.listen(agentSessionsProvider(null), (_, _) {});
-      await app.read(agentSessionsProvider(null).notifier).refresh();
+      app.listen(agentSessionsProvider((backend: null, cwd: null)), (_, _) {});
+      await app.read(agentSessionsProvider((backend: null, cwd: null)).notifier).refresh();
       expect(app.read(agentHistoryFoldersProvider).counts, {'/alice': 1});
       app.read(agentHistoryFoldersProvider.notifier).select('/alice');
       hosts.edit(_EditableHost.ssh.copyWith(name: 'Renamed'));
@@ -364,19 +364,19 @@ void main() {
       hosts.edit(_EditableHost.ssh.copyWith(user: 'bob'));
       expect(app.read(agentChatCwdProvider), isNull);
       expect(app.read(agentHistoryFoldersProvider).counts, isEmpty);
-      expect(app.read(agentSessionsProvider(null)).sessions, isEmpty);
+      expect(app.read(agentSessionsProvider((backend: null, cwd: null))).sessions, isEmpty);
       carrier.sessions
         ..clear()
         ..add({'id': 'new', 'title': 'Only Bob', 'cwd': '/bob'});
-      app.read(agentSessionsProvider(null).notifier).refreshIfStale();
+      app.read(agentSessionsProvider((backend: null, cwd: null)).notifier).refreshIfStale();
       expect(carrier.lists, 2);
-      await app.read(agentSessionsProvider(null).notifier).refresh();
+      await app.read(agentSessionsProvider((backend: null, cwd: null)).notifier).refresh();
       expect(app.read(agentHistoryFoldersProvider).counts, {'/bob': 1});
       final delayed = carrier.listGate = Completer<void>();
-      final pending = app.read(agentSessionsProvider(null).notifier).refresh();
+      final pending = app.read(agentSessionsProvider((backend: null, cwd: null)).notifier).refresh();
       hosts.edit(_EditableHost.ssh);
-      expect(app.read(agentSessionsProvider(null)).sessions.single.title, 'Only Alice');
-      app.read(agentSessionsProvider(null).notifier).refreshIfStale();
+      expect(app.read(agentSessionsProvider((backend: null, cwd: null))).sessions.single.title, 'Only Alice');
+      app.read(agentSessionsProvider((backend: null, cwd: null)).notifier).refreshIfStale();
       delayed.complete();
       await pending;
       expect(carrier.lists, 3);
@@ -413,7 +413,7 @@ void main() {
     testWidgets('only confirmation archives and removes the row from all lists on this host', (tester) async {
       final carrier = await drawer(tester, 'archive-success');
       final app = ProviderScope.containerOf(tester.element(find.byType(AgentSessionDrawerList)));
-      final folder = agentSessionsProvider('/work');
+      final folder = agentSessionsProvider((backend: null, cwd: '/work'));
       final sub = app.listen(folder, (_, _) {});
       await app.read(folder.notifier).refresh();
       await chooseArchive(tester);
@@ -601,7 +601,7 @@ void main() {
       replacement = HostConnection(client: client, isLocal: false, kind: HostKind.computer, hostId: host);
       app.invalidate(agentBackendsConnectionProvider);
       await tester.pumpAndSettle();
-      await app.read(agentSessionsProvider(null).notifier).refresh();
+      await app.read(agentSessionsProvider((backend: null, cwd: null)).notifier).refresh();
       await tester.pumpAndSettle();
       expect(find.text('New host title'), findsOneWidget);
       original.archiveGate!.complete();
@@ -610,8 +610,8 @@ void main() {
       expect(next.archives, isEmpty);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('agent_sessions_v1.computer.$host.codex'), contains('New host title'));
-      app.invalidate(agentSessionsProvider(null));
-      expect(app.read(agentSessionsProvider(null)).sessions.single.title, 'New host title');
+      app.invalidate(agentSessionsProvider((backend: null, cwd: null)));
+      expect(app.read(agentSessionsProvider((backend: null, cwd: null))).sessions.single.title, 'New host title');
     });
 
     testWidgets('#4077 only a confirmed saved Claude row issues a deletion on its own host', (tester) async {
@@ -671,10 +671,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(carrier.archives, isEmpty);
       expect(find.text('Earlier'), findsNothing);
-      await app.read(agentSessionsProvider(null).notifier).refresh();
+      await app.read(agentSessionsProvider((backend: null, cwd: null)).notifier).refresh();
       await tester.pumpAndSettle();
       expect(app.read(agentSessionRowsProvider(null)).map((row) => row.session.id), isNot(contains('past')));
-      expect(app.read(agentSessionsProvider(null)).sessions.map((s) => s.id), contains('past'));
+      expect(app.read(agentSessionsProvider((backend: null, cwd: null))).sessions.map((s) => s.id), contains('past'));
       await tester.pumpWidget(const SizedBox.shrink());
       await drawer(tester, 'other-hidden', supported: false);
       expect(find.text('Earlier'), findsOneWidget);
@@ -875,7 +875,7 @@ void main() {
       final rows = agentSessionRowsProvider(null);
       var changes = 0;
       c.listen(rows, (_, _) => changes++);
-      await c.read(agentSessionsProvider(null).notifier).refresh();
+      await c.read(agentSessionsProvider((backend: null, cwd: null)).notifier).refresh();
       await c.pump();
       expect(c.read(rows), hasLength(300));
       changes = 0;

@@ -2640,7 +2640,6 @@ class _HistoryHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              ),
             ),
     );
   }

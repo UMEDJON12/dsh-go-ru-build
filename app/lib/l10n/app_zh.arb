@@ -17309,6 +17309,31 @@
   "ru210CompanionModelsUnavailable": "无法加载模型。请检查服务地址与 API 密钥后重试。",
   "ru210CompanionTestFailed": "无法验证连接。请检查服务地址与模型名称后重试。",
   "ru210ComputerDshStartFailed": "无法在电脑上启动 DSH。请检查电脑上的 DSH 后重试。",
+  "activityApprovalAnswered": "已答复",
+  "activityApprovalUnanswered": "无人确认",
+  "activityStepNeedsPermission": "需要授权",
+  "activityUsageContextSemantics": "上下文已用 {percent}，查看用量",
+  "@activityUsageContextSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerInspectZoom": "放大微距",
+  "stateSizeExtraLarge": "特大",
+  "viewChartMax": "最大",
+  "viewChartMin": "最小",
+  "viewChartQ1": "下四分位",
+  "viewChartQ3": "上四分位",
+  "viewChartSampleCount": "共 {count} 个数",
+  "@viewChartSampleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shellUsagePrivacyAndroidNoReports": "此版本的 DSH Go RU 不发送匿名使用统计或每日活跃报告。识别文字和扫描二维码时，Google ML Kit 可能会独立向 Google 发送自身的统计数据。",
   "phoneRuntimeUpgradeBase": "现有 Linux 环境可能不兼容新引擎，更新已暂停。先备份，再联系维护者；不要重置或卸载。",
   "phoneRuntimeUpgradeManifest": "更新校验失败，已暂停，原环境完好。重新下载官方安装包再试，不要重置。",

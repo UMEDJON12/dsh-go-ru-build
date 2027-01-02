@@ -34,6 +34,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../workspace/text_prompt.dart';
+
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../plugins/native/native_model.dart';
@@ -955,7 +957,7 @@ class _ForkSessionState extends ConsumerState<_ForkSession> {
       AgentSessionsController.markCatalogStale(host, view.backendId);
       if (!current()) return;
       for (final cwd in {null, view.session!.cwd}) {
-        final list = agentSessionsProvider(cwd);
+        final list = agentSessionsProvider((backend: view.backendId, cwd: cwd));
         if (ref.exists(list)) {
           ref.invalidate(list);
           unawaited(ref.read(list.notifier).refresh());

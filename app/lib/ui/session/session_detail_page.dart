@@ -1055,6 +1055,7 @@ class AgentTrajectoryTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tools = toolsById(items);
+    final replies = StepReplies(items);
     // AgentTranscript starts each turn immediately after its opening prompt.
     final prompts = {for (final item in items.whereType<UserChatItem>()) item.seq + 1: withoutAppNotes(item.text)};
     return ListView.builder(
@@ -1077,6 +1078,7 @@ class AgentTrajectoryTab extends StatelessWidget {
             trace: trace,
             prompt: prompts[trace.startSeq],
             tools: tools,
+            replies: replies,
             skew: Duration.zero,
             initiallyExpanded: trace.running,
           ),

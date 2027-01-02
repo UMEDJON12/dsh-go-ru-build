@@ -1410,7 +1410,7 @@ class _SendButton extends StatelessWidget {
         ),
         child: Semantics(
           label: label,
-          value: busy ? l10n.chatSending : null,
+          value: busy ? context.l10n.chatSending : null,
           excludeSemantics: true,
           child: busy
               ? SizedBox.square(

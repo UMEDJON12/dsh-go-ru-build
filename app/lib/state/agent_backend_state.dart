@@ -1273,7 +1273,7 @@ class AgentChatController extends Notifier<AgentChatView> {
       final selected = model ?? state.model;
       final levels = state.capabilities.models.where((row) => row.id == selected).firstOrNull?.efforts;
       if (levels != null && effort.$1 != null && !levels.any((e) => e.id == effort.$1)) return;
-      await _switchEffort(key, effort.$1);
+      await setEffort(effort.$1);
     }
   }
 
@@ -1323,10 +1323,12 @@ class AgentChatController extends Notifier<AgentChatView> {
     await Future.wait([
       () async {
         final effortPick = _effortPick;
+        final key = state.session?.key;
+        if (key == null) return;
         if (differs(caps.models, caps.model, defaults.model)) {
           // A rejected selection must not send the first prompt to a different model.
-          await _switchModel(attachment.session.key, defaults.model!);
-          if (!ref.mounted || generation != _generation || state.session?.key != attachment.session.key) {
+          await _switchModel(key, defaults.model!);
+          if (!ref.mounted || owner != _generation || state.session?.key != key) {
             throw const _Superseded();
           }
         }
@@ -1977,7 +1979,7 @@ class AgentChatController extends Notifier<AgentChatView> {
 
   Future<void> dismissQuestion(UserQuestionRequest request) => cancelQuestion(request);
 
-  void _cancelPendingElicitations({String? key, AgentBackendsApi? channel}) {
+  void _cancelPendingElicitations({String? key, AgentChannel? channel}) {
     final activeKey = key ?? state.session?.key;
     final activeChannel = channel ?? _channel;
     if (activeKey == null || activeChannel == null) return;
@@ -2180,7 +2182,7 @@ class AgentChatController extends Notifier<AgentChatView> {
       if (!current()) return AgentEffortPick.superseded;
       if (_notLive(error)) _ended();
       state = _view(error: _describe(error), errorDetails: _failureCode(error));
-      final problem = _problemOf(error);
+      final problem = _problemOf(_backend, error);
       if (problem == _Problem.offline) return AgentEffortPick.offline;
     }
     return AgentEffortPick.refused;

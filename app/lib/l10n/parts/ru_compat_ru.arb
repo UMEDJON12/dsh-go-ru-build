@@ -1,0 +1,13 @@
+{
+  "activityApprovalAnswered": "Отвечено",
+  "activityApprovalUnanswered": "Без подтверждения",
+  "activityStepNeedsPermission": "Нужно разрешение",
+  "activityUsageContextSemantics": "Контекст заполнен на {percent}, открыть статистику",
+  "stargazerInspectZoom": "Макро",
+  "stateSizeExtraLarge": "Очень крупный",
+  "viewChartMax": "Макс.",
+  "viewChartMin": "Мин.",
+  "viewChartQ1": "Q1",
+  "viewChartQ3": "Q3",
+  "viewChartSampleCount": "{count, plural, one{{count} значение} few{{count} значения} many{{count} значений} other{{count} значения}}"
+}

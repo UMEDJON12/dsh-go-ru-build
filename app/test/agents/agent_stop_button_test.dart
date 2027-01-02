@@ -1136,8 +1136,8 @@ void main() {
       await pumpFrames(tester);
       await tester.ensureVisible(fork);
       await pumpFrames(tester);
-      final history = agentSessionsProvider(null);
-      final workspace = agentSessionsProvider('/work');
+      final history = agentSessionsProvider((backend: null, cwd: null));
+      final workspace = agentSessionsProvider((backend: null, cwd: '/work'));
       container.listen(history, (_, _) {});
       container.listen(workspace, (_, _) {});
       host.requests.clear();

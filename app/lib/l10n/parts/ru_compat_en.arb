@@ -1,0 +1,13 @@
+{
+  "activityApprovalAnswered": "Answered",
+  "activityApprovalUnanswered": "No approval received",
+  "activityStepNeedsPermission": "Needs permission",
+  "activityUsageContextSemantics": "Context {percent} used, view usage",
+  "stargazerInspectZoom": "Macro",
+  "stateSizeExtraLarge": "Extra large",
+  "viewChartMax": "Max",
+  "viewChartMin": "Min",
+  "viewChartQ1": "Q1",
+  "viewChartQ3": "Q3",
+  "viewChartSampleCount": "{count, plural, =1{1 value} other{{count} values}}"
+}

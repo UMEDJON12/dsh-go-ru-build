@@ -94,7 +94,7 @@ class AboutPage extends ConsumerWidget {
             title: AppInfo.name,
             children: [
               SettingsTile(title: l10n.hubAboutRussianFork),
-              _authorLink(
+              _link(
                 context,
                 ref,
                 'about-original-project',

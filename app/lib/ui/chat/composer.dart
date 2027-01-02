@@ -19,6 +19,7 @@ import '../../desktop/platform.dart';
 import '../../desktop/ui/desktop_paste.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
+import '../common/active_transition.dart';
 import '../common/app_messenger.dart' show NoticeClearance;
 import '../common/expand_reveal.dart';
 import '../common/fluid_bits.dart';
@@ -876,14 +877,6 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
                 duration: AppMotion.of(context, AppMotion.quick),
                 switchInCurve: AppMotion.std,
                 switchOutCurve: AppMotion.std,
-                // A shortcut leaving for dictation (or a different host) is no longer actionable.
-                layoutBuilder: (current, previous) => Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    for (final old in previous) IgnorePointer(child: old),
-                    ?current,
-                  ],
-                ),
                 transitionBuilder: (child, anim) => FadeTransition(
                   opacity: anim,
                   child: ScaleTransition(scale: Tween(begin: 0.9, end: 1.0).animate(anim), child: child),

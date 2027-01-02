@@ -1016,6 +1016,7 @@ class DrawerSessionList extends ConsumerWidget {
           messenger?.showSnackBar(SnackBar(content: Text(appL10n.shellRenameFailed)));
         }
       case 'delete':
+        if (deletionOwner == null) return;
         await deleteSessionsFlow(context, ref, [s.sessionId], owner: deletionOwner);
       case 'archive':
         unawaited(

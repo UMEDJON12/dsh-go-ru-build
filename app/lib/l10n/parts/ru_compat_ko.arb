@@ -1,0 +1,13 @@
+{
+  "activityApprovalAnswered": "답변 완료",
+  "activityApprovalUnanswered": "응답 없음",
+  "activityStepNeedsPermission": "승인 필요",
+  "activityUsageContextSemantics": "컨텍스트 {percent} 사용됨, 사용량 보기",
+  "stargazerInspectZoom": "확대 보기",
+  "stateSizeExtraLarge": "아주 크게",
+  "viewChartMax": "최대",
+  "viewChartMin": "최소",
+  "viewChartQ1": "1사분위",
+  "viewChartQ3": "3사분위",
+  "viewChartSampleCount": "총 {count}개"
+}
