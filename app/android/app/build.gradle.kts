@@ -1,5 +1,6 @@
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -36,6 +37,12 @@ val hasWholeReleaseKey = listOf("storeFile", "keyAlias").all { !keyProps.getProp
 // Both install next to the released app with the same signing key.
 val sideBuild = providers.environmentVariable("DSH_SIDE_BUILD").orNull == "1"
 val runBuild = providers.environmentVariable("DSH_RUN_BUILD").orNull == "1"
+// Flutter passes each --dart-define as a separate base64 entry. Derive the
+// source sets and the runtime channel's answer from one decision.
+val dartDefines = providers.gradleProperty("dart-defines").orNull.orEmpty().split(',')
+fun dartFlag(name: String) = Base64.getEncoder().encodeToString("$name=true".toByteArray()) in dartDefines
+val remoteChat = dartFlag("DSH_REMOTE_CHAT")
+val remoteOnly = remoteChat || providers.environmentVariable("DSH_REMOTE_ONLY").orNull == "1" || dartFlag("DSH_REMOTE_ONLY")
 val russianBuild = !sideBuild && !runBuild // The default variant of this independent fork.
 check(listOf(sideBuild, runBuild, russianBuild).count { it } <= 1) {
     "Only one of DSH_SIDE_BUILD, DSH_RUN_BUILD, and DSH_RU_BUILD can be 1"
@@ -45,7 +52,7 @@ val variantSuffix = when {
     runBuild -> ".run"
     sideBuild -> ".test"
     else -> ""
-}
+} + if (remoteChat) ".chat" else ""
 // Static shortcuts name their target package literally; side/run
 // resources get a copy naming their own, and run builds also get a distinct
 // warm amber adaptive-icon background (registered further down).
@@ -134,10 +141,15 @@ android {
     }
 
     defaultConfig {
+        // The device suite uses the platform test libraries declared above.
+        testInstrumentationRunner = "android.test.InstrumentationTestRunner"
+        buildConfigField("boolean", "DSH_REMOTE_ONLY", remoteOnly.toString())
+        buildConfigField("boolean", "DSH_REMOTE_CHAT", remoteChat.toString())
         // Keep the Kotlin namespace for source/binary compatibility, not the install identity.
         applicationId = "com.umedjon.dshgo.ru"
         if (variantSuffix.isNotEmpty()) applicationIdSuffix = variantSuffix
         manifestPlaceholders["appLabel"] = when {
+            remoteChat -> "DSH Go Chat"
             russianBuild -> "DSH Go RU"
             runBuild -> "DSH Go RU Preview"
             sideBuild -> "DSH Go RU Dev"
@@ -165,17 +177,31 @@ android {
     }
 
     sourceSets {
-        getByName("main") {
-            jniLibs.srcDir(File(tawcrootOut, "jniLibs"))
-            jniLibs.srcDir(File(rootPtyOut, "jniLibs"))
+        // Keep the ABI manifest (including the optional x64 renderer) independent.
+        // Debug/profile otherwise only repeat main's INTERNET permission.
+        if (remoteChat) {
+            matching { it.name in setOf("debug", "profile", "release") }.configureEach {
+                manifest.srcFile("src/remoteChat/AndroidManifest.xml")
+            }
         }
-        getByName("arm64") {
-            assets.srcDir(File(runtimeOut, "arm64-v8a/assets"))
-            jniLibs.srcDir(File(runtimeOut, "arm64-v8a/jniLibs"))
+        // Some x86_64 Vulkan drivers corrupt embedded WebGL surfaces. Leave
+        // the engine default untouched on normal x64 builds and on arm64.
+        if (dartFlag("DSH_X64_SKIA")) {
+            getByName("x64").manifest.srcFile("src/x64/AndroidManifest.skia.xml")
         }
-        getByName("x64") {
-            assets.srcDir(File(runtimeOut, "x86_64/assets"))
-            jniLibs.srcDir(File(runtimeOut, "x86_64/jniLibs"))
+        if (!remoteOnly) {
+            getByName("main") {
+                jniLibs.srcDir(File(tawcrootOut, "jniLibs"))
+                jniLibs.srcDir(File(rootPtyOut, "jniLibs"))
+            }
+            getByName("arm64") {
+                assets.srcDir(File(runtimeOut, "arm64-v8a/assets"))
+                jniLibs.srcDir(File(runtimeOut, "arm64-v8a/jniLibs"))
+            }
+            getByName("x64") {
+                assets.srcDir(File(runtimeOut, "x86_64/assets"))
+                jniLibs.srcDir(File(runtimeOut, "x86_64/jniLibs"))
+            }
         }
     }
 

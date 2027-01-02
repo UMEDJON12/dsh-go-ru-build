@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/l10n.dart';
 import 'agent_backend_state.dart';
 import 'connection_state.dart' show HostConnection;
+import 'drawer_view_state.dart' show normalizeWorkspacePath;
 import 'hosts_state.dart';
 import 'notify_state.dart' show appForegroundProvider;
 import 'read_list_epoch.dart';
@@ -63,6 +64,13 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
   String? get cwd => scope.cwd;
 
   static const _prefix = 'agent_sessions_v1';
+
+  /// A new branch can appear in the all-folders history and in a workspace.
+  static void markCatalogStale(HostRef host, String backend) {
+    final hostTag = '.${host.kind.name}.${host.id}.';
+    final suffix = '.$backend\n';
+    _askedAt.removeWhere((id, _) => id.contains(hostTag) && id.contains(suffix));
+  }
 
   /// Rows kept of one list, and folders' lists kept of one agent.
   static const _keptRows = 100;
@@ -249,7 +257,23 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
         at == null ||
         DateTime.now().difference(at) > _fresh) {
       unawaited(refresh());
+    } else if (cwd == null &&
+        state.sessions.isNotEmpty &&
+        _backend == ref.read(activeAgentBackendProvider) &&
+        ref.read(agentHistoryFoldersProvider).counts.isEmpty) {
+      _offerFolders(state.sessions);
     }
+  }
+
+  void _offerFolders(List<AgentSessionSummary> sessions) {
+    final paths = <String, String>{}, counts = <String, int>{};
+    for (final row in sessions) {
+      final key = normalizeWorkspacePath(row.cwd);
+      if (key == null) continue;
+      final path = paths.putIfAbsent(key, () => row.cwd);
+      counts[path] = (counts[path] ?? 0) + 1;
+    }
+    ref.read(agentHistoryFoldersProvider.notifier).update(counts);
   }
 
   /// Warms the cache in the background for a local host without permanently
@@ -317,6 +341,9 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
         _askedAt[id] = DateTime.now();
         if (!unchanged) unawaited(_keep(name, sessions));
       }
+      if (cwd == null && backend == ref.read(activeAgentBackendProvider)) {
+        _offerFolders(sessions);
+      }
       if (!unchanged) {
         state = AgentSessionsState(sessions: sessions, loaded: true);
       } else if (state.refreshing) {
@@ -331,6 +358,44 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
         loaded: state.loaded,
         failed: true,
       );
+    }
+  }
+
+  /// Prune every cached view on this host only after the backend confirms.
+  Future<void> remove(AgentSessionSummary session, {required bool delete}) async {
+    final owner = ref;
+    final client = _client;
+    if (client == null) throw const DshTransportException('not connected');
+    final name = _prefName;
+    final channel = client.openAgentChannel();
+    try {
+      final sessionCwd = session.cwd.isEmpty ? null : session.cwd;
+      if (delete) {
+        await channel.deleteSession(_backend, session.id, cwd: sessionCwd);
+      } else {
+        await channel.archiveSession(_backend, session.id, cwd: sessionCwd);
+      }
+    } finally {
+      unawaited(channel.dispose());
+    }
+    if (name == null) return;
+    for (final key in _memory.keys.where((key) => key.startsWith('$name\n')).toList()) {
+      _askedAt.remove(key);
+      if (owner.mounted) _memory[key] = _memory[key]!.where((row) => row.id != session.id).toList();
+    }
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!owner.mounted) return;
+      final stored = prefs.getString(name);
+      if (stored != null) {
+        final lists = jsonDecode(stored) as Map;
+        for (final list in lists.values) {
+          (list['rows'] as List).removeWhere((row) => row['id'] == session.id);
+        }
+        await prefs.setString(name, jsonEncode(lists));
+      }
+    } catch (_) {
+      // Loss of a local cache does not undo the host's change.
     }
   }
 

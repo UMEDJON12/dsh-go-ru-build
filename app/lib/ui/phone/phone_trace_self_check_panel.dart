@@ -7,6 +7,7 @@ import '../../phone/trace/phone_trace_channel.dart';
 import '../../phone/trace/phone_trace_self_check.dart';
 import '../../phone/trace/phone_trace_self_check_commands.dart';
 import '../common/list_page_row.dart';
+import '../theme/theme.dart';
 import 'phone_widgets.dart';
 
 /// The local three-read diagnostic is separate from the background self-check report.
@@ -168,26 +169,33 @@ class _PhoneTraceSelfCheckPanelState extends State<PhoneTraceSelfCheckPanel> {
         : snapshot == null && _reason == null
         ? 'not_run'
         : 'unknown';
+    final text = Theme.of(context).textTheme;
+    final quiet = text.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
+    final figures = AppType.tabular(text.bodySmall!.copyWith(color: DshColors.of(context).textTertiary, height: 1.6));
     return PhoneOptionsFold(
       key: const ValueKey('trace-self-check'),
       title: '${l10n.phoneControlReadScreen} ×3',
       children: [
+        const SizedBox(height: 12),
         ListPageCard(
           children: [
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(l10n.phoneTraceSelfCheckScope),
-                  Text(l10n.phoneSelfCheckPartial),
-                  Text(l10n.phoneTraceSelfCheckTiming),
-                  const SizedBox(height: 8),
-                  Text(l10n.phoneSelfCheckStepState(state), key: const ValueKey('trace-self-check-state')),
-                  if (_reason != null) Text(l10n.phoneSelfCheckReason(_reason!)),
+                  Text(
+                    l10n.phoneSelfCheckStepState(state),
+                    key: const ValueKey('trace-self-check-state'),
+                    style: text.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(_reason == null ? l10n.phoneTraceSelfCheckScope : l10n.phoneSelfCheckReason(_reason!), style: quiet),
                   if (snapshot != null) ...[
+                    const SizedBox(height: 10),
                     Text(
                       '${snapshot.completedReads}/3',
+                      style: figures,
                       semanticsLabel: phoneCopy(
                         context.l10n,
                         '已完成 ${snapshot.completedReads} 次，共 3 次',
@@ -198,11 +206,13 @@ class _PhoneTraceSelfCheckPanelState extends State<PhoneTraceSelfCheckPanel> {
                     for (final read in snapshot.reads)
                       Text(
                         't${const ['₁', '₂', '₃'][read.index]} = ${ms(read.durationMs)} · ${result(read.outcome == null ? null : read.outcome == 'success')}',
+                        style: figures,
                         semanticsLabel:
                             '${phoneCopy(context.l10n, '读取 ${read.index + 1}：${ms(read.durationMs)}', 'Read ${read.index + 1}: ${ms(read.durationMs)}', 'Чтение ${read.index + 1}: ${ms(read.durationMs)}')}. ${result(read.outcome == null ? null : read.outcome == 'success')}',
                       ),
                     Text(
                       'T = ${ms(snapshot.elapsedMs)}; Σ = ${ms(snapshot.sumMs)}; R = ${ms(snapshot.remainderMs)}',
+                      style: figures,
                       semanticsLabel: phoneCopy(
                         context.l10n,
                         '总时间：${ms(snapshot.elapsedMs)}，读取合计：${ms(snapshot.sumMs)}，剩余：${ms(snapshot.remainderMs)}',
@@ -212,16 +222,19 @@ class _PhoneTraceSelfCheckPanelState extends State<PhoneTraceSelfCheckPanel> {
                     ),
                     Text(
                       'Σ + R = T: ${result(snapshot.timingConsistent)}',
+                      style: figures,
                       semanticsLabel:
                           '${phoneCopy(context.l10n, '时间总和检查', 'Timing sum check', 'Проверка суммы времени')}: ${result(snapshot.timingConsistent)}',
                     ),
                     Text(
                       't₁, t₂, t₃ > 0: ${result(snapshot.allPositive)}',
+                      style: figures,
                       semanticsLabel:
                           '${phoneCopy(context.l10n, '读取时间非零检查', 'Non-zero durations check', 'Проверка ненулевых интервалов')}: ${result(snapshot.allPositive)}',
                     ),
+                    Text(l10n.phoneTraceSelfCheckTiming, style: figures),
                   ],
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
                     children: [

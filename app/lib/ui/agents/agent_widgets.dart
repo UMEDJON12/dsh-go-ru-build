@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import '../../state/agents_state.dart';
 import '../chat/run_info.dart' show formatSpan;
+import '../chat/usage_sheet.dart' show formatTokens;
 import '../chat/widgets/live_clock.dart';
 import '../common/fade_in.dart';
 import '../common/list_page_row.dart';
@@ -143,10 +144,12 @@ class AgentRow extends StatelessWidget {
     required this.subtitle,
     required this.tone,
     required this.stateLabel,
+    this.details = const [],
     this.badge,
     this.semanticDetails,
     this.depth = 0,
     this.onTap,
+    this.onLongPress,
   });
 
   /// Whose initial the avatar shows.
@@ -156,6 +159,7 @@ class AgentRow extends StatelessWidget {
   final StatusTone tone;
   final String stateLabel;
   final String? semanticDetails;
+  final List<String> details;
 
   /// Small widget right after the title (「当前」).
   final Widget? badge;
@@ -163,6 +167,7 @@ class AgentRow extends StatelessWidget {
   /// Tree level: each one indents by [indent].
   final int depth;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
 
   /// Indent per level: the avatar column of the level above.
   static const indent = 20.0;
@@ -187,52 +192,79 @@ class AgentRow extends StatelessWidget {
       value: semanticDetails,
       button: onTap != null,
       onTap: onTap,
-      label: l10n.botsAgentSemantics(title, stateLabel),
+      label: [l10n.botsAgentSemantics(title, stateLabel), ...details].join(' · '),
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
+        onLongPress: onLongPress,
+        onSecondaryTap: onLongPress,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 64),
           child: Padding(
             padding: EdgeInsets.fromLTRB(ListPageRow.horizontal + depth * indent, 10, ListPageRow.trailingPad, 10),
-            child: Row(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  width: ListPageRow.glyphSlot,
-                  child: Center(child: AgentAvatar(name, working: tone == StatusTone.busy)),
-                ),
-                const SizedBox(width: ListPageRow.gap),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (badge case final badge?)
-                        Row(
-                          children: [
-                            Flexible(child: titleText),
-                            const SizedBox(width: 8),
-                            badge,
-                          ],
-                        )
-                      else
-                        titleText,
-                      const SizedBox(height: 2),
-                      DefaultTextStyle.merge(
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
-                        child: subtitle,
+                Row(
+                  children: [
+                    SizedBox(
+                      width: ListPageRow.glyphSlot,
+                      child: Center(child: AgentAvatar(name, working: tone == StatusTone.busy)),
+                    ),
+                    const SizedBox(width: ListPageRow.gap),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (badge case final badge?)
+                            Row(
+                              children: [
+                                Flexible(child: titleText),
+                                const SizedBox(width: 8),
+                                badge,
+                              ],
+                            )
+                          else
+                            titleText,
+                          const SizedBox(height: 2),
+                          DefaultTextStyle.merge(
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
+                            child: subtitle,
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
+                    const SizedBox(width: 12),
+                    StatusChip(tone: tone, label: stateLabel),
+                    SizedBox(
+                      width: chevronSlot,
+                      child: onTap == null
+                          ? null
+                          : const Align(alignment: Alignment.centerRight, child: OverviewChevron()),
+                    ),
+                  ],
+                ),
+                if (details.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(left: ListPageRow.glyphSlot + ListPageRow.gap, top: 2),
+                    child: Wrap(
+                      spacing: 10,
+                      children: [
+                        for (final detail in details)
+                          Text(
+                            detail,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                StatusChip(tone: tone, label: stateLabel),
-                SizedBox(
-                  width: chevronSlot,
-                  child: onTap == null ? null : const Align(alignment: Alignment.centerRight, child: OverviewChevron()),
-                ),
               ],
             ),
           ),
@@ -269,6 +301,11 @@ class SubagentRow extends StatelessWidget {
               subagentModeLabel(node.mode),
               if (node.children.isNotEmpty) l10n.botsChildCount(node.children.length),
             ].join(' · '),
+      details: [
+        if (node.lastUsedModel case final model? when model.model.isNotEmpty)
+          '${l10n.activityUsageLastRequest} · ${model.model}',
+        if (node.totalTokens case final tokens?) l10n.shellPanelTokensUsed(formatTokens(tokens)),
+      ],
       tone: agentTone(node.state),
       stateLabel: node.state.label,
       depth: depth,

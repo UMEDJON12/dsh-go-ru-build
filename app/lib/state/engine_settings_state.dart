@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/engine_display.dart';
 import '../l10n/l10n.dart';
+import '../plugins/native/native_state.dart' show nativeLocaleProvider;
 import 'connection_state.dart';
 import 'engine_error_text.dart';
 import 'media_catalog.dart' show mediaKeyRefsOf;
@@ -405,7 +406,7 @@ String describeSettingsError(Object error) {
       case 'settings/conflict':
         return appL10n.stateSettingsRefreshed;
       case 'credential/rejected':
-        return appL10n.stateCredentialFromEnvironment;
+        return credentialRejectionReason(message);
     }
     if (engineErrorReason(error) case final reason?) return reason;
     if (message.contains('overridden by a home patch')) return appL10n.stateSettingsFromFile;
@@ -584,7 +585,7 @@ class EngineSettingsController extends AsyncNotifier<EngineSettings?> {
     _writable = true;
     _pending.clear();
     _queues.clear();
-    if (conn == null) return null;
+    if (conn == null || (conn.isThisComputer && !conn.hasDsh)) return null;
     final client = conn.client;
     final sub = client.hostEvents.listen((event) {
       if (!ref.mounted || !identical(origin, _origin)) return;
@@ -1071,8 +1072,7 @@ class InventoryItem {
   /// Presets that compose it (global rows provided per session).
   final List<String> enabledIn;
 
-  /// The package carries no Chinese name: an internal component, listed
-  /// under 「系统组件」 by its package id.
+  /// An internal component shown by package id when no display title is available.
   final bool system;
 
   /// The bundle row id, which is also its settings namespace.
@@ -1129,7 +1129,6 @@ String? chineseText(LocalizedText? text) {
       chinese ? chineseText(meta?.title) : engineModuleTitle(module, meta?.title, language, rowId: rowId);
   String? descriptionOf(String module, PluginDisplayMeta? meta, String? rowId) =>
       chinese ? chineseText(meta?.description) : engineModuleDescription(module, meta?.description, language, rowId: rowId);
-
   final providedBy = <String, List<String>>{};
   for (final preset in inventory.presets) {
     for (final row in preset.rows) {
@@ -1208,7 +1207,8 @@ class InventorySnapshot {
 /// refreshed on plugin changes. Null while not connected.
 final pluginInventoryProvider = FutureProvider.autoDispose<InventorySnapshot?>((ref) async {
   final conn = ref.watch(activeConnectionProvider.select((c) => c.value));
-  if (conn == null) return null;
+  if (conn == null || (conn.isThisComputer && !conn.hasDsh)) return null;
+  final locale = ref.watch(nativeLocaleProvider);
   final client = conn.client;
   final sub = client.pluginManagerEvents.listen((event) {
     if (event is PluginManagerChangedEvent) ref.invalidateSelf();
@@ -1232,6 +1232,6 @@ final pluginInventoryProvider = FutureProvider.autoDispose<InventorySnapshot?>((
     }
   }
   final bundles = await ref.watch(installedPluginsProvider.future).catchError((Object _) => null) ?? const [];
-  final items = inventoryItems(inventory, bundles);
+  final items = inventoryItems(inventory, bundles, locale: locale);
   return InventorySnapshot(inventory: inventory, global: items.global, presets: items.presets);
 }, retry: (_, _) => null);

@@ -65,14 +65,12 @@ class AgentEngineBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final choice = ref.watch(agentBackendChoiceProvider);
+    final choice = ref.watch(agentEngineChoiceProvider);
     final agents = {
       for (final agent in ref.watch(knownAgentsProvider)) agent.id: agent,
       for (final agent in scopedAgents) agent.id: agent,
     }.values.toList();
-    final hasNativeDsh = hostHasNativeDsh(
-      connectionHasDsh: ref.watch(activeConnectionProvider.select((c) => c.value?.hasDsh)),
-    );
+    final hasNativeDsh = ref.watch(activeHostHasNativeDshProvider);
     final options = resolveAgentEngineOptions(
       known: agents,
       dshLabel: l10n.agentBackendDsh,

@@ -1,0 +1,36 @@
+{
+  "acpElicitationTitle": "Agent question",
+  "acpElicitationRequired": "Required",
+  "acpElicitationOptional": "Optional",
+  "acpElicitationMultiHint": "Select one or more options",
+  "acpElicitationSingleHint": "Select one option",
+  "acpElicitationCustomLabel": "Your own answer",
+  "acpElicitationCustomHint": "Type your own answer…",
+  "acpElicitationSubmit": "Submit",
+  "acpElicitationSkip": "Skip",
+  "acpElicitationCancel": "Cancel",
+  "acpElicitationStop": "Stop",
+  "acpElicitationQuestionCounter": "Question {current} of {total}",
+  "@acpElicitationQuestionCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "acpElicitationAnnounceOpened": "Agent asked a question: {title}",
+  "@acpElicitationAnnounceOpened": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "acpElicitationAnnounceSubmitted": "Answer submitted",
+  "acpElicitationAnnounceSkipped": "Question skipped",
+  "acpElicitationAnnounceCancelled": "Question cancelled",
+  "acpElicitationRequiredError": "Please answer all required questions"
+}

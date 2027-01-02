@@ -8,6 +8,7 @@ import android.os.Debug
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.webkit.CookieManager
 import android.webkit.WebView
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
@@ -15,6 +16,7 @@ import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugins.webviewflutter.WebViewFlutterAndroidExternalApi
+import java.util.concurrent.ForkJoinPool
 
 /**
  * Web islands, Android side: MethodChannel `dsh/islands` (lib/ui/plugins/islands/island_platform.dart).
@@ -69,6 +71,18 @@ class IslandsPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ComponentC
                     }
                 }.getOrDefault(false)
                 result.success(prepared)
+            }
+            "flushCookies" -> {
+                val cookies = CookieManager.getInstance()
+                // flush() waits for disk I/O. Keep it off the UI thread.
+                ForkJoinPool.commonPool().execute {
+                    try {
+                        cookies.flush()
+                        result.success(null)
+                    } catch (_: RuntimeException) {
+                        result.error("cookie_flush", "Could not persist WebView cookies.", null)
+                    }
+                }
             }
             "attach" -> {
                 val (id, view) = webView(call) ?: return result.success(false)

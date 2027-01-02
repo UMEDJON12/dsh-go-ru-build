@@ -19,9 +19,10 @@ import 'pet_state.dart';
 import 'pet_voice_dialog.dart';
 
 /// Where states go: the overlay's channel (`dsh/pet_overlay`).
-final petOverlayPushProvider = Provider<Future<void> Function(PetState state)>(
-  (ref) => ref.watch(petOverlayChannelProvider).push,
-);
+final petOverlayPushProvider = Provider<Future<void> Function(PetState state)>((ref) {
+  final channel = ref.watch(petOverlayChannelProvider);
+  return (state) => channel.push(state, hideDetails: ref.read(notifyPrefsProvider).redact);
+});
 
 /// The DSH pet reducer only knows about native sessions. On Android,
 /// keep the selected pet awake for external agents too, even when live
@@ -85,15 +86,20 @@ final petOverlayBridgeProvider = Provider<void>((ref) {
           true;
     });
   }
+  Future<void> push(PetState state) async {
+    try {
+      await ref.read(petOverlayPushProvider)(state);
+    } catch (_) {}
+  }
+
   ref.listen<PetState>(outsidePetProvider, (previous, next) {
-    if (previous == next) return;
-    final push = ref.read(petOverlayPushProvider);
-    unawaited(() async {
-      try {
-        await push(next);
-      } catch (_) {}
-    }());
+    if (previous != next) unawaited(push(next));
   }, fireImmediately: true);
+  ref.listen(notifyPrefsProvider.select((p) => p.redact), (_, hide) {
+    // Android may hold a reply for a few more seconds after the in-app bubble closes.
+    final state = ref.read(petStateProvider);
+    if (hide || state.bubble != null) unawaited(push(state));
+  });
 });
 
 /// Keeps [petOverlayBridgeProvider] alive where it is mounted (the home

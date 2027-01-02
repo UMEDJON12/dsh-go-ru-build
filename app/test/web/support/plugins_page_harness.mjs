@@ -206,7 +206,10 @@ function pluginsPage() {
       ]),
     ];
   } else if (view === 'more') {
-    body = [crumb(copy.back, copy.panel, () => { view = 'list'; }), new El('ul', {}, bundles.filter((b) => b.more).map(card))];
+    body = [
+      crumb(copy.back, copy.panel, () => { view = 'list'; }),
+      new El('section', { 'data-plugin-group': 'more' }, [new El('ul', {}, bundles.filter((b) => b.more).map(card))]),
+    ];
   } else if (view.package) {
     body = [
       new El('div', { 'data-plugin-detail': view.package }, [

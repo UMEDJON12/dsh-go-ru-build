@@ -45,6 +45,8 @@ class MediaVideoViewerPage extends StatefulWidget {
     required this.video,
     required this.gallery,
     this.actions = const [],
+    this.meta,
+    this.note,
   });
   final String sessionId;
   final MediaItem item;
@@ -54,6 +56,10 @@ class MediaVideoViewerPage extends StatefulWidget {
 
   /// After 保存到相册 (a file preview's 分享).
   final List<Widget> actions;
+
+  /// A second line in the bar, and what goes under it.
+  final Widget? meta;
+  final Widget? note;
 
   @override
   State<MediaVideoViewerPage> createState() => _MediaVideoViewerPageState();
@@ -136,7 +142,7 @@ class _MediaVideoViewerPageState extends State<MediaVideoViewerPage> with Widget
         // A new player starts at normal speed.
         _speed = 1;
       });
-      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) await widget.video.play(handle.texture);
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) await _play(handle.texture);
       if (!mounted || generation != _generation) return;
       await _poll();
       if (!mounted || generation != _generation || !identical(_handle, handle)) return;
@@ -174,6 +180,16 @@ class _MediaVideoViewerPageState extends State<MediaVideoViewerPage> with Widget
       if (mounted && identical(_handle, handle)) _fail(error);
     } finally {
       _polling = false;
+    }
+  }
+
+  Future<void> _play(int texture) async {
+    try {
+      await widget.video.play(texture);
+    } on PlatformException catch (error) {
+      // A platform can pause first, before Flutter gets the lifecycle
+      // event. The prepared clip is still valid and the user can resume it.
+      if (error.code != 'background') rethrow;
     }
   }
 
@@ -267,7 +283,7 @@ class _MediaVideoViewerPageState extends State<MediaVideoViewerPage> with Widget
                   await widget.video.pause(texture);
                 } else {
                   if (state.positionMs >= state.durationMs) await widget.video.seek(texture, 0);
-                  await widget.video.play(texture);
+                  await _play(texture);
                 }
               }),
         icon: Icon(state.playing ? AppIcons.mediaPause : AppIcons.mediaPlay),
@@ -353,7 +369,20 @@ class _MediaVideoViewerPageState extends State<MediaVideoViewerPage> with Widget
         appBar: AppBar(
           backgroundColor: Colors.black,
           foregroundColor: Colors.white,
-          title: Text(widget.item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+          title: widget.meta == null
+              ? Text(widget.item.name, maxLines: 1, overflow: TextOverflow.ellipsis)
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.item.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(height: 1.25),
+                    ),
+                    widget.meta!,
+                  ],
+                ),
           actions: [
             readerIconButton(
               tooltip: l10n.chatSaveToPhotos,
@@ -368,6 +397,7 @@ class _MediaVideoViewerPageState extends State<MediaVideoViewerPage> with Widget
         body: SafeArea(
           child: Column(
             children: [
+              ?widget.note,
               Expanded(
                 child: Center(
                   child: _loading

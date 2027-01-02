@@ -1,0 +1,36 @@
+{
+  "acpElicitationTitle": "代理提问",
+  "acpElicitationRequired": "必填",
+  "acpElicitationOptional": "可选",
+  "acpElicitationMultiHint": "可多选",
+  "acpElicitationSingleHint": "请选择一项",
+  "acpElicitationCustomLabel": "自定义回答",
+  "acpElicitationCustomHint": "输入你的回答…",
+  "acpElicitationSubmit": "提交",
+  "acpElicitationSkip": "跳过",
+  "acpElicitationCancel": "取消",
+  "acpElicitationStop": "停止",
+  "acpElicitationQuestionCounter": "第 {current} / {total} 题",
+  "@acpElicitationQuestionCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "acpElicitationAnnounceOpened": "代理提出了一个问题：{title}",
+  "@acpElicitationAnnounceOpened": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "acpElicitationAnnounceSubmitted": "已提交回答",
+  "acpElicitationAnnounceSkipped": "已跳过问题",
+  "acpElicitationAnnounceCancelled": "已取消问题",
+  "acpElicitationRequiredError": "请填写所有必填问题"
+}

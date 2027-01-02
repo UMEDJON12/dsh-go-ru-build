@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 
 import '../../feel/feel.dart';
+import '../../performance/refresh_rate.dart';
 import '../theme/motion.dart';
 import 'active_transition.dart';
 import 'edge_fade.dart';
@@ -322,6 +323,7 @@ class QuietArc extends StatefulWidget {
 
 class _QuietArcState extends State<QuietArc> with SingleTickerProviderStateMixin {
   static const _turn = Duration(milliseconds: 1100);
+  final _passive = PassiveMotionHandle();
   late final AnimationController _spin = AnimationController(vsync: this, duration: _turn);
 
   @override
@@ -332,10 +334,12 @@ class _QuietArcState extends State<QuietArc> with SingleTickerProviderStateMixin
     } else if (!_spin.isAnimating) {
       unawaited(_spin.repeat());
     }
+    _passive.setActive(_spin.isAnimating && TickerMode.valuesOf(context).enabled);
   }
 
   @override
   void dispose() {
+    _passive.dispose();
     _spin.dispose();
     super.dispose();
   }

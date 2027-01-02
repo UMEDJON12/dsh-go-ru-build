@@ -1,0 +1,36 @@
+{
+  "acpElicitationTitle": "에이전트 질문",
+  "acpElicitationRequired": "필수",
+  "acpElicitationOptional": "선택",
+  "acpElicitationMultiHint": "여러 항목을 선택할 수 있습니다",
+  "acpElicitationSingleHint": "하나를 선택하세요",
+  "acpElicitationCustomLabel": "직접 입력",
+  "acpElicitationCustomHint": "직접 답변을 입력하세요…",
+  "acpElicitationSubmit": "전송",
+  "acpElicitationSkip": "건너뛰기",
+  "acpElicitationCancel": "취소",
+  "acpElicitationStop": "중지",
+  "acpElicitationQuestionCounter": "질문 {current} / {total}",
+  "@acpElicitationQuestionCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "acpElicitationAnnounceOpened": "에이전트가 질문했습니다: {title}",
+  "@acpElicitationAnnounceOpened": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "acpElicitationAnnounceSubmitted": "답변을 전송했습니다",
+  "acpElicitationAnnounceSkipped": "질문을 건너뛰었습니다",
+  "acpElicitationAnnounceCancelled": "질문을 취소했습니다",
+  "acpElicitationRequiredError": "필수 질문에 모두 답변해 주세요"
+}

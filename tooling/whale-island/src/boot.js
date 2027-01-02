@@ -1,4 +1,4 @@
-import { mountWhaleIsland } from './main.js';
+import { mountWhaleIsland, postBridgeMessage } from './main.js';
 import { DEFAULT_DNA, normalizeDna } from './dna.js';
 
 function parseBootConfig() {
@@ -31,6 +31,12 @@ function parseBootConfig() {
 const stageEl = document.getElementById('stage');
 mountWhaleIsland(stageEl, parseBootConfig()).catch((err) => {
   console.error('Whale Island boot error:', err);
+  // Send the same fixed causes as the app's page probe, even when the
+  // renderer fails before the page finishes loading.
+  const message = typeof FinalizationRegistry !== 'function' || typeof WeakRef !== 'function'
+    ? 'missing_js_features'
+    : typeof WebGL2RenderingContext === 'undefined' ? 'missing_webgl2' : 'stage_error';
+  postBridgeMessage({ type: 'error', message });
   const lang = document.documentElement.lang;
   const labels = {
     ru: 'Не удалось открыть трёхмерную сцену.',
@@ -41,5 +47,4 @@ mountWhaleIsland(stageEl, parseBootConfig()).catch((err) => {
   status.style.cssText = 'color:#ffdbdb;padding:24px';
   status.textContent = labels[lang] || '无法打开三维场景。';
   document.body.replaceChildren(status);
-  window.WhaleIslandBridge?.postMessage(JSON.stringify({ type: 'error', message: 'stage_init_failed' }));
 });

@@ -6,6 +6,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 
+import '../../../l10n/l10n.dart';
+import '../../../state/attachments.dart' show formatBytes;
 import '../../common/app_sheet.dart';
 import '../../common/capsule_chip.dart';
 import '../../theme/app_icons.dart';
@@ -680,7 +682,7 @@ class _FontChoice extends StatelessWidget {
               CapsuleChoiceChip(label: name, selected: shown == value, onSelected: () => c.chooseFont(role, value)),
             for (final file in files)
               CapsuleChoiceChip(
-                label: file,
+                label: c.assets[file] == null ? file : '$file · ${formatBytes(c.assets[file]!.length)}',
                 icon: AppIcons.files,
                 selected: current == file,
                 onSelected: () => c.chooseFont(role, file),
@@ -723,6 +725,17 @@ class StudioTypographyGroup extends _Group {
             'Шрифт ответов (поддерживаются .ttf и .otf)',
           ),
         ),
+        StudioCaption(context.l10n.themeFontBudget),
+        if (ThemeTypographySpec.isCustomFontAsset(t.readingFont) && t.uiFont != t.readingFont)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const ValueKey('theme-studio-apply-font'),
+              icon: const Icon(AppIcons.selectText, size: 18),
+              label: Text(context.l10n.themeApplyFontToUiAndTavern),
+              onPressed: () => c.chooseFont(ThemeFontRole.ui, t.readingFont),
+            ),
+          ),
         StudioChoice<double>(
           label: _t('回复行距', 'Reply line spacing', 'Межстрочный интервал ответов'),
           items: [
@@ -1170,6 +1183,7 @@ class StudioComponentGroup extends _Group {
           onPick: () => unawaited(c.pickImage(ThemeImageSlot.assistantAvatar)),
           onClear: () => c.setImage(ThemeImageSlot.assistantAvatar, null),
         ),
+        if (p.assistantAvatar != null) const AssistantAvatarSizePicker(),
         StudioAssetRow(
           title: _t('我的头像', 'My avatar', 'Мой аватар'),
           pickLabel: _t('选择我的头像', 'Pick my avatar', 'Выбрать мой аватар'),

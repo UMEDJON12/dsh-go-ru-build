@@ -9,6 +9,8 @@ import '../../../companion/social/social_public_text.dart';
 import '../../../l10n/l10n.dart';
 import '../../common/active_transition.dart';
 import '../../common/app_sheet.dart';
+import '../../common/discard_guard.dart';
+import '../../common/pressable.dart';
 import '../../common/text_shimmer.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/glass.dart';
@@ -238,15 +240,14 @@ class _FieldEditor extends StatefulWidget {
 }
 
 class _FieldEditorState extends State<_FieldEditor> {
-  late final _text = TextEditingController(
-    text: switch (widget.field) {
-      OutfitField.fishName => widget.card.fishName,
-      OutfitField.ownerAlias => widget.card.ownerAlias,
-      OutfitField.persona => widget.card.publicPersona,
-      OutfitField.tags => widget.card.tags.join(' '),
-      OutfitField.greeting => widget.card.greetingLine,
-    },
-  );
+  late final _initial = switch (widget.field) {
+    OutfitField.fishName => widget.card.fishName,
+    OutfitField.ownerAlias => widget.card.ownerAlias,
+    OutfitField.persona => widget.card.publicPersona,
+    OutfitField.tags => widget.card.tags.join(' '),
+    OutfitField.greeting => widget.card.greetingLine,
+  };
+  late final _text = TextEditingController(text: _initial);
 
   @override
   void dispose() {
@@ -297,39 +298,45 @@ class _FieldEditorState extends State<_FieldEditor> {
       OutfitField.greeting => (l10n.porchEditGreeting, 2),
     };
     final over = _over;
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SheetHeader(title),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(kSheetGutter, 4, kSheetGutter, 0),
-              child: TextField(
-                controller: _text,
-                autofocus: true,
-                minLines: 1,
-                maxLines: lines,
-                textInputAction: lines == 1 ? TextInputAction.done : TextInputAction.newline,
-                onChanged: (_) => setState(() {}),
-                onSubmitted: (_) => _done(),
-                buildCounter: (context, {required currentLength, required isFocused, maxLength}) => Text(
-                  '${_text.text.runes.length}/$_budget',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: over ? Theme.of(context).colorScheme.error : DshColors.of(context).textTertiary,
+    return DiscardGuard(
+      listenable: _text,
+      isDirty: () => _text.text != _initial,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SheetHeader(title),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(kSheetGutter, 4, kSheetGutter, 0),
+                child: TextField(
+                  controller: _text,
+                  autofocus: true,
+                  minLines: 1,
+                  maxLines: lines,
+                  textInputAction: lines == 1 ? TextInputAction.done : TextInputAction.newline,
+                  onChanged: (_) => setState(() {}),
+                  onSubmitted: (_) => _done(),
+                  buildCounter: (context, {required currentLength, required isFocused, maxLength}) => Text(
+                    '${_text.text.runes.length}/$_budget',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: over ? Theme.of(context).colorScheme.error : DshColors.of(context).textTertiary,
+                    ),
+                  ),
+                  decoration: InputDecoration(
+                    hintText: widget.field == OutfitField.tags ? l10n.porchEditTagsHint : null,
                   ),
                 ),
-                decoration: InputDecoration(hintText: widget.field == OutfitField.tags ? l10n.porchEditTagsHint : null),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(kSheetGutter, 8, kSheetGutter, 16),
-              child: FilledButton(onPressed: over ? null : _done, child: Text(l10n.porchEditDone)),
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(kSheetGutter, 8, kSheetGutter, 16),
+                child: FilledButton(onPressed: over ? null : _done, child: Text(l10n.porchEditDone)),
+              ),
+            ],
+          ),
         ),
       ),
     );

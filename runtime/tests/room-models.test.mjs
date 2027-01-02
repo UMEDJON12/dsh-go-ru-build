@@ -43,6 +43,7 @@ async function fixture(t) {
           let selection = dshPick;
           dshAgents.set(sessionId, {
             id: sessionId, session, status: 'idle',
+            ctx: { plugin: () => ({ dispose() {} }) },
             model: { current: () => selection, select: value => { selection = value; } },
             runMaintenance: op => op(new AbortController().signal),
           });

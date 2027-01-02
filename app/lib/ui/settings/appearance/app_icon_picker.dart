@@ -225,6 +225,13 @@ class AppIconArt {
 
   // The gradient stops match res/drawable/ic_launcher*_background.xml.
   // The foreground is the very same PNG packaged by Android, not copied art.
+  /// Paints the unmasked 108 dp background gradient layer.
+  void paint(Canvas canvas) {
+    canvas.drawRect(
+      const Rect.fromLTWH(0, 0, 108, 108),
+      Paint()..shader = ui.Gradient.linear(AppIconArt.start, AppIconArt.end, [from, to]),
+    );
+  }
   static AppIconArt of(AppIcon icon) => switch (icon) {
     AppIcon.mist => const AppIconArt._(Color(0xFF171740), Color(0xFF5245C3), '${_foreground}_foreground.png'),
     AppIcon.night => const AppIconArt._(Color(0xFF100F24), Color(0xFF302957), '${_foreground}_night_foreground.png'),
@@ -290,12 +297,9 @@ class _IconPainter extends CustomPainter {
     canvas
       ..save()
       ..scale(size.width / 72)
-      ..translate(-18, -18)
-      ..drawRect(
-        const Rect.fromLTWH(0, 0, 108, 108),
-        Paint()..shader = ui.Gradient.linear(AppIconArt.start, AppIconArt.end, [art.from, art.to]),
-      )
-      ..restore();
+      ..translate(-18, -18);
+    art.paint(canvas);
+    canvas.restore();
   }
 
   @override

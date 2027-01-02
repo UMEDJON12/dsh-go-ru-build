@@ -19,7 +19,8 @@ import '../../state/chat_state.dart';
 import '../../state/connection_state.dart';
 import '../../state/features_state.dart';
 import '../../state/header_schedule_state.dart';
-import '../../state/hosts_state.dart' show activeHostProvider;
+import '../../state/hosts_state.dart' show activeHostProvider, hostLabel;
+import '../../state/new_chat_modes.dart' show newChatPresets;
 import '../../state/models_state.dart';
 import '../../state/read_list_identity.dart' show readListLiveConnectionProvider;
 import '../../state/session_detail_state.dart';
@@ -32,7 +33,7 @@ import '../agents/agent_widgets.dart';
 import '../chat/header_schedule.dart' show showHeaderSchedules;
 import '../chat/header_schedule_format.dart' show scheduleStamp;
 import '../chat/model_sheet.dart';
-import '../chat/new_chat_options.dart' show presetIcon;
+import '../chat/new_chat_options.dart' show NewChatOptions, presetIcon;
 import '../chat/run_info.dart' show formatClock, speedFigure, tracesTokensPerSecond;
 import '../chat/turn_summary.dart' show sessionChangesOf;
 import '../chat/usage_sheet.dart';
@@ -659,6 +660,7 @@ class _Basics extends ConsumerWidget {
     final modes = ref.watch(sessionModesProvider(sessionId));
     final presets = ref.watch(agentPresetsProvider).value;
     final presetId = modes.agentPreset;
+    final offerNewChat = !readOnly && newChatPresets(presets).any((p) => p.broken == null && p.id != presetId);
     final preset = switch (presetId) {
       final id? => switch (presets?.where((p) => p.id == id).firstOrNull) {
         final known? => agentPresetName(known),
@@ -667,8 +669,10 @@ class _Basics extends ConsumerWidget {
       null => null,
     };
     final connection = ref.watch(activeConnectionProvider).value;
-    final localVersion = ref.watch(localRuntimeProvider.select((r) => r.status.dshVersion));
-    final version = (connection?.isLocal ?? true) ? localVersion : connection?.client.carrier.hostVersion;
+    final host = ref.watch(activeHostProvider);
+    final version = (connection?.isLocal ?? host.isLocal)
+        ? ref.watch(localRuntimeProvider.select((r) => r.status.dshVersion))
+        : connection?.client.carrier.hostVersion;
     final workspace = folderLabel(cwd);
     final schedules = ref.watch(sessionSchedulesProvider(sessionId)).value ?? const <ScheduleTask>[];
     final next = schedules.firstOrNull?.scheduledAt;
@@ -731,11 +735,17 @@ class _Basics extends ConsumerWidget {
             icon: presetIcon(presetId),
             title: l10n.catalogAgentPresets,
             value: preset,
+            onTap: offerNewChat
+                ? () async {
+                    final picked = await NewChatOptions.pickPreset(context, ref, fromSession: sessionId);
+                    if (picked && context.mounted) ConversationPanelClose.of(context);
+                  }
+                : null,
           ),
         setting(
           icon: AppIcons.remoteHosts,
           title: l10n.shellPanelHost,
-          value: connection?.label ?? l10n.commonThisPhone,
+          value: connection?.label ?? hostLabel(host.kind, ref.watch(hostNameProvider(host))),
         ),
         ExecHostRow(sessionId: sessionId, under: under, readOnly: readOnly),
         if (version != null)

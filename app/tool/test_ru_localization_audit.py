@@ -99,7 +99,8 @@ class RussianLocalizationAudit(unittest.TestCase):
             # esbuild defaults to ASCII strings; the shell itself is UTF-8.
             encoded = ''.join(c if c.isascii() else chr(92) + 'u' + format(ord(c), '04X') for c in label)
             self.assertTrue(label in html or encoded in html, f'Missing bundled copy: {label}')
-        self.assertIn('stage_init_failed', html)
+        for code in ('missing_js_features', 'missing_webgl2', 'stage_error'):
+            self.assertIn(code, html)
         bridge = (APP / 'lib' / 'ui' / 'whale_island' / 'whale_island_stage_sheet.dart').read_text(encoding='utf-8')
         self.assertIn("server.pageUrl(query: {'embed': '1', 'lang': language})", bridge)
 

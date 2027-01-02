@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../common/brief_notice.dart';
+import '../../common/smooth_size.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../render/markdown_body.dart';
@@ -144,7 +145,7 @@ class _PlanReviewCardState extends State<PlanReviewCard> {
               ],
               if (_busy != null) Semantics(liveRegion: true, child: Text(l10n.chatSending)),
               const SizedBox(height: 6),
-              AnimatedSize(
+              SmoothSize(
                 duration: AppMotion.of(context, AppMotion.standard),
                 curve: AppMotion.std,
                 alignment: Alignment.topCenter,
@@ -257,7 +258,7 @@ class AgentPlanWell extends StatelessWidget {
         color: scheme.onSurface.withValues(alpha: 0.035),
         shape: RoundedSuperellipseBorder(borderRadius: AppShape.radiusSm),
       ),
-      child: AnimatedSize(
+      child: SmoothSize(
         duration: AppMotion.of(context, AppMotion.standard),
         curve: AppMotion.std,
         alignment: Alignment.topCenter,

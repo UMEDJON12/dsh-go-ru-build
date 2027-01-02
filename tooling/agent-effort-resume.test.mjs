@@ -81,7 +81,11 @@ for await (const line of createInterface({input:process.stdin})) {
     const after = (await original.prepareAttachment(key))(() => {});
     assert.equal(after.capabilities.effort.current, 'low');
     after.detach();
-    assert.equal((await set(null)).ok, false);
+    // In v2.4.0+ hub.js, effort=null on ACP is a safe no-op that preserves the explicit level.
+    assert.equal((await set(null)).ok, true);
+    const afterNull = (await original.prepareAttachment(key))(() => {});
+    assert.equal(afterNull.capabilities.effort.current, 'low');
+    afterNull.detach();
     await original.dispose();
     const following = make();
     assert.equal(await resume(following), key);

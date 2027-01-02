@@ -30,6 +30,7 @@ class ScreenTextSheet extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     final text = result.text ?? '';
+    final hasText = text.trim().isNotEmpty;
     if (!result.ok) {
       return SafeArea(
         top: false,
@@ -56,14 +57,15 @@ class ScreenTextSheet extends StatelessWidget {
           SheetHeader(
             l10n.phoneScreenCurrent,
             actions: [
-              readerIconButton(
-                tooltip: l10n.commonCopy,
-                icon: const Icon(AppIcons.copy),
-                onPressed: () async {
-                  await Clipboard.setData(ClipboardData(text: text));
-                  if (context.mounted) showBriefNotice(context, l10n.commonCopied);
-                },
-              ),
+              if (hasText)
+                readerIconButton(
+                  tooltip: l10n.commonCopy,
+                  icon: const Icon(AppIcons.copy),
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(text: text));
+                    if (context.mounted) showBriefNotice(context, l10n.commonCopied);
+                  },
+                ),
             ],
           ),
           Expanded(
@@ -79,12 +81,16 @@ class ScreenTextSheet extends StatelessWidget {
                 ),
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(14),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: SelectableText(
-                      text.isEmpty ? l10n.phoneScreenEmpty : text,
-                      style: AppType.monoSmall(color: colors.codeWellFg),
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (result.noNativeControls)
+                        PhoneNote(text: l10n.phoneScreenNoControlsHint, margin: const EdgeInsets.only(bottom: 12)),
+                      SelectableText(
+                        hasText ? text : l10n.phoneScreenEmpty,
+                        style: AppType.monoSmall(color: colors.codeWellFg),
+                      ),
+                    ],
                   ),
                 ),
               ),

@@ -8,9 +8,9 @@ on:
         default: false
         description: 'Render UI for review only, without signing or releasing'
       release_tag:
-        description: 'Release tag (e.g. v2.3.3-ru.8)'
+        description: 'Release tag (e.g. v2.4.0-ru.1)'
         required: true
-        default: 'v2.3.3-ru.8'
+        default: 'v2.4.0-ru.1'
         type: string
       publish_private_release:
         description: 'Save APK and full source privately and prepare a draft'
@@ -78,7 +78,7 @@ jobs:
         working-directory: app
         run: |
           flutter test --no-pub --reporter expanded --concurrency=1 \
-            test/landscape/landscape_geometry_test.dart test/chat/{stream_geometry,process_geometry}_test.dart \
+            test/landscape/landscape_geometry_test.dart test/chat/{stream_geometry,process_geometry,acp_elicitation_card}_test.dart \
             test/l10n/ru4_localization_test.dart test/remote/gateway_p2p_test.dart test/notify/task_overview_test.dart
       - name: Check Android plugin registration verifier
         working-directory: tooling
@@ -90,7 +90,7 @@ jobs:
           dart test test/hive_watch_test.dart test/hive_seat_models_test.dart
 
       - name: Test agent handoff, history, Hive, files, ACP and Antigravity
-        run: node --test --test-concurrency=3 --test-reporter=spec runtime/tests/{agent-host-limits,agent-host-settings,agent-host-start,agent-host-gateway-server,agent-host-gateway-translate,room-models*,room-files,agent-neighbours,agent-rooms,agent-host-history,agent-host-handoff,agent-peers,agent-permissions-hive,agent-peer-hub,agents-rooms-hardening,native-locale-separators,agent-room-members,agent-host-web-hive,agent-host-desktop-hive,agent-host-dsh-history,hive-delivery,hive-edges,room-conformance}.test.mjs tooling/{agent-effort-resume,antigravity*}.test.mjs
+        run: node --test --test-concurrency=3 --test-reporter=spec runtime/tests/{acp-elicitation,agent-host-acp-forms,agent-host-limits,agent-host-settings,agent-host-start,agent-host-gateway-server,agent-host-gateway-translate,room-models*,room-files,agent-neighbours,agent-rooms,agent-host-history,agent-host-handoff,agent-peers,agent-permissions-hive,agent-peer-hub,agents-rooms-hardening,native-locale-separators,agent-room-members,agent-host-web-hive,agent-host-desktop-hive,agent-host-dsh-history,hive-delivery,hive-edges,room-conformance}.test.mjs tooling/{agent-effort-resume,antigravity*}.test.mjs
       - name: Verify ChatGPT provider against the locked DSH runtime
         run: |
           version=$(sed -nE 's/^DSH_VERSION="\$\{DSH_VERSION:-(.+)\}"$/\1/p' runtime/build-runtime.sh)
@@ -272,7 +272,7 @@ jobs:
     # Never connect the same Telegram session from two runners at once.
     concurrency:
       group: tg-archive-${{ inputs.publish_private_release && 'release' || github.run_id }}
-      queue: max
+      cancel-in-progress: false
     timeout-minutes: 102
 
     steps:
@@ -330,27 +330,29 @@ jobs:
       - name: Install Android SDK, Build Tools 36, and NDK 28.2
         run: |
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
-          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           NDK="$SDK_ROOT/ndk/28.2.13676358"
           BT="$SDK_ROOT/build-tools/36.0.0"
           if [ ! -d "$NDK" ] || [ ! -d "$BT" ] || [ ! -d "$SDK_ROOT/platforms/android-36" ]; then
             "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --install 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358' > /dev/null
           fi
-          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
-          echo "BT=$BT" >> "$GITHUB_ENV"
+          {
+            echo "ANDROID_SDK_ROOT=$SDK_ROOT"
+            echo "ANDROID_HOME=$SDK_ROOT"
+            echo "ANDROID_NDK_HOME=$NDK"
+            echo "ANDROID_NDK_ROOT=$NDK"
+            echo "BT=$BT"
+          } >> "$GITHUB_ENV"
 
-      - name: Cache verified v2.3.3 runtime bundle
+      - name: Cache verified v2.4.0 runtime bundle
         id: runtime-cache
         uses: actions/cache@v6
         with:
           path: runtime/out
-          key: ${{ runner.os }}-dsh-runtime-233-${{ hashFiles('tooling/ru-runtime-233.sh', 'tooling/ru_bridge.py', 'tooling/check_runtime_bundle.py', 'runtime/bridge/dsh-go-bridge/lib/**') }}
+          key: ${{ runner.os }}-dsh-runtime-240-${{ hashFiles('tooling/ru-runtime-240.sh', 'tooling/ru_bridge.py', 'tooling/check_runtime_bundle.py', 'runtime/bridge/dsh-go-bridge/lib/**') }}
 
-      - name: Verify and extract official v2.3.3 runtime
+      - name: Verify and extract official v2.4.0 runtime
         if: steps.runtime-cache.outputs.cache-hit != 'true'
-        run: bash tooling/ru-runtime-233.sh
+        run: bash tooling/ru-runtime-240.sh
 
       - name: Generate and validate localizations
         working-directory: app
@@ -447,7 +449,7 @@ jobs:
           version=$(awk '/^version:/ {print $2; exit}' app/pubspec.yaml)
           version_code=${version##*+}
           version_name=${version%+*}
-          test "$version_code" -gt 12231627
+          test "$version_code" -gt 12302353
           test "v$version_name" = "$REQUESTED_TAG"
           grep -F "package: name='com.umedjon.dshgo.ru' versionCode='${version_code}' versionName='${version_name}'" /tmp/badging
           grep -Fx "native-code: 'arm64-v8a'" /tmp/badging
@@ -496,7 +498,7 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             gh release create "$TAG" "${files[@]}" --draft --target "$GITHUB_SHA" \
-              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.3.3-ru.8. Устранена задержка 3–4 с и «впрыгивание» чатов Antigravity (acp:agy) в левом меню: добавлен фоновый прогрев списка сессий (agentSessionsWarmUpProvider) сразу после подключения локального хоста и при возврате приложения в передний план с учётом кэша _fresh. Добавлен метод upsert() для мгновенной записи текущего/нового чата в память, состояние и SharedPreferences с сериализацией записи и защитой общего списка (cwd: null) от вытеснения. В _ask() добавлено сравнение списка перед обновлением состояния для защиты фокуса Jieshuo+ от лишних перерисовок. При создании/переключении чата и завершении хода на локальном хосте вместо отложенного markStale() выполняется мгновенный upsert и фоновый refreshSoon(keepAlive: true) для общего списка и текущей папки."
+              --title "DSH Go RU $TAG" --notes "DSH Go RU 2.4.0-ru.1 на базе официального стабильного релиза DSH Go v2.4.0 (89e66cfa) с официальной поддержкой интерактивных карточек вопросов ACP (elicitation/create, mode: form) для /grill-me и ask_question. Сохранены все доработки RU-версии (Antigravity OAuth/квота 5ч и шторка, mid-turn steering, быстрый список чатов с прогревом и upsert, Доступный терминал для Jieshuo+, офлайн-перевод Размышлений через ML Kit, звук done.wav, индивидуальные модели и вложения Agent Hive, общий список чатов и смена агента с сохранением истории)."
           fi
 
       - name: Upload to private backup repository and Telegram in parallel

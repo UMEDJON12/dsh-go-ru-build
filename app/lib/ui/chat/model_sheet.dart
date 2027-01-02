@@ -15,7 +15,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../common/active_transition.dart';
 import '../../l10n/l10n.dart';
 import '../../state/models_state.dart';
+import '../../state/provider_order_state.dart';
 import '../../state/settings_state.dart';
+import '../../state/workspace_state.dart' show naturalCompare;
 import '../common/app_sheet.dart';
 import '../common/edge_fade.dart';
 import '../common/empty_view.dart';
@@ -33,6 +35,8 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'composer.dart';
 import 'agent/agent_switch_link.dart';
+
+part 'model_search.dart';
 
 /// 模型名的短写:去掉重复的厂商路径(`deepseek/deepseek-…`)和 "DeepSeek-" 前缀,连字符换空格,
 /// 首字母大写。`DeepSeek-V4-Pro` → `V4 Pro`;`deepseek/deepseek-v4.1-flash` → `V4.1 Flash`。
@@ -66,7 +70,8 @@ String effortLabel(String id, [String? fallback]) => switch (id) {
   'medium' => appL10n.viewModelThinkingMedium,
   'high' => appL10n.viewModelThinkingHigh,
   'xhigh' => appL10n.viewModelThinkingXhigh,
-  'ultra' => AppLocale.inline('超高', 'Ultra', 'Предельный'),
+  'ultra' => appL10n.viewModelThinkingUltra,
+  'persistent' => appL10n.viewModelThinkingPersistent,
   'max' => appL10n.viewModelThinkingMax,
   _ => fallback ?? id,
 };
@@ -538,6 +543,37 @@ class _ModelSheet extends ConsumerStatefulWidget {
   ConsumerState<_ModelSheet> createState() => _ModelSheetState();
 }
 
+/// Tabs are keyed by route, not by the name shown by a provider. Keep the
+/// first model object for each ID so a pick still agrees with findModel.
+List<ProviderGroup> _pickerGroups(List<ProviderGroup> groups) {
+  final routes = <String, ProviderGroup>{};
+  for (final group in groups) {
+    if (group.models.isEmpty) continue;
+    final previous = routes[group.id];
+    if (previous == null) {
+      routes[group.id] = group;
+    } else {
+      final seen = <String>{};
+      routes[group.id] = ProviderGroup(group.id, previous.name, [
+        for (final model in previous.models.followedBy(group.models))
+          if (seen.add(model.id)) model,
+      ]);
+    }
+  }
+  final names = <String>{};
+  final repeated = {
+    for (final group in routes.values)
+      if (!names.add(group.name)) group.name,
+  };
+  return [
+    for (final group in routes.values)
+      if (repeated.contains(group.name))
+        ProviderGroup(group.id, '${group.name} · ${group.id}', group.models)
+      else
+        group,
+  ];
+}
+
 class _ModelSheetState extends ConsumerState<_ModelSheet> {
   late ModelSelection? _selection = widget.current;
   late final Object _scope = ref.read(modelSelectionScopeProvider);
@@ -546,6 +582,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
 
   /// The channel being browsed; null follows the selected model's.
   String? _channel;
+  bool _searching = false;
 
   /// Closes the sheet once the effort thumb has landed.
   Timer? _close;
@@ -561,27 +598,26 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     if (!_active || view.readOnly) return;
     final available = findModel(view.value, ModelSelection(provider: model.provider, model: model.id));
     if (available == null || !identical(available, model)) return;
-    final keep = _selection?.reasoningEffort;
-    final supported = model.efforts.any((e) => e.id == keep);
     final next = ModelSelection(
       provider: model.provider,
       model: model.id,
-      reasoningEffort: supported ? keep : startingEffort(model),
+      reasoningEffort: effortForModel(model, _selection?.reasoningEffort),
     );
     setState(() {
       _selection = next;
       _channel = model.provider;
+      _searching = false;
     });
     if (!widget.confirmSelection) widget.onSelected(next);
   }
 
-  void _pickEffort(String effort) {
+  void _pickEffort(String? effort) {
     final view = ref.read(modelListViewProvider);
     if (!_active || view.readOnly) return;
     final current = _selection;
     if (current == null) return;
     final available = findModel(view.value, current);
-    if (available == null || !available.efforts.any((entry) => entry.id == effort)) return;
+    if (available == null || (effort != null && !available.efforts.any((entry) => entry.id == effort))) return;
     final next = ModelSelection(provider: current.provider, model: current.model, reasoningEffort: effort);
     setState(() => _selection = next);
     if (widget.confirmSelection) return;
@@ -623,10 +659,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
               message: l10n.viewModelConnectHint,
             );
     } else {
-      final groups = [
-        for (final group in catalog.groups)
-          if (group.models.isNotEmpty) group,
-      ];
+      final groups = _pickerGroups(catalog.groups);
       if (groups.isEmpty) {
         body = _EmptyCatalog(
           // A failing provider counts: something is set up, just not working.
@@ -635,7 +668,21 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
         );
       } else {
         picking = true;
-        body = _picker(groups, findModel(catalog, _selection), readOnly: view.readOnly || !active);
+        final selected = findModel(catalog, _selection);
+        final readOnly = view.readOnly || !active;
+        if (_searching) {
+          return UiTrace(
+            scope: 'models',
+            child: _ModelSearch(
+              groups: groups,
+              selected: selected,
+              hint: readListHeading(l10n.engineProviderSearchModels, view.status),
+              onBack: () => setState(() => _searching = false),
+              onPick: readOnly ? null : _pickModel,
+            ),
+          );
+        }
+        body = _picker(groups, selected, readOnly: readOnly);
       }
     }
 
@@ -647,7 +694,17 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            SheetTitleBar(catalog == null ? l10n.viewModelSelect : readListHeading(l10n.viewModelSelect, view.status)),
+            SheetTitleBar(
+              catalog == null ? l10n.viewModelSelect : readListHeading(l10n.viewModelSelect, view.status),
+              actions: [
+                if (picking)
+                  SheetIconButton(
+                    icon: AppIcons.search,
+                    tooltip: l10n.engineProviderSearchModels,
+                    onPressed: () => setState(() => _searching = true),
+                  ),
+              ],
+            ),
             if (active && widget.allowAgentSwitch && !widget.confirmSelection) const AgentSwitchLink(external: false),
             if (active && catalog != null && !view.readOnly && officialCatalogUnavailable(catalog))
               TextButton.icon(
@@ -692,6 +749,13 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
   Widget _picker(List<ProviderGroup> groups, ModelInfo? selected, {required bool readOnly}) {
     final shownId = _channel ?? selected?.provider;
     final shown = groups.firstWhere((g) => g.id == shownId, orElse: () => groups.first);
+    final channels = inProviderOrder(groups, ref.watch(providerOrderProvider(null)), (group) => group.id);
+    final hidden = ref.watch(hiddenModelsProvider(shown.id)).toSet();
+    final models = inProviderOrder(
+      shown.models,
+      ref.watch(providerOrderProvider(shown.id)),
+      (model) => model.id,
+    ).where((model) => identical(model, selected) || !hidden.contains(model.id)).toList();
     final efforts = selected?.efforts ?? const <ReasoningEffort>[];
     final quick = AppMotion.of(context, AppMotion.quick);
     const inset = SheetTitleBar.inset;
@@ -703,7 +767,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
         if (groups.length > 1)
           Padding(
             padding: const EdgeInsets.only(top: 4, bottom: 16),
-            child: _ChannelBar(groups: groups, shown: shown.id, onChanged: (id) => setState(() => _channel = id)),
+            child: _ChannelBar(groups: channels, shown: shown.id, onChanged: (id) => setState(() => _channel = id)),
           )
         else
           SheetSectionLabel(shown.name),
@@ -719,20 +783,26 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
               switchOutCurve: AppMotion.exit,
               layoutBuilder: (current, previous) =>
                   ActiveTransition.stack(current, previous, alignment: Alignment.topCenter),
-              child: ModelCardGrid<ModelInfo>(
-                key: ValueKey(shown.id),
-                entries: [
-                  for (final model in shown.models)
-                    (
-                      value: model,
-                      key: _cardKey(model),
-                      name: shortModelName(model.name),
-                      description: model.description?.trim(),
+              child: models.isEmpty
+                  ? TextButton.icon(
+                      icon: const Icon(AppIcons.search),
+                      label: Text(context.l10n.engineProviderFindHidden),
+                      onPressed: () => setState(() => _searching = true),
+                    )
+                  : ModelCardGrid<ModelInfo>(
+                      key: ValueKey(shown.id),
+                      entries: [
+                        for (final model in models)
+                          (
+                            value: model,
+                            key: _cardKey(model),
+                            name: shortModelName(model.name),
+                            description: model.description?.trim(),
+                          ),
+                      ],
+                      selected: selected == null ? null : _cardKey(selected),
+                      onPick: readOnly ? null : _pickModel,
                     ),
-                ],
-                selected: selected == null ? null : _cardKey(selected),
-                onPick: readOnly ? null : _pickModel,
-              ),
             ),
           ),
         ),
@@ -746,7 +816,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
             duration: quick,
             layoutBuilder: (current, previous) =>
                 ActiveTransition.stack(current, previous, alignment: Alignment.topCenter),
-            child: efforts.length < 2
+            child: efforts.isEmpty
                 ? const SizedBox(key: ValueKey('none'), width: double.infinity)
                 : Column(
                     key: const ValueKey('effort'),
@@ -757,10 +827,15 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                       SheetSectionLabel(appL10n.viewModelEffort),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: inset),
-                        child: SegmentedPill<String>(
+                        child: SegmentedPill<String?>(
+                          key: ObjectKey(selected),
+                          slider: true,
                           height: 40,
-                          segments: [for (final e in efforts) PillSegment(e.id, effortLabel(e.id, e.name))],
-                          selected: _selection?.reasoningEffort ?? selected?.defaultEffort ?? efforts.first.id,
+                          segments: [
+                            PillSegment(null, appL10n.commonDefault),
+                            for (final e in efforts) PillSegment(e.id, effortLabel(e.id, e.name)),
+                          ],
+                          selected: _selection?.reasoningEffort,
                           onChanged: readOnly
                               ? null
                               : (effort) {
@@ -839,16 +914,20 @@ class _ChannelBar extends StatelessWidget {
         return SizedBox(
           height: rowHeight,
           child: HorizontalEdgeFade(
-            child: ListView.separated(
+            child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: inset),
-              itemCount: groups.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 8),
-              itemBuilder: (context, i) => _ChannelChip(
-                label: groups[i].name,
-                selected: groups[i].id == shown,
-                style: style,
-                onTap: () => onChanged(groups[i].id),
+              child: Row(
+                spacing: 8,
+                children: [
+                  for (final group in groups)
+                    _ChannelChip(
+                      label: group.name,
+                      selected: group.id == shown,
+                      style: style,
+                      onTap: () => onChanged(group.id),
+                    ),
+                ],
               ),
             ),
           ),
@@ -860,7 +939,7 @@ class _ChannelBar extends StatelessWidget {
 
 /// 一颗渠道胶囊:选中的和 [SegmentedPill] 的滑块同一种料(浅色白、深色亮灰,
 /// 带一点投影),没选中的是底槽色。
-class _ChannelChip extends StatelessWidget {
+class _ChannelChip extends StatefulWidget {
   const _ChannelChip({required this.label, required this.selected, required this.style, required this.onTap});
 
   final String label;
@@ -869,7 +948,33 @@ class _ChannelChip extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_ChannelChip> createState() => _ChannelChipState();
+}
+
+class _ChannelChipState extends State<_ChannelChip> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.selected) _reveal();
+  }
+
+  @override
+  void didUpdateWidget(_ChannelChip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.selected && !oldWidget.selected) _reveal();
+  }
+
+  void _reveal() {
+    // Only move the channel strip. The sheet itself scrolls vertically.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !widget.selected) return;
+      Scrollable.of(context).position.ensureVisible(context.findRenderObject()!, alignment: 0.5);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final _ChannelChip(:label, :selected, :style, :onTap) = widget;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final dark = theme.brightness == Brightness.dark;
@@ -931,9 +1036,10 @@ class ModelCardGrid<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget card(ModelCardEntry<T> entry) => _ModelCard(
+    Widget card(ModelCardEntry<T> entry, {int? nameLines = 2}) => _ModelCard(
       key: entry.key,
       name: entry.name,
+      nameLines: nameLines,
       description: entry.description,
       selected: entry.key == selected,
       onTap: onPick == null ? null : () => onPick!(entry.value),
@@ -948,7 +1054,10 @@ class ModelCardGrid<T> extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              for (var i = 0; i < entries.length; i++) ...[if (i > 0) const SizedBox(height: gap), card(entries[i])],
+              for (var i = 0; i < entries.length; i++) ...[
+                if (i > 0) const SizedBox(height: gap),
+                card(entries[i], nameLines: null),
+              ],
             ],
           );
         }
@@ -1006,18 +1115,20 @@ class ModelCardGrid<T> extends StatelessWidget {
   }
 }
 
-/// 一张模型卡:短名(最多两行)+ 一行描述,右上角选择圈。选中时卡面染一层
+/// 一张模型卡:短名(双列最多两行)+ 一行描述,右上角选择圈。选中时卡面染一层
 /// 很淡的主色、描一圈主色细边、圈里是实心对勾 —— 这一屏唯一的实心主色。
 class _ModelCard extends StatelessWidget {
   const _ModelCard({
     super.key,
     required this.name,
+    this.nameLines,
     required this.description,
     required this.selected,
     required this.onTap,
   });
 
   final String name;
+  final int? nameLines;
   final String? description;
   final bool selected;
   final VoidCallback? onTap;
@@ -1077,7 +1188,7 @@ class _ModelCard extends StatelessWidget {
                   // 390 dp phone, so "GPT 5.6 Terra" at titleMedium's 16 was
                   // cut after the first words.
                   Expanded(
-                    child: Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: nameStyle(theme)),
+                    child: Text(name, maxLines: nameLines, style: nameStyle(theme)),
                   ),
                   const SizedBox(width: 8),
                   _CheckMark(selected: selected),

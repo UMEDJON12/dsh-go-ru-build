@@ -10,7 +10,9 @@ import '../../desktop/platform.dart';
 import '../../desktop/ui/desktop_bits.dart' show desktopFocusRing, desktopHoverFill;
 import '../../l10n/l10n.dart';
 import '../../state/agent_backend_state.dart';
+import '../../state/chat_reveal.dart';
 import '../../state/connection_state.dart';
+import '../../state/engine_error_text.dart';
 import '../../state/hosts_state.dart';
 import '../../state/read_list_identity.dart';
 import '../../state/session_deletion_state.dart';
@@ -22,10 +24,12 @@ import '../common/empty_view.dart';
 import '../common/fade_in.dart';
 import '../common/pressable.dart';
 import '../common/reader_icon_button.dart';
+import '../common/session_date.dart';
 import '../common/scroll_edge_fade.dart';
 import '../common/side_insets.dart';
 import '../common/status_dot.dart';
 import '../common/unfocused_editing_actions.dart';
+import '../settings/settings_widgets.dart' show SettingsTile;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'drawer/session_deletion.dart';
@@ -230,13 +234,24 @@ class _SessionSearchPageState extends ConsumerState<SessionSearchPage> {
   bool _activateHighlighted() {
     if (_flatResults.isEmpty) return false;
     final index = _selectedIndex.clamp(0, _flatResults.length - 1);
-    final result = _flatResults[index];
-    if (result.archived) {
-      unawaited(_openArchived(context, ref, result.session, (id) => Navigator.of(context).pop(id)));
-    } else {
-      Navigator.of(context).pop(result.session.sessionId);
-    }
+    _pick(_flatResults[index]);
     return true;
+  }
+
+  void _pick(SessionSearchResult result) {
+    void open(String id) {
+      final snippet = result.snippet?.trim();
+      if (snippet != null && snippet.isNotEmpty && snippet != '…') {
+        ref.read(chatRevealProvider.notifier).reveal(id, searchSnippet: snippet, toTurn: true);
+      }
+      Navigator.of(context).pop(id);
+    }
+
+    if (result.archived) {
+      unawaited(_openArchived(context, ref, result.session, open));
+    } else {
+      open(result.session.sessionId);
+    }
   }
 
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
@@ -341,7 +356,7 @@ class _SessionSearchPageState extends ConsumerState<SessionSearchPage> {
                         archivedOnly: widget.archivedOnly,
                         highlightedKey: _highlightedKey,
                         onResults: _syncResults,
-                        onPick: (id) => Navigator.of(context).pop(id),
+                        onPick: _pick,
                       ),
                     ),
                   ),
@@ -450,7 +465,7 @@ class _SearchBody extends ConsumerWidget {
   final GlobalKey? highlightedKey;
   final int Function(List<SessionSearchResult>) onResults;
 
-  final ValueChanged<String> onPick;
+  final ValueChanged<SessionSearchResult> onPick;
   final DateTime? now;
 
   @override
@@ -482,6 +497,7 @@ class _SearchBody extends ConsumerWidget {
       return _Notice(
         icon: AppIcons.offline,
         title: l10n.shellChatsLoadFailed,
+        body: engineErrorReason(sessions.error!),
         action: (l10n.commonRetry, () => ref.read(sessionsProvider.notifier).refresh()),
       );
     }
@@ -546,7 +562,7 @@ class _SearchBody extends ConsumerWidget {
         current: r.session.sessionId == current,
         highlighted: highlighted,
         now: clock,
-        onTap: () => r.archived ? _openArchived(context, ref, r.session, onPick) : onPick(r.session.sessionId),
+        onTap: () => onPick(r),
       );
     }
 
@@ -578,59 +594,61 @@ Future<void> _openArchived(
   SessionSummary session,
   ValueChanged<String> onPick,
 ) async {
-    final container = ProviderScope.containerOf(context, listen: false);
-    final owner = container.read(activeHostProvider);
-    final rawConnection = container.read(activeConnectionProvider).value;
-    final connection = rawConnection != null && rawConnection.hasDsh ? rawConnection : null;
-    final generation = connection?.client.mux.generation;
-    final deletionOwner = captureSessionDeletionOwner(ref);
-    var retired = false;
-    final hosts = container.listen(activeHostProvider, (_, next) {
-      if (next != owner) retired = true;
-    });
-    final connections = container.listen(activeConnectionProvider, (_, next) {
-      if (next.isLoading ||
-          next.hasError ||
-          (connection != null && next.value?.hasDsh != true) ||
-          !identical(next.value, connection)) {
-        retired = true;
-      }
-    }, fireImmediately: true);
-    bool owned() =>
-        !retired && !hosts.closed && !connections.closed && identical(connection?.client.mux.generation, generation);
-    try {
-      final action = await showAppSheet<_ArchivedAction>(
-        context,
-        builder: (sheet) => SafeArea(
-          top: false,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SheetHeader(sessionTitle(session)),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(kSheetGutter, 0, kSheetGutter, 8),
-                child: Text(
-                  context.l10n.shellRestoreBeforeOpening,
-                  style: Theme.of(sheet).textTheme.bodyMedium
-                      ?.copyWith(color: Theme.of(sheet).colorScheme.onSurfaceVariant),
+  final container = ProviderScope.containerOf(context, listen: false);
+  final owner = container.read(activeHostProvider);
+  final rawConnection = container.read(activeConnectionProvider).value;
+  final connection = rawConnection != null && rawConnection.hasDsh ? rawConnection : null;
+  final generation = connection?.client.mux.generation;
+  final deletionOwner = captureSessionDeletionOwner(ref);
+  var retired = false;
+  final hosts = container.listen(activeHostProvider, (_, next) {
+    if (next != owner) retired = true;
+  });
+  final connections = container.listen(activeConnectionProvider, (_, next) {
+    if (next.isLoading ||
+        next.hasError ||
+        (connection != null && next.value?.hasDsh != true) ||
+        !identical(next.value, connection)) {
+      retired = true;
+    }
+  }, fireImmediately: true);
+  bool owned() =>
+      !retired && !hosts.closed && !connections.closed && identical(connection?.client.mux.generation, generation);
+  try {
+    final action = await showAppSheet<_ArchivedAction>(
+      context,
+      builder: (sheet) => SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SheetHeader(sessionTitle(session)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(kSheetGutter, 0, kSheetGutter, 8),
+              child: Text(
+                context.l10n.shellRestoreBeforeOpening,
+                style: Theme.of(sheet).textTheme.bodyMedium
+                    ?.copyWith(color: Theme.of(sheet).colorScheme.onSurfaceVariant),
+              ),
+            ),
+            SheetGroup(
+              children: [
+                SettingsTile(
+                  icon: AppIcons.unarchive,
+                  tinted: false,
+                  chevron: false,
+                  title: context.l10n.shellRestoreAndOpen,
+                  onTap: () => Navigator.pop(sheet, _ArchivedAction.restore),
                 ),
-              ),
-              SheetGroup(
-                children: [
-                  ListTile(
-                    leading: const Icon(AppIcons.unarchive),
-                    title: Text(context.l10n.shellRestoreAndOpen),
-                    onTap: () => Navigator.pop(sheet, _ArchivedAction.restore),
-                  ),
-                  SessionDeleteTile(
-                    ids: [session.sessionId],
-                    owner: deletionOwner,
-                    archived: true,
-                    onTap: () => Navigator.pop(sheet, _ArchivedAction.delete),
-                  ),
-                ],
-              ),
+                SessionDeleteTile(
+                  ids: [session.sessionId],
+                  owner: deletionOwner,
+                  archived: true,
+                  onTap: () => Navigator.pop(sheet, _ArchivedAction.delete),
+                ),
+              ],
+            ),
             const SizedBox(height: 12),
           ],
         ),
@@ -844,20 +862,6 @@ class HighlightedText extends StatelessWidget {
       overflow: maxLines == null ? null : TextOverflow.ellipsis,
     );
   }
-}
-
-/// Short date for a result: the time today, 昨天, `M月d日` this year, else
-/// `yyyy/M/d`.
-String searchDateLabel(DateTime at, DateTime now) {
-  final local = at.toLocal();
-  // Compare calendar dates on a fixed-length day axis, including across DST.
-  final today = DateTime.utc(now.year, now.month, now.day);
-  final day = DateTime.utc(local.year, local.month, local.day);
-  final diff = today.difference(day).inDays;
-  if (diff <= 0) return '${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
-  if (diff == 1) return appL10n.commonYesterday;
-  if (local.year == now.year) return appL10n.monthDay(local);
-  return '${local.year}/${local.month}/${local.day}';
 }
 
 /// Content-search status under the results: searching, titles only on this

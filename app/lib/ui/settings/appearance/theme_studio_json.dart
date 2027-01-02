@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../common/app_sheet.dart';
+import '../../common/discard_guard.dart';
 import '../../common/field_paste.dart';
 import '../../common/unfocused_editing_actions.dart';
 import '../../theme/app_icons.dart';
@@ -25,9 +26,8 @@ class ThemeStudioJsonSheet extends StatefulWidget {
 }
 
 class _ThemeStudioJsonSheetState extends State<ThemeStudioJsonSheet> with FieldPaste {
-  late final _text = TextEditingController(
-    text: const JsonEncoder.withIndent('  ').convert(widget.controller.pack.toJson()),
-  );
+  late final _initial = const JsonEncoder.withIndent('  ').convert(widget.controller.pack.toJson());
+  late final _text = TextEditingController(text: _initial);
   final _focus = FocusNode();
   ThemePack? _parsed;
   String? _error;
@@ -115,7 +115,7 @@ class _ThemeStudioJsonSheetState extends State<ThemeStudioJsonSheet> with FieldP
     final parsed = _parsed;
     if (parsed == null) return;
     widget.controller.replaceWith(parsed);
-    Navigator.of(context).maybePop(true);
+    Navigator.of(context).pop(true);
   }
 
   @override
@@ -137,88 +137,92 @@ class _ThemeStudioJsonSheetState extends State<ThemeStudioJsonSheet> with FieldP
             : (AppLocale.inline('格式没问题。', 'Looks good.', 'JSON корректен.')));
     final title = AppLocale.inline('直接编辑 JSON', 'Edit as JSON', 'Редактировать JSON');
     void changed(String text) => setState(() => _check(text));
-    return Column(
-      children: [
-        SheetHeader(
-          title,
-          actions: [
-            SheetIconButton(
-              key: const ValueKey('theme-json-copy'),
-              icon: AppIcons.copy,
-              tooltip: AppLocale.inline('复制', 'Copy', 'Копировать'),
-              onPressed: _copy,
-            ),
-            SheetIconButton(
-              key: const ValueKey('theme-json-paste'),
-              icon: AppIcons.paste,
-              tooltip: AppLocale.inline('粘贴', 'Paste', 'Вставить'),
-              onPressed: _paste,
-            ),
-          ],
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: UnfocusedEditingActions(
-              label: title,
-              controller: _text,
-              focusNode: _focus,
-              onChanged: changed,
-              builder: (context, focus) => TextField(
-                key: const ValueKey('theme-json-field'),
+    return DiscardGuard(
+      listenable: _text,
+      isDirty: () => _text.text != _initial,
+      child: Column(
+        children: [
+          SheetHeader(
+            title,
+            actions: [
+              SheetIconButton(
+                key: const ValueKey('theme-json-copy'),
+                icon: AppIcons.copy,
+                tooltip: AppLocale.inline('复制', 'Copy', 'Копировать'),
+                onPressed: _copy,
+              ),
+              SheetIconButton(
+                key: const ValueKey('theme-json-paste'),
+                icon: AppIcons.paste,
+                tooltip: AppLocale.inline('粘贴', 'Paste', 'Вставить'),
+                onPressed: _paste,
+              ),
+            ],
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: UnfocusedEditingActions(
+                label: title,
                 controller: _text,
-                focusNode: focus,
+                focusNode: _focus,
                 onChanged: changed,
-                expands: true,
-                maxLines: null,
-                textAlignVertical: TextAlignVertical.top,
-                keyboardType: TextInputType.multiline,
-                autocorrect: false,
-                enableSuggestions: false,
-                // Curly quotes and long dashes are not JSON.
-                smartQuotesType: SmartQuotesType.disabled,
-                smartDashesType: SmartDashesType.disabled,
-                style: AppType.mono(size: 12.5),
+                builder: (context, focus) => TextField(
+                  key: const ValueKey('theme-json-field'),
+                  controller: _text,
+                  focusNode: focus,
+                  onChanged: changed,
+                  expands: true,
+                  maxLines: null,
+                  textAlignVertical: TextAlignVertical.top,
+                  keyboardType: TextInputType.multiline,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  // Curly quotes and long dashes are not JSON.
+                  smartQuotesType: SmartQuotesType.disabled,
+                  smartDashesType: SmartDashesType.disabled,
+                  style: AppType.mono(size: 12.5),
+                ),
               ),
             ),
           ),
-        ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
-          child: Row(
-            children: [
-              Expanded(
-                child: Semantics(
-                  container: true,
-                  excludeSemantics: true,
-                  liveRegion: true,
-                  button: _errorAt != null,
-                  label: status,
-                  onTap: _errorAt == null ? null : _goToError,
-                  child: InkWell(
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Semantics(
+                    container: true,
+                    excludeSemantics: true,
+                    liveRegion: true,
+                    button: _errorAt != null,
+                    label: status,
                     onTap: _errorAt == null ? null : _goToError,
-                    child: Text(
-                      status,
-                      key: const ValueKey('theme-json-status'),
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: _error != null ? scheme.error : scheme.onSurfaceVariant,
+                    child: InkWell(
+                      onTap: _errorAt == null ? null : _goToError,
+                      child: Text(
+                        status,
+                        key: const ValueKey('theme-json-status'),
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: _error != null ? scheme.error : scheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              FilledButton(
-                key: const ValueKey('theme-json-apply'),
-                onPressed: _parsed == null ? null : _apply,
-                child: Text(AppLocale.inline('应用', 'Apply', 'Применить')),
-              ),
-            ],
+                const SizedBox(width: 12),
+                FilledButton(
+                  key: const ValueKey('theme-json-apply'),
+                  onPressed: _parsed == null ? null : _apply,
+                  child: Text(AppLocale.inline('应用', 'Apply', 'Применить')),
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -534,18 +534,20 @@ class _BubbleState extends State<_Bubble> with SingleTickerProviderStateMixin {
     }
 
     final lit = widget.kind == _Day.came || widget.kind == _Day.today;
-    final animation = Listenable.merge([?light, ?pop]);
+    // Most dates never animate. Isolate today's fill and tapped dates without
+    // adding a composited layer and animation listeners for every day.
+    final bubble = light == null && pop == null
+        ? draw(context, null)
+        : RepaintBoundary(
+            child: AnimatedBuilder(animation: Listenable.merge([?light, ?pop]), builder: draw),
+          );
     return Semantics(
       container: true,
       label: widget.label,
       button: lit,
       excludeSemantics: true,
       onTap: lit ? _tap : null,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: lit ? _tap : null,
-        child: AnimatedBuilder(animation: animation, builder: draw),
-      ),
+      child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: lit ? _tap : null, child: bubble),
     );
   }
 }

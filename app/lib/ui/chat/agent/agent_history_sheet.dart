@@ -16,6 +16,7 @@ import '../../common/app_sheet.dart';
 import '../../common/empty_view.dart';
 import '../../common/sheet_title_bar.dart';
 import '../../common/status_dot.dart';
+import '../../session/agent_session_rename.dart' show agentSessionAliasesProvider;
 import '../../settings/settings_widgets.dart' show SettingsTile;
 import '../../shell/drawer/agent_session_list.dart';
 import '../../theme/app_icons.dart';
@@ -72,8 +73,10 @@ class _AgentHistorySheetState extends ConsumerState<AgentHistorySheet> {
     final backend = ref.watch(activeAgentBackendProvider);
     final host = ref.watch(activeHostProvider);
     final metadata = ref.watch(unifiedChatMetadataProvider).value;
+    final aliases = ref.watch(agentSessionAliasesProvider);
     String titleFor(AgentSessionSummary session) =>
         metadata?[UnifiedChatKey(host, backend, session.id)]?.titleFor(session.title) ??
+        aliases[session.id] ??
         (session.title.trim().isEmpty ? l10n.commonNewChat : session.title);
     final Widget body;
     if (rows.isNotEmpty) {

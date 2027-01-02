@@ -294,6 +294,13 @@
     }
   },
   "viewUiExpectedSeries": "应该是非空的数组，每项是 {shape}",
+  "@viewUiExpectedSeries": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "viewUiSkippedSeries": "应该是数字数组，这组已跳过",
   "viewUiValuesCategories": "{first} 个值对 {second} 个类别，多的截掉、缺的留空",
   "@viewUiValuesCategories": {
@@ -383,6 +390,13 @@
     }
   },
   "viewUiSkippedCompare": "应该是 {shape}，已跳过",
+  "@viewUiSkippedCompare": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "viewUiSkippedItemLabel": "应该是非空字符串，这项已跳过",
   "viewUiRowLimit": "{first} 行，超过上限 {second}",
   "@viewUiRowLimit": {
@@ -406,6 +420,13 @@
     }
   },
   "viewUiExpectedSteps": "应该是非空数组，每项是 {shape}",
+  "@viewUiExpectedSteps": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "viewUiStepLimit": "{first} 步，超过上限 {second}",
   "@viewUiStepLimit": {
     "placeholders": {
@@ -426,6 +447,13 @@
     }
   },
   "viewUiSkippedStep": "应该是 {shape}，已跳过",
+  "@viewUiSkippedStep": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "viewUiUnknownStatus": "未知状态 {value}，按 todo 画；可用：done, current, todo, failed",
   "@viewUiUnknownStatus": {
     "placeholders": {
@@ -691,6 +719,7 @@
   "viewNewChatDefault": "默认",
   "viewNewChatUnavailable": "不可用",
   "viewNewChatChange": "更改",
+  "viewNewChatPermissionGone": "原权限已不可用，请重新选择",
   "viewNewChatModesFailed": "没能设置预设或权限，消息还没发出",
   "viewGreetingMorning": "早上好",
   "viewGreetingNoon": "中午好",
@@ -928,6 +957,14 @@
   "viewShareAsImage": "图片",
   "viewShareAsFile": "文件",
   "viewShareAsText": "文字",
+  "viewShareRecap": "复盘",
+  "viewShareRecapHint": "摘录自已加载的消息，分享前请检查私人信息。",
+  "viewShareRecapSpan": "消息时间跨度",
+  "viewShareRecapCommands": "命令工具调用",
+  "viewShareRecapWrites": "成功返回的写入和编辑调用",
+  "viewShareRecapFailures": "报错的工具调用",
+  "viewShareRecapPrompt": "首条提问摘录",
+  "viewShareRecapReply": "最近回复摘录",
   "viewShareRedacted": "密钥已隐藏",
   "viewShareAdjust": "调整",
   "viewShareTooLarge": "超过 {value} MB，请缩小范围",
@@ -1202,34 +1239,6 @@
   },
   "viewListSeparator": "，",
   "viewAttachmentSeparator": "、",
-  "@viewUiSkippedCompare": {
-    "placeholders": {
-      "shape": {
-        "type": "String"
-      }
-    }
-  },
-  "@viewUiExpectedSteps": {
-    "placeholders": {
-      "shape": {
-        "type": "String"
-      }
-    }
-  },
-  "@viewUiSkippedStep": {
-    "placeholders": {
-      "shape": {
-        "type": "String"
-      }
-    }
-  },
-  "@viewUiExpectedSeries": {
-    "placeholders": {
-      "shape": {
-        "type": "String"
-      }
-    }
-  },
   "viewUiInvalidJsonOffset": "不是合法的 JSON（{message}，第 {offset} 个字符附近）",
   "@viewUiInvalidJsonOffset": {
     "placeholders": {
@@ -1459,6 +1468,12 @@
   "viewUiQuizRetry": "再试一次",
   "viewUiQuizPickAll": "选出所有正确的",
   "viewChartArea": "面积图",
+  "viewShareScanToOpen": "扫码打开",
+  "viewUiSelectFirst": "请先选择",
+  "viewUiSelectOrType": "请先选择或填写",
+  "viewStartChatFromPreset": "选择预设，开始新对话",
+  "viewModelThinkingUltra": "极高",
+  "viewModelThinkingPersistent": "持续",
   "viewQuickStart": "快速上手",
   "viewReplayPosition": "播放进度"
 }

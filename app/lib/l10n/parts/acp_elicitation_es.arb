@@ -1,0 +1,36 @@
+{
+  "acpElicitationTitle": "Pregunta del agente",
+  "acpElicitationRequired": "Obligatorio",
+  "acpElicitationOptional": "Opcional",
+  "acpElicitationMultiHint": "Selecciona una o más opciones",
+  "acpElicitationSingleHint": "Selecciona una opción",
+  "acpElicitationCustomLabel": "Tu respuesta",
+  "acpElicitationCustomHint": "Escribe tu respuesta…",
+  "acpElicitationSubmit": "Enviar",
+  "acpElicitationSkip": "Omitir",
+  "acpElicitationCancel": "Cancelar",
+  "acpElicitationStop": "Detener",
+  "acpElicitationQuestionCounter": "Pregunta {current} de {total}",
+  "@acpElicitationQuestionCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "acpElicitationAnnounceOpened": "El agente hizo una pregunta: {title}",
+  "@acpElicitationAnnounceOpened": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "acpElicitationAnnounceSubmitted": "Respuesta enviada",
+  "acpElicitationAnnounceSkipped": "Pregunta omitida",
+  "acpElicitationAnnounceCancelled": "Pregunta cancelada",
+  "acpElicitationRequiredError": "Responde todas las preguntas obligatorias"
+}

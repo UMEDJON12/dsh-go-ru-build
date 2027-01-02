@@ -8,7 +8,7 @@ import '../../runtime/runtime_state.dart';
 import '../../state/hosts_state.dart';
 import '../../state/plugin_reload.dart';
 import '../../state/plugins_state.dart';
-import '../common/app_dialog.dart';
+import '../common/confirm_dialog.dart';
 import '../common/brief_notice.dart';
 import '../common/list_page_row.dart';
 import '../theme/app_icons.dart';
@@ -22,10 +22,11 @@ class PluginReloadAction extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!isLocalPluginSource(bundle.source)) return const SizedBox.shrink();
-    final host = ref.watch(pluginHostProvider);
     final active = ref.watch(activeHostProvider);
-    final runtime = ref.watch(localRuntimeProvider.select((state) => state.status));
-    if (!canReloadLocalPlugin(bundle, host, active, runtime)) return const SizedBox.shrink();
+    final host = ref.watch(pluginHostProvider);
+    if (!canReloadLocalPlugin(bundle, host, active, () => ref.watch(localRuntimeProvider.select((s) => s.status)))) {
+      return const SizedBox.shrink();
+    }
     final busy = ref.watch(localPluginReloadProvider);
     final l10n = context.l10n;
     return Padding(
@@ -63,21 +64,12 @@ class PluginReloadAction extends ConsumerWidget {
         bundle,
         confirm: () async =>
             context.mounted &&
-            await showAppDialog<bool>(
-                  context: context,
-                  builder: (dialog) => AlertDialog(
-                    title: Text(l10n.pluginsReloadConfirm(title)),
-                    content: Text(l10n.pluginsReloadExplanation),
-                    actions: [
-                      TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
-                      FilledButton(
-                        onPressed: () => Navigator.pop(dialog, true),
-                        child: Text(l10n.pluginsReloadProceed),
-                      ),
-                    ],
-                  ),
-                ) ==
-                true,
+            await showConfirm(
+              context,
+              title: l10n.pluginsReloadConfirm(title),
+              body: l10n.pluginsReloadExplanation,
+              action: l10n.pluginsReloadProceed,
+            ),
       );
       if (!(messenger?.mounted ?? false)) return;
       switch (result) {

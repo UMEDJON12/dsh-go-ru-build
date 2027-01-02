@@ -1,0 +1,36 @@
+{
+  "acpElicitationTitle": "Вопрос агента",
+  "acpElicitationRequired": "Обязательно",
+  "acpElicitationOptional": "Необязательно",
+  "acpElicitationMultiHint": "Можно выбрать несколько вариантов",
+  "acpElicitationSingleHint": "Выберите один вариант",
+  "acpElicitationCustomLabel": "Свой ответ",
+  "acpElicitationCustomHint": "Введите свой ответ…",
+  "acpElicitationSubmit": "Отправить",
+  "acpElicitationSkip": "Пропустить",
+  "acpElicitationCancel": "Отмена",
+  "acpElicitationStop": "Стоп",
+  "acpElicitationQuestionCounter": "Вопрос {current} из {total}",
+  "@acpElicitationQuestionCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "acpElicitationAnnounceOpened": "Агент задал вопрос: {title}",
+  "@acpElicitationAnnounceOpened": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "acpElicitationAnnounceSubmitted": "Ответ отправлен",
+  "acpElicitationAnnounceSkipped": "Вопрос пропущен",
+  "acpElicitationAnnounceCancelled": "Вопрос отменён",
+  "acpElicitationRequiredError": "Заполните все обязательные вопросы"
+}

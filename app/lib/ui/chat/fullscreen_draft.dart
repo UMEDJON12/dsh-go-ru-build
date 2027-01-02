@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
+import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 
 /// The dock has unbounded height and its Scaffold has consumed the IME inset.
 /// Use the window metrics once, at the root overlay, instead of sizing the dock.
 class FullscreenDraft extends StatefulWidget {
-  const FullscreenDraft({super.key, required this.groupId, required this.onDone, required this.child});
+  const FullscreenDraft({
+    super.key,
+    required this.groupId,
+    required this.undo,
+    required this.onDone,
+    required this.child,
+  });
 
   final Object groupId;
+  final UndoHistoryController undo;
   final VoidCallback onDone;
   final Widget child;
 
@@ -63,7 +71,29 @@ class _FullscreenDraftState extends State<FullscreenDraft> {
                                   child: Semantics(
                                     container: true,
                                     header: true,
-                                    child: Text(l10n.commonEdit, style: Theme.of(context).textTheme.titleMedium),
+                                    child: Text(
+                                      l10n.commonEdit,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context).textTheme.titleMedium,
+                                    ),
+                                  ),
+                                ),
+                                ValueListenableBuilder(
+                                  valueListenable: widget.undo,
+                                  builder: (context, value, _) => Row(
+                                    children: [
+                                      IconButton(
+                                        tooltip: l10n.macMenuUndo,
+                                        icon: const Icon(AppIcons.skipBack),
+                                        onPressed: value.canUndo ? widget.undo.undo : null,
+                                      ),
+                                      IconButton(
+                                        tooltip: l10n.macMenuRedo,
+                                        icon: const Icon(AppIcons.skipForward),
+                                        onPressed: value.canRedo ? widget.undo.redo : null,
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 Semantics(

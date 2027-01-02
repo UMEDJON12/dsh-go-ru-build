@@ -139,6 +139,7 @@ class _McpImportSheetState extends ConsumerState<McpImportSheet> {
     final sources = _sources;
     final results = _results;
     final source = sources?.where((s) => s.kind == _shown).firstOrNull;
+    // An import that runs on keeps the sheet.
     return PopScope<bool>(
       canPop: !_importing,
       child: Column(

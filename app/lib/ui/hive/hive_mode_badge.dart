@@ -24,8 +24,8 @@ String hiveDefaultModeFor(String agentId) => agentId == 'codex' ? 'auto' : 'defa
 
 /// Selectable permission modes for [agentId] in Hive (falls back to
 /// `[default, bypassPermissions]` for any generic ACP agent).
-List<AgentOption> hiveModeOptionsFor(L10n l10n, String agentId) {
-  final known = agentKnownModes(agentId);
+List<AgentOption> hiveModeOptionsFor(L10n l10n, String agentId, {required bool phone}) {
+  final known = agentKnownModes(agentId, phone: phone);
   if (known.isNotEmpty) return known;
   return [
     AgentOption(id: 'default', label: l10n.commonDefault),
@@ -143,6 +143,7 @@ Future<String?> showHiveSeatModeSheet(
   required String agentId,
   required String name,
   required String? currentMode,
+  bool phone = false,
   bool syntheticBypass = false,
   Future<void> Function(String mode)? onApply,
 }) => showAppSheet<String>(
@@ -152,6 +153,7 @@ Future<String?> showHiveSeatModeSheet(
     agentId: agentId,
     name: name,
     currentMode: currentMode,
+    phone: phone,
     syntheticBypass: syntheticBypass,
     onApply: onApply,
   ),
@@ -162,6 +164,7 @@ class _HiveSeatModeSheet extends StatefulWidget {
     required this.agentId,
     required this.name,
     required this.currentMode,
+    required this.phone,
     required this.syntheticBypass,
     required this.onApply,
   });
@@ -169,6 +172,7 @@ class _HiveSeatModeSheet extends StatefulWidget {
   final String agentId;
   final String name;
   final String? currentMode;
+  final bool phone;
   final bool syntheticBypass;
   final Future<void> Function(String mode)? onApply;
 
@@ -233,7 +237,7 @@ class _HiveSeatModeSheetState extends State<_HiveSeatModeSheet> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final dsh = DshColors.of(context);
-    final options = hiveModeOptionsFor(l10n, widget.agentId);
+    final options = hiveModeOptionsFor(l10n, widget.agentId, phone: widget.phone);
     final current = _picking ?? _effectiveCurrent(options);
 
     Widget busyGlyph() => AppMotion.fluid(context)
@@ -286,7 +290,7 @@ class _HiveSeatModeSheetState extends State<_HiveSeatModeSheet> {
                     inMutuallyExclusiveGroup: true,
                     child: ListPageRow(
                       title: option.label,
-                      subtitle: agentModeSubtitle(l10n, widget.agentId, option),
+                      subtitle: agentModeSubtitle(l10n, widget.agentId, option, phone: widget.phone),
                       subtitleMaxLines: 2,
                       onTap: _picking == null ? () => unawaited(_select(option.id, _effectiveCurrent(options))) : null,
                       trailing: _picking == option.id

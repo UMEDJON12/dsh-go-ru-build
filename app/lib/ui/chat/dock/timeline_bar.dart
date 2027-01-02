@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../common/active_transition.dart';
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
+import '../../../performance/refresh_rate.dart';
 import '../../../state/session_detail_state.dart';
 import '../../../state/timeline_state.dart';
 import '../../common/sliding_number.dart';
@@ -214,6 +215,7 @@ class TimelineSegments extends StatefulWidget {
 }
 
 class _TimelineSegmentsState extends State<TimelineSegments> with SingleTickerProviderStateMixin {
+  final _passive = PassiveMotionHandle();
   late final AnimationController _breath = AnimationController(vsync: this, duration: AppMotion.breath);
 
   @override
@@ -230,6 +232,7 @@ class _TimelineSegmentsState extends State<TimelineSegments> with SingleTickerPr
 
   void _syncBreath() {
     final on = widget.breathe && (widget.parts['active'] ?? 0) > 0 && AppMotion.fluid(context);
+    _passive.setActive(on && TickerMode.valuesOf(context).enabled);
     if (on && !_breath.isAnimating) {
       _breath.repeat(reverse: true);
     } else if (!on && _breath.isAnimating) {
@@ -241,6 +244,7 @@ class _TimelineSegmentsState extends State<TimelineSegments> with SingleTickerPr
 
   @override
   void dispose() {
+    _passive.dispose();
     _breath.dispose();
     super.dispose();
   }

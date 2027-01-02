@@ -235,6 +235,7 @@ class TavernVisualNovelView extends StatefulWidget {
     this.onPage,
     this.onReadingBack,
     this.followRequest = 0,
+    this.holdPageOnSend = false,
     this.revealRate,
     this.castFor,
   });
@@ -269,6 +270,7 @@ class TavernVisualNovelView extends StatefulWidget {
 
   /// Changes when the reader starts a turn or sends a line from the composer.
   final int followRequest;
+  final bool holdPageOnSend;
 
   /// How fast a page turned to is typed out, in characters a second; null
   /// shows each page whole.
@@ -459,7 +461,9 @@ class _TavernVisualNovelViewState extends State<TavernVisualNovelView> with Sing
     super.didUpdateWidget(old);
     if (old.followRequest != widget.followRequest) {
       _cancelAuto();
-      _page = null;
+      _page = widget.holdPageOnSend && old.pages.isNotEmpty
+          ? _historicalPage(old.pages, _page ?? old.pages.length - 1)
+          : null;
     } else if (_page case final before?) {
       final next = _historicalPage(old.pages, before);
       _page = next;

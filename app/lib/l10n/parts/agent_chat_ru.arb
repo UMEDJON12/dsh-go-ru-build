@@ -50,10 +50,10 @@
   "agentSlashContextLabel": "Контекст",
   "agentSlashContextHint": "Посмотреть, сколько контекста использовано",
   "agentHandoffTitle": "Продолжить в другом агенте",
-  "agentHandoffIntro": "Выберите агента, который продолжит работу. Сначала вы увидите передаваемый контекст — ничего не отправится без вашего подтверждения.",
+  "agentHandoffIntro": "Сначала покажем, что будет передано; отправка после подтверждения",
   "agentHandoffNone": "На этом хосте пока нет других готовых агентов.",
   "agentHandoffTo": "Передать в {name}",
-  "agentHandoffPreview": "Это станет первым сообщением в поле ввода нового чата — перед отправкой его можно отредактировать.",
+  "agentHandoffPreview": "Появится в поле ввода нового чата; отредактируйте перед отправкой",
   "agentHandoffStart": "Начать в {name}",
   "agentHandoffBack": "Выбрать другого",
   "agentHandoffFailed": "Не удалось получить журнал этой сессии. Попробуйте чуть позже.",
@@ -85,6 +85,13 @@
   "agentAuthOpenAiKey": "Введите ключ API OpenAI",
   "agentAuthOpenAiKeyDetail": "Ключ сохранится в хранилище учётных данных Codex.",
   "agentAuthDeviceCodePrompt": "Введите этот код на странице подтверждения: {code}",
+  "@agentAuthDeviceCodePrompt": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "agentAuthWaitingBrowser": "Ожидается подтверждение в браузере. Вход можно отменить.",
   "agQuotaPillShort": "Лимит",
   "agQuotaPillLoading": "Лимит…",
@@ -98,12 +105,5 @@
   "agQuotaSemanticsFive": "5 часов — осталось {percent}",
   "agQuotaSemanticsWeekly": "недельный — {percent}",
   "agQuotaSemanticsLoading": "обновляется",
-  "agQuotaSemanticsUnknown": "данные не загружены",
-  "@agentAuthDeviceCodePrompt": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  }
+  "agQuotaSemanticsUnknown": "данные не загружены"
 }

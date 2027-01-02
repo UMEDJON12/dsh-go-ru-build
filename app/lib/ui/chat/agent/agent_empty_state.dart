@@ -124,9 +124,10 @@ class AgentEmptyState extends ConsumerWidget {
     final l10n = context.l10n;
     final compact = DshThemeStyle.of(context).emptyState.layout == ThemeEmptyLayout.compact;
     // Where the session will start, by its folder's name.
-    final workspace = ref.watch(selectedWorkspaceProvider);
+    final history = ref.watch(agentHistoryFoldersProvider.select((s) => s.selected));
+    final workspace = history == null ? ref.watch(selectedWorkspaceProvider) : null;
     final controls = ref.watch(agentChatControlsProvider).view;
-    final cwd = controls.cwd ?? ref.watch(agentNewChatCwdProvider);
+    final cwd = controls.cwd ?? ref.watch(agentChatCwdProvider);
     final folder = workspace != null && (controls.cwd == null || workspace.path == cwd)
         ? workspaceTitle(workspace)
         : folderLabel(cwd) ?? l10n.viewEmptyHostDefaultDirectory;
@@ -233,7 +234,7 @@ class _HeroMark extends StatelessWidget {
       colorBlendMode: tint != null || mark.mono ? BlendMode.srcIn : null,
       excludeFromSemantics: true,
     );
-    return ExcludeSemantics(
+    final fallback = ExcludeSemantics(
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -250,5 +251,6 @@ class _HeroMark extends StatelessWidget {
         ],
       ),
     );
+    return agentAvatarOr(id, size, fallback);
   }
 }

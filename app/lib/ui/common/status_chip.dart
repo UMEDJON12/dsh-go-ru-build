@@ -12,6 +12,10 @@ import 'smooth_size.dart';
 
 export 'status_dot.dart' show StatusTone, StatusDot;
 
+/// A status can reappear before two earlier transitions have finished.
+/// Leave the fade unkeyed so AnimatedSwitcher assigns each occurrence a distinct key.
+Widget statusFade(Widget child, Animation<double> animation) => FadeTransition(opacity: animation, child: child);
+
 /// [StatusDot] 的渐变版:换状态时颜色在 [AppMotion.standard] 内平滑过渡,
 /// [StatusTone.busy] 时同样缓慢呼吸。系统关闭动画时直接换色、不呼吸。
 class AnimatedStatusDot extends StatelessWidget {
@@ -92,6 +96,7 @@ class StatusChip extends StatelessWidget {
                 duration: duration,
                 switchInCurve: AppMotion.std,
                 switchOutCurve: AppMotion.std,
+                transitionBuilder: statusFade,
                 layoutBuilder: (current, previous) =>
                     ActiveTransition.stack(current, previous, alignment: Alignment.centerLeft),
                 child: AnimatedDefaultTextStyle(

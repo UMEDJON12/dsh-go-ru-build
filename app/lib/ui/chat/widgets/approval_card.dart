@@ -10,9 +10,11 @@ import 'package:flutter/material.dart';
 import '../../../feel/feel.dart';
 import '../../../l10n/host_text.dart';
 import '../../../l10n/l10n.dart';
+import '../../../l10n/phone_tools.dart';
 import '../../common/brief_notice.dart';
 import '../../common/fluid_bits.dart';
 import '../../common/risk_notice.dart';
+import '../../common/scroll_edge_fade.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../tool_view.dart';
@@ -193,18 +195,25 @@ class _ApprovalCardState extends State<ApprovalCard> {
     final code = command ?? view?.path;
     final description = view?.arg('description')?.trim();
     final reason = _reason(l10n.localeName);
+    final phoneLabel = phoneMcpLabel(widget.request.toolName);
     const button = Size(0, 48);
 
     return ChatCard(
       icon: AppIcons.approval,
-      title: _title,
+      title: phoneLabel == null ? _title : l10n.chatApproveTool(phoneLabel),
       tone: ChatCardTone.attention,
+      titleMaxLines: null,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(ChatCard.inset, 0, ChatCard.inset, ChatCard.inset),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (phoneLabel != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(widget.request.toolName, style: AppType.monoSmall(color: colors.onSurfaceVariant)),
+                ),
               if (description != null && description.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
@@ -216,11 +225,15 @@ class _ApprovalCardState extends State<ApprovalCard> {
               ],
               if (reason != null) ...[
                 const SizedBox(height: 8),
-                Text(
-                  reason,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 148),
+                  child: ScrollEdgeFade(
+                    child: SingleChildScrollView(
+                      key: ValueKey(widget.request.eventId),
+                      primary: false,
+                      child: Text(reason, style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary)),
+                    ),
+                  ),
                 ),
               ],
               if (widget.interactive) ...[
@@ -264,7 +277,7 @@ class _ApprovalCardState extends State<ApprovalCard> {
                     style: FilledButton.styleFrom(
                       minimumSize: const Size(double.infinity, 40),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     ),
                     child: _BusySwap(
                       busy: _busy == _ApprovalBusy.allowAlways,

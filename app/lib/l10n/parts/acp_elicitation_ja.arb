@@ -1,0 +1,36 @@
+{
+  "acpElicitationTitle": "エージェントからの質問",
+  "acpElicitationRequired": "必須",
+  "acpElicitationOptional": "任意",
+  "acpElicitationMultiHint": "複数選択できます",
+  "acpElicitationSingleHint": "1つ選択してください",
+  "acpElicitationCustomLabel": "自由回答",
+  "acpElicitationCustomHint": "回答を入力…",
+  "acpElicitationSubmit": "送信",
+  "acpElicitationSkip": "スキップ",
+  "acpElicitationCancel": "キャンセル",
+  "acpElicitationStop": "停止",
+  "acpElicitationQuestionCounter": "質問 {current} / {total}",
+  "@acpElicitationQuestionCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "acpElicitationAnnounceOpened": "エージェントから質問があります：{title}",
+  "@acpElicitationAnnounceOpened": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "acpElicitationAnnounceSubmitted": "回答を送信しました",
+  "acpElicitationAnnounceSkipped": "質問をスキップしました",
+  "acpElicitationAnnounceCancelled": "質問をキャンセルしました",
+  "acpElicitationRequiredError": "必須の質問にすべて回答してください"
+}
