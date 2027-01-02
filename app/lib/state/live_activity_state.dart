@@ -270,14 +270,10 @@ final liveActivityProvider = Provider<LiveActivity?>((ref) {
     allowInboxCard: android,
     showStatusChip: android && prefs.liveChipStatus,
   );
-  final ext = ref.watch(_externalLiveSnapshotProvider);
   final host = ref.watch(activeHostProvider);
-  final external = _externalLiveActivityOf(ext, host);
   LiveActivity? primary;
   if (agent == null) {
-    primary = regular != null && (regular.kind == LiveKind.running || regular.kind == LiveKind.waiting)
-        ? regular
-        : external ?? regular;
+    primary = regular;
   } else if (agent.kind == LiveKind.waiting && regular?.target == agent.target) {
     primary = agent;
   } else if (regular?.kind == LiveKind.waiting) {
@@ -287,15 +283,18 @@ final liveActivityProvider = Provider<LiveActivity?>((ref) {
   } else {
     primary = regular ?? agent;
   }
-  if (!android) return primary;
+  if (!android || prefs.redact) return primary;
+  if (primary?.kind == LiveKind.done || primary?.kind == LiveKind.failed) return primary;
   final live = ref.watch(agentLiveProvider);
+  final sessions = live.isReloading ? const <AgentLiveSession>[] : live.value ?? const <AgentLiveSession>[];
+  if (signals.runs.isEmpty && sessions.isEmpty) return primary;
   return taskOverview(
     primary: primary,
     runs: signals.runs,
     remembered: titles,
     host: host,
-    current: external,
-    sessions: live.isReloading ? const [] : live.value ?? const [],
+    current: null,
+    sessions: sessions,
     names: ref.watch(notificationTitlesProvider),
   );
 });

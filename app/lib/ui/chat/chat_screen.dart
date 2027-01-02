@@ -2558,6 +2558,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                 followWindow: isDesktop && ref.watch(settingsProvider.select((s) => s.chatFollowWindow)),
                 edges: _edges,
                 composerFocus: _focus,
+                excludeBackgroundSemantics: _fullscreenDraft,
                 veiled: sessionId != null && !idleBlank,
                 aside: typing,
                 body: sessionId == null || idleBlank

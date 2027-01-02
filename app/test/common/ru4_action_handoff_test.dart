@@ -96,7 +96,7 @@ void main() {
     await pumpFrames(tester);
     await tester.tap(find.text(appL10n.chatEditFailedSubmission));
     await pumpFrames(tester);
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
     await _edit(tester, appL10n.chatEditFailedSubmission, 'Первая\nВторая');
     expect(harness.controllers['s1']!.sent, isEmpty);
     tester.semantics.tap(_key(appL10n.commonSend));

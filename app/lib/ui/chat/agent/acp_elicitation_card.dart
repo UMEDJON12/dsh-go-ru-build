@@ -627,16 +627,16 @@ class _AcpOptionRow extends StatelessWidget {
     final semanticLabel = desc != null && desc.isNotEmpty ? '$label, $desc' : label;
     final duration = AppMotion.of(context, AppMotion.quick);
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Semantics(
-        container: true,
-        enabled: enabled,
-        checked: selected,
-        inMutuallyExclusiveGroup: !multi,
-        label: semanticLabel,
-        onTap: enabled ? onTap : null,
-        excludeSemantics: true,
+    return Semantics(
+      container: true,
+      enabled: enabled,
+      checked: selected,
+      inMutuallyExclusiveGroup: !multi,
+      label: semanticLabel,
+      onTap: enabled ? onTap : null,
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8),
         child: Pressable(
           enabled: enabled,
           behavior: HitTestBehavior.translucent,

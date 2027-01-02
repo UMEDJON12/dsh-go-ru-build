@@ -590,7 +590,8 @@ void main() {
   test('WSL finds the launch and upload commands with only powershell.exe on PATH', () async {
     final path = Directory.systemTemp.createTempSync('dsh-windows-path-');
     addTearDown(() => path.deleteSync(recursive: true));
-    Link('${path.path}/powershell.exe').createSync('/bin/echo');
+    final ps = File('${path.path}/powershell.exe')..writeAsStringSync('#!/bin/sh\nprintf \'%s\\n\' "\$*"\n');
+    Process.runSync('/bin/chmod', ['+x', ps.path]);
     for (final command in [windowsGitBashCommand, windowsReceiveCommand('.dsh-go', 'incoming.tgz')]) {
       final result = await Process.run(
         '/bin/bash',

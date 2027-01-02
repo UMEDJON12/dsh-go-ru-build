@@ -104,7 +104,7 @@ class AgentSessionsController extends Notifier<AgentSessionsState> {
   AgentSessionsState build() {
     final generation = ++_generation;
     final connection = ref.watch(agentListConnectionProvider);
-    final backend = scope.backend;
+    final backend = scope.backend ?? ref.watch(activeAgentBackendProvider);
     final host = ref.watch(activeHostProvider);
     ref.onDispose(() {
       _soon?.cancel();

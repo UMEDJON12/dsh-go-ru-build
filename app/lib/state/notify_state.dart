@@ -298,7 +298,6 @@ final viewedChatProvider = Provider<ChatTarget?>((ref) {
   if (!ref.watch(chatOnScreenProvider)) return null;
   final agent = ref.watch(agentActivityProvider.select((a) => a == null ? null : (host: a.host, sessionId: a.id)));
   if (agent != null) return agent;
-  if (ref.watch(activeAgentBackendProvider) != null) return null;
   final session = ref.watch(currentSessionProvider);
   if (session == null) return null;
   return (host: ref.watch(activeHostProvider), sessionId: session);
@@ -454,12 +453,33 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
     if (alert.kind != AlertKind.done || hideDetails) {
       return postFor(alert, reAlert: reAlert, hideDetails: hideDetails);
     }
-    final key = UnifiedChatKey(alert.host, null, alert.sessionId);
-    final fallback = alert.host == ref.read(activeHostProvider) && ref.exists(sessionsProvider)
-        ? ref.read(sessionsProvider).asData?.value.where((s) => s.sessionId == alert.sessionId).firstOrNull?.title
-        : null;
-    return postFor(alert, reAlert: reAlert,
-        title: ref.read(notificationTitlesProvider).taskTitle(key, alert.title, fallback: fallback));
+    final agent = agentTarget(alert.host, alert.sessionId);
+    final key = agent != null
+        ? UnifiedChatKey(alert.host, agent.backend, agent.id)
+        : UnifiedChatKey(alert.host, null, alert.sessionId);
+    final fallback = agent != null
+        ? (alert.host == ref.read(activeHostProvider) && ref.exists(agentLiveProvider)
+              ? ref
+                    .read(agentLiveProvider)
+                    .value
+                    ?.where((s) => s.backendId == agent.backend && s.sessionId == agent.id)
+                    .firstOrNull
+                    ?.title
+              : null)
+        : (alert.host == ref.read(activeHostProvider) && ref.exists(sessionsProvider)
+              ? ref
+                    .read(sessionsProvider)
+                    .asData
+                    ?.value
+                    .where((s) => s.sessionId == alert.sessionId)
+                    .firstOrNull
+                    ?.title
+              : null);
+    return postFor(
+      alert,
+      reAlert: reAlert,
+      title: ref.read(notificationTitlesProvider).taskTitle(key, alert.title, fallback: fallback),
+    );
   }
 
   NotifyChannel get _channel => ref.read(notifyChannelProvider);
@@ -495,38 +515,6 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
     if (ref.read(operatingSystemProvider) == 'android') {
       // Load names before the first completion, even with the drawer closed.
       ref.listen(notificationTitlesProvider, (_, _) {});
-      // Snapshot scalar values. AgentTranscript itself is mutated in place.
-      ref.listen(agentChatProvider.select((v) => (
-        backend: v.backendId, id: v.sessionId, conversation: v.conversation,
-        running: v.running, start: v.turns.lastOrNull?.startSeq,
-        reason: v.turns.lastOrNull?.endReason?.kind,
-      )), (before, after) {
-        final id = after.id;
-        if (before == null || id == null || id.isEmpty || before.id != id ||
-            before.backend != after.backend || before.conversation != after.conversation ||
-            before.start != after.start || !before.running || after.running || after.reason != 'completed') return;
-        final view = ref.read(agentChatProvider);
-        if (view.loading || view.opening || view.pending != null ||
-            view.questions.isNotEmpty || view.approvals.isNotEmpty ||
-            !ref.read(notifyPrefsProvider).allows(AlertKind.done)) return;
-        if (ref.read(appForegroundProvider) && !ref.read(appInactiveProvider) &&
-            ref.read(chatOnScreenProvider) && ref.read(activeAgentBackendProvider) == after.backend) return;
-        final host = ref.read(activeHostProvider);
-        unawaited(_channel.show(NotifyPost(
-          group: notifyGroup(host, '${after.backend}:$id'), key: turnKey,
-          host: host, sessionId: id, backendId: after.backend, kind: AlertKind.done.name,
-          attention: false,
-          title: ref.read(notificationTitlesProvider).taskTitle(
-            UnifiedChatKey(host, after.backend, id), view.title,
-            fallback: ref.exists(agentLiveProvider)
-                ? ref.read(agentLiveProvider).value?.where((s) => s.backendId == after.backend && s.sessionId == id)
-                    .firstOrNull?.title
-                : null,
-          ),
-          text: appL10n.stateAlertTurnDone,
-          publicText: AlertKind.done.publicText, reAlert: true,
-        )));
-      });
     }
     // Watching the phone task from the start, wherever alerts are (web mode too), so the turn
     // that drove the phone is known when it ends (_onAlert).
@@ -1273,7 +1261,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
       current.cancelPendingRestore();
       unawaited(choice.select(backendId));
       if (ref.read(activeAgentBackendProvider) == backendId) {
-        ref.read(agentChatProvider.notifier).openNotification(sessionId);
+        ref.read(agentChatProvider.notifier).openFromNotification(sessionId);
       }
       return;
     }

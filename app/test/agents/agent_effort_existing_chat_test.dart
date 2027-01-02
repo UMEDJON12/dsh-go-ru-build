@@ -319,7 +319,7 @@ Future<ProviderContainer> _mount(
         ),
       activeHostProvider.overrideWith(() => _TestHost(host.hostRef)),
       activeConnectionProvider.overrideWithValue(
-        AsyncData(HostConnection(client: DshClient(connection), isLocal: true)),
+        AsyncData(HostConnection(client: DshClient(connection), kind: HostKind.ssh, hostId: host.hostRef.id)),
       ),
       agentTranscriptCacheProvider.overrideWithValue(cache),
       agentBackendsProvider.overrideWith(

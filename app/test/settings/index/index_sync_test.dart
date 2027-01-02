@@ -277,6 +277,7 @@ void main() {
           ),
         ),
       ]),
+      absent: {'update-source'},
     );
   });
 
@@ -289,7 +290,7 @@ void main() {
         appUpdateProvider.overrideWith(_AndroidUpdate.new),
         updateSourcesProvider.overrideWithValue(buildUpdateSources(updateChannel: russianUpdateChannel)),
       ]),
-      absent: {'update-check', 'update-auto'},
+      absent: {'update-check', 'update-source', 'update-auto'},
     );
   });
 

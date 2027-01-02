@@ -326,7 +326,7 @@ void main() {
     final copied = _node(tester, copyLabel).getSemanticsData();
     expect(copied.flagsCollection.isLiveRegion, isTrue);
     expect(copied.hint, _l10n.commonCopied);
-    await tester.tap(find.widgetWithText(TextButton, _l10n.commonCancel));
+    await tester.tap(find.text(_l10n.commonCancel));
     await tester.pumpAndSettle();
     expect(trusted, isFalse);
   });

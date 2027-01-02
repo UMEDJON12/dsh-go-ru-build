@@ -160,8 +160,8 @@ void main() {
     await settle(tester);
     expect(find.textContaining('填项目 ID 用 global 区域'), findsOneWidget);
     expect(find.text('获取模型'), findsNothing);
-    await _type(tester, 'Base URL', 'example-project');
-    await _type(tester, 'API Key', 'synthetic');
+    await _type(tester, appL10n.engineFieldBaseUrl, 'example-project');
+    await _type(tester, appL10n.mediaSettingsApiKey, 'synthetic');
     await _manualModel(tester);
     await tester.tap(find.text('保存'));
     await settle(tester);
@@ -178,8 +178,8 @@ void main() {
     await _open(tester, backend);
     await tester.tap(find.text('Vertex'));
     await settle(tester);
-    await _type(tester, 'Base URL', 'example-project');
-    await _type(tester, 'API Key', '{"private_key": "synthetic", "type": "service_account"}');
+    await _type(tester, appL10n.engineFieldBaseUrl, 'example-project');
+    await _type(tester, appL10n.mediaSettingsApiKey, '{"private_key": "synthetic", "type": "service_account"}');
     await _manualModel(tester);
     await tester.tap(find.text('保存'));
     await settle(tester);
@@ -595,8 +595,8 @@ void main() {
     testWidgets('new gateway validates retry count and writes the requested policy', (tester) async {
       final backend = FakeProviderBackend();
       await _open(tester, backend);
-      await _type(tester, 'Base URL', 'https://gw.example.com/v1');
-      await _type(tester, 'API Key', 'sk-fixture');
+      await _type(tester, appL10n.engineFieldBaseUrl, 'https://gw.example.com/v1');
+      await _type(tester, appL10n.mediaSettingsApiKey, 'sk-fixture');
       await _manualModel(tester);
       await _tapVisible(tester, find.text('容量与重试'));
       expect(tester.widget<TextField>(_field('请求重试次数')).controller!.text, isEmpty);
@@ -614,8 +614,8 @@ void main() {
     testWidgets('a new gateway validates limits and accepts exact token counts', (tester) async {
       final backend = FakeProviderBackend();
       await _open(tester, backend);
-      await _type(tester, 'Base URL', 'https://gw.example.com/v1');
-      await _type(tester, 'API Key', 'sk-fixture');
+      await _type(tester, appL10n.engineFieldBaseUrl, 'https://gw.example.com/v1');
+      await _type(tester, appL10n.mediaSettingsApiKey, 'sk-fixture');
       await _manualModel(tester);
       await _tapVisible(tester, find.text('容量与重试'));
       await _type(tester, '上下文长度', '200K');
@@ -942,9 +942,9 @@ void main() {
       tester,
     ) async {
       await _open(tester, FakeProviderBackend());
-      String url() => tester.widget<TextField>(_field('Base URL')).controller!.text;
+      String url() => tester.widget<TextField>(_field(appL10n.engineFieldBaseUrl)).controller!.text;
       const original = 'https://gw.example.com/Tenant%2F1/v1/chat/completions';
-      await _type(tester, 'Base URL', original);
+      await _type(tester, appL10n.engineFieldBaseUrl, original);
       await tester.tap(find.text('Anthropic'));
       await settle(tester);
       expect(url(), original);
@@ -952,11 +952,11 @@ void main() {
       await settle(tester);
       expect(url(), 'https://gw.example.com/Tenant%2F1');
       expect(find.text('去掉后缀'), findsNothing);
-      await _type(tester, 'Base URL', 'https://gw.example.com/v1/messages');
+      await _type(tester, appL10n.engineFieldBaseUrl, 'https://gw.example.com/v1/messages');
       await tester.tap(find.text('Responses'));
       await settle(tester);
       expect(find.text('去掉后缀'), findsOneWidget);
-      await _type(tester, 'Base URL', 'https://gw.example.com/custom');
+      await _type(tester, appL10n.engineFieldBaseUrl, 'https://gw.example.com/custom');
       expect(find.text('去掉后缀'), findsNothing);
       expect(url(), 'https://gw.example.com/custom');
     });
@@ -1104,12 +1104,12 @@ void main() {
       final backend = FakeProviderBackend()
         ..discoverFor = (url) => listingRefused(url!, url.endsWith('/v1') ? 401 : 404);
       await _open(tester, backend);
-      await _type(tester, 'Base URL', 'https://gw.example.com');
-      await _type(tester, 'API Key', 'sk-wrong');
+      await _type(tester, appL10n.engineFieldBaseUrl, 'https://gw.example.com');
+      await _type(tester, appL10n.mediaSettingsApiKey, 'sk-wrong');
       await tester.tap(find.text('获取模型'));
       await settle(tester);
       expect(find.text('API Key 无效或没有权限'), findsOneWidget);
-      await _type(tester, 'API Key', 'sk-replaced');
+      await _type(tester, appL10n.mediaSettingsApiKey, 'sk-replaced');
       expect(find.text('API Key 无效或没有权限'), findsNothing);
     });
 
@@ -1202,7 +1202,7 @@ void main() {
         credentials: const {'CUSTOM_GATEWAY_API_KEY': 'first'},
       )..storeKeyError = StateError('unavailable');
       await _open(tester, backend, existing: CustomProvider.fromProfile(profile));
-      await _type(tester, 'API Key', 'replacement');
+      await _type(tester, appL10n.mediaSettingsApiKey, 'replacement');
       await tester.tap(find.text('保存'));
       await settle(tester);
       expect(find.textContaining('渠道已保存'), findsOneWidget);
@@ -1359,7 +1359,7 @@ void main() {
   testWidgets('changing hosts disables the old credential draft until switching back', (tester) async {
     final backend = sampleBackend(isLocal: false);
     await _open(tester, backend, existing: CustomProvider.fromProfile(claudeRelay));
-    await _type(tester, 'API Key', 'fixture-key');
+    await _type(tester, appL10n.mediaSettingsApiKey, 'fixture-key');
     final app = ProviderScope.containerOf(tester.element(find.byType(ProviderFormPage)));
     final first = app.read(activeHostProvider);
     app.read(activeHostProvider.notifier).select(const HostRef.ssh('other'));

@@ -186,9 +186,10 @@ class SelectionActionBar extends ConsumerWidget {
 
   // Keep the flows on the drawer's context: a successful operation can
   // remove the selection bar before it has finished showing its receipt.
-  factory SelectionActionBar.forDrawer(BuildContext context, WidgetRef ref) {
+  factory SelectionActionBar.forDrawer(BuildContext context, WidgetRef ref, {Key? key}) {
     bool writable() => ref.read(drawerScopeProvider)?.readOnly == false;
     return SelectionActionBar(
+      key: key,
       onMove: () {
         if (writable()) moveToFolderFlow(context, ref, ref.read(drawerSelectionProvider)?.toList() ?? const []);
       },

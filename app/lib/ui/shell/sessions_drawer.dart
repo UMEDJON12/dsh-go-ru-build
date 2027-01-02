@@ -459,7 +459,9 @@ class _SessionsDrawerState extends ConsumerState<SessionsDrawer> {
                     child: AnimatedSwitcher(
                       duration: quick,
                       layoutBuilder: ActiveTransition.stack,
-                      child: selecting ? SelectionActionBar.forDrawer(context, ref) : const SizedBox.shrink(),
+                      child: selecting
+                          ? SelectionActionBar.forDrawer(context, ref, key: const ValueKey('selecting'))
+                          : const SizedBox.shrink(key: ValueKey('idle')),
                     ),
                   ),
                 ],

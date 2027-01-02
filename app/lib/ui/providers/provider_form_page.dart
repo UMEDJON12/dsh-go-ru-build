@@ -151,6 +151,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
   String? _formError;
 
   final _fieldKeys = {for (final f in _F.values) f: GlobalKey()};
+  final _baseUrlFieldKey = GlobalKey();
 
   bool get _isEdit => _editing != null;
 
@@ -540,6 +541,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                           ? (vertex ? l10n.engineProviderVertexHint : _baseUrlNote)
                           : null,
                       child: TextField(
+                        key: _baseUrlFieldKey,
                         controller: _baseUrl,
                         enabled: !_saving,
                         keyboardType: TextInputType.url,

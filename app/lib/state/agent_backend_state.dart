@@ -688,7 +688,7 @@ class AgentChatController extends Notifier<AgentChatView> {
     _pushes = channel.pushes.listen(_onPush);
     final lifecycle = AppLifecycleListener(onResume: () => unawaited(_reattach()), onPause: _park);
     ref.onDispose(() {
-      _cancelPendingElicitations(key: state.session?.key, channel: channel);
+      _cancelPendingElicitations(channel: channel);
       lifecycle.dispose();
       _retryTimer?.cancel();
       _cancelFlush();
@@ -1980,10 +1980,10 @@ class AgentChatController extends Notifier<AgentChatView> {
   Future<void> dismissQuestion(UserQuestionRequest request) => cancelQuestion(request);
 
   void _cancelPendingElicitations({String? key, AgentChannel? channel}) {
-    final activeKey = key ?? state.session?.key;
+    final activeKey = key ?? _key;
     final activeChannel = channel ?? _channel;
     if (activeKey == null || activeChannel == null) return;
-    for (final request in state.questions) {
+    for (final request in _transcript.questions) {
       if (!request.isAcpElicitation) continue;
       unawaited(activeChannel.answerQuestion(activeKey, request.eventId, null, action: 'cancel').catchError((_) {}));
     }

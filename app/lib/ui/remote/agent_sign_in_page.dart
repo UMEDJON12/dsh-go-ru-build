@@ -137,6 +137,7 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
   Future<AgentBackendAuthView>? _login;
   AgentBackendAuthView? _job;
   String? _problem;
+  AgentCliProblem? _cliProblem;
   List<String> _tail = const [];
 
   /// Going back to the account from a key.
@@ -258,6 +259,7 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
     setState(() {
       _flow = _Flow.starting;
       _problem = null;
+      _cliProblem = null;
       _tail = const [];
       _codeError = null;
     });
@@ -315,7 +317,11 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
       case 'timed-out':
         _fail(l10n.agentLoginExpired);
       default:
-        _fail(l10n.agentLoginFailed, [?safeAgentDiagnosticCode(job.error)]);
+        _fail(
+          l10n.agentLoginFailed,
+          [?safeAgentDiagnosticCode(job.error)],
+          cliProblem: AgentCliProblem.detect(_id, job.tail.join('\n')),
+        );
     }
   }
 
@@ -353,9 +359,10 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
     }
   }
 
-  void _fail(String problem, [List<String> tail = const []]) => setState(() {
+  void _fail(String problem, [List<String> tail = const []], {AgentCliProblem? cliProblem}) => setState(() {
     _flow = _Flow.failed;
     _problem = problem;
+    _cliProblem = cliProblem;
     _tail = tail;
   });
 
@@ -929,7 +936,8 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
               ),
             ],
           ),
-          if (AgentCliProblem.detect(_id, _tail.join('\n')) case final issue?) FeatureNote(issue.hint(l10n)),
+          if ((_cliProblem ?? AgentCliProblem.detect(_id, _tail.join('\n'))) case final issue?)
+            FeatureNote(issue.hint(l10n)),
           if (_tail.isNotEmpty) _TailBlock(lines: _tail),
           actions([
             TextButton(onPressed: () => setState(() => _flow = _Flow.none), child: Text(l10n.commonClose)),

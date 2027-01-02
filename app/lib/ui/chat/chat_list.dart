@@ -273,7 +273,7 @@ class _ChatListState extends ConsumerState<ChatList>
     final focus = FocusManager.instance.primaryFocus?.context;
     if (focus == null || !focus.mounted || focus.findAncestorStateOfType<_ChatListState>() != this) return false;
     final editor = focus.findAncestorStateOfType<EditableTextState>();
-    if (editor == null || editor.widget.readOnly) return false;
+    if (editor == null) return false;
     RenderObject? ancestor = editor.renderEditable;
     while (ancestor != null && ancestor != target) {
       ancestor = ancestor.parent;
@@ -584,15 +584,8 @@ class _ChatListState extends ConsumerState<ChatList>
     _held = false;
     _readerAway = false;
     _readerArrival = false;
-    _pinned = true;
-    _goingUp = false;
-    _followNow = true;
-    _snapNext = true;
-    _stopGlide();
-    _hasNew.value = false;
-    _newCount.value = 0;
-    _showJump.value = false;
-    _follow();
+    super.jumpToBottom();
+    _updatePrevious();
   }
 
   @override
@@ -623,74 +616,29 @@ class _ChatListState extends ConsumerState<ChatList>
 
   @override
   void _applyMetrics(ScrollMetrics metrics) {
-    _reportScrolledUnder(metrics);
     if (!_allowPassiveFollow && !_followNow && _pinned) {
       _exposeAccessibleNewContent(metrics);
     }
-    // The reveal grows the reply between state updates.
-    if (_glidable && _pinned && !_held && _scroll.hasClients && !_atBottom(0.5) && _atBottom(_Following._glideReach)) {
-      if (_userHasList) {
-        _followWaiting = true;
-      } else {
-        _startGlide();
-      }
-    } else if (_glidable && _pinned && !_held && _scroll.hasClients && !_atBottom(_Following._glideReach)) {
-      // Too far to glide, with no new state to set off a follow: the jump it would do.
-      if (_userHasList) {
-        _followWaiting = true;
-      } else {
-        _follow();
-      }
-    }
-    // 点开的内容往下长出了视口:不再算贴底,之后的新内容不把它顶走。
-    if (_held && _pinned && !_atBottom()) {
+    final wasHeld = _held && _pinned;
+    super._applyMetrics(metrics);
+    if (wasHeld && !_pinned) {
       _readerAway = true;
-      _pinned = false;
-      if (!_showJump.value && !_atBottom(160)) _showJump.value = true;
     }
   }
 
   @override
   void _applyScroll(ScrollNotification n, ScrollMetrics metrics) {
-    _reportScrolledUnder(metrics);
     if (_accessibleNavigation && n is ScrollUpdateNotification) {
       // Includes Android SHOW_ON_SCREEN, keyboard navigation and scrolling
       // by a service, none of which need to send a pointer-down.
       _readerAway = !_atBottom(0.5);
       if (_readerAway) _readerArrival = false;
     }
-    if (n is UserScrollNotification) _held = false;
     if (n is UserScrollNotification && n.direction == ScrollDirection.forward) {
-      // 手指往下拖 = 往回看:立刻停止跟随,别和用户抢。
       _readerAway = true;
       _readerArrival = false;
-      _pinned = false;
-      _goingUp = true;
-    } else if (n is UserScrollNotification && n.direction == ScrollDirection.reverse) {
-      _goingUp = false;
-    } else if (_gliding) {
-      // Our own motion: still following, however far behind it is for now.
-    } else if (n is ScrollEndNotification) {
-      _goingUp = false;
-      // Behind only because following waited: that isn't the user leaving.
-      if (!_followWaiting || !_pinned) _pinned = _atBottom();
-      // The activity that ended is still being replaced.
-      scheduleMicrotask(() {
-        if (mounted) _resumeFollow();
-      });
-    } else if (n is ScrollUpdateNotification && !_goingUp && !_followWaiting) {
-      _pinned = _atBottom();
     }
-    // Show only after leaving the bottom area; once shown, keep it until
-    // the list is pinned again. A single threshold reverses the fade on
-    // every tiny scroll/layout oscillation around 160.
-    final far = !_atBottom(_showJump.value ? 24 : 160);
-    if (_showJump.value != far) _showJump.value = far;
-    if (!far) {
-      _hasNew.value = false;
-      _newCount.value = 0;
-    }
-    _maybeLoadOlder(metrics);
+    super._applyScroll(n, metrics);
   }
 
   @override

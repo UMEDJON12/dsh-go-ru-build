@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../common/app_sheet.dart';
 import '../../common/discard_guard.dart';
+import '../../common/unfocused_editing_actions.dart';
 import '../../theme/theme.dart';
 
 /// A few lines of text in a sheet: [title], what it is [about], a roomy field and one key. Resolves to the
@@ -99,26 +100,31 @@ class _TextSheetState extends State<_TextSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      TextField(
+                      UnfocusedEditingActions(
+                        label: widget.title,
                         controller: _text,
-                        autofocus: true,
-                        minLines: 3,
-                        maxLines: 8,
-                        keyboardType: TextInputType.multiline,
-                        textInputAction: TextInputAction.newline,
-                        decoration: InputDecoration(
-                          hintText: widget.hint,
-                          filled: true,
-                          fillColor: theme.colorScheme.onSurface.withValues(alpha: 0.04),
-                          border: const OutlineInputBorder(
-                            borderRadius: AppShape.radiusMd,
-                            borderSide: BorderSide.none,
+                        builder: (context, focus) => TextField(
+                          controller: _text,
+                          focusNode: focus,
+                          autofocus: true,
+                          minLines: 3,
+                          maxLines: 8,
+                          keyboardType: TextInputType.multiline,
+                          textInputAction: TextInputAction.newline,
+                          decoration: InputDecoration(
+                            hintText: widget.hint,
+                            filled: true,
+                            fillColor: theme.colorScheme.onSurface.withValues(alpha: 0.04),
+                            border: const OutlineInputBorder(
+                              borderRadius: AppShape.radiusMd,
+                              borderSide: BorderSide.none,
+                            ),
+                            enabledBorder: const OutlineInputBorder(
+                              borderRadius: AppShape.radiusMd,
+                              borderSide: BorderSide.none,
+                            ),
+                            contentPadding: const EdgeInsets.all(14),
                           ),
-                          enabledBorder: const OutlineInputBorder(
-                            borderRadius: AppShape.radiusMd,
-                            borderSide: BorderSide.none,
-                          ),
-                          contentPadding: const EdgeInsets.all(14),
                         ),
                       ),
                       if (widget.below case final below?) ...[const SizedBox(height: 10), below],

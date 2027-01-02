@@ -12,6 +12,7 @@ import 'package:dsh_app/state/read_list_identity.dart';
 import 'package:dsh_app/state/reply_versions_state.dart';
 import 'package:dsh_app/state/session_deletion_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
+import 'package:dsh_app/state/unified_drawer_filter.dart';
 import 'package:dsh_app/state/workspaces_state.dart';
 import 'package:dsh_app/ui/chat/composer.dart';
 import 'package:dsh_app/ui/remote/agent_engine_bar.dart';
@@ -176,7 +177,7 @@ void main() {
     final engineBar = find.byType(AgentEngineBar);
     await tester.tap(find.descendant(of: engineBar, matching: find.text('Codex')));
     await _settle(tester);
-    expect(container.read(activeAgentBackendProvider), 'codex');
+    expect(container.read(drawerEngineCategoryProvider), 'codex');
     expect(_tile('A first'), findsNothing);
     expect(find.byType(SelectionActionBar), findsNothing);
     expect(find.byType(DrawerSelectionHeader), findsNothing);

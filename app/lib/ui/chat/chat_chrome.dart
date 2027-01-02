@@ -67,6 +67,7 @@ class ChatChrome extends StatelessWidget {
     required this.palette,
     required this.composer,
     this.followWindow = false,
+    this.excludeBackgroundSemantics = false,
   });
 
   /// The list's edges: what the veil, its blur and the header's fade follow.
@@ -99,6 +100,7 @@ class ChatChrome extends StatelessWidget {
   final List<Widget> composer;
 
   final bool followWindow;
+  final bool excludeBackgroundSemantics;
 
   /// A phone on its side with the keyboard up keeps a strip of chat: the
   /// header and the dock step aside until the keyboard goes, so the latest
@@ -134,18 +136,24 @@ class ChatChrome extends StatelessWidget {
         // keyboard. Only unclaimed taps in the chat body go to the composer.
         LayoutId(
           id: _Slot.body,
-          child: RepaintBoundary(
-            child: defaultTargetPlatform == TargetPlatform.iOS
-                ? GestureDetector(
-                    behavior: HitTestBehavior.translucent,
-                    excludeFromSemantics: true,
-                    onTap: composerFocus?.unfocus,
-                    child: body,
-                  )
-                : body,
+          child: ExcludeSemantics(
+            excluding: excludeBackgroundSemantics,
+            child: RepaintBoundary(
+              child: defaultTargetPlatform == TargetPlatform.iOS
+                  ? GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      excludeFromSemantics: true,
+                      onTap: composerFocus?.unfocus,
+                      child: body,
+                    )
+                  : body,
+            ),
           ),
         ),
-        LayoutId(id: _Slot.pluginOverlay, child: pluginOverlay),
+        LayoutId(
+          id: _Slot.pluginOverlay,
+          child: ExcludeSemantics(excluding: excludeBackgroundSemantics, child: pluginOverlay),
+        ),
         // Progressive blur aligned 1:1 with the bottom veil's dynamic feather
         // band (+6dp tucked behind the solid composer veil), positioned
         // synchronously by [ChatLayout] so dynamic composer growth never
@@ -199,13 +207,19 @@ class ChatChrome extends StatelessWidget {
         ),
         LayoutId(
           id: _Slot.header,
-          child: _HeaderAside(aside: aside, child: header),
+          child: ExcludeSemantics(
+            excluding: excludeBackgroundSemantics,
+            child: _HeaderAside(aside: aside, child: header),
+          ),
         ),
         LayoutId(
           id: _Slot.palette,
-          child: Center(
-            heightFactor: 1,
-            child: ConstrainedBox(constraints: floating, child: palette),
+          child: ExcludeSemantics(
+            excluding: excludeBackgroundSemantics,
+            child: Center(
+              heightFactor: 1,
+              child: ConstrainedBox(constraints: floating, child: palette),
+            ),
           ),
         ),
         LayoutId(

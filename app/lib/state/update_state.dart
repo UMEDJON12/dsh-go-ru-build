@@ -403,7 +403,8 @@ class AppUpdateController extends Notifier<AppUpdateState> {
 
   bool get _noticeOnly => ref.read(operatingSystemProvider) == 'ohos';
   bool get _hasSource => ref.read(updateSourcesProvider).metadataEndpoints().isNotEmpty;
-  bool _autoCheckEnabled(SharedPreferences prefs) => _hasSource && (prefs.getBool(_autoKey) ?? true);
+  bool _autoCheckEnabled(SharedPreferences prefs, {bool remoteOnly = false}) =>
+      _hasSource && (prefs.getBool(_autoKey) ?? !remoteOnly);
 
   UpdateInstaller get _installer => ref.read(updateInstallerProvider);
   PrivilegedInstaller get _privileged => ref.read(privilegedInstallerProvider);
@@ -490,7 +491,8 @@ class AppUpdateController extends Notifier<AppUpdateState> {
       loaded: true,
       installable: installable,
       desktopInstaller: isDesktopUpdater,
-      autoCheck: _autoCheckEnabled(prefs),
+      // The public feed carries full APKs. Remote-only builds can still opt in.
+      autoCheck: _autoCheckEnabled(prefs, remoteOnly: app?.remoteOnly == true),
       sourcePreference: isDesktopUpdater
           ? const UpdateSourcePreference()
           : UpdateSourcePreference.restore(prefs.getStringList(_sourceKey), ref.read(updateSourcesProvider)),
@@ -664,7 +666,8 @@ class AppUpdateController extends Notifier<AppUpdateState> {
       installable: false,
       noticeOnly: true,
       current: current,
-      autoCheck: _autoCheckEnabled(prefs),
+      // The public feed carries full APKs. Remote-only builds can still opt in.
+      autoCheck: _autoCheckEnabled(prefs, remoteOnly: app?.remoteOnly == true),
       skippedVersion: () => prefs.getString(_skippedKey),
       lastCheckedAt: checked == null ? null : DateTime.fromMillisecondsSinceEpoch(checked),
       latest: () => latest,

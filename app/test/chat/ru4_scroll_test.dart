@@ -10,6 +10,7 @@ import 'package:dsh_app/ui/theme/app_icons.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'reader_regression_test.dart' show activate, globalBounds, nodes;
 import 'support/harness.dart';
@@ -94,7 +95,10 @@ void _visibleAtBottom(WidgetTester tester, String text) {
 
 void main() {
   setUpAll(loadTestFonts);
-  setUp(() => AppLocale.use(AppLocale.ru));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    AppLocale.use(AppLocale.ru);
+  });
   tearDown(() => AppLocale.use(AppLocale.zhCN));
   const android = TargetPlatformVariant({TargetPlatform.android});
 

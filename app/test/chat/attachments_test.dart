@@ -100,7 +100,7 @@ void main() {
       final harness = ChatHarness(session: 's1')..picker.images = [a, b];
       await pumpScreen(tester, harness);
       await attachFrom(tester, '相册');
-      await tester.tap(find.bySemanticsLabel('图片').at(1));
+      await tester.tap(find.bySemanticsLabel(RegExp(r'^图片')).at(1));
       await pumpFrames(tester);
       final box = find.byKey(const ValueKey('draft-crop'));
       Future<void> edit() async {
@@ -142,7 +142,7 @@ void main() {
       final harness = ChatHarness(session: 's1')..picker.images = [original];
       await pumpScreen(tester, harness);
       await attachFrom(tester, '相册');
-      await tester.tap(find.bySemanticsLabel('图片').first);
+      await tester.tap(find.bySemanticsLabel(RegExp(r'^图片')).first);
       await pumpFrames(tester);
       await tester.tap(find.text('裁剪'));
       await pumpFrames(tester);

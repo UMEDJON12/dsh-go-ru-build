@@ -1208,7 +1208,9 @@ class InventorySnapshot {
 final pluginInventoryProvider = FutureProvider.autoDispose<InventorySnapshot?>((ref) async {
   final conn = ref.watch(activeConnectionProvider.select((c) => c.value));
   if (conn == null || (conn.isThisComputer && !conn.hasDsh)) return null;
-  final locale = ref.watch(nativeLocaleProvider);
+  final nativeLocale = ref.watch(nativeLocaleProvider);
+  final current = AppLocale.current;
+  final locale = current.languageCode == 'zh' ? nativeLocale : current.toLanguageTag();
   final client = conn.client;
   final sub = client.pluginManagerEvents.listen((event) {
     if (event is PluginManagerChangedEvent) ref.invalidateSelf();

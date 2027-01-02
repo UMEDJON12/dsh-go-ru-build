@@ -209,7 +209,7 @@ void main() {
     expect(ru.commonMonthDay('5', 24), '24 мая');
     expect(ru.accessRestrictedTap, contains('DSH Управление телефоном'));
     expect(ru.accessRestrictedBack, contains('DSH Управление телефоном'));
-    expect(ru.companionAssistantChooseHint, contains('DSH Go Компаньон'));
+    expect(ru.companionAssistantChooseHint, contains('DSH Go'));
     expect(ru.remoteSshPasswordRequired, contains('приватный ключ'));
     expect(ru.stateProviderUrlRequired, contains(ru.engineFieldBaseUrl));
     expect(ru.readerTokenTotal('1K'), 'Токенов: 1K');

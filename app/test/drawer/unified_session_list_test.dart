@@ -124,7 +124,7 @@ class _Agent extends AgentChatController {
   AgentChatView build() => AgentChatView(backendId: ref.watch(activeAgentBackendProvider) ?? '');
 
   @override
-  Future<void> resume(AgentSessionSummary summary, {bool prepared = false}) async {
+  Future<void> resume(AgentSessionSummary summary, {bool prepared = false, bool attachOnly = false}) async {
     opened.add((ref.read(activeHostProvider), state.backendId, summary.id, summary.title));
     state = AgentChatView(
       backendId: state.backendId,

@@ -120,7 +120,7 @@ void main() {
     await pumpFrames(tester);
     expect(tester.takeException(), isNull);
     expect(broken, findsOneWidget);
-    await tester.tap(find.bySemanticsLabel(RegExp(r'broken\.png')));
+    await tester.tap(find.bySemanticsLabel(RegExp(r'移除.*broken\.png')));
     await pumpFrames(tester);
     expect(items.single.name, 'first.png');
     expect(broken, findsNothing);
@@ -225,7 +225,7 @@ void main() {
         ),
       );
       await pumpFrames(tester);
-      await tester.tap(find.bySemanticsLabel('图片').at(1));
+      await tester.tap(find.bySemanticsLabel(RegExp(r'^图片')).at(1));
       await pumpFrames(tester);
       first.completeError(StateError('download interrupted'));
       await pumpFrames(tester);

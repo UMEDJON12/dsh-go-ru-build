@@ -60,6 +60,7 @@ class _FixedPanels extends SessionPanelsController {
 
 List<Override> get _quiet => [
   localConnectionProvider.overrideWith(FakeConnection.new),
+  localRuntimeProvider.overrideWith(FakeRuntime.new),
   activeConnectionProvider.overrideWithValue(const AsyncData(null)),
 ];
 
@@ -68,7 +69,7 @@ Future<void> mountPage(
   Widget page, {
   List<Override> overrides = const [],
   bool animations = false,
-  double height = 2500,
+  double height = 4200,
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = Size(390, height);
@@ -348,7 +349,7 @@ void main() {
     await mountPage(
       tester,
       const InterfacePage(),
-      height: 3900,
+      height: 5200,
       overrides: [localConnectionProvider.overrideWith(FakeConnection.new), ...engine.engineOverrides(client)],
     );
     expect(

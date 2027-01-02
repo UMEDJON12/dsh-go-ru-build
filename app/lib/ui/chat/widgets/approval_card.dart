@@ -416,7 +416,7 @@ class _BusySwap extends StatelessWidget {
                       dimension: 16,
                       child: CircularProgressIndicator(strokeWidth: 2, color: color),
                     )
-            : Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, key: const ValueKey('idle')),
+            : Text(label, textAlign: TextAlign.center, key: const ValueKey('idle')),
       ),
     );
   }
